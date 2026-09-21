@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { EASE } from '@/lib/motion';
+import { useTransition } from '@/components/transition-context';
 
 /**
  * Next.js'in özel dosya kuralı: layout.tsx'in aksine, her sayfa
@@ -10,11 +11,26 @@ import { EASE } from '@/lib/motion';
  * navigasyonda tekrar tetiklenir. Sadece {children} (sayfa içeriği)
  * sarmalanıyor; Header/Footer (layout.tsx'te) etkilenmez, sabit kalır.
  * Teknik, UnexLidas projesindeki app/[lang]/template.tsx'ten uyarlanmıştır.
+ *
+ * TR/EN dil değiştirme linkleri (header.tsx) `skipNextTransitionRef`'i
+ * true yapıyor ki sayfa olduğu yerde ANINDA güncellensin (bkz.
+ * page-transition.tsx'teki aynı kontrol, uçan logo için). Bu bileşen o
+ * ref'i BURADA, render sırasında (bir useEffect içinde DEĞİL) senkron
+ * olarak okuyor — çünkü blur+fade `initial`/`animate` üzerinden mount
+ * anında başlıyor; bir effect'te kontrol edilseydi ilk kare zaten
+ * boyanmış olurdu ve "yanıp sönme" yine görünürdü. Ref'i sıfırlama işini
+ * page-transition.tsx zaten aynı navigasyon için yapıyor; burada sadece
+ * okunuyor, tekrar sıfırlanmıyor.
  */
 export default function Template({ children }: { children: ReactNode }) {
   const reduceMotion = useReducedMotion();
+  const { skipNextTransitionRef } = useTransition();
 
-  if (reduceMotion) return <>{children}</>;
+  // Bu ref'in BURADA, render sırasında senkron okunması kasıtlı (bkz.
+  // yukarıdaki açıklama ve transition-context.tsx) — state değil ref
+  // kullanılmasının sebebi de zaten bu senkron okumayı mümkün kılmak.
+  // eslint-disable-next-line react-hooks/refs
+  if (reduceMotion || skipNextTransitionRef.current) return <>{children}</>;
 
   return (
     <motion.div
