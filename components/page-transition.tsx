@@ -31,13 +31,22 @@ export function PageTransition() {
   const pathname = usePathname();
   const prevPathname = useRef(pathname);
   const reduceMotion = useReducedMotion();
-  const { setIsTransitioning } = useTransition();
+  const { setIsTransitioning, skipNextTransitionRef } = useTransition();
   const [overlayScope, animateOverlay] = useAnimate();
   const [logoScope, animateLogo] = useAnimate();
 
   useEffect(() => {
     if (pathname === prevPathname.current) return;
     prevPathname.current = pathname;
+
+    // TR/EN dil değiştirme gibi "sayfa olduğu yerde anında güncellensin"
+    // istenen geçişlerde uçan logo animasyonunu tamamen atla — sayfa
+    // Next.js'in standart (anlık) istemci tarafı navigasyonuyla değişir.
+    if (skipNextTransitionRef.current) {
+      skipNextTransitionRef.current = false;
+      return;
+    }
+
     if (reduceMotion) return;
 
     let cancelled = false;
