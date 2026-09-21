@@ -5,8 +5,12 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FlourDust } from './flour-dust';
+import { translations, type Lang } from '@/lib/translations';
 
-export function Hero() {
+export function Hero({ lang = 'tr' }: { lang?: Lang }) {
+  const t = translations[lang].home.hero;
+  // Ürünlerimiz sayfasının İngilizce sürümü hazır olduğunda /en/urunlerimiz olacak.
+  const productsHref = '/urunlerimiz';
   return (
     <section className="hero">
       <div className="hero-bg">
@@ -22,7 +26,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
         >
-          Sizin lezzetiniz ne?
+          {t.title}
         </motion.h1>
         <motion.p
           className="hero-copy"
@@ -30,17 +34,16 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          Sıcacık bir ekmek mi? Nefis bisküviler mi? Romantik bir makarna akşamı mı? Yoksa unlarımızın paletiyle
-          sanat mı yaratmak istiyorsunuz?
+          {t.text}
         </motion.p>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <Link href="/urunlerimiz" className="button button-gold">
-            Ürünlerimizi Keşfedin <ArrowRight size={17} />
+          <Link href={productsHref} className="button button-gold">
+            {t.cta} <ArrowRight size={17} />
           </Link>
         </motion.div>
       </div>

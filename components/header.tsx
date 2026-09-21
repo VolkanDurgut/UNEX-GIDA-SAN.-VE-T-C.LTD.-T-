@@ -15,13 +15,25 @@ import {
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
 import { useTransition } from './transition-context';
+import { translations } from '@/lib/translations';
 
-const navItems = [
-  { href: '/', label: 'Anasayfa' },
-  { href: '/hakkimizda', label: 'Hakkımızda' },
-  { href: '/urunlerimiz', label: 'Ürünlerimiz' },
-  { href: '/kalitemiz', label: 'Kalitemiz' },
-  { href: '/katalog', label: 'Katalog' },
+// Türkçe sayfaların EN karşılığı henüz yayınlanmadığı sürece nav linki
+// mevcut Türkçe adrese düşer (fallback). İlgili sayfanın İngilizcesi
+// yayına girdiğinde sadece o satırdaki href güncellenecek.
+const navItemsTr = [
+  { href: '/', key: 'home' as const },
+  { href: '/hakkimizda', key: 'about' as const },
+  { href: '/urunlerimiz', key: 'products' as const },
+  { href: '/kalitemiz', key: 'quality' as const },
+  { href: '/katalog', key: 'catalog' as const },
+];
+
+const navItemsEn = [
+  { href: '/en', key: 'home' as const },
+  { href: '/en/about', key: 'about' as const },
+  { href: '/urunlerimiz', key: 'products' as const },
+  { href: '/kalitemiz', key: 'quality' as const },
+  { href: '/katalog', key: 'catalog' as const },
 ];
 
 export function Header() {
@@ -31,7 +43,39 @@ export function Header() {
   const { isTransitioning } = useTransition();
   const reduceMotion = useReducedMotion();
 
-  const isHomepage = pathname === '/';
+  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const lang = isEnglish ? 'en' : 'tr';
+  const t = translations[lang].nav;
+  const navItems = (isEnglish ? navItemsEn : navItemsTr).map((item) => ({
+    href: item.href,
+    label: t[item.key],
+  }));
+  const homeHref = isEnglish ? '/en' : '/';
+  // İletişim sayfasının İngilizce sürümü henüz yayında değil; hazır olduğunda
+  // isEnglish ? '/en/iletisim' : '/iletisim' şeklinde güncellenecek.
+  const contactHref = '/iletisim';
+
+  // Sayfa bazında TR <-> EN dil değiştirme haritası. Her yeni sayfanın
+  // İngilizce sürümü yayına girdiğinde buraya bir satır eklenecek; henüz
+  // eklenmemiş sayfalarda dil değiştirici ilgili dilin anasayfasına düşer.
+  const trToEnMap: Record<string, string> = {
+    '/': '/en',
+    '/hakkimizda': '/en/about',
+  };
+  const enToTrMap: Record<string, string> = {
+    '/en': '/',
+    '/en/about': '/hakkimizda',
+  };
+  const switchLangHref = isEnglish ? (enToTrMap[pathname] ?? '/') : (trToEnMap[pathname] ?? '/en');
+
+  const isHomepage = pathname === homeHref;
+
+  // <html lang> özniteliğini gerçek sayfa diline göre günceller (SEO ve
+  // erişilebilirlik için). Root layout statik olarak "tr" veriyor; /en
+  // altındaki sayfalarda bu, tarayıcıda "en" olarak düzeltilir.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     if (!isHomepage) return;
@@ -89,7 +133,7 @@ export function Header() {
       transition={{ duration: 0.6, ease: EASE }}
     >
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Unex ana sayfa" style={{ perspective: 1000 }}>
+        <Link href={homeHref} className="brand" aria-label={isEnglish ? 'Unex homepage' : 'Unex ana sayfa'} style={{ perspective: 1000 }}>
           <motion.div style={{ rotateY: logoRotateY }}>
             <Image
               src="/logo.png"
@@ -104,7 +148,7 @@ export function Header() {
           <span>UNEX GIDA</span>
         </Link>
 
-        <button className="menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menüyü aç">
+        <button className="menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={t.menuAria}>
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
@@ -119,14 +163,28 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link href="/iletisim" className="nav-contact nav-contact-mobile" onClick={() => setMobileOpen(false)}>
-            İletişim <ArrowUpRight size={15} />
+          <Link
+            href={switchLangHref}
+            className="nav-link nav-lang-mobile"
+            aria-label={isEnglish ? 'Türkçe' : 'English'}
+            onClick={() => setMobileOpen(false)}
+          >
+            {isEnglish ? 'TR' : 'EN'}
+          </Link>
+          <Link href={contactHref} className="nav-contact nav-contact-mobile" onClick={() => setMobileOpen(false)}>
+            {t.contact} <ArrowUpRight size={15} />
           </Link>
         </nav>
 
-        <Link href="/iletisim" className="nav-contact nav-contact-desktop">
-          İletişim <ArrowUpRight size={15} />
-        </Link>
+        <div className="header-actions">
+          <Link href={switchLangHref} className="nav-link nav-lang-desktop" aria-label={isEnglish ? 'Türkçe' : 'English'}>
+            {isEnglish ? 'TR' : 'EN'}
+          </Link>
+
+          <Link href={contactHref} className="nav-contact nav-contact-desktop">
+            {t.contact} <ArrowUpRight size={15} />
+          </Link>
+        </div>
       </div>
     </motion.header>
   );

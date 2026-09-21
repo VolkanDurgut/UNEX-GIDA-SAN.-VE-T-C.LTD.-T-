@@ -8,11 +8,15 @@ import { products } from '@/lib/data';
 import { ProductCard } from './product-card';
 import { Reveal } from './motion-primitives';
 import { EASE } from '@/lib/motion';
+import { translations, type Lang } from '@/lib/translations';
 
 const PAGE_SIZE = 3;
 const AUTO_ADVANCE_MS = 5000;
 
-export function ProductPreview() {
+export function ProductPreview({ lang = 'tr' }: { lang?: Lang }) {
+  const t = translations[lang].home.products;
+  // Ürünlerimiz sayfasının İngilizce sürümü hazır olduğunda /en/urunlerimiz olacak.
+  const productsHref = '/urunlerimiz';
   const pages = useMemo(() => {
     const chunks: (typeof products)[] = [];
     for (let i = 0; i < products.length; i += PAGE_SIZE) {
@@ -37,14 +41,14 @@ export function ProductPreview() {
       <div className="container">
         <Reveal>
           <div className="intro-heading">
-            <h2>Ürünlerimiz</h2>
+            <h2>{t.title}</h2>
           </div>
         </Reveal>
 
         <Reveal delay={0.05}>
           <div className="section-heading section-heading-centered">
-            <Link href="/urunlerimiz" className="text-link">
-              Tüm ürünleri gör <ArrowUpRight size={17} />
+            <Link href={productsHref} className="text-link">
+              {t.cta} <ArrowUpRight size={17} />
             </Link>
           </div>
         </Reveal>
@@ -61,7 +65,7 @@ export function ProductPreview() {
                 transition={{ duration: 0.4, ease: EASE }}
               >
                 {pages[page].map((product) => (
-                  <ProductCard key={product.slug} product={product} />
+                  <ProductCard key={product.slug} product={product} lang={lang} />
                 ))}
               </motion.div>
             </AnimatePresence>
@@ -72,7 +76,7 @@ export function ProductPreview() {
               {pages.map((_, index) => (
                 <button
                   key={index}
-                  aria-label={`Sayfa ${index + 1}`}
+                  aria-label={`${t.pageAria} ${index + 1}`}
                   className={index === page ? 'is-active' : ''}
                   onClick={() => goTo(index)}
                 />

@@ -12,6 +12,10 @@ export const metadata: Metadata = {
     '30 yılı aşkın tecrübe, 1 milyon tonun üzerinde işlenen buğday unu ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikayesi.',
   alternates: {
     canonical: '/hakkimizda',
+    languages: {
+      'tr-TR': '/hakkimizda',
+      en: '/en/about',
+    },
   },
   openGraph: {
     title: 'Hakkımızda | Unex Gıda',

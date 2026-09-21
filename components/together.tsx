@@ -2,10 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { values } from '@/lib/data';
 import { Reveal, RevealGroup, RevealItem } from './motion-primitives';
 import { FlourDust } from './flour-dust';
 import { EASE } from '@/lib/motion';
+import { translations, type Lang } from '@/lib/translations';
 
 function SettleItem({
   src,
@@ -32,7 +32,8 @@ function SettleItem({
   );
 }
 
-export function Together() {
+export function Together({ lang = 'tr' }: { lang?: Lang }) {
+  const t = translations[lang].home.together;
   return (
     <section className="together section-padding">
       <FlourDust />
@@ -68,17 +69,17 @@ export function Together() {
         <div className="together-copy">
           <Reveal delay={0.1}>
             <p className="eyebrow light">
-              <span /> SÖZÜMÜZ
+              <span /> {t.eyebrow}
             </p>
             <h2>
-              Birlikte
+              {t.title}
               <br />
-              <em>Büyüyoruz</em>
+              <em>{t.titleEm}</em>
             </h2>
           </Reveal>
 
           <RevealGroup className="value-list">
-            {values.map((value, index) => (
+            {t.values.map((value, index) => (
               <RevealItem className="value-item" key={value}>
                 <span>0{index + 1}</span>
                 <Check size={16} />

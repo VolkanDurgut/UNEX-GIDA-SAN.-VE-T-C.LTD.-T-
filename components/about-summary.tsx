@@ -8,11 +8,14 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { products } from '@/lib/data';
 import { FlourDust } from './flour-dust';
 import { Reveal } from './motion-primitives';
+import { translations, type Lang } from '@/lib/translations';
 
 const VISIBLE = 3;
 const AUTO_ADVANCE_MS = 5000;
 
-export function AboutSummary() {
+export function AboutSummary({ lang = 'tr' }: { lang?: Lang }) {
+  const t = translations[lang].home.about;
+  const aboutHref = lang === 'en' ? '/en/about' : '/hakkimizda';
   const maxIndex = products.length - VISIBLE;
   const positions = maxIndex + 1;
   const [index, setIndex] = useState(0);
@@ -54,18 +57,15 @@ export function AboutSummary() {
           <Reveal>
             <div className="intro-heading intro-heading-left">
               <h2>
-                Lezzetin başladığı <em>yerde.</em>
+                {t.title} <em>{t.titleEm}</em>
               </h2>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="intro-copy">
-              <p>Ham buğday tanesinden, dünyanın her mutfağındaki lezzete uzanan bir dönüşüm hikayesi.</p>
-              <p>
-                30 yılı aşkın deneyimimizle yüksek kaliteli buğday unlarını, ortaklarımızın başarısını büyütmek
-                için üretiyoruz.
-              </p>
+              <p>{t.p1}</p>
+              <p>{t.p2}</p>
             </div>
           </Reveal>
 
@@ -75,7 +75,7 @@ export function AboutSummary() {
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
-              <button type="button" className="about-carousel-arrow" onClick={goLeft} aria-label="Önceki ürünler">
+              <button type="button" className="about-carousel-arrow" onClick={goLeft} aria-label={t.prevAria}>
                 <ChevronLeft size={22} />
               </button>
 
@@ -96,15 +96,15 @@ export function AboutSummary() {
                 </div>
               </div>
 
-              <button type="button" className="about-carousel-arrow" onClick={goRight} aria-label="Sonraki ürünler">
+              <button type="button" className="about-carousel-arrow" onClick={goRight} aria-label={t.nextAria}>
                 <ChevronRight size={22} />
               </button>
             </div>
           </Reveal>
 
           <Reveal delay={0.3}>
-            <Link href="/hakkimizda" className="text-link text-link-light">
-              Devamını Gör <ArrowUpRight size={17} />
+            <Link href={aboutHref} className="text-link text-link-light">
+              {t.cta} <ArrowUpRight size={17} />
             </Link>
           </Reveal>
         </div>

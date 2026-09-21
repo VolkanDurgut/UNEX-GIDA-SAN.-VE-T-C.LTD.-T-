@@ -4,6 +4,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from 'framer
 import { useEffect, useRef } from 'react';
 import { CalendarClock, Wheat, Globe } from 'lucide-react';
 import { stats } from '@/lib/data';
+import { translations, type Lang } from '@/lib/translations';
 
 const ICONS = [CalendarClock, Wheat, Globe];
 
@@ -32,12 +33,14 @@ function Counter({ value }: { value: number }) {
   );
 }
 
-export function Stats() {
+export function Stats({ lang = 'tr' }: { lang?: Lang }) {
+  const labels = translations[lang].stats;
   return (
     <section className="stats">
       <div className="container stats-grid">
-        {stats.map(({ value, suffix, label }, index) => {
+        {stats.map(({ value, suffix }, index) => {
           const Icon = ICONS[index];
+          const label = labels[index]?.label ?? '';
           return (
             <motion.div
               className="stat"
