@@ -7,9 +7,7 @@ import { translations, type Lang } from '@/lib/translations';
 export function ProductCard({ product, lang = 'tr' }: { product: Product; lang?: Lang }) {
   const t = translations[lang];
   const use = t.productUse[product.slug as keyof typeof t.productUse] ?? product.use;
-  // Ürünlerimiz detay sayfalarının İngilizce sürümü hazır olduğunda
-  // /en/urunlerimiz/${product.slug} olacak.
-  const href = `/urunlerimiz/${product.slug}`;
+  const href = lang === 'en' ? `/en/products/${product.slug}` : `/urunlerimiz/${product.slug}`;
 
   return (
     <Link href={href} className="product-card">

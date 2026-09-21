@@ -31,7 +31,7 @@ const navItemsTr = [
 const navItemsEn = [
   { href: '/en', key: 'home' as const },
   { href: '/en/about', key: 'about' as const },
-  { href: '/urunlerimiz', key: 'products' as const },
+  { href: '/en/products', key: 'products' as const },
   { href: '/kalitemiz', key: 'quality' as const },
   { href: '/katalog', key: 'catalog' as const },
 ];
@@ -56,17 +56,24 @@ export function Header() {
   const contactHref = '/iletisim';
 
   // Sayfa bazında TR <-> EN dil değiştirme haritası. Her yeni sayfanın
-  // İngilizce sürümü yayına girdiğinde buraya bir satır eklenecek; henüz
+  // İngilizce sürümü yayına girdiğinde buraya bir satır (veya ürün detay
+  // sayfalarında olduğu gibi bir desen eşleşmesi) eklenecek; henüz
   // eklenmemiş sayfalarda dil değiştirici ilgili dilin anasayfasına düşer.
   const trToEnMap: Record<string, string> = {
     '/': '/en',
     '/hakkimizda': '/en/about',
+    '/urunlerimiz': '/en/products',
   };
   const enToTrMap: Record<string, string> = {
     '/en': '/',
     '/en/about': '/hakkimizda',
+    '/en/products': '/urunlerimiz',
   };
-  const switchLangHref = isEnglish ? (enToTrMap[pathname] ?? '/') : (trToEnMap[pathname] ?? '/en');
+  const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
+  const productSlugEn = pathname.match(/^\/en\/products\/(.+)$/);
+  const switchLangHref = isEnglish
+    ? (productSlugEn ? `/urunlerimiz/${productSlugEn[1]}` : (enToTrMap[pathname] ?? '/'))
+    : (productSlugTr ? `/en/products/${productSlugTr[1]}` : (trToEnMap[pathname] ?? '/en'));
 
   const isHomepage = pathname === homeHref;
 

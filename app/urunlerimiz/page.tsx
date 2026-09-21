@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     'Biscuit Flour, Multi-Purpose Flour, Baker Flour, Baker Plus Flour, Super Baker Flour ve Noodle & Pasta Flour — Unex Gıda buğday unu serisi.',
   alternates: {
     canonical: '/urunlerimiz',
+    languages: {
+      'tr-TR': '/urunlerimiz',
+      en: '/en/products',
+    },
   },
   openGraph: {
     title: 'Ürünlerimiz | Unex Gıda',

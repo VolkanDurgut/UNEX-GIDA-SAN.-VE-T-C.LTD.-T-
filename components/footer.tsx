@@ -21,7 +21,7 @@ export function Footer() {
   // güncellenecek.
   const qualityHref = '/kalitemiz';
   const catalogHref = '/katalog';
-  const productHref = (slug: string) => `/urunlerimiz/${slug}`;
+  const productHref = (slug: string) => (isEnglish ? `/en/products/${slug}` : `/urunlerimiz/${slug}`);
 
   return (
     <footer className="footer">
