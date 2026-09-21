@@ -40,7 +40,7 @@ export function AboutSummary({ lang = 'tr' }: { lang?: Lang }) {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 1.2, ease: 'easeOut' }}
       >
-        <video src="/urunlerimiz-hero.mp4" autoPlay loop muted playsInline aria-hidden="true" />
+        <video src="/anasayfa-tanitim.mp4" autoPlay loop muted playsInline aria-hidden="true" />
       </motion.div>
       <div className="intro-shade" />
       <FlourDust />
