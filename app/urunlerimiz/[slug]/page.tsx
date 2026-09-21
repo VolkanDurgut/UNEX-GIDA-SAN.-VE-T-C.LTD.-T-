@@ -25,6 +25,10 @@ export async function generateMetadata({
     description: `${product.description} Kullanım alanı: ${product.use}.`,
     alternates: {
       canonical: `/urunlerimiz/${product.slug}`,
+      languages: {
+        'tr-TR': `/urunlerimiz/${product.slug}`,
+        en: `/en/products/${product.slug}`,
+      },
     },
     openGraph: product.image
       ? {

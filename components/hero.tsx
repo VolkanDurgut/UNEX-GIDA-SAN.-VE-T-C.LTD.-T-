@@ -9,8 +9,7 @@ import { translations, type Lang } from '@/lib/translations';
 
 export function Hero({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].home.hero;
-  // Ürünlerimiz sayfasının İngilizce sürümü hazır olduğunda /en/urunlerimiz olacak.
-  const productsHref = '/urunlerimiz';
+  const productsHref = lang === 'en' ? '/en/products' : '/urunlerimiz';
   return (
     <section className="hero">
       <div className="hero-bg">

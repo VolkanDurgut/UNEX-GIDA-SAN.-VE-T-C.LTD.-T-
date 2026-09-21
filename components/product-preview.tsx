@@ -15,8 +15,7 @@ const AUTO_ADVANCE_MS = 5000;
 
 export function ProductPreview({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].home.products;
-  // Ürünlerimiz sayfasının İngilizce sürümü hazır olduğunda /en/urunlerimiz olacak.
-  const productsHref = '/urunlerimiz';
+  const productsHref = lang === 'en' ? '/en/products' : '/urunlerimiz';
   const pages = useMemo(() => {
     const chunks: (typeof products)[] = [];
     for (let i = 0; i < products.length; i += PAGE_SIZE) {
