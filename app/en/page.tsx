@@ -45,7 +45,7 @@ export default function EnglishHomePage() {
             <br />
             <em>{t.titleEm}</em>
           </h2>
-          <Link href="/iletisim" className="button button-gold">
+          <Link href="/en/contact" className="button button-gold">
             {t.cta} <ArrowRight size={17} />
           </Link>
         </Reveal>

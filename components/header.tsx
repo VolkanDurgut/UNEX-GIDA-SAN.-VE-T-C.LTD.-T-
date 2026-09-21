@@ -51,9 +51,7 @@ export function Header() {
     label: t[item.key],
   }));
   const homeHref = isEnglish ? '/en' : '/';
-  // İletişim sayfasının İngilizce sürümü henüz yayında değil; hazır olduğunda
-  // isEnglish ? '/en/iletisim' : '/iletisim' şeklinde güncellenecek.
-  const contactHref = '/iletisim';
+  const contactHref = isEnglish ? '/en/contact' : '/iletisim';
 
   // Sayfa bazında TR <-> EN dil değiştirme haritası. Her yeni sayfanın
   // İngilizce sürümü yayına girdiğinde buraya bir satır (veya ürün detay
@@ -65,6 +63,7 @@ export function Header() {
     '/urunlerimiz': '/en/products',
     '/kalitemiz': '/en/quality',
     '/katalog': '/en/catalog',
+    '/iletisim': '/en/contact',
   };
   const enToTrMap: Record<string, string> = {
     '/en': '/',
@@ -72,6 +71,7 @@ export function Header() {
     '/en/products': '/urunlerimiz',
     '/en/quality': '/kalitemiz',
     '/en/catalog': '/katalog',
+    '/en/contact': '/iletisim',
   };
   const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
   const productSlugEn = pathname.match(/^\/en\/products\/(.+)$/);

@@ -97,7 +97,7 @@ export default function EnglishAboutPage() {
             <br />
             <em>{t.statementTitleEm}</em>
           </h2>
-          <Link href="/iletisim" className="button button-gold">
+          <Link href="/en/contact" className="button button-gold">
             {t.statementCta} <ArrowRight size={17} />
           </Link>
         </Reveal>

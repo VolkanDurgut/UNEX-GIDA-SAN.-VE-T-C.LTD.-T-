@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   description: 'Unex Gıda ile iletişime geçin — Tekirdağ merkez ofisimiz, telefon ve e-posta bilgilerimiz.',
   alternates: {
     canonical: '/iletisim',
+    languages: {
+      'tr-TR': '/iletisim',
+      en: '/en/contact',
+    },
   },
   openGraph: {
     title: 'İletişim | Unex Gıda',
