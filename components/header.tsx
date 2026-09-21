@@ -33,7 +33,7 @@ const navItemsEn = [
   { href: '/en/about', key: 'about' as const },
   { href: '/en/products', key: 'products' as const },
   { href: '/en/quality', key: 'quality' as const },
-  { href: '/katalog', key: 'catalog' as const },
+  { href: '/en/catalog', key: 'catalog' as const },
 ];
 
 export function Header() {
@@ -64,12 +64,14 @@ export function Header() {
     '/hakkimizda': '/en/about',
     '/urunlerimiz': '/en/products',
     '/kalitemiz': '/en/quality',
+    '/katalog': '/en/catalog',
   };
   const enToTrMap: Record<string, string> = {
     '/en': '/',
     '/en/about': '/hakkimizda',
     '/en/products': '/urunlerimiz',
     '/en/quality': '/kalitemiz',
+    '/en/catalog': '/katalog',
   };
   const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
   const productSlugEn = pathname.match(/^\/en\/products\/(.+)$/);

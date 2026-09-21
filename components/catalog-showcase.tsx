@@ -1,6 +1,7 @@
 import { Download, FileText, HardDrive, Globe2 } from 'lucide-react';
 import { Reveal } from './motion-primitives';
 import { CatalogCardCarousel } from './catalog-card-carousel';
+import { translations, type Lang } from '@/lib/translations';
 
 /**
  * Katalog sayfasının "İndirme Merkezi" bölümü: kataloğun kendi gerçek
@@ -9,35 +10,33 @@ import { CatalogCardCarousel } from './catalog-card-carousel';
  * portföyü, sertifikalar) — kartlar döngüsel olarak yer değiştiriyor —
  * ile birlikte, gerçek indirme linkine sahip zengin bir bilgi paneli.
  */
-export function CatalogShowcase() {
+export function CatalogShowcase({ lang = 'tr' }: { lang?: Lang }) {
+  const t = translations[lang].catalog;
   return (
     <div className="catalog-showcase">
       <CatalogCardCarousel />
       <Reveal direction="right" delay={0.1}>
         <div className="catalog-info">
-          <p className="eyebrow">İNDİRME MERKEZİ</p>
+          <p className="eyebrow">{t.downloadEyebrow}</p>
           <h2>
-            Unex Gıda <em>Kurumsal Kataloğu</em>
+            {t.downloadTitle} <em>{t.downloadTitleEm}</em>
           </h2>
           <div className="body-copy">
-            <p>
-              Ürün portföyümüz, üretim tesisimiz, kalite standartlarımız ve ihracat kapasitemiz — tek bir
-              dokümanda.
-            </p>
+            <p>{t.downloadText}</p>
           </div>
           <div className="catalog-meta">
             <span>
-              <FileText size={16} /> 11 sayfa
+              <FileText size={16} /> {t.pages}
             </span>
             <span>
-              <HardDrive size={16} /> 4.1 MB
+              <HardDrive size={16} /> {t.size}
             </span>
             <span>
-              <Globe2 size={16} /> TR / ENG
+              <Globe2 size={16} /> {t.languages}
             </span>
           </div>
           <a href="/unex-gida-katalog.pdf" download className="button button-gold">
-            Kataloğu İndir <Download size={16} />
+            {t.cta} <Download size={16} />
           </a>
         </div>
       </Reveal>
