@@ -126,6 +126,21 @@ export const translations = {
       statementTitleEm: 'Kesintisiz destek.',
       statementCta: 'Birlikte Çalışalım',
     },
+    catalog: {
+      eyebrow: 'KAYNAKLAR',
+      title: 'Unex\u2019i',
+      titleEm: 'yakından tanıyın.',
+      text: 'Ürünlerimiz ve uzmanlığımız hakkında daha fazlası.',
+      downloadEyebrow: 'İNDİRME MERKEZİ',
+      downloadTitle: 'Unex Gıda',
+      downloadTitleEm: 'Kurumsal Kataloğu',
+      downloadText:
+        'Ürün portföyümüz, üretim tesisimiz, kalite standartlarımız ve ihracat kapasitemiz — tek bir dokümanda.',
+      pages: '11 sayfa',
+      size: '4.1 MB',
+      languages: 'TR / ENG',
+      cta: 'Kataloğu İndir',
+    },
     footer: {
       about:
         'Başarımızın anahtarı ve her zaman korumaya çalıştığımız değer, ortaklarımızla oluşturduğumuz güvendir. Hem tedarikçi hem de alıcı tarafta yer alan bir firma olarak emtia piyasalarında zamanlamanın ve iş pozisyonları almanın önemini çok iyi biliyoruz.',
@@ -271,6 +286,21 @@ export const translations = {
       statementTitle: 'Reliable supply.',
       statementTitleEm: 'Uninterrupted support.',
       statementCta: "Let's Work Together",
+    },
+    catalog: {
+      eyebrow: 'RESOURCES',
+      title: 'Get to know',
+      titleEm: 'Unex up close.',
+      text: 'More about our products and expertise.',
+      downloadEyebrow: 'DOWNLOAD CENTER',
+      downloadTitle: 'Unex Gıda',
+      downloadTitleEm: 'Corporate Catalog',
+      downloadText:
+        'Our product portfolio, production facility, quality standards and export capacity — all in one document.',
+      pages: '11 pages',
+      size: '4.1 MB',
+      languages: 'TR / ENG',
+      cta: 'Download Catalog',
     },
     footer: {
       about:

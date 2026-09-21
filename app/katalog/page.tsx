@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   description: 'Unex Gıda ürün kataloglarını indirin — ürün portföyümüz ve uzmanlığımız hakkında detaylı bilgi.',
   alternates: {
     canonical: '/katalog',
+    languages: {
+      'tr-TR': '/katalog',
+      en: '/en/catalog',
+    },
   },
   openGraph: {
     title: 'Katalog | Unex Gıda',
