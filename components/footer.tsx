@@ -1,11 +1,28 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Clock3 } from 'lucide-react';
 import { products } from '@/lib/data';
 import { Reveal } from './motion-primitives';
 import { FlourDust } from './flour-dust';
+import { translations } from '@/lib/translations';
 
 export function Footer() {
+  const pathname = usePathname();
+  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const lang = isEnglish ? 'en' : 'tr';
+  const t = translations[lang].footer;
+  const nav = translations[lang].nav;
+
+  // Kalitemiz/Katalog sayfalarının İngilizce sürümü henüz yayında değil;
+  // hazır olduklarında bu iki href /en/kalitemiz ve /en/katalog olarak
+  // güncellenecek.
+  const qualityHref = '/kalitemiz';
+  const catalogHref = '/katalog';
+  const productHref = (slug: string) => `/urunlerimiz/${slug}`;
+
   return (
     <footer className="footer">
       <FlourDust />
@@ -14,45 +31,41 @@ export function Footer() {
           <div className="footer-top">
             <div className="footer-about">
               <Image src="/logo.png" alt="Unex Gıda" width={74} height={74} />
-              <p>
-                Başarımızın anahtarı ve her zaman korumaya çalıştığımız değer, ortaklarımızla oluşturduğumuz
-                güvendir. Hem tedarikçi hem de alıcı tarafta yer alan bir firma olarak emtia piyasalarında
-                zamanlamanın ve iş pozisyonları almanın önemini çok iyi biliyoruz.
-              </p>
+              <p>{t.about}</p>
             </div>
             <div className="footer-column">
-              <h4>KURUMSAL</h4>
-              <Link href="/kalitemiz">Kalitemiz</Link>
-              <Link href="/katalog">Katalog</Link>
+              <h4>{t.corporate}</h4>
+              <Link href={qualityHref}>{nav.quality}</Link>
+              <Link href={catalogHref}>{nav.catalog}</Link>
             </div>
             <div className="footer-column">
-              <h4>ÜRÜN GRUPLARI</h4>
+              <h4>{t.productGroups}</h4>
               {products.map((product) => (
-                <Link key={product.slug} href={`/urunlerimiz/${product.slug}`}>
+                <Link key={product.slug} href={productHref(product.slug)}>
                   {product.name}
                 </Link>
               ))}
             </div>
             <div className="footer-column">
-              <h4>ÇALIŞMA SAATLERİ</h4>
+              <h4>{t.hours}</h4>
               <p>
-                <Clock3 size={15} /> Pazartesi–Cuma
+                <Clock3 size={15} /> {t.weekdays}
                 <br />
-                08:30–18:00
+                {t.weekdayHours}
               </p>
               <p>
-                Cumartesi 08:30–18:00
+                {t.saturday}
                 <br />
-                Pazar KAPALI
+                {t.sunday}
               </p>
             </div>
           </div>
         </Reveal>
 
         <div className="footer-bottom">
-          <span>Copyright © {new Date().getFullYear()} Web sitemiz Tasdix ile tasdiklenmiştir.</span>
-          <span>Herhangi bir şekilde kopyalanması, çoğaltılması ve dağıtılması halinde yasal haklarımız işletilecektir.</span>
-          <span className="footer-mark">UNEX / GROWING TOGETHER</span>
+          <span>Copyright © {new Date().getFullYear()} {t.copyright}</span>
+          <span>{t.rights}</span>
+          <span className="footer-mark">{t.mark}</span>
         </div>
       </div>
     </footer>

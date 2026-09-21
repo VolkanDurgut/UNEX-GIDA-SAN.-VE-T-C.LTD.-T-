@@ -1,10 +1,21 @@
 import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
 import { Hero } from '@/components/hero';
 import { AboutSummary } from '@/components/about-summary';
 import { Together } from '@/components/together';
 import { ProductPreview } from '@/components/product-preview';
 import { Reveal } from '@/components/motion-primitives';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+    languages: {
+      'tr-TR': '/',
+      en: '/en',
+    },
+  },
+};
 
 export default function HomePage() {
   return (
