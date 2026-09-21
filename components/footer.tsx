@@ -16,10 +16,9 @@ export function Footer() {
   const t = translations[lang].footer;
   const nav = translations[lang].nav;
 
-  // Kalitemiz/Katalog sayfalarının İngilizce sürümü henüz yayında değil;
-  // hazır olduklarında bu iki href /en/kalitemiz ve /en/katalog olarak
-  // güncellenecek.
-  const qualityHref = '/kalitemiz';
+  // Katalog sayfasının İngilizce sürümü henüz yayında değil; hazır olduğunda
+  // bu href /en/katalog olarak güncellenecek.
+  const qualityHref = isEnglish ? '/en/quality' : '/kalitemiz';
   const catalogHref = '/katalog';
   const productHref = (slug: string) => (isEnglish ? `/en/products/${slug}` : `/urunlerimiz/${slug}`);
 
