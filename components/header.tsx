@@ -40,7 +40,7 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [homeScrolled, setHomeScrolled] = useState(false);
-  const { isTransitioning } = useTransition();
+  const { isTransitioning, skipNextTransitionRef } = useTransition();
   const reduceMotion = useReducedMotion();
 
   const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
@@ -178,7 +178,11 @@ export function Header() {
             href={switchLangHref}
             className="nav-link nav-lang-mobile"
             aria-label={isEnglish ? 'Türkçe' : 'English'}
-            onClick={() => setMobileOpen(false)}
+            scroll={false}
+            onClick={() => {
+              skipNextTransitionRef.current = true;
+              setMobileOpen(false);
+            }}
           >
             {isEnglish ? 'TR' : 'EN'}
           </Link>
@@ -188,7 +192,15 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <Link href={switchLangHref} className="nav-link nav-lang-desktop" aria-label={isEnglish ? 'Türkçe' : 'English'}>
+          <Link
+            href={switchLangHref}
+            className="nav-link nav-lang-desktop"
+            aria-label={isEnglish ? 'Türkçe' : 'English'}
+            scroll={false}
+            onClick={() => {
+              skipNextTransitionRef.current = true;
+            }}
+          >
             {isEnglish ? 'TR' : 'EN'}
           </Link>
 
