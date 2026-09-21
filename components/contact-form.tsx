@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { translations, type Lang } from '@/lib/translations';
 
-export function ContactForm() {
+export function ContactForm({ lang = 'tr' }: { lang?: Lang }) {
   const [sent, setSent] = useState(false);
+  const t = translations[lang].contactForm;
 
   return (
     <form
@@ -14,43 +16,41 @@ export function ContactForm() {
         setSent(true);
       }}
     >
-      <p className="eyebrow">MESAJ GÖNDERİN</p>
-      <h3>Mesajınız mı var?</h3>
-      <p className="form-intro">
-        Herhangi bir sorunuz varsa, lütfen bize bir mesaj göndermekten çekinmeyin. 24 saat içinde yanıtlıyoruz!
-      </p>
+      <p className="eyebrow">{t.eyebrow}</p>
+      <h3>{t.title}</h3>
+      <p className="form-intro">{t.intro}</p>
       <div className="form-row">
         <label>
-          Ad Soyad
-          <input required placeholder="Adınız ve soyadınız" />
+          {t.nameLabel}
+          <input required placeholder={t.namePlaceholder} />
         </label>
         <label>
-          E-posta
-          <input required type="email" placeholder="ornek@email.com" />
+          {t.emailLabel}
+          <input required type="email" placeholder={t.emailPlaceholder} />
         </label>
       </div>
       <div className="form-row">
         <label>
-          Telefon
-          <input placeholder="+90" />
+          {t.phoneLabel}
+          <input placeholder={t.phonePlaceholder} />
         </label>
         <label>
-          Konu
-          <input required placeholder="Nasıl yardımcı olabiliriz?" />
+          {t.subjectLabel}
+          <input required placeholder={t.subjectPlaceholder} />
         </label>
       </div>
       <label>
-        Mesaj
-        <textarea required rows={5} placeholder="Mesajınızı buraya yazın..." />
+        {t.messageLabel}
+        <textarea required rows={5} placeholder={t.messagePlaceholder} />
       </label>
       <button className="button button-gold" type="submit">
         {sent ? (
           <>
-            Mesajınız alındı <Check size={17} />
+            {t.sentCta} <Check size={17} />
           </>
         ) : (
           <>
-            Mesajı Gönder <ArrowRight size={17} />
+            {t.submitCta} <ArrowRight size={17} />
           </>
         )}
       </button>
