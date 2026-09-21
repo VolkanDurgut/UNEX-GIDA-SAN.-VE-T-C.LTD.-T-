@@ -13,6 +13,10 @@ export const metadata: Metadata = {
     'Kalite kontrolden ürün güvenilirliğine — Unex Gıda\'nın buğday unu üretim standartları ve ortaklarımıza sunduğumuz kesintisiz destek.',
   alternates: {
     canonical: '/kalitemiz',
+    languages: {
+      'tr-TR': '/kalitemiz',
+      en: '/en/quality',
+    },
   },
   openGraph: {
     title: 'Kalitemiz | Unex Gıda',
