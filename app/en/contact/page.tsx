@@ -3,6 +3,8 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
 import { ContactForm } from '@/components/contact-form';
+import { ContactDepartments } from '@/components/contact-departments';
+import { ContactMapLoader } from '@/components/contact-map-loader';
 import { translations } from '@/lib/translations';
 
 export const metadata: Metadata = {
@@ -87,6 +89,20 @@ export default function EnglishContactPage() {
 
           <Reveal direction="right" delay={0.1}>
             <ContactForm lang="en" />
+          </Reveal>
+        </div>
+
+        <div className="container">
+          <Reveal>
+            <ContactDepartments lang="en" />
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="contact-map-section">
+              <p className="eyebrow">{t.mapEyebrow}</p>
+              <h3>{t.mapTitle}</h3>
+              <ContactMapLoader />
+            </div>
           </Reveal>
         </div>
       </section>
