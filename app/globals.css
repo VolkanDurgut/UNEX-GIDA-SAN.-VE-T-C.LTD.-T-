@@ -486,6 +486,14 @@ input:focus, textarea:focus { border-color: var(--gold); }
   .nav-lang-desktop { display: none; }
   .nav-link.nav-lang-mobile { display: flex; }
   .nav.nav-open { display: flex; }
+  /* Ana sayfada header transparanken (.header-transparent) nav-link'ler
+     beyaz renkte (satır 82) — bu normalde koyu hero fotoğrafının üstünde
+     okunaklı. Ama mobil menü AÇILDIĞINDA arka planı --cream (#fff) olan
+     bir panel açılıyor (yukarıdaki .nav.nav-open) — beyaz metin beyaz
+     zemin üzerinde tamamen kayboluyordu. Menü açıkken bu beyaz rengi
+     geçersiz kılıp linkleri her zaman koyu/okunaklı tutuyoruz. */
+  .header-transparent .nav.nav-open .nav-link { color: var(--ink); }
+
   .nav-contact { width: 100%; justify-content: center; }
   .page-hero-badges { width: 190px; margin-bottom: 16px; }
 
