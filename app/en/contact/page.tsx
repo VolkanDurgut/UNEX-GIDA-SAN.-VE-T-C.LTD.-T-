@@ -5,6 +5,7 @@ import { Reveal } from '@/components/motion-primitives';
 import { ContactForm } from '@/components/contact-form';
 import { ContactDepartments } from '@/components/contact-departments';
 import { ContactMapLoader } from '@/components/contact-map-loader';
+import { ContactTabs } from '@/components/contact-tabs';
 import { translations } from '@/lib/translations';
 
 export const metadata: Metadata = {
@@ -50,54 +51,63 @@ export default function EnglishContactPage() {
       />
 
       <section className="section-padding contact-section">
-        <div className="container contact-grid">
-          <Reveal direction="left">
-            <div className="contact-details">
-              <p className="eyebrow">{t.detailsEyebrow}</p>
-              <h2>
-                {t.detailsTitle}
-                <br />
-                <em>{t.detailsTitleEm}</em>
-              </h2>
+        <ContactTabs
+          lang="en"
+          infoPanel={
+            <>
+              <div className="container contact-grid">
+                <Reveal direction="left">
+                  <div className="contact-details">
+                    <p className="eyebrow">{t.detailsEyebrow}</p>
+                    <h2>
+                      {t.detailsTitle}
+                      <br />
+                      <em>{t.detailsTitleEm}</em>
+                    </h2>
 
-              <div className="contact-item">
-                <MapPin size={20} />
-                <div>
-                  <strong>{t.addressLabel}</strong>
-                  <p>{t.address}</p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Phone size={20} />
-                <div>
-                  <strong>{t.phoneLabel}</strong>
-                  <p>
-                    {t.phone}
-                    <br />
-                    {t.fax}
-                  </p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Mail size={20} />
-                <div>
-                  <strong>{t.emailLabel}</strong>
-                  <p>{t.email}</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+                    <div className="contact-item">
+                      <MapPin size={20} />
+                      <div>
+                        <strong>{t.addressLabel}</strong>
+                        <p>{t.address}</p>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <Phone size={20} />
+                      <div>
+                        <strong>{t.phoneLabel}</strong>
+                        <p>
+                          {t.phone}
+                          <br />
+                          {t.fax}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <Mail size={20} />
+                      <div>
+                        <strong>{t.emailLabel}</strong>
+                        <p>{t.email}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
 
-          <Reveal direction="right" delay={0.1}>
-            <ContactForm lang="en" />
-          </Reveal>
-        </div>
+                <Reveal direction="right" delay={0.1}>
+                  <ContactForm lang="en" />
+                </Reveal>
+              </div>
+
+              <div className="container">
+                <Reveal>
+                  <ContactDepartments lang="en" />
+                </Reveal>
+              </div>
+            </>
+          }
+        />
 
         <div className="container">
-          <Reveal>
-            <ContactDepartments lang="en" />
-          </Reveal>
-
           <Reveal delay={0.1}>
             <div className="contact-map-section">
               <p className="eyebrow">{t.mapEyebrow}</p>

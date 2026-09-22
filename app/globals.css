@@ -447,6 +447,40 @@ input:focus, textarea:focus { border-color: var(--gold); }
 .department-email { word-break: break-all; }
 .department-email:hover, .department-phone:hover { color: var(--gold); }
 
+/* ===== İLETİŞİM — SEKME SİSTEMİ (İletişim Bilgileri / Ticari Bilgiler / İletişim Formları) ===== */
+.contact-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 54px; }
+.contact-tab {
+  padding: 13px 24px 13px 23px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+}
+.contact-tab:hover { transform: translateY(-2px); }
+.contact-tab.active {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 145%);
+  color: #fff;
+  border-color: transparent;
+}
+.contact-tab-panel[hidden] { display: none; }
+
+.legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+.legal-item {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--cream); padding: 26px 24px 28px;
+  box-shadow: 0 14px 34px rgba(34,48,87,.07);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.legal-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+.legal-item strong { font-family: 'Poppins', sans-serif; font-size: 15px; color: var(--navy); word-break: break-word; }
+
+.forms-coming-soon { margin-top: 44px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
+
 /* ===== İLETİŞİM — TEMAYA UYGUN HARİTA (Leaflet + CARTO, API anahtarı gerektirmez) ===== */
 .contact-map-section { margin-top: 90px; }
 .contact-map-section > .eyebrow { text-align: center; }
@@ -556,6 +590,7 @@ input:focus, textarea:focus { border-color: var(--gold); }
 /* ===== MOBİL ===== */
 @media (max-width: 900px) {
   .container { width: min(100% - 40px, 680px); }
+  .legal-grid { grid-template-columns: 1fr; }
   .header { height: 70px; }
   .brand img { width: 40px; height: 40px; }
   /* İkon 22px — dokunma alanı olarak tek başına önerilen asgari 44px'in
@@ -714,6 +749,7 @@ input:focus, textarea:focus { border-color: var(--gold); }
 
 @media (max-width: 560px) {
   .container { width: calc(100% - 32px); }
+  .contact-tab { flex: 1 1 calc(50% - 5px); text-align: center; padding: 13px 10px; }
   .hero-script { font-size: 34px; }
   .hero-copy { font-size: 14px; }
   .section-heading { align-items: flex-start; gap: 20px; flex-direction: column; }
