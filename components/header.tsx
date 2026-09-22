@@ -170,7 +170,17 @@ export function Header() {
           <span>UNEX GIDA</span>
         </Link>
 
-        <button className="menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={t.menuAria}>
+        {/* Anasayfada header transparanken (sayfa en üstteyken) menü KAPALI
+            durumdaki hamburger ikonu koyu hero fotoğrafının üstünde --navy
+            renkte neredeyse görünmüyordu. Menü panelinin kendisi açıkken
+            arka planı zaten --cream (açık) olduğu için o an ikon --navy
+            kalmalı (X ikonu okunaklı olsun diye) — bu yüzden beyazlığı
+            SADECE "transparent header + menü kapalı" durumuna kısıtlıyoruz. */}
+        <button
+          className={`menu-button ${transparent && !mobileOpen ? 'menu-button-transparent' : ''}`}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={t.menuAria}
+        >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
