@@ -504,6 +504,16 @@ input:focus, textarea:focus { border-color: var(--gold); }
      SAĞINA sabitliyoruz — hücre ister geniş ister dar olsun, buton her
      zaman header'ın sağ kenarına yaslı kalır. */
   .menu-button { display: block; color: var(--navy); padding: 11px; margin: -11px; justify-self: end; }
+  /* Anasayfada, sayfa en üstteyken (header transparanken) hamburger ikonu
+     koyu hero fotoğrafının üstünde --navy renkte kayboluyordu. Aşağı
+     kaydırıldığında header'ın kendi arka planı (opak/açık) devreye girdiği
+     için zaten --navy okunaklı hale geliyordu — kullanıcının "aşağı
+     kaydırınca zaten lacivert görünüyor" gözlemi doğruydu, sadece EN ÜSTTE
+     de doğru renk (beyaz) gerekiyordu. header.tsx'te bu durumu zaten
+     hesaplayan "transparent" değişkeni kullanılarak menü KAPALIYKEN bu
+     sınıf ekleniyor (menü AÇIKKEN panel açık renk olduğundan ikon --navy
+     kalmaya devam ediyor, aksi halde X ikonu görünmez olurdu). */
+  .menu-button-transparent { color: #fff; }
   .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 24px 20px 30px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; box-shadow: 0 18px 30px rgba(17,20,24,.08); }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
   .nav-contact-desktop { display: none; }
@@ -531,7 +541,17 @@ input:focus, textarea:focus { border-color: var(--gold); }
   .nav-contact { width: 100%; justify-content: center; }
   .page-hero-badges { width: 190px; margin-bottom: 16px; }
 
-  .hero { min-height: 680px; }
+  /* KÖK NEDEN: .hero kuralı hem masaüstü hem mobilde height:100vh kullanıyor
+     (satır 106). Mobil tarayıcılarda 100vh, adres çubuğu/altlık gizliyken
+     ölçülen EN BÜYÜK yüksekliği baz alır — sayfa ilk açıldığında adres
+     çubuğu görünürken gerçek görünür alan bundan belirgin şekilde küçük
+     olur. Bu yüzden hero, telefonun görünür ekranından daha uzun render
+     ediliyor ve görselin en dramatik/dolu kısmı (toz bulutu + dansçının
+     tamamı) "ilk ekranda" görünmeden kayboluyordu — kullanıcı kaydırmadan
+     sadece üst boş/karanlık kısmı görüyordu. height:auto ile bunu iptal
+     edip min-height'ı GERÇEK yükseklik yapıyoruz; artık hero telefon
+     ekranına göre kompakt ve öngörülebilir. */
+  .hero { height: auto; min-height: 560px; }
   .hero-bg img { object-position: 85% center; }
   /* Eskiden bu gradyan %62'ye kadar TAMAMEN OPAK #07121c'ye (hero'nun kendi
      arka plan rengi, saydamlık yok) geçiyordu — yani mobilde fotoğrafın
