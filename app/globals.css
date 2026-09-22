@@ -220,7 +220,17 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .together { background: #07121c; position: relative; color: rgba(255,255,255,.85); overflow: hidden; }
 .together .container { position: relative; z-index: 2; }
 .together-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; min-height: 610px; }
-.together-visual { position: relative; height: 460px; }
+/* İçindeki 3 görsel (SettleItem) position:absolute + yükseklik YÜZDESİ ile
+   konumlanıyor (bkz. together.tsx) — yani gerçek piksel boyutları bu
+   kutunun YÜKSEKLİĞİNE bağlı, genişliğine değil. Sabit "height: 460px"
+   masaüstünde (~649px genişlik) doğru oranı veriyordu, ama mobilde kutu
+   daralırken yükseklik sabit kaldığı için görseller kutuya göre çok
+   büyük kalıyor ve üst üste biniyor / kırpılıyordu. Sabit height yerine
+   masaüstündeki gerçek oranı (649/460 ≈ 1.41) koruyan aspect-ratio
+   kullanıyoruz — böylece yükseklik her zaman GENİŞLİĞE göre otomatik
+   hesaplanıyor, masaüstünde piksel piksel aynı sonucu verirken mobilde
+   de orantılı küçülüyor. Ayrı bir mobil breakpoint'e gerek kalmıyor. */
+.together-visual { position: relative; aspect-ratio: 649 / 460; }
 .floating-object { position: absolute; width: auto; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
 .wheat-glow { position: absolute; width: 560px; height: 560px; border-radius: 50%; background: rgba(232,124,72,.08); filter: blur(70px); right: -150px; top: 10%; }
 .together-copy { position: relative; padding-left: 35px; }
