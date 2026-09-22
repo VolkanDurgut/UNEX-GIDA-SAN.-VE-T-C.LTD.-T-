@@ -23,19 +23,21 @@ export function ContactTabs({ lang = 'tr', infoPanel }: { lang?: Lang; infoPanel
 
   return (
     <div className="contact-tabs">
-      <div className="contact-tabs-bar" role="tablist">
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            role="tab"
-            aria-selected={active === tab.key}
-            className={`contact-tab${active === tab.key ? ' active' : ''}`}
-            onClick={() => setActive(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="container">
+        <div className="contact-tabs-bar" role="tablist">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={active === tab.key}
+              className={`contact-tab${active === tab.key ? ' active' : ''}`}
+              onClick={() => setActive(tab.key)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="contact-tab-panel" hidden={active !== 'info'}>
