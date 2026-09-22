@@ -46,6 +46,7 @@ export default function EnglishContactPage() {
           </>
         }
         text={t.text}
+        video="/iletisim-hero.mp4"
       />
 
       <section className="section-padding contact-section">
