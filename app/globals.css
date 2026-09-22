@@ -551,7 +551,24 @@ input:focus, textarea:focus { border-color: var(--gold); }
      sadece üst boş/karanlık kısmı görüyordu. height:auto ile bunu iptal
      edip min-height'ı GERÇEK yükseklik yapıyoruz; artık hero telefon
      ekranına göre kompakt ve öngörülebilir. */
-  .hero { height: auto; min-height: 560px; }
+  /* KÖK NEDEN (1. deneme, YETERSİZ): .hero kuralı height:100vh kullanıyordu
+     (satır 106) — mobil tarayıcılarda 100vh, adres çubuğu GİZLİYKEN ölçülen
+     EN BÜYÜK yüksekliği baz aldığından hero, telefonun o anki görünür
+     alanından daha uzun render ediliyor ve görsel "ilk ekranda" tam
+     görünmüyordu. Önceki denemede height:auto + sabit min-height:560px ile
+     düzeltmeye çalıştık, ama bu sefer TERS yönde hata oldu: 560px SABİT bir
+     değer olduğu için gerçek cihazlarda (560px'ten daha uzun görünür alanı
+     olan telefonlarda) hero artık ekranı DOLDURMUYOR — hemen altındaki
+     bölüm kaydırmadan görünür hale geliyor (kullanıcının bildirdiği asıl
+     sorun budur).
+     GERÇEK ÇÖZÜM: "svh" (small viewport height) birimi — 100vh'nin aksine
+     adres çubuğu AÇIKKEN ölçülen küçük/gerçek görünür alanı baz alır, yani
+     sayfa ilk açıldığında hero her zaman TAM O ANKİ GÖRÜNÜR EKRANI doldurur;
+     ne taşar (100vh sorunu) ne de altını sızdırır (sabit px sorunu). Eski
+     tarayıcılarda svh henüz desteklenmiyorsa (geçersiz değer → yok sayılır)
+     bir üstteki height:100vh satırı (satır 106) geçerliliğini korur, yani
+     kademeli iyileştirme (progressive enhancement) ile geriye dönük güvenli. */
+  .hero { height: 100svh; min-height: 560px; }
   .hero-bg img { object-position: 85% center; }
   /* Eskiden bu gradyan %62'ye kadar TAMAMEN OPAK #07121c'ye (hero'nun kendi
      arka plan rengi, saydamlık yok) geçiyordu — yani mobilde fotoğrafın
@@ -563,7 +580,12 @@ input:focus, textarea:focus { border-color: var(--gold); }
      %75'ten itibaren tamamen saydam — fotoğraf (un çuvalları + dansçı)
      artık mobilde de gerçekten görünür oluyor. */
   .hero-shade { background: linear-gradient(180deg, rgba(7,18,28,.8) 0%, rgba(7,18,28,.45) 40%, rgba(7,18,28,0) 75%); }
-  .hero-content { padding-top: 50px; }
+  /* Mobil header 70px yükseklikte ve position:fixed olarak hero'nun ÜSTÜNE
+     biniyor (satır 490). padding-top sadece 50px olunca başlık, header'ın
+     altına neredeyse yapışık/örtüşük duruyordu ("yazılar çok yukarda"
+     şikayetinin nedeni). Header'ı net şekilde temizleyip ferah bir boşluk
+     bırakacak şekilde 110px'e çıkarıyoruz. */
+  .hero-content { padding-top: 110px; }
   .hero-scroll { display: none; }
 
   .about-grid, .quality-layout, .together-grid, .contact-grid, .detail-grid, .catalog-showcase { grid-template-columns: 1fr; gap: 42px; }
