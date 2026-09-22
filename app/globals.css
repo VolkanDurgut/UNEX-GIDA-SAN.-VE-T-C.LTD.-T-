@@ -494,7 +494,16 @@ input:focus, textarea:focus { border-color: var(--gold); }
      margin ile bunu iptal ediyoruz — buton GÖRSEL OLARAK aynı yerde/
      boyutta kalıyor (header grid'indeki diğer öğeler kaymıyor), ama
      gerçek dokunulabilir alanı çok daha geniş. */
-  .menu-button { display: block; color: var(--navy); padding: 11px; margin: -11px; }
+  /* Menü KAPALIYKEN .nav (display:none) grid'den tamamen çıkıyor, bu da
+     .header-inner'ın orta "1fr" sütununu (aslında .nav için ayrılmıştı)
+     boşaltıyor — ve kaynak sırasında .nav'dan hemen önce gelen bu buton
+     o boşalan geniş sütuna kayıp GERİLİYOR (grid item varsayılanı
+     justify-self:stretch). Sonuç: buton üst-sağ köşede değil, header'ın
+     ortasına yakın bir yerde duruyordu (ikon görsel olarak sola yaslı
+     kaldığı için). justify-self:end ile butonu kendi grid hücresinin
+     SAĞINA sabitliyoruz — hücre ister geniş ister dar olsun, buton her
+     zaman header'ın sağ kenarına yaslı kalır. */
+  .menu-button { display: block; color: var(--navy); padding: 11px; margin: -11px; justify-self: end; }
   .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 24px 20px 30px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; box-shadow: 0 18px 30px rgba(17,20,24,.08); }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
   .nav-contact-desktop { display: none; }
@@ -508,13 +517,32 @@ input:focus, textarea:focus { border-color: var(--gold); }
      zemin üzerinde tamamen kayboluyordu. Menü açıkken bu beyaz rengi
      geçersiz kılıp linkleri her zaman koyu/okunaklı tutuyoruz. */
   .header-transparent .nav.nav-open .nav-link { color: var(--ink); }
+  /* Aynı sınıf sorun: .header-transparent .nav-contact ana sayfada
+     "İletişim" düğmesini turuncuya (var(--gold)) boyuyor — bu, DESKTOP'ta
+     koyu hero fotoğrafının üstünde düğmenin fark edilmesi için doğru.
+     Ama mobil menü panelinde (.nav-contact-mobile, aynı .nav-contact
+     sınıfını paylaşıyor) bu kural da geçerli olduğundan, SADECE ana
+     sayfada menü açılınca düğme diğer tüm sayfalardan farklı olarak
+     turuncu görünüyordu. Menü açıkken düğmeyi diğer sayfalardaki gibi
+     lacivert (var(--navy)) tutuyoruz. */
+  .header-transparent .nav.nav-open .nav-contact { background: var(--navy); }
+  .header-transparent .nav.nav-open .nav-contact:hover { background: var(--gold); filter: brightness(1.04); }
 
   .nav-contact { width: 100%; justify-content: center; }
   .page-hero-badges { width: 190px; margin-bottom: 16px; }
 
   .hero { min-height: 680px; }
   .hero-bg img { object-position: 85% center; }
-  .hero-shade { background: linear-gradient(180deg, rgba(7,18,28,.55) 0%, #07121c 62%); }
+  /* Eskiden bu gradyan %62'ye kadar TAMAMEN OPAK #07121c'ye (hero'nun kendi
+     arka plan rengi, saydamlık yok) geçiyordu — yani mobilde fotoğrafın
+     neredeyse tamamı (üstten aşağı %62'si) koyu bir katmanın altında
+     tamamen kayboluyor, sadece alttaki dar bir şerit görünüyordu. Kullanıcının
+     "görsel iyi bir şekilde gözükmüyor" şikayetinin gerçek kök nedeni buydu.
+     Masaüstündeki .hero-shade gibi (satır 122) SAYDAMLIĞA doğru inen bir
+     gradyana çeviriyoruz: üst kısım metnin okunması için hâlâ koyu, ama
+     %75'ten itibaren tamamen saydam — fotoğraf (un çuvalları + dansçı)
+     artık mobilde de gerçekten görünür oluyor. */
+  .hero-shade { background: linear-gradient(180deg, rgba(7,18,28,.8) 0%, rgba(7,18,28,.45) 40%, rgba(7,18,28,0) 75%); }
   .hero-content { padding-top: 50px; }
   .hero-scroll { display: none; }
 
