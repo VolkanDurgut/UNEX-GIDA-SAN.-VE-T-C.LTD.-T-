@@ -489,7 +489,12 @@ input:focus, textarea:focus { border-color: var(--gold); }
   .container { width: min(100% - 40px, 680px); }
   .header { height: 70px; }
   .brand img { width: 40px; height: 40px; }
-  .menu-button { display: block; color: var(--navy); }
+  /* İkon 22px — dokunma alanı olarak tek başına önerilen asgari 44px'in
+     çok altında. Padding ile alanı 44px'e çıkarıp, aynı miktarda negatif
+     margin ile bunu iptal ediyoruz — buton GÖRSEL OLARAK aynı yerde/
+     boyutta kalıyor (header grid'indeki diğer öğeler kaymıyor), ama
+     gerçek dokunulabilir alanı çok daha geniş. */
+  .menu-button { display: block; color: var(--navy); padding: 11px; margin: -11px; }
   .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 24px 20px 30px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; box-shadow: 0 18px 30px rgba(17,20,24,.08); }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
   .nav-contact-desktop { display: none; }

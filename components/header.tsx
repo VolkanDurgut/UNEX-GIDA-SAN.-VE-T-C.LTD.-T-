@@ -96,6 +96,17 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHomepage]);
 
+  // Mobil menü açıkken arkadaki sayfanın scroll edilmesini engeller
+  // (UnexLidas projesindeki navbar.tsx'ten uyarlanmıştır) — aksi halde
+  // kullanıcı menü panelinin üzerinde parmağını kaydırdığında arkadaki
+  // sayfa da hareket ediyor, dikkat dağıtıcı oluyordu.
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   const transparent = isHomepage && !homeScrolled;
 
   // ===== Scroll ile dönen logo (UnexLidas projesinden uyarlanmıştır) =====
