@@ -5,6 +5,7 @@ import { Reveal } from '@/components/motion-primitives';
 import { ContactForm } from '@/components/contact-form';
 import { ContactDepartments } from '@/components/contact-departments';
 import { ContactMapLoader } from '@/components/contact-map-loader';
+import { ContactTabs } from '@/components/contact-tabs';
 import { translations } from '@/lib/translations';
 
 export const metadata: Metadata = {
@@ -31,6 +32,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const t = translations.tr.contact;
+
   return (
     <main className="page-main">
       <PageHero
@@ -47,58 +50,66 @@ export default function ContactPage() {
       />
 
       <section className="section-padding contact-section">
-        <div className="container contact-grid">
-          <Reveal direction="left">
-            <div className="contact-details">
-              <p className="eyebrow">UNEX&apos;E ULAŞIN</p>
-              <h2>
-                Size nasıl
-                <br />
-                <em>yardımcı olabiliriz?</em>
-              </h2>
+        <ContactTabs
+          infoPanel={
+            <>
+              <div className="container contact-grid">
+                <Reveal direction="left">
+                  <div className="contact-details">
+                    <p className="eyebrow">UNEX&apos;E ULAŞIN</p>
+                    <h2>
+                      Size nasıl
+                      <br />
+                      <em>yardımcı olabiliriz?</em>
+                    </h2>
 
-              <div className="contact-item">
-                <MapPin size={20} />
-                <div>
-                  <strong>Bize Ulaşın</strong>
-                  <p>İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20 Süleymanpaşa / Tekirdağ / Türkiye</p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Phone size={20} />
-                <div>
-                  <strong>Bizi Arayın</strong>
-                  <p>
-                    Tel +90 282 440 08 70
-                    <br />
-                    Faks +90 282 440 08 69
-                  </p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Mail size={20} />
-                <div>
-                  <strong>Bize Yazın</strong>
-                  <p>info@unex.com.tr</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+                    <div className="contact-item">
+                      <MapPin size={20} />
+                      <div>
+                        <strong>Bize Ulaşın</strong>
+                        <p>İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20 Süleymanpaşa / Tekirdağ / Türkiye</p>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <Phone size={20} />
+                      <div>
+                        <strong>Bizi Arayın</strong>
+                        <p>
+                          Tel +90 282 440 08 70
+                          <br />
+                          Faks +90 282 440 08 69
+                        </p>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <Mail size={20} />
+                      <div>
+                        <strong>Bize Yazın</strong>
+                        <p>info@unex.com.tr</p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
 
-          <Reveal direction="right" delay={0.1}>
-            <ContactForm />
-          </Reveal>
-        </div>
+                <Reveal direction="right" delay={0.1}>
+                  <ContactForm />
+                </Reveal>
+              </div>
+
+              <div className="container">
+                <Reveal>
+                  <ContactDepartments />
+                </Reveal>
+              </div>
+            </>
+          }
+        />
 
         <div className="container">
-          <Reveal>
-            <ContactDepartments />
-          </Reveal>
-
           <Reveal delay={0.1}>
             <div className="contact-map-section">
-              <p className="eyebrow">{translations.tr.contact.mapEyebrow}</p>
-              <h3>{translations.tr.contact.mapTitle}</h3>
+              <p className="eyebrow">{t.mapEyebrow}</p>
+              <h3>{t.mapTitle}</h3>
               <ContactMapLoader />
             </div>
           </Reveal>
