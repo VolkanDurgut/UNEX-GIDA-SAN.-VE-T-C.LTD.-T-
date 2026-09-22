@@ -29,15 +29,14 @@ export function ContactMap() {
       className="contact-map-canvas"
       attributionControl={true}
     >
-      {/* CARTO'nun ücretsiz, API anahtarı gerektirmeyen "Voyager" kat
-          manları — standart Google Maps görünümünden bilinçli olarak
-          farklı, daha sade/şık bir taban harita. Üstüne globals.css'te
-          bir CSS filter uygulanarak site temasının laciver tonuna
-          yaklaştırılıyor (bkz. .contact-map-canvas .leaflet-tile-pane). */}
+      {/* OpenStreetMap'in kendi standart karo sunucusu kullanılıyor —
+          küçük/orta trafikli siteler için tamamen ücretsiz ve anahtarsız
+          (bkz. OSM Tile Usage Policy). Görsel farklılaşma (lacivert tonu)
+          aşağıdaki CSS filtresiyle sağlanıyor (globals.css .leaflet-tile-pane). */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        subdomains="abc"
         maxZoom={19}
       />
       <Marker position={UNEX_COORDS} icon={unexIcon} />
