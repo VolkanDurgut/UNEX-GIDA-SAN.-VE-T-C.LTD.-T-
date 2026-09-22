@@ -514,12 +514,38 @@ input:focus, textarea:focus { border-color: var(--gold); }
      sınıf ekleniyor (menü AÇIKKEN panel açık renk olduğundan ikon --navy
      kalmaya devam ediyor, aksi halde X ikonu görünmez olurdu). */
   .menu-button-transparent { color: #fff; }
-  .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 24px 20px 30px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; box-shadow: 0 18px 30px rgba(17,20,24,.08); }
+  /* Eskiden .nav display:none <-> display:flex ile ANLIK açılıp kapanıyordu
+     (geçiş/animasyon yok — bir kare yok, bir kare tam açık). Artık panel
+     DOM'da her zaman duruyor (display:flex sabit) ve açık/kapalı hâli
+     opacity + translateY ile YUMUŞAKÇA geçiyor:
+     - Kapalıyken: görünmez (opacity:0), 12px yukarıda (translateY:-12px),
+       visibility:hidden (klavye/ekran okuyucu ile ERİŞİLEMEZ ve tıklanamaz
+       olsun diye pointer-events:none + visibility:hidden — aksi halde görünmez
+       panel yine de tab ile odaklanabilir/tıklanabilir kalırdı).
+     - Panel kapanırken visibility hemen "hidden" olmasın, önce opacity/transform
+       geçişi bitsin diye "transition-delay" sadece visibility özelliğine
+       uygulanıyor (aşağıdaki iki transition satırına bakın).
+     - prefers-reduced-motion:reduce kullanıcılarında bu geçiş zaten proje
+       genelindeki global kural ile (dosya sonu) otomatik iptal oluyor. */
+  .nav {
+    display: flex; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 24px 20px 30px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; box-shadow: 0 18px 30px rgba(17,20,24,.08);
+    opacity: 0;
+    transform: translateY(-12px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .28s var(--ease-out, ease), transform .28s var(--ease-out, ease), visibility 0s linear .28s;
+  }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
   .nav-contact-desktop { display: none; }
   .nav-lang-desktop { display: none; }
   .nav-link.nav-lang-mobile { display: flex; }
-  .nav.nav-open { display: flex; }
+  .nav.nav-open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .28s var(--ease-out, ease), transform .28s var(--ease-out, ease), visibility 0s linear 0s;
+  }
   /* Ana sayfada header transparanken (.header-transparent) nav-link'ler
      beyaz renkte (satır 82) — bu normalde koyu hero fotoğrafının üstünde
      okunaklı. Ama mobil menü AÇILDIĞINDA arka planı --cream (#fff) olan
