@@ -23,13 +23,18 @@ export function ContactDepartments({ lang = 'tr' }: { lang?: Lang }) {
           const Icon = ICONS[i] ?? Mail;
           return (
             <RevealItem key={dept.email}>
-              <a href={`mailto:${dept.email}`} className="department-card">
+              <div className="department-card">
                 <span className="department-icon">
                   <Icon size={20} />
                 </span>
                 <strong>{dept.label}</strong>
-                <span className="department-email">{dept.email}</span>
-              </a>
+                <a href={`mailto:${dept.email}`} className="department-email">
+                  {dept.email}
+                </a>
+                <a href={dept.phoneHref} className="department-phone">
+                  {dept.phone}
+                </a>
+              </div>
             </RevealItem>
           );
         })}
