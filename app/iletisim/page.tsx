@@ -43,6 +43,7 @@ export default function ContactPage() {
           </>
         }
         text="İyi ortaklıklar iyi bir konuşmayla başlar."
+        video="/iletisim-hero.mp4"
       />
 
       <section className="section-padding contact-section">
