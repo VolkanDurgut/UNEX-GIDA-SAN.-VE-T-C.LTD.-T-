@@ -443,7 +443,9 @@ input:focus, textarea:focus { border-color: var(--gold); }
 .department-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(34,48,87,.13); }
 .department-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(232,124,72,.12); color: var(--gold); }
 .department-card strong { font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--navy); }
-.department-email { font-size: 12.5px; color: var(--soft); word-break: break-all; }
+.department-email, .department-phone { font-size: 12.5px; color: var(--soft); text-decoration: none; transition: color .2s ease; }
+.department-email { word-break: break-all; }
+.department-email:hover, .department-phone:hover { color: var(--gold); }
 
 /* ===== İLETİŞİM — TEMAYA UYGUN HARİTA (Leaflet + CARTO, API anahtarı gerektirmez) ===== */
 .contact-map-section { margin-top: 90px; }
