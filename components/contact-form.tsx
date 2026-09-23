@@ -20,23 +20,32 @@ export function ContactForm({ lang = 'tr' }: { lang?: Lang }) {
     event.preventDefault();
     setStatus('sending');
 
-    const { error } = await supabase.from('mesaj_formu').insert({
-      ad_soyad: form.name,
-      email: form.email,
-      telefon: form.phone || null,
-      konu: form.subject,
-      mesaj: form.message,
-      dil: lang,
-    });
+    try {
+      const { error } = await supabase.from('mesaj_formu').insert({
+        ad_soyad: form.name,
+        email: form.email,
+        telefon: form.phone || null,
+        konu: form.subject,
+        mesaj: form.message,
+        dil: lang,
+      });
 
-    if (error) {
-      console.error('Mesaj formu gönderim hatası:', error);
+      if (error) {
+        console.error('Mesaj formu gönderim hatası:', error);
+        setStatus('error');
+        return;
+      }
+
+      setStatus('sent');
+      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+    } catch (err) {
+      // Ağ hatası, CORS, vb. supabase-js tarafından { error } olarak değil,
+      // doğrudan exception olarak fırlatılabilir. Bunu yakalamazsak buton
+      // sonsuza kadar "Gönderiliyor..." durumunda takılı kalır ve kullanıcı
+      // hiçbir geri bildirim görmez — bu yüzden try/catch şart.
+      console.error('Mesaj formu gönderim istisnası:', err);
       setStatus('error');
-      return;
     }
-
-    setStatus('sent');
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' });
   }
 
   const isSent = status === 'sent';
