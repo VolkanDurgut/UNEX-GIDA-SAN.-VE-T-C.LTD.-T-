@@ -416,6 +416,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 
 .contact-section, .catalog-section, .related { background: var(--cream); }
 .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; }
+.contact-details { max-width: 640px; }
 .contact-details h2 { font-size: clamp(40px, 5vw, 64px); color: var(--navy); letter-spacing: -.05em; margin-bottom: 46px; }
 .contact-item { display: flex; gap: 16px; margin: 23px 0; color: var(--gold); }
 .contact-item strong { font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--navy); }
@@ -476,10 +477,12 @@ input:focus, textarea:focus { border-color: var(--gold); }
   box-shadow: 0 14px 34px rgba(34,48,87,.07);
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
 }
+.legal-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(232,124,72,.12); color: var(--gold); }
 .legal-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
 .legal-item strong { font-family: 'Poppins', sans-serif; font-size: 15px; color: var(--navy); word-break: break-word; }
 
-.forms-coming-soon { margin-top: 44px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
+.forms-grid { max-width: 620px; margin-top: 44px; }
+.forms-coming-soon { margin-top: 32px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
 
 /* ===== İLETİŞİM — TEMAYA UYGUN HARİTA (Leaflet + CARTO, API anahtarı gerektirmez) ===== */
 .contact-map-section { margin-top: 90px; }
