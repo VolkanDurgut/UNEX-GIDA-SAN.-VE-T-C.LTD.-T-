@@ -201,7 +201,9 @@ export const translations = {
       messageLabel: 'Mesaj',
       messagePlaceholder: 'Mesajınızı buraya yazın...',
       submitCta: 'Mesajı Gönder',
+      sendingCta: 'Gönderiliyor...',
       sentCta: 'Mesajınız alındı',
+      errorCta: 'Gönderilemedi, tekrar deneyin',
     },
     footer: {
       about:
@@ -423,7 +425,9 @@ export const translations = {
       messageLabel: 'Message',
       messagePlaceholder: 'Write your message here...',
       submitCta: 'Send Message',
+      sendingCta: 'Sending...',
       sentCta: 'Message received',
+      errorCta: 'Failed, please try again',
     },
     footer: {
       about:
