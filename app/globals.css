@@ -422,15 +422,45 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .contact-item strong { font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--navy); }
 .contact-item p { font-size: 13px; line-height: 1.65; color: var(--gray); max-width: 270px; margin-top: 6px; }
 .contact-form { background: #fff; padding: 43px; box-shadow: 0 18px 50px rgba(34,48,87,.07); }
-.contact-form h3 { font-size: 31px; color: var(--navy); margin-bottom: 10px; }
+.contact-form h3 { font-size: 31px; line-height: 1.15; color: var(--navy); margin-bottom: 10px; }
 .form-intro { font-size: 13px; line-height: 1.6; color: var(--soft); margin-bottom: 26px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 label { font-size: 11px; color: var(--gray); display: block; margin-bottom: 17px; }
-input, textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid #ccc8c0; padding: 11px 0; color: var(--ink); outline: 0; background: transparent; margin-top: 8px; font-size: 13px; resize: vertical; }
-input:focus, textarea:focus { border-color: var(--gold); }
-input:disabled, textarea:disabled { opacity: .55; }
+input, textarea, select { display: block; width: 100%; border: 0; border-bottom: 1px solid #ccc8c0; padding: 11px 0; color: var(--ink); outline: 0; background: transparent; margin-top: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
+select { cursor: pointer; }
+input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
 .button:disabled { opacity: .6; cursor: not-allowed; }
 .form-error { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: #c0392b; }
+
+/* ===== İLETİŞİM FORMLARI — İKON-BUTON ALT NAVİGASYONU (Kumport ilhamlı) ===== */
+.forms-nav {
+  display: flex;
+  background: #fff;
+  border: 1px solid rgba(34,48,87,.08);
+  box-shadow: 0 14px 34px rgba(34,48,87,.07);
+  margin: 40px 0 44px;
+}
+.forms-nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 26px 18px;
+  background: transparent; border: 0; border-right: 1px solid rgba(34,48,87,.08);
+  cursor: pointer; font-family: inherit;
+  transition: background .2s ease;
+}
+.forms-nav-item:last-child { border-right: 0; }
+.forms-nav-item:hover:not(.disabled) { background: var(--cream); }
+.forms-nav-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(232,124,72,.12); color: var(--gold);
+  transition: background .2s ease, color .2s ease;
+}
+.forms-nav-item.active .forms-nav-icon { background: var(--navy); color: #fff; }
+.forms-nav-label { font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--navy); text-align: center; }
+.forms-nav-item.disabled { cursor: not-allowed; opacity: .55; }
+.forms-nav-badge { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); background: var(--cream); padding: 3px 9px; border-radius: 20px; }
 
 /* ===== İLETİŞİM — DEPARTMAN KARTLARI ===== */
 .contact-departments { margin-top: 96px; }
@@ -751,6 +781,11 @@ input:disabled, textarea:disabled { opacity: .55; }
   .department-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-map-section { margin-top: 60px; }
   .contact-map, .contact-map-canvas { height: 340px; }
+  .forms-nav { flex-direction: column; }
+  .forms-nav-item { flex-direction: row; justify-content: flex-start; border-right: 0; border-bottom: 1px solid rgba(34,48,87,.08); padding: 16px 20px; }
+  .forms-nav-item:last-child { border-bottom: 0; }
+  .forms-nav-label { text-align: left; }
+  .forms-nav-badge { margin-left: auto; }
 }
 
 @media (max-width: 560px) {

@@ -1,35 +1,40 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, MapPin, Phone, Landmark, Receipt, ShieldCheck } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Mail, MapPin, Phone, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { ContactForm } from './contact-form';
+import { FeedbackForm } from './feedback-form';
 import { ContactDepartments } from './contact-departments';
 
 type TabKey = 'info' | 'legal' | 'forms';
+type FormKey = 'message' | 'feedback' | 'sample';
 
 /** İletişim sayfasını Kumport'un sekmeli iletişim sayfasından esinlenerek
  *  (ama kendi navy/gold, clip-path köşe kesikli tema dilimizle) üç mantıksal
  *  gruba ayırıyor:
  *  - İletişim Bilgileri: bize nasıl ulaşacağınız (adres/telefon/e-posta) +
- *    departman kartları — Kumport'taki "Müşteri Hizmetleri/Ardiye/Çözüm
- *    Masası" ikon-kart satırının karşılığı.
- *  - Ticari Bilgiler: vergi dairesi/no, KEP — Kumport'taki ikonlu kurumsal
- *    bilgi kartlarının karşılığı.
- *  - İletişim Formları: gerçekten doldurulup gönderilecek formlar (şimdilik
- *    mevcut "Mesaj Gönder" formu; Faz 43'te Geri Bildirim + Numune Talep
- *    formları eklenecek). Form burada duruyor çünkü "form" olan her şey bu
- *    sekmeye ait — İletişim Bilgileri sekmesi sadece bilgi/irtibat noktaları
- *    için. */
+ *    departman kartları.
+ *  - Ticari Bilgiler: vergi dairesi/no, KEP.
+ *  - İletişim Formları: Kumport'un ikon-buton alt navigasyonundan esinlenen
+ *    bir seçici ile Mesaj Gönder / Geri Bildirim Formu / (yakında) Numune
+ *    Talep Formu arasında geçiş yapılır. */
 export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].contact;
   const [active, setActive] = useState<TabKey>('info');
+  const [activeForm, setActiveForm] = useState<FormKey>('message');
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'info', label: t.tabInfo },
     { key: 'legal', label: t.tabLegal },
     { key: 'forms', label: t.tabForms },
+  ];
+
+  const formsNav: { key: FormKey; label: string; icon: ReactNode; disabled?: boolean }[] = [
+    { key: 'message', label: t.navMessage, icon: <Send size={20} /> },
+    { key: 'feedback', label: t.navFeedback, icon: <MessageSquareWarning size={20} /> },
+    { key: 'sample', label: t.navSample, icon: <PackageSearch size={20} />, disabled: true },
   ];
 
   return (
@@ -134,7 +139,11 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
         </div>
       </div>
 
-      {/* ===== İletişim Formları ===== */}
+      {/* ===== İletişim Formları =====
+          Kumport'un ikon-buton alt navigasyonundan esinlenilmiştir: hangi
+          formun doldurulacağı bir ikon+etiket satırından seçilir, altında
+          sadece seçili formun içeriği görünür. Numune Talep Formu henüz
+          yapılmadığı için "Çok yakında" etiketiyle tıklanamaz durumda. */}
       <div className="contact-tab-panel" hidden={active !== 'forms'}>
         <div className="container">
           <p className="eyebrow">{t.formsEyebrow}</p>
@@ -143,10 +152,28 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
             <br />
             <em>{t.formsTitleEm}</em>
           </h3>
-          <div className="forms-grid">
-            <ContactForm lang={lang} />
+
+          <div className="forms-nav">
+            {formsNav.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`forms-nav-item${activeForm === item.key ? ' active' : ''}${item.disabled ? ' disabled' : ''}`}
+                onClick={() => !item.disabled && setActiveForm(item.key)}
+                disabled={item.disabled}
+                aria-current={activeForm === item.key}
+              >
+                <span className="forms-nav-icon">{item.icon}</span>
+                <span className="forms-nav-label">{item.label}</span>
+                {item.disabled && <span className="forms-nav-badge">{t.navComingSoon}</span>}
+              </button>
+            ))}
           </div>
-          <p className="forms-coming-soon">{t.formsComingSoon}</p>
+
+          <div className="forms-grid">
+            {activeForm === 'message' && <ContactForm lang={lang} />}
+            {activeForm === 'feedback' && <FeedbackForm lang={lang} />}
+          </div>
         </div>
       </div>
     </div>
