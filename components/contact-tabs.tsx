@@ -116,12 +116,6 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       {/* ===== Ticari Bilgiler ===== */}
       <div className="contact-tab-panel" hidden={active !== 'legal'}>
         <div className="container">
-          <p className="eyebrow">{t.legalEyebrow}</p>
-          <h3>
-            {t.legalTitle}
-            <br />
-            <em>{t.legalTitleEm}</em>
-          </h3>
           <div className="legal-row">
             <div className="legal-row-item">
               <span className="legal-row-icon">
@@ -155,13 +149,6 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           Formu / Numune Talep Formu. */}
       <div className="contact-tab-panel" hidden={active !== 'forms'}>
         <div className="container">
-          <p className="eyebrow">{t.formsEyebrow}</p>
-          <h3>
-            {t.formsTitle}
-            <br />
-            <em>{t.formsTitleEm}</em>
-          </h3>
-
           <div className="forms-nav">
             {formsNav.map((item) => (
               <button
