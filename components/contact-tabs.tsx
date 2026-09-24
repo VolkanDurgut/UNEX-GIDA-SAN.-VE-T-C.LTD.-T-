@@ -6,12 +6,12 @@ import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { WizardModal } from './wizard-modal';
 import { ContactFormWizard } from './contact-form-wizard';
-import { FeedbackForm } from './feedback-form';
-import { SampleForm } from './sample-form';
+import { FeedbackFormWizard } from './feedback-form-wizard';
+import { SampleFormWizard } from './sample-form-wizard';
+import type { WizardFormKey } from './wizard-showcase';
 import { ContactDepartments } from './contact-departments';
 
 type TabKey = 'info' | 'legal' | 'forms';
-type FormKey = 'message' | 'feedback' | 'sample';
 
 /** İletişim sayfasını Kumport'un sekmeli iletişim sayfasından esinlenerek
  *  (ama kendi navy/gold, clip-path köşe kesikli tema dilimizle) üç mantıksal
@@ -20,13 +20,14 @@ type FormKey = 'message' | 'feedback' | 'sample';
  *    departman kartları.
  *  - Ticari Bilgiler: vergi dairesi/no, KEP.
  *  - İletişim Formları: Kumport'un ikon-buton alt navigasyonundan esinlenen
- *    bir seçici ile Mesaj Gönder / Geri Bildirim Formu / (yakında) Numune
- *    Talep Formu arasında geçiş yapılır. */
+ *    bir seçici ile Mesaj Gönder / Geri Bildirim Formu / Numune Talep
+ *    Formu'ndan biri açılır — üçü de temaya uygun, adım adım wizard modal
+ *    içinde, ortak WizardShowcase vitrinini paylaşır. */
 export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].contact;
   const [active, setActive] = useState<TabKey>('info');
-  const [activeForm, setActiveForm] = useState<FormKey>('feedback');
-  const [isWizardOpen, setIsWizardOpen] = useState(false);
+  // Üç formdan en fazla biri aynı anda açık olabilir: null = hiçbiri açık değil.
+  const [openWizard, setOpenWizard] = useState<WizardFormKey | null>(null);
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'info', label: t.tabInfo },
@@ -34,19 +35,23 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
     { key: 'forms', label: t.tabForms },
   ];
 
-  const formsNav: { key: FormKey; label: string; icon: ReactNode; disabled?: boolean }[] = [
+  const formsNav: { key: WizardFormKey; label: string; icon: ReactNode }[] = [
     { key: 'message', label: t.navMessage, icon: <Send size={20} /> },
     { key: 'feedback', label: t.navFeedback, icon: <MessageSquareWarning size={20} /> },
     { key: 'sample', label: t.navSample, icon: <PackageSearch size={20} /> },
   ];
 
+  const closeWizard = () => setOpenWizard(null);
+  // Vitrindeki "Başka bir konu mu?" linkinden gelen geçiş: mevcut wizard
+  // kapanıp hedef form doğrudan açılır (sekmeye dönmeye gerek kalmadan).
+  const navigateToForm = (key: WizardFormKey) => setOpenWizard(key);
+
   return (
     <div className="contact-tabs">
-      {/* Wizard modal açıkken arkadaki sekme içeriği (görünmeyen ama DOM'da
-          hâlâ duran Geri Bildirim/Numune Talep formları dahil) klavye ile
-          erişilebilir kalmasın diye inert yapılıyor — modal kapalıyken
+      {/* Herhangi bir wizard modal açıkken arkadaki sekme içeriği klavye ile
+          erişilebilir kalmasın diye inert yapılıyor — hiçbiri açık değilken
           normal şekilde etkileşimli. */}
-      <div inert={isWizardOpen || undefined}>
+      <div inert={openWizard !== null || undefined}>
       {/* ===== Firma Bilgileri şeridi =====
           Kumport'ta olduğu gibi hangi sekme seçili olursa olsun her zaman
           görünen, sekmelerden bağımsız bir şerit: Firma Ünvanı / Adres /
@@ -151,62 +156,40 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
 
       {/* ===== İletişim Formları =====
           Kumport'un ikon-buton alt navigasyonundan esinlenilmiştir: hangi
-          formun doldurulacağı bir ikon+etiket satırından seçilir, altında
-          sadece seçili formun içeriği görünür: Mesaj Gönder / Geri Bildirim
-          Formu / Numune Talep Formu. */}
+          formun doldurulacağı bir ikon+etiket satırından seçilir — üçü de
+          temaya uygun, adım adım bir wizard modal açar (aşağıda). */}
       <div className="contact-tab-panel" hidden={active !== 'forms'}>
         <div className="container">
           <div className="forms-nav">
-            {formsNav.map((item) => {
-              const isMessage = item.key === 'message';
-              const isActive = isMessage ? isWizardOpen : activeForm === item.key;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  className={`forms-nav-item${isActive ? ' active' : ''}${item.disabled ? ' disabled' : ''}`}
-                  onClick={() => {
-                    if (item.disabled) return;
-                    if (isMessage) {
-                      setIsWizardOpen(true);
-                      return;
-                    }
-                    setActiveForm(item.key);
-                  }}
-                  disabled={item.disabled}
-                  aria-current={isActive}
-                >
-                  <span className="forms-nav-icon">{item.icon}</span>
-                  <span className="forms-nav-label">{item.label}</span>
-                  {item.disabled && <span className="forms-nav-badge">{t.navComingSoon}</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="forms-grid">
-            {activeForm === 'feedback' && <FeedbackForm lang={lang} />}
-            {activeForm === 'sample' && <SampleForm lang={lang} />}
+            {formsNav.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`forms-nav-item${openWizard === item.key ? ' active' : ''}`}
+                onClick={() => setOpenWizard(item.key)}
+                aria-current={openWizard === item.key}
+              >
+                <span className="forms-nav-icon">{item.icon}</span>
+                <span className="forms-nav-label">{item.label}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
       </div>
 
-      {/* ===== Mesaj Gönder — wizard modal =====
-          Diğer iki formdan farklı olarak sayfa içinde değil, temaya uygun
-          adım adım bir modal içinde açılır. Sekme panellerinin "hidden"
-          özniteliğinden etkilenmemesi için contact-tabs kökünün en dışına,
-          tüm panellerin dışına yerleştirildi. */}
-      <WizardModal isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} ariaLabel={t.navMessage}>
-        <ContactFormWizard
-          lang={lang}
-          onClose={() => setIsWizardOpen(false)}
-          onNavigateToForm={(key) => {
-            setActive('forms');
-            setActiveForm(key);
-            setIsWizardOpen(false);
-          }}
-        />
+      {/* ===== Wizard modallar =====
+          Sekme panellerinin "hidden" özniteliğinden etkilenmemesi için
+          contact-tabs kökünün en dışına, tüm panellerin dışına
+          yerleştirildi. Aynı anda en fazla biri açık olur (openWizard). */}
+      <WizardModal isOpen={openWizard === 'message'} onClose={closeWizard} ariaLabel={t.navMessage}>
+        <ContactFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
+      </WizardModal>
+      <WizardModal isOpen={openWizard === 'feedback'} onClose={closeWizard} ariaLabel={t.navFeedback}>
+        <FeedbackFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
+      </WizardModal>
+      <WizardModal isOpen={openWizard === 'sample'} onClose={closeWizard} ariaLabel={t.navSample}>
+        <SampleFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
       </WizardModal>
     </div>
   );

@@ -315,6 +315,17 @@ export const translations = {
       sentCta: 'Talebiniz alındı',
       errorCta: 'Gönderilemedi, tekrar deneyin',
     },
+    feedbackWizard: {
+      step1Label: 'Bildirim Bilgileri',
+      step2Label: 'İletişim & Mesajınız',
+      step3Label: 'Gözden Geçir',
+    },
+    sampleWizard: {
+      step1Label: 'Firma Bilgileri',
+      step2Label: 'İletişim & Vergi',
+      step3Label: 'Ürünler & Detaylar',
+      step4Label: 'Gözden Geçir',
+    },
     footer: {
       about:
         'Başarımızın anahtarı ve her zaman korumaya çalıştığımız değer, ortaklarımızla oluşturduğumuz güvendir. Hem tedarikçi hem de alıcı tarafta yer alan bir firma olarak emtia piyasalarında zamanlamanın ve iş pozisyonları almanın önemini çok iyi biliyoruz.',
@@ -327,7 +338,7 @@ export const translations = {
       sunday: 'Pazar KAPALI',
       copyright: 'Web sitemiz Tasdix ile tasdiklenmiştir.',
       rights: 'Herhangi bir şekilde kopyalanması, çoğaltılması ve dağıtılması halinde yasal haklarımız işletilecektir.',
-      mark: 'UNEX / GROWING TOGETHER',
+      mark: 'UNEX / BİRLİKTE BÜYÜYORUZ',
     },
   },
   en: {
@@ -645,6 +656,17 @@ export const translations = {
       sendingCta: 'Sending...',
       sentCta: 'Request received',
       errorCta: 'Failed, please try again',
+    },
+    feedbackWizard: {
+      step1Label: 'Feedback Details',
+      step2Label: 'Contact & Message',
+      step3Label: 'Review',
+    },
+    sampleWizard: {
+      step1Label: 'Company Info',
+      step2Label: 'Contact & Tax',
+      step3Label: 'Products & Details',
+      step4Label: 'Review',
     },
     footer: {
       about:
