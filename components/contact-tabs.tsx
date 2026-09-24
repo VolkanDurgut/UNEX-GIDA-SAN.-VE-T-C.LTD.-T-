@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Mail, MapPin, Phone, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
+import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { ContactForm } from './contact-form';
@@ -39,6 +39,46 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
 
   return (
     <div className="contact-tabs">
+      {/* ===== Firma Bilgileri şeridi =====
+          Kumport'ta olduğu gibi hangi sekme seçili olursa olsun her zaman
+          görünen, sekmelerden bağımsız bir şerit: Firma Ünvanı / Adres /
+          Bizi Arayın / Fax Numarası. Sekme çubuğuyla aynı .container
+          genişliğini kullandığı için ikisi de sayfada birebir hizalı durur. */}
+      <div className="container">
+        <Reveal>
+          <div className="legal-row company-bar">
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
+                <Building2 size={20} />
+              </span>
+              <span className="legal-row-label">{t.companyNameLabel}</span>
+              <span className="legal-row-value">{t.companyName}</span>
+            </div>
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
+                <MapPin size={20} />
+              </span>
+              <span className="legal-row-label">{t.companyAddressLabel}</span>
+              <span className="legal-row-value">{t.address}</span>
+            </div>
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
+                <Phone size={20} />
+              </span>
+              <span className="legal-row-label">{t.phoneLabel}</span>
+              <span className="legal-row-value">{t.companyPhoneValue}</span>
+            </div>
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
+                <Printer size={20} />
+              </span>
+              <span className="legal-row-label">{t.companyFaxLabel}</span>
+              <span className="legal-row-value">{t.companyFaxValue}</span>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
       <div className="container">
         <div className="contact-tabs-bar" role="tablist">
           {tabs.map((tab) => (
@@ -56,50 +96,18 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
         </div>
       </div>
 
-      {/* ===== İletişim Bilgileri ===== */}
+      {/* ===== İletişim Bilgileri =====
+          Firma düzeyindeki iletişim bilgileri artık yukarıdaki şeritte
+          olduğu için bu sekme yalnızca departman e-postalarına ayrılmıştır
+          — Kumport'taki "Departman Mail Adresleri" gradyan başlığıyla
+          birebir aynı. */}
       <div className="contact-tab-panel" hidden={active !== 'info'}>
         <div className="container">
-          <Reveal direction="left">
-            <div className="contact-details">
-              <p className="eyebrow">{t.detailsEyebrow}</p>
-              <h2>
-                {t.detailsTitle}
-                <br />
-                <em>{t.detailsTitleEm}</em>
-              </h2>
-
-              <div className="contact-item">
-                <MapPin size={20} />
-                <div>
-                  <strong>{t.addressLabel}</strong>
-                  <p>{t.address}</p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Phone size={20} />
-                <div>
-                  <strong>{t.phoneLabel}</strong>
-                  <p>
-                    {t.phone}
-                    <br />
-                    {t.fax}
-                  </p>
-                </div>
-              </div>
-              <div className="contact-item">
-                <Mail size={20} />
-                <div>
-                  <strong>{t.emailLabel}</strong>
-                  <p>{t.email}</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="container">
           <Reveal delay={0.1}>
-            <ContactDepartments lang={lang} />
+            <div>
+              <p className="gradient-title-bar">{t.departmentsBarTitle}</p>
+              <ContactDepartments lang={lang} />
+            </div>
           </Reveal>
         </div>
       </div>
