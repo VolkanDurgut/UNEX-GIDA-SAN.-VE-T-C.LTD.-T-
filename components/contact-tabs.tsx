@@ -6,6 +6,7 @@ import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { ContactForm } from './contact-form';
 import { FeedbackForm } from './feedback-form';
+import { SampleForm } from './sample-form';
 import { ContactDepartments } from './contact-departments';
 
 type TabKey = 'info' | 'legal' | 'forms';
@@ -34,7 +35,7 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const formsNav: { key: FormKey; label: string; icon: ReactNode; disabled?: boolean }[] = [
     { key: 'message', label: t.navMessage, icon: <Send size={20} /> },
     { key: 'feedback', label: t.navFeedback, icon: <MessageSquareWarning size={20} /> },
-    { key: 'sample', label: t.navSample, icon: <PackageSearch size={20} />, disabled: true },
+    { key: 'sample', label: t.navSample, icon: <PackageSearch size={20} /> },
   ];
 
   return (
@@ -150,8 +151,8 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       {/* ===== İletişim Formları =====
           Kumport'un ikon-buton alt navigasyonundan esinlenilmiştir: hangi
           formun doldurulacağı bir ikon+etiket satırından seçilir, altında
-          sadece seçili formun içeriği görünür. Numune Talep Formu henüz
-          yapılmadığı için "Çok yakında" etiketiyle tıklanamaz durumda. */}
+          sadece seçili formun içeriği görünür: Mesaj Gönder / Geri Bildirim
+          Formu / Numune Talep Formu. */}
       <div className="contact-tab-panel" hidden={active !== 'forms'}>
         <div className="container">
           <p className="eyebrow">{t.formsEyebrow}</p>
@@ -181,6 +182,7 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           <div className="forms-grid">
             {activeForm === 'message' && <ContactForm lang={lang} />}
             {activeForm === 'feedback' && <FeedbackForm lang={lang} />}
+            {activeForm === 'sample' && <SampleForm lang={lang} />}
           </div>
         </div>
       </div>
