@@ -113,27 +113,27 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
             <br />
             <em>{t.legalTitleEm}</em>
           </h3>
-          <div className="legal-grid">
-            <div className="legal-item">
-              <span className="legal-icon">
+          <div className="legal-row">
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
                 <Landmark size={20} />
               </span>
-              <span className="legal-label">{t.legalTaxOfficeLabel}</span>
-              <strong>{t.legalTaxOffice}</strong>
+              <span className="legal-row-label">{t.legalTaxOfficeLabel}</span>
+              <span className="legal-row-value">{t.legalTaxOffice}</span>
             </div>
-            <div className="legal-item">
-              <span className="legal-icon">
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
                 <Receipt size={20} />
               </span>
-              <span className="legal-label">{t.legalTaxNumberLabel}</span>
-              <strong>{t.legalTaxNumber}</strong>
+              <span className="legal-row-label">{t.legalTaxNumberLabel}</span>
+              <span className="legal-row-value">{t.legalTaxNumber}</span>
             </div>
-            <div className="legal-item">
-              <span className="legal-icon">
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
                 <ShieldCheck size={20} />
               </span>
-              <span className="legal-label">{t.legalKepLabel}</span>
-              <strong>{t.legalKep}</strong>
+              <span className="legal-row-label">{t.legalKepLabel}</span>
+              <span className="legal-row-value">{t.legalKep}</span>
             </div>
           </div>
         </div>
