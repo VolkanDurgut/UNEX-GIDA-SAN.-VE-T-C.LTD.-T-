@@ -179,7 +179,7 @@ export const translations = {
       legalTaxNumber: '8920645297',
       legalKepLabel: 'KEP Adresi',
       /* TODO: Gerçek KEP adresi paylaşıldığında bu satırı güncelleyin. */
-      legalKep: 'kep-adresiniz@hs01.kep.tr',
+      legalKep: 'unexgida@hs06.kep.tr',
       formsEyebrow: 'İLETİŞİM FORMLARI',
       formsTitle: 'Size özel',
       formsTitleEm: 'formlarımız.',

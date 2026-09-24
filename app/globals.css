@@ -454,7 +454,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .forms-nav-icon {
   display: flex; align-items: center; justify-content: center;
   width: 48px; height: 48px; border-radius: 50%;
-  background: rgba(232,124,72,.12); color: var(--gold);
+  background: rgba(34,48,87,.08); color: var(--navy);
   transition: background .2s ease, color .2s ease;
 }
 .forms-nav-item.active .forms-nav-icon { background: var(--navy); color: #fff; }
@@ -475,44 +475,68 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .department-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(34,48,87,.13); }
-.department-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(232,124,72,.12); color: var(--gold); }
+.department-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: #fff; }
 .department-card strong { font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--navy); }
 .department-email, .department-phone { font-size: 12.5px; color: var(--soft); text-decoration: none; transition: color .2s ease; }
 .department-email { word-break: break-all; }
 .department-email:hover, .department-phone:hover { color: var(--gold); }
 
-/* ===== İLETİŞİM — SEKME SİSTEMİ (İletişim Bilgileri / Ticari Bilgiler / İletişim Formları) ===== */
-.contact-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 54px; }
+/* ===== İLETİŞİM — SEKME SİSTEMİ (İletişim Bilgileri / Ticari Bilgiler / İletişim Formları) =====
+   Kumport'un tek parça, eşit genişlikli sekme çubuğuyla birebir aynı yerleşim:
+   tüm sekmeler tek bir çerçeve içinde, eşit genişlikte, aralarında ince
+   ayraç çizgileriyle. Aktif sekme kendi navy→gold degrade imzamızla belli
+   oluyor. */
+.contact-tabs-bar {
+  display: flex;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(34,48,87,.07);
+  margin-bottom: 54px;
+}
 .contact-tab {
-  padding: 13px 24px 13px 23px;
+  flex: 1;
+  padding: 18px 20px;
   font-family: 'Poppins', sans-serif;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: .01em;
+  text-align: center;
   color: var(--navy);
-  background: #fff;
-  border: 1px solid var(--line);
-  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
-  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
 }
-.contact-tab:hover { transform: translateY(-2px); }
+.contact-tab:last-child { border-right: 0; }
+.contact-tab:hover:not(.active) { background: var(--cream); }
 .contact-tab.active {
   background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 145%);
   color: #fff;
-  border-color: transparent;
 }
 .contact-tab-panel[hidden] { display: none; }
 
-.legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-.legal-item {
-  display: flex; flex-direction: column; gap: 10px;
-  background: var(--cream); padding: 26px 24px 28px;
+/* Ticari Bilgiler — Kumport'un ikonlu, ince ayraçlı tek satır formatıyla
+   birebir aynı: kutu/gölge kart değil, düz bir satırda ayraçlarla
+   bölünmüş ikon + etiket + değer üçlüsü. */
+.legal-row {
+  display: flex; flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: #fff;
   box-shadow: 0 14px 34px rgba(34,48,87,.07);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  margin-top: 40px;
 }
-.legal-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(232,124,72,.12); color: var(--gold); }
-.legal-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
-.legal-item strong { font-family: 'Poppins', sans-serif; font-size: 15px; color: var(--navy); word-break: break-word; }
+.legal-row-item {
+  flex: 1 1 0; min-width: 190px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 32px 20px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.legal-row-item:last-child { border-right: 0; }
+.legal-row-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; }
+.legal-row-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+.legal-row-value { font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--navy); word-break: break-word; }
 
 .forms-grid { max-width: 620px; margin-top: 44px; }
 .forms-coming-soon { margin-top: 32px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
@@ -626,7 +650,9 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 /* ===== MOBİL ===== */
 @media (max-width: 900px) {
   .container { width: min(100% - 40px, 680px); }
-  .legal-grid { grid-template-columns: 1fr; }
+  .legal-row { flex-direction: column; }
+  .legal-row-item { border-right: 0; border-bottom: 1px solid var(--line); }
+  .legal-row-item:last-child { border-bottom: 0; }
   .header { height: 70px; }
   .brand img { width: 40px; height: 40px; }
   /* İkon 22px — dokunma alanı olarak tek başına önerilen asgari 44px'in
@@ -786,11 +812,13 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .forms-nav-item:last-child { border-bottom: 0; }
   .forms-nav-label { text-align: left; }
   .forms-nav-badge { margin-left: auto; }
+  .contact-tabs-bar { flex-direction: column; }
+  .contact-tab { border-right: 0; border-bottom: 1px solid var(--line); text-align: left; padding: 15px 20px; }
+  .contact-tab:last-child { border-bottom: 0; }
 }
 
 @media (max-width: 560px) {
   .container { width: calc(100% - 32px); }
-  .contact-tab { flex: 1 1 calc(50% - 5px); text-align: center; padding: 13px 10px; }
   .hero-script { font-size: 34px; }
   .hero-copy { font-size: 14px; }
   .section-heading { align-items: flex-start; gap: 20px; flex-direction: column; }
