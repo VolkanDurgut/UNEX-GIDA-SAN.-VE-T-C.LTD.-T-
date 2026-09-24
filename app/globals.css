@@ -492,9 +492,9 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   padding: 44px 34px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-.wizard-showcase-brand { display: flex; align-items: center; gap: 9px; margin-bottom: 26px; }
-.wizard-showcase-brand img { display: block; border-radius: 4px; }
-.wizard-showcase-brand span { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.85); }
+.wizard-showcase-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 26px; }
+.wizard-showcase-brand img { display: block; border-radius: 5px; }
+.wizard-showcase-brand span { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #fff; }
 .wizard-showcase-top { display: flex; align-items: baseline; gap: 6px; font-family: 'Poppins', sans-serif; }
 .wizard-showcase-step { font-size: 46px; font-weight: 700; color: var(--gold); line-height: 1; }
 .wizard-showcase-total { font-size: 14px; color: rgba(255,255,255,.5); }

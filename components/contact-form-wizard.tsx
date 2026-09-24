@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2, MessageSquareWarning, PackageSearch } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { translations, type Lang } from '@/lib/translations';
 import { supabase } from '@/lib/supabase';
+import { WizardShowcase, type WizardFormKey } from './wizard-showcase';
+
+const TOTAL_STEPS = 3;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -23,9 +25,9 @@ type ContactFormWizardProps = {
   lang?: Lang;
   onClose: () => void;
   /** Vitrindeki "Başka bir konu mu?" linklerinden biri seçildiğinde
-   *  çağrılır — üst bileşen (ContactTabs) ilgili sekmeye geçip modalı
+   *  çağrılır — üst bileşen (ContactTabs) ilgili wizard'ı açıp bunu
    *  kapatmaktan sorumludur. */
-  onNavigateToForm: (key: 'feedback' | 'sample') => void;
+  onNavigateToForm: (key: WizardFormKey) => void;
 };
 
 /** Mesaj Gönder formunun wizard (modal içi, adım adım) hali. Aynı
@@ -50,8 +52,6 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
 
   const t = translations[lang].contactForm;
   const w = translations[lang].contactWizard;
-  const c = translations[lang].contact;
-  const showcaseValues = translations[lang].home.together.values;
 
   const isSending = status === 'sending';
   const isSent = status === 'sent';
@@ -113,41 +113,10 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
   }
 
   const stepLabels = [w.step1Label, w.step2Label, w.step3Label];
-  const showcaseText = showcaseValues[step] ?? showcaseValues[0];
 
   return (
     <div className="wizard-layout">
-      <div className="wizard-showcase">
-        <div className="wizard-showcase-brand">
-          <Image src="/logo.png" alt="Unex Gıda" width={26} height={26} />
-          <span>UNEX GIDA</span>
-        </div>
-        <div className="wizard-showcase-top">
-          <span className="wizard-showcase-step">{String(step + 1).padStart(2, '0')}</span>
-          <span className="wizard-showcase-total">/ 03</span>
-        </div>
-        <div className="wizard-showcase-body">
-          <p className="wizard-showcase-eyebrow">{w.showcaseEyebrow}</p>
-          <p className="wizard-showcase-text">{showcaseText}</p>
-        </div>
-
-        {/* Vitrinin alt kısmı boşta durmasın diye: modaldaki formla
-            ilgilenmeyen ziyaretçiyi diğer iki forma yönlendiren kısayollar.
-            Seçilince üst bileşen ilgili sekmeye geçip bu modalı kapatır. */}
-        <div className="wizard-showcase-links">
-          <p className="wizard-showcase-links-title">{w.otherFormsTitle}</p>
-          <button type="button" className="wizard-showcase-link" onClick={() => onNavigateToForm('feedback')}>
-            <MessageSquareWarning size={16} />
-            {c.navFeedback}
-          </button>
-          <button type="button" className="wizard-showcase-link" onClick={() => onNavigateToForm('sample')}>
-            <PackageSearch size={16} />
-            {c.navSample}
-          </button>
-        </div>
-
-        <p className="wizard-showcase-mark">{translations[lang].footer.mark}</p>
-      </div>
+      <WizardShowcase lang={lang} step={step} totalSteps={TOTAL_STEPS} currentForm="message" onNavigateToForm={onNavigateToForm} />
 
       <div className="wizard-form-pane">
         <p className="eyebrow">{t.eyebrow}</p>
