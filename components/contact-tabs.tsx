@@ -198,7 +198,15 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           özniteliğinden etkilenmemesi için contact-tabs kökünün en dışına,
           tüm panellerin dışına yerleştirildi. */}
       <WizardModal isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} ariaLabel={t.navMessage}>
-        <ContactFormWizard lang={lang} onClose={() => setIsWizardOpen(false)} />
+        <ContactFormWizard
+          lang={lang}
+          onClose={() => setIsWizardOpen(false)}
+          onNavigateToForm={(key) => {
+            setActive('forms');
+            setActiveForm(key);
+            setIsWizardOpen(false);
+          }}
+        />
       </WizardModal>
     </div>
   );

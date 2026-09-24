@@ -228,6 +228,8 @@ export const translations = {
       closeCta: 'Kapat',
       stepError: 'Lütfen zorunlu alanları eksiksiz doldurun',
       successIntro: 'En kısa sürede size dönüş yapacağız.',
+      otherFormsTitle: 'Başka bir konu mu?',
+      loadingLabel: 'Yükleniyor',
     },
     feedbackForm: {
       eyebrow: 'GERİ BİLDİRİM',
@@ -557,6 +559,8 @@ export const translations = {
       closeCta: 'Close',
       stepError: 'Please fill in all required fields',
       successIntro: 'We will get back to you shortly.',
+      otherFormsTitle: 'Looking for something else?',
+      loadingLabel: 'Loading',
     },
     feedbackForm: {
       eyebrow: 'FEEDBACK',
