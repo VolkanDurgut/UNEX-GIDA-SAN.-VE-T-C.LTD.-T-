@@ -451,6 +451,110 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 }
 .checkbox-item input[type='checkbox']:disabled { cursor: not-allowed; opacity: .55; }
 
+/* ===== İLETİŞİM FORMLARI — WIZARD MODAL (Mesaj Gönder ve sonraki fazlarda
+   diğer formlar) =====
+   Genel kabuk (.wizard-backdrop/.wizard-panel/.wizard-close) hangi formun
+   içinde olduğunu bilmez; vitrin + adım alanları (.wizard-showcase,
+   .wizard-form-pane ve altındakiler) her form bileşeninin kendi JSX'inde
+   kurulur ama burada ortak stil paylaşır. */
+.wizard-backdrop {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(15,20,34,.72);
+  backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px;
+  overflow-y: auto;
+}
+.wizard-panel {
+  position: relative;
+  display: flex;
+  width: 100%; max-width: 900px; max-height: 88vh;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(10,14,26,.35);
+}
+.wizard-close {
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  border: 0; cursor: pointer;
+  transition: background .2s ease;
+}
+.wizard-close:hover { background: rgba(255,255,255,.26); }
+
+.wizard-layout { display: flex; width: 100%; }
+
+.wizard-showcase {
+  flex: 0 0 36%;
+  background: var(--navy);
+  color: #fff;
+  padding: 44px 34px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.wizard-showcase-top { display: flex; align-items: baseline; gap: 6px; font-family: 'Poppins', sans-serif; }
+.wizard-showcase-step { font-size: 46px; font-weight: 700; color: var(--gold); line-height: 1; }
+.wizard-showcase-total { font-size: 14px; color: rgba(255,255,255,.5); }
+.wizard-showcase-body { margin: 30px 0; }
+.wizard-showcase-eyebrow { font-size: 11px; letter-spacing: .12em; color: var(--gold); margin-bottom: 14px; }
+.wizard-showcase-text { font-family: 'Poppins', sans-serif; font-size: 22px; line-height: 1.35; }
+.wizard-showcase-mark { font-size: 10px; letter-spacing: .14em; color: rgba(255,255,255,.4); }
+
+.wizard-form-pane {
+  flex: 1; min-width: 0;
+  padding: 44px 40px;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.wizard-form-pane .eyebrow { margin-bottom: 6px; }
+.wizard-form-pane h3 { font-size: 24px; color: var(--navy); margin-bottom: 26px; }
+
+.wizard-steps-bar { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 30px; }
+.wizard-step-dot { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.wizard-step-dot-index {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--cream); color: var(--soft);
+  font-size: 11px; font-weight: 600;
+  border: 1px solid var(--line);
+}
+.wizard-step-dot.active .wizard-step-dot-index { background: var(--navy); color: #fff; border-color: var(--navy); }
+.wizard-step-dot.done .wizard-step-dot-index { background: var(--gold); color: #fff; border-color: var(--gold); }
+.wizard-step-dot-label { font-size: 10.5px; color: var(--soft); letter-spacing: .01em; }
+.wizard-step-dot.active .wizard-step-dot-label { color: var(--navy); font-weight: 600; }
+
+.wizard-step-content { display: flex; flex-direction: column; }
+.wizard-step-content label { margin-bottom: 20px; }
+
+.wizard-review { display: flex; flex-direction: column; gap: 16px; }
+.wizard-review-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.wizard-review-row span { color: var(--soft); flex: 0 0 auto; }
+.wizard-review-row strong { color: var(--navy); text-align: right; }
+.wizard-review-message { flex-direction: column; gap: 6px; }
+.wizard-review-message p { color: var(--ink); line-height: 1.6; white-space: pre-wrap; }
+
+.wizard-nav-buttons { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
+.wizard-back-button { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1px rgba(34,48,87,.25); }
+.wizard-back-button:hover { background: rgba(34,48,87,.06); }
+
+.wizard-success { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 30px 0; }
+.wizard-success-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: #fff; margin-bottom: 8px; }
+.wizard-success h4 { font-size: 22px; color: var(--navy); }
+.wizard-success p { font-size: 13px; color: var(--soft); margin-bottom: 18px; }
+
+@media (max-width: 760px) {
+  .wizard-backdrop { padding: 0; align-items: flex-end; }
+  .wizard-panel { max-width: 100%; max-height: 92vh; }
+  .wizard-layout { flex-direction: column; }
+  .wizard-showcase { flex: 0 0 auto; padding: 26px 24px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .wizard-showcase-body { margin: 0; flex: 1; padding: 0 18px; }
+  .wizard-showcase-text { font-size: 14px; }
+  .wizard-showcase-eyebrow { margin-bottom: 4px; }
+  .wizard-showcase-mark { display: none; }
+  .wizard-form-pane { padding: 28px 20px; }
+  .wizard-step-dot-label { display: none; }
+}
+
 /* ===== İLETİŞİM FORMLARI — İKON-BUTON ALT NAVİGASYONU (Kumport ilhamlı) ===== */
 .forms-nav {
   display: flex;
