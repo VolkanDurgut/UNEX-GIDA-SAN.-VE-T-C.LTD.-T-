@@ -12,12 +12,6 @@ export function ContactDepartments({ lang = 'tr' }: { lang?: Lang }) {
 
   return (
     <div className="contact-departments">
-      <p className="eyebrow">{t.departmentsEyebrow}</p>
-      <h3>
-        {t.departmentsTitle}
-        <br />
-        <em>{t.departmentsTitleEm}</em>
-      </h3>
       <RevealGroup className="department-grid">
         {t.departments.map((dept, i) => {
           const Icon = ICONS[i] ?? Mail;

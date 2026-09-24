@@ -463,7 +463,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .forms-nav-badge { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); background: var(--cream); padding: 3px 9px; border-radius: 20px; }
 
 /* ===== İLETİŞİM — DEPARTMAN KARTLARI ===== */
-.contact-departments { margin-top: 96px; }
+.contact-departments { margin-top: 0; }
 .contact-departments > .eyebrow { text-align: center; }
 .contact-departments h3 { text-align: center; font-size: clamp(28px, 3.4vw, 42px); color: var(--navy); letter-spacing: -.04em; margin: 12px auto 44px; }
 .department-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -537,6 +537,25 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .legal-row-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; }
 .legal-row-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
 .legal-row-value { font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--navy); word-break: break-word; }
+
+/* Firma Bilgileri şeridi — .legal-row'un aynısı ama sayfanın en üstünde,
+   sekme çubuğunun hemen üzerinde oturduğu için üstte boşluk istemiyor,
+   sadece altında sekmelere geçiş için boşluk bırakıyor. */
+.company-bar { margin-top: 0; margin-bottom: 30px; }
+
+/* Departman e-postaları başlığı — aktif sekme butonuyla birebir aynı
+   navy→gold gradyanı, tam genişlik bir başlık çubuğu olarak. */
+.gradient-title-bar {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 145%);
+  color: #fff;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: 17px 20px;
+  margin-bottom: 40px;
+}
 
 .forms-grid { max-width: 620px; margin-top: 44px; }
 .forms-coming-soon { margin-top: 32px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
@@ -803,7 +822,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .related-strip { overflow-x: auto; grid-template-columns: none; grid-auto-columns: 220px; }
   .catalog-pages-grid { min-height: 340px; }
   .catalog-page-card { width: 210px; }
-  .contact-departments { margin-top: 64px; }
+  .contact-departments { margin-top: 0; }
   .department-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-map-section { margin-top: 60px; }
   .contact-map, .contact-map-canvas { height: 340px; }
