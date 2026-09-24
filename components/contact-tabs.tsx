@@ -4,7 +4,8 @@ import { useState, type ReactNode } from 'react';
 import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
-import { ContactForm } from './contact-form';
+import { WizardModal } from './wizard-modal';
+import { ContactFormWizard } from './contact-form-wizard';
 import { FeedbackForm } from './feedback-form';
 import { SampleForm } from './sample-form';
 import { ContactDepartments } from './contact-departments';
@@ -24,7 +25,8 @@ type FormKey = 'message' | 'feedback' | 'sample';
 export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].contact;
   const [active, setActive] = useState<TabKey>('info');
-  const [activeForm, setActiveForm] = useState<FormKey>('message');
+  const [activeForm, setActiveForm] = useState<FormKey>('feedback');
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'info', label: t.tabInfo },
@@ -40,6 +42,11 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
 
   return (
     <div className="contact-tabs">
+      {/* Wizard modal açıkken arkadaki sekme içeriği (görünmeyen ama DOM'da
+          hâlâ duran Geri Bildirim/Numune Talep formları dahil) klavye ile
+          erişilebilir kalmasın diye inert yapılıyor — modal kapalıyken
+          normal şekilde etkileşimli. */}
+      <div inert={isWizardOpen || undefined}>
       {/* ===== Firma Bilgileri şeridi =====
           Kumport'ta olduğu gibi hangi sekme seçili olursa olsun her zaman
           görünen, sekmelerden bağımsız bir şerit: Firma Ünvanı / Adres /
@@ -150,29 +157,49 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       <div className="contact-tab-panel" hidden={active !== 'forms'}>
         <div className="container">
           <div className="forms-nav">
-            {formsNav.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={`forms-nav-item${activeForm === item.key ? ' active' : ''}${item.disabled ? ' disabled' : ''}`}
-                onClick={() => !item.disabled && setActiveForm(item.key)}
-                disabled={item.disabled}
-                aria-current={activeForm === item.key}
-              >
-                <span className="forms-nav-icon">{item.icon}</span>
-                <span className="forms-nav-label">{item.label}</span>
-                {item.disabled && <span className="forms-nav-badge">{t.navComingSoon}</span>}
-              </button>
-            ))}
+            {formsNav.map((item) => {
+              const isMessage = item.key === 'message';
+              const isActive = isMessage ? isWizardOpen : activeForm === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={`forms-nav-item${isActive ? ' active' : ''}${item.disabled ? ' disabled' : ''}`}
+                  onClick={() => {
+                    if (item.disabled) return;
+                    if (isMessage) {
+                      setIsWizardOpen(true);
+                      return;
+                    }
+                    setActiveForm(item.key);
+                  }}
+                  disabled={item.disabled}
+                  aria-current={isActive}
+                >
+                  <span className="forms-nav-icon">{item.icon}</span>
+                  <span className="forms-nav-label">{item.label}</span>
+                  {item.disabled && <span className="forms-nav-badge">{t.navComingSoon}</span>}
+                </button>
+              );
+            })}
           </div>
 
           <div className="forms-grid">
-            {activeForm === 'message' && <ContactForm lang={lang} />}
             {activeForm === 'feedback' && <FeedbackForm lang={lang} />}
             {activeForm === 'sample' && <SampleForm lang={lang} />}
           </div>
         </div>
       </div>
+      </div>
+
+      {/* ===== Mesaj Gönder — wizard modal =====
+          Diğer iki formdan farklı olarak sayfa içinde değil, temaya uygun
+          adım adım bir modal içinde açılır. Sekme panellerinin "hidden"
+          özniteliğinden etkilenmemesi için contact-tabs kökünün en dışına,
+          tüm panellerin dışına yerleştirildi. */}
+      <WizardModal isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} ariaLabel={t.navMessage}>
+        <ContactFormWizard lang={lang} onClose={() => setIsWizardOpen(false)} />
+      </WizardModal>
     </div>
   );
 }
