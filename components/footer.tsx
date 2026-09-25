@@ -67,11 +67,7 @@ export function Footer() {
                 <br />
                 {t.weekdayHours}
               </p>
-              <p>
-                {t.saturday}
-                <br />
-                {t.sunday}
-              </p>
+              <p>{t.sunday}</p>
             </div>
           </div>
         </Reveal>
