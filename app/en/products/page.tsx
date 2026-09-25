@@ -46,7 +46,6 @@ export default function EnglishProductsPage() {
         }
         text={t.text}
         video="/urunlerimiz-hero.mp4"
-        image="/quality-lab.jpg"
       />
       <section className="section-padding product-list-section">
         <div className="container">
