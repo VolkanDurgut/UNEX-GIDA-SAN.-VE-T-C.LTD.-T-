@@ -685,8 +685,8 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 }
 .legal-row-item:last-child { border-right: 0; }
 .legal-row-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; }
-.legal-row-label { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
-.legal-row-value { font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--navy); word-break: break-word; }
+.legal-row-label { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0; }
+.legal-row-value { font-size: 15px; color: var(--gray); word-break: break-word; }
 
 /* Firma Bilgileri şeridi — .legal-row'un aynısı ama sayfanın en üstünde,
    sekme çubuğunun hemen üzerinde oturduğu için üstte boşluk istemiyor,
