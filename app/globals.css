@@ -421,10 +421,6 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .contact-item { display: flex; gap: 16px; margin: 23px 0; color: var(--gold); }
 .contact-item strong { font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--navy); }
 .contact-item p { font-size: 13px; line-height: 1.65; color: var(--gray); max-width: 270px; margin-top: 6px; }
-.contact-form { background: #fff; padding: 43px; box-shadow: 0 18px 50px rgba(34,48,87,.07); }
-.contact-form h3 { font-size: 31px; line-height: 1.15; color: var(--navy); margin-bottom: 10px; }
-.form-intro { font-size: 13px; line-height: 1.6; color: var(--soft); margin-bottom: 26px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 label { font-size: 11px; color: var(--gray); display: block; margin-bottom: 17px; }
 input, textarea, select { display: block; width: 100%; border: 0; border-bottom: 1px solid #ccc8c0; padding: 11px 0; color: var(--ink); outline: 0; background: transparent; margin-top: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
 select { cursor: pointer; }
