@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
@@ -28,6 +29,11 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const [active, setActive] = useState<TabKey>('info');
   // Üç formdan en fazla biri aynı anda açık olabilir: null = hiçbiri açık değil.
   const [openWizard, setOpenWizard] = useState<WizardFormKey | null>(null);
+  const searchParams = useSearchParams();
+  // "?form=message" ile hangi değere kadar uygulandığını takip eder — aynı
+  // parametre için tekrar tekrar wizard açmaz (ör. kullanıcı wizard'ı
+  // kapattıktan sonra sayfa yeniden render olduğunda).
+  const [handledFormParam, setHandledFormParam] = useState<string | null>(null);
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'info', label: t.tabInfo },
@@ -45,6 +51,26 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   // Vitrindeki "Başka bir konu mu?" linkinden gelen geçiş: mevcut wizard
   // kapanıp hedef form doğrudan açılır (sekmeye dönmeye gerek kalmadan).
   const navigateToForm = (key: WizardFormKey) => setOpenWizard(key);
+
+  // Başka bir sayfadan "?form=message" gibi bir sorgu parametresiyle
+  // gelindiyse (ör. ürün detayındaki "Sipariş hakkında konuşalım" butonu)
+  // ilgili wizard'ı sayfaya iniş anında doğrudan aç — kullanıcı önce
+  // "İletişim Formları" sekmesini bulup sonra doğru butona tıklamak
+  // zorunda kalmasın. Next.js'in useSearchParams'ı hem ilk yüklemede hem
+  // de <Link> ile yapılan istemci-taraflı geçişlerde her zaman güncel
+  // değeri verir (window.location.search'ün aksine, o geçiş anında henüz
+  // güncellenmemiş olabiliyor). Render sırasında koşullu state güncellemesi
+  // React'in resmi "effect yerine render'da state ayarlama" deseni —
+  // effect içinde senkron setState çağırmadığından
+  // react-hooks/set-state-in-effect kuralını ihlal etmez.
+  const formParam = searchParams.get('form');
+  if (formParam && formParam !== handledFormParam) {
+    setHandledFormParam(formParam);
+    if (formParam === 'message' || formParam === 'feedback' || formParam === 'sample') {
+      setActive('forms');
+      setOpenWizard(formParam);
+    }
+  }
 
   return (
     <div className="contact-tabs">

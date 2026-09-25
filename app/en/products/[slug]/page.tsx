@@ -97,7 +97,7 @@ export default async function EnglishProductDetailPage({ params }: { params: Pro
                   </div>
                 ))}
               </div>
-              <Link href="/en/contact" className="button button-gold">
+              <Link href="/en/contact?form=message" className="button button-gold">
                 {t.productDetail.cta} <ArrowRight size={17} />
               </Link>
             </div>

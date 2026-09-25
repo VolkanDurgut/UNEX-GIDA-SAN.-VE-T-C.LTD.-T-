@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
 import { ContactMapLoader } from '@/components/contact-map-loader';
@@ -47,7 +48,13 @@ export default function ContactPage() {
       />
 
       <section className="section-padding contact-section">
-        <ContactTabs />
+        {/* ContactTabs "?form=message" gibi bir sorgu parametresini okumak
+            için useSearchParams kullanıyor — Next.js bu hook'u kullanan
+            bileşenlerin bir Suspense sınırı içinde olmasını zorunlu kılıyor
+            (aksi halde statik derleme sırasında hata verir). */}
+        <Suspense fallback={null}>
+          <ContactTabs />
+        </Suspense>
 
         <div className="container">
           <Reveal delay={0.1}>
