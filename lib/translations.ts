@@ -196,7 +196,6 @@ export const translations = {
       navMessage: 'Mesaj Gönder',
       navFeedback: 'Geri Bildirim Formu',
       navSample: 'Numune Talep Formu',
-      navComingSoon: 'Çok yakında',
     },
     contactForm: {
       eyebrow: 'MESAJ GÖNDERİN',
@@ -539,7 +538,6 @@ export const translations = {
       navMessage: 'Send a Message',
       navFeedback: 'Feedback Form',
       navSample: 'Sample Request Form',
-      navComingSoon: 'Coming soon',
     },
     contactForm: {
       eyebrow: 'SEND A MESSAGE',
