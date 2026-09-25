@@ -87,7 +87,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   </div>
                 ))}
               </div>
-              <Link href="/iletisim" className="button button-gold">
+              <Link href="/iletisim?form=message" className="button button-gold">
                 Sipariş hakkında konuşalım <ArrowRight size={17} />
               </Link>
             </div>
