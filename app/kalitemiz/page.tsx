@@ -166,7 +166,7 @@ export default function QualityPage() {
             <br />
             <em>Kesintisiz destek.</em>
           </h2>
-          <Link href="/iletisim" className="button button-gold">
+          <Link href="/iletisim?form=message" className="button button-gold">
             Birlikte Çalışalım <ArrowRight size={17} />
           </Link>
         </Reveal>
