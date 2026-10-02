@@ -156,13 +156,19 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .21em; margin-bottom: 20px; }
 .eyebrow.light { color: #f9c6a8; }
 .eyebrow span { width: 25px; height: 1px; background: currentColor; display: inline-block; vertical-align: middle; margin-right: 9px; }
+/* Faz 63 (02.10.2026): kullanıcının gerçek unex.com.tr sitesinde
+   doğrulattığı marka fontu 'Open Sans' ile değiştirildi — eskiden Caveat
+   (el yazısı script) kullanılıyordu, "font bize ait değil" şikayetine yol
+   açmıştı (bkz. CLAUDE.md). Sınıf adı (.hero-script) geriye dönük
+   uyumluluk/az değişiklik için korundu, sadece font tanımı değişti. */
 .hero-script {
-  font-family: var(--font-caveat), cursive;
-  font-weight: 500;
-  font-size: clamp(34px, 4vw, 58px);
-  line-height: 1.15;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
   color: #fff;
-  max-width: 480px;
+  max-width: 520px;
 }
 .hero-copy { font-size: 15px; line-height: 1.7; max-width: 390px; margin: 22px 0 30px; color: rgba(255,255,255,.8); }
 .button {

@@ -18,8 +18,13 @@ export const translations = {
     },
     home: {
       hero: {
-        title: 'Sizin lezzetiniz ne?',
-        text: 'Sıcacık bir ekmek mi? Nefis bisküviler mi? Romantik bir makarna akşamı mı? Yoksa unlarımızın paletiyle sanat mı yaratmak istiyorsunuz?',
+        // Faz 63 (02.10.2026) — eski metin ("Sizin lezzetiniz ne?")
+        // tüketiciye seslenen, ev mutfağı senaryoları öneren bir ifadeydi;
+        // B2B toptan alıcı/distribütör kitlesine uygun değildi. Kullanıcı
+        // (Burak Bey onayıyla) "Güven/Ortaklık" taslağını seçti — bkz.
+        // CLAUDE.md "Doğrulanmış dış bağlantılar" bölümü.
+        title: 'Lezzetin güvenilir kaynağı',
+        text: '30 yılı aşkın tecrübe, modern değirmencilik teknolojisi ve kesintisiz kalite anlayışıyla; dünyanın dört bir yanındaki üreticilerin, fırınların ve markaların güvendiği buğday unu tedarikçisi.',
         cta: 'Ürünlerimizi Keşfedin',
       },
       about: {
@@ -366,8 +371,8 @@ export const translations = {
     },
     home: {
       hero: {
-        title: "What's your flavor?",
-        text: 'A warm loaf of bread? Delicious biscuits? A romantic pasta night? Or do you want to create art with the palette of our flours?',
+        title: 'The trusted source of flavor',
+        text: 'With over 30 years of experience, modern milling technology and an unwavering commitment to quality, we are the wheat flour supplier trusted by manufacturers, bakeries and brands around the world.',
         cta: 'Discover Our Products',
       },
       about: {

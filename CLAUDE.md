@@ -146,7 +146,11 @@ akışı değiştiğinde güncelle.
   nav-lang-mobile ikilisindeki gibi tamamen AYRI sınıf adları kullanılmalı,
   ortak taban sınıf + ek-sınıf deseni kurulmamalı). Playwright ile hem
   masaüstü hem mobil DOM'u ayrı ayrı kontrol edilerek yakalandı.
-- **Faz 63 (tamamlandı, 02.10.2026):** WhatsApp Destek Hattı, Firma
+- **Faz 62 revizyonu (tamamlandı, 02.10.2026 — DİKKAT: bu işin git commit
+  mesajı yanlışlıkla "Faz 63" etiketiyle gitti, commit `d929c02`; resmi
+  Revizyon Planı'nda Faz 63 hero metni/fontu içindir, aşağıya bakın — bu
+  madde aslında Faz 62'nin (WhatsApp destek hattı) bir revizyonuydu, yeni
+  bir faz numarası almamalıydı):** WhatsApp Destek Hattı, Firma
   Bilgileri şeridindeki statik satırdan kaldırılıp İletişim sayfasının sağ
   alt köşesinde duran bir popup butona taşındı (kullanıcı isteği — "pop up
   şeklinde bir wp destek hattı"). Yeni bileşen: `components/whatsapp-float.tsx`
@@ -175,6 +179,45 @@ akışı değiştiğinde güncelle.
   render edilmeli** — aksi halde aynı konumlandırma hatası tekrarlanır.
   Playwright ile hem `getBoundingClientRect` (gerçek viewport koordinatı)
   hem de ekran görüntüsüyle doğrulandı.
+- **Faz 63 — Anasayfa hero metni + fontu (tamamlandı, 02.10.2026):**
+  Revizyon Planı'nın kendisi bu maddeyi açıkça "(final metin sizden
+  beklenecek)" diye işaretlemişti ve ham not "font bize ait değil, metin
+  beğenilmedi" diyordu — bu yüzden metin/font için tek taraflı tahmin
+  YAPILMADI, kullanıcıya 3 B2B taslağı + font yönü soruldu (AskUserQuestion).
+  Sonuç:
+  - **Metin** ("Güven/Ortaklık" taslağı onaylandı): TR başlık "Lezzetin
+    güvenilir kaynağı", TR metin "30 yılı aşkın tecrübe, modern
+    değirmencilik teknolojisi ve kesintisiz kalite anlayışıyla; dünyanın
+    dört bir yanındaki üreticilerin, fırınların ve markaların güvendiği
+    buğday unu tedarikçisi." EN karşılığı aynı anlamda çevrildi
+    (`lib/translations.ts` → `home.hero.title/text`, TR+EN).
+  - **Font:** kullanıcı gerçek `unex.com.tr` sitesini Chrome DevTools ile
+    inceledi; `@font-face` kaydı **'Open Sans'**'ı `fonts.gstatic.com`'dan
+    yüklediğini ve `body { font-family: 'Open Sans', sans-serif }`
+    olduğunu doğruladı (ekran görüntüsüyle teyit edildi — somut veri,
+    tahmin değil). Sandbox'taki eski `.hero-script` sınıfı Caveat (el
+    yazısı script) kullanıyordu — gerçek markayla hiç örtüşmüyordu, "font
+    bize ait değil" şikayetinin kaynağı buydu. `.hero-script` artık
+    `var(--font-open-sans)`, `font-weight: 700` kullanıyor (`app/globals.css`).
+    `app/layout.tsx`'e `next/font/google`'dan `Open_Sans` eklendi
+    (`--font-open-sans` CSS değişkeni, `inter`/`poppins`/`caveat` ile aynı
+    desen). **Kapsam bilerek dar tutuldu:** sadece `.hero-script`
+    (anasayfa hero başlığı) değiştirildi, sitenin geri kalanındaki
+    `h1-h4` başlıkları hâlâ Poppins — tüm siteyi Open Sans'a geçirmek
+    ayrı, çok daha büyük bir karar olur, bu faz kapsamında değildi.
+  - Sandbox'ta `next dev` sırasında Open Sans da (Poppins/Inter gibi)
+    proxy nedeniyle indirilemiyor, fallback'e düşüyor — bilinen sandbox
+    kısıtı, production'da (Netlify) sorun olmaz (diğer next/font
+    fontlarının production'da sorunsuz çalıştığı zaten doğrulanmış
+    durumda).
+  - **Gözlem (eyleme geçilmedi, ileride dikkat):** `app/layout.tsx`
+    içindeki SEO `description`/JSON-LD metninde zaten "50'den fazla
+    ülkeye ihracat" ve "1 milyon tonun üzerinde" gibi rakamlar var, ama
+    Revizyon Planı'nın "Netleştirilmesi gereken maddeler" bölümü (#21)
+    "30+/50+" rakamlarını hâlâ "netleştirme bekliyor" olarak işaretli.
+    Bu çelişki Faz 67 (istatistik gösterimi) kapsamında kullanıcıya
+    sorulmalı — bu fazda hero metnine herhangi bir sayı eklenmediği için
+    şimdilik bir aksiyon alınmadı.
 - Sıradaki fazların tam listesi ve önceliklendirilmesi: kullanıcının
   "Unex Gıda Revizyon Planı" adlı dokümanında (Claude Docs artifact).
 
