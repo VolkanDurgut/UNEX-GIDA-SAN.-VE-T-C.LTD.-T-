@@ -71,14 +71,15 @@ export default function AboutPage() {
             <Reveal direction="left">
               <div className="body-copy">
                 <p>
-                  Uluslararası buğday unu ve emtia piyasasında 30 yılı aşkın tecrübemizle 1.000.000 tonun üzerinde
-                  buğday unu elleçledik. Kalite, dinamizm ve profesyonellik gibi temel değerlerimiz,
-                  Türkiye&apos;nin en büyük buğday unu ihracatçılarından biri olmamızı sağlamıştır.
+                  Otuz yılı aşkın süredir uluslararası buğday unu ve emtia piyasalarında faaliyet gösteriyoruz. Bu
+                  süreçte 1.000.000 tonun üzerinde buğday unu işleyerek, hem tedarikçi hem alıcı tarafta edindiğimiz
+                  piyasa deneyimini müşterilerimizin lehine kullanan güvenilir bir ortak haline geldik.
                 </p>
                 <p>
-                  Bugüne kadar 50&apos;den fazla ülkeye yaptığımız ihracat sayesinde kaliteli buğday unlarımızı
-                  dünyanın her köşesinden müşterilerimize ulaştırmanın gururunu yaşıyoruz. Müşterilerimize
-                  uzmanlığımızı ve deneyimimizi sunarak onlarla stratejik bir ortak olmaya çalışıyoruz.
+                  Bugün 50&apos;den fazla ülkede, üreticilerden fırınlara, markalardan ticaret şirketlerine uzanan
+                  geniş bir müşteri ağına kesintisiz kalitede buğday unu tedarik ediyoruz. Her iş ortaklığında
+                  hedefimiz aynı: istikrarlı tedarik, şeffaf iletişim ve uzmanlığımızı paylaşan uzun vadeli bir
+                  çözüm ortağı olmak.
                 </p>
               </div>
             </Reveal>

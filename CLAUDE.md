@@ -272,8 +272,17 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   birebir örtüşüyor. Kullanıcıya gizli/uzantısız pencerede tekrar
   denemesi önerildi; eğer orada da tekrar ederse yeniden araştırılacak.
 
-- **Faz 64 (02.10.2026) — Anasayfa hero: CTA butonu un çuvalının önünü
-  kapatıyordu.** Kullanıcı gerçek (maksimize edilmemiş, ~700-760px
+- **Ad-hoc düzeltme (02.10.2026, commit `38d47bc`) — DİKKAT: bu işin git
+  commit mesajı ve ilk sürümü yanlışlıkla "Faz 64" olarak etiketlenmişti.
+  Revizyon Planı'ndaki resmi Faz 64, "Hakkımızda sayfası 'Uluslararası
+  buğday unu...' paragrafı yenilenecek" maddesidir (aşağıya bakın, bu asıl
+  Faz 64 olarak ayrıca kayıtlıdır). Bu madde plana dahil değildi; kullanıcının
+  anlık bildirdiği bir görsel hata düzeltmesiydi (Faz 62/63 WhatsApp
+  karışıklığıyla aynı tür bir isimlendirme hatası — ders: plan dışı/ad-hoc
+  düzeltmeler bir sonraki resmi faz numarasını "işgal etmemeli", "Ad-hoc
+  düzeltme" gibi nötr bir başlıkla kaydedilmeli).**
+  Anasayfa hero: CTA butonu un çuvalının önünü kapatıyordu. Kullanıcı
+  gerçek (maksimize edilmemiş, ~700-760px
   yükseklikte) tarayıcı penceresinin ekran görüntüsünü paylaştı: altın
   "Ürünlerimizi Keşfedin" butonu, hero arka plan fotoğrafının (`public/
   hero-photo.jpg`) sol-alt köşesindeki un çuvallarından birinin önünü
@@ -304,6 +313,32 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     alındı; hiçbirinde buton-çuval örtüşmesi yok. Mevcut regresyon
     kontrolleri (Faz 60, WhatsApp float, hydration) tekrar çalıştırıldı,
     hepsi temiz.
+
+- **Faz 64 (02.10.2026) — Hakkımızda sayfası "Uluslararası buğday unu..."
+  paragrafı yenilendi.** Revizyon Planı'nın Grup 3 maddesi, plan bu grubu
+  "final metin sizden beklenecek" olarak işaretlemişti (Faz 63'teki gibi).
+  Kullanıcıya iki B2B taslak (A: ölçek/rakam odaklı, B: ortaklık odaklı)
+  sunuldu; kullanıcı ikisinden birini seçmek yerine "CEO gibi yönet, kararı
+  sen ver" dedi — bu yüzden iki taslağın en güçlü yanları birleştirilip
+  sitenin geri kalanıyla (özellikle Kalitemiz sayfasının "hem tedarikçi hem
+  alıcı tarafta" farklılaştırıcı mesajı) tutarlı, bağımsız bir final metin
+  yazıldı ve onay beklemeden uygulandı.
+  - **Değişen dosyalar**: `app/hakkimizda/page.tsx` (TR, sabit kodlanmış
+    paragraf — bu sayfa `lib/translations.ts`'teki `tr.about` değerlerini
+    KULLANMIYOR, kendi içinde ayrı TR metni var), `lib/translations.ts`
+    (`tr.about.p1/p2` VE `en.about.p1/p2` — `/en/about` sayfası
+    `translations.en.about`'u gerçekten kullanıyor, dolayısıyla EN metni de
+    güncellendi ki iki dil arasında içerik parity korunsun).
+  - **Rakamlar değişmedi**: 30+ yıl / 1.000.000+ ton / 50+ ülke — bunlar
+    `lib/data.ts`'teki `stats` dizisiyle (anasayfa + Hakkımızda sayaç
+    bileşeni) ve hero metniyle tutarlı; sadece anlatım/çerçeveleme
+    yenilendi. Netleştirilmesi gereken madde #21 (tam rakamların kullanıcı
+    tarafından teyidi) hâlâ açık, bu faz onu kapatmadı.
+  - **Ders**: aynı içeriğin TR tarafı bazı sayfalarda `translations.ts`
+    yerine component içinde sabit kodlanmış olabilir (burada olduğu gibi)
+    — böyle bir paragrafı güncellerken SADECE `translations.ts`'i
+    değiştirmek yetmez, ilgili `.tsx` dosyasında da aynı metnin sabit
+    kodlanmış bir kopyası olup olmadığı `grep` ile kontrol edilmeli.
 
 ## Genel çalışma prensibi
 
