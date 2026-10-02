@@ -191,25 +191,26 @@ akışı değiştiğinde güncelle.
     dört bir yanındaki üreticilerin, fırınların ve markaların güvendiği
     buğday unu tedarikçisi." EN karşılığı aynı anlamda çevrildi
     (`lib/translations.ts` → `home.hero.title/text`, TR+EN).
-  - **Font:** kullanıcı gerçek `unex.com.tr` sitesini Chrome DevTools ile
-    inceledi; `@font-face` kaydı **'Open Sans'**'ı `fonts.gstatic.com`'dan
-    yüklediğini ve `body { font-family: 'Open Sans', sans-serif }`
-    olduğunu doğruladı (ekran görüntüsüyle teyit edildi — somut veri,
-    tahmin değil). Sandbox'taki eski `.hero-script` sınıfı Caveat (el
-    yazısı script) kullanıyordu — gerçek markayla hiç örtüşmüyordu, "font
-    bize ait değil" şikayetinin kaynağı buydu. `.hero-script` artık
-    `var(--font-open-sans)`, `font-weight: 700` kullanıyor (`app/globals.css`).
-    `app/layout.tsx`'e `next/font/google`'dan `Open_Sans` eklendi
-    (`--font-open-sans` CSS değişkeni, `inter`/`poppins`/`caveat` ile aynı
-    desen). **Kapsam bilerek dar tutuldu:** sadece `.hero-script`
-    (anasayfa hero başlığı) değiştirildi, sitenin geri kalanındaki
-    `h1-h4` başlıkları hâlâ Poppins — tüm siteyi Open Sans'a geçirmek
-    ayrı, çok daha büyük bir karar olur, bu faz kapsamında değildi.
-  - Sandbox'ta `next dev` sırasında Open Sans da (Poppins/Inter gibi)
-    proxy nedeniyle indirilemiyor, fallback'e düşüyor — bilinen sandbox
-    kısıtı, production'da (Netlify) sorun olmaz (diğer next/font
-    fontlarının production'da sorunsuz çalıştığı zaten doğrulanmış
-    durumda).
+  - **Font — DENENDİ, SONRA DÜZELTİLDİ (02.10.2026, aynı gün):** kullanıcı
+    önce gerçek `unex.com.tr` sitesini Chrome DevTools ile inceledi;
+    `body` öğesinin `@font-face` ile yüklenen **'Open Sans'** kullandığını
+    doğruladı (ekran görüntüsüyle teyit edilmiş somut veri). Bu bilgiyle
+    `.hero-script` geçici olarak `var(--font-open-sans)`'a çevrildi ve
+    `app/layout.tsx`'e `next/font/google`'dan `Open_Sans` eklendi.
+    **Ama bu yanlıştı:** `body`'nin font'u Open Sans olması, HERO
+    BAŞLIĞININ da Open Sans olduğu anlamına gelmiyordu — kullanıcı daha
+    sonra `unex.com.tr`'nin gerçek hero bölümünün ekran görüntüsünü
+    gönderdi ve orada başlığın ("What is your flavor?") ayrı, zarif bir
+    el yazısı/cursive fontla yazılı olduğunu gösterdi. **Ders: body
+    fontu ile hero/başlık fontu aynı sitede FARKLI olabilir — biri
+    doğrulandı diye diğeri de aynıdır varsayılmamalı, mümkünse HER İKİSİ
+    de ayrı ayrı (ör. Computed panelinde ilgili elemente tıklanarak)
+    doğrulanmalı.** Düzeltme: `.hero-script` tekrar `var(--font-caveat),
+    cursive` (eski haline, `font-weight: 500`) döndürüldü, Open Sans
+    import'u `app/layout.tsx`'ten tamamen kaldırıldı (kullanılmayan font
+    yüklemesin diye). **Metin içeriği bu düzeltmeden etkilenmedi** —
+    "Lezzetin güvenilir kaynağı" ve açıklama metni aynen kaldı, sadece
+    font geri alındı.
   - **Gözlem (eyleme geçilmedi, ileride dikkat):** `app/layout.tsx`
     içindeki SEO `description`/JSON-LD metninde zaten "50'den fazla
     ülkeye ihracat" ve "1 milyon tonun üzerinde" gibi rakamlar var, ama
