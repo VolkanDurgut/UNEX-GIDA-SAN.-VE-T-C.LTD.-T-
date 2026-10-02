@@ -4,11 +4,12 @@ import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-/** İstiklal Mahallesi, Süleymanpaşa/Tekirdağ merkezi (OpenStreetMap
- *  Nominatim ile mahalle düzeyinde bulundu). Tam bina hassasiyetinde bir
- *  konum gerekirse gerçek Google Maps pin koordinatı paylaşıldığında tek
- *  satırlık bir değişiklikle güncellenebilir. */
-const UNEX_COORDS: [number, number] = [41.006271, 27.521272];
+/** Unex Gıda'nın gerçek bina konumu — kullanıcının paylaştığı Google Maps
+ *  işletme kaydından (place ID "UNEX GIDA SAN. VE TİC.LTD.ŞTİ") alındı
+ *  (02.10.2026, Faz 58). Önceki değer sadece İstiklal Mahallesi'nin
+ *  merkezini gösteriyordu (mahalle düzeyinde geocode, bina değil) ve bu
+ *  ~1,3 km'lik sapma "yanlış konum" şikayetine yol açmıştı. */
+const UNEX_COORDS: [number, number] = [40.99747697135207, 27.49702517607595];
 
 /** Leaflet'in varsayılan mavi damla marker'ı yerine markaya uygun,
  *  laciver/gold bir "pin" — harici bir görsel dosyasına ihtiyaç duymadan
