@@ -3,11 +3,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Clock3, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { Clock3, Phone, MapPin, Instagram, Facebook, Linkedin, ExternalLink } from 'lucide-react';
 import { products } from '@/lib/data';
 import { Reveal } from './motion-primitives';
 import { FlourDust } from './flour-dust';
 import { translations } from '@/lib/translations';
+
+// Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — header.tsx'teki
+// ile aynı doğrulanmış URL (Faz 60, 02.10.2026).
+const UNEX_LIDAS_URL = 'https://unexlidas.com.tr';
 
 export function Footer() {
   const pathname = usePathname();
@@ -53,6 +57,12 @@ export function Footer() {
               </p>
               <p className="footer-contact-line">
                 <MapPin size={15} /> {c.address}
+              </p>
+              <p className="footer-contact-line footer-group-company">
+                <ExternalLink size={15} />
+                <a href={UNEX_LIDAS_URL} target="_blank" rel="noopener noreferrer">
+                  {t.groupCompanyLabel}: {t.groupCompanyLinkText}
+                </a>
               </p>
               <div className="footer-social">
                 {socialLinks.map(({ href, label, Icon }) => (

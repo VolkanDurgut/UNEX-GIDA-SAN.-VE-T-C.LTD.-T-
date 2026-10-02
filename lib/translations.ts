@@ -10,6 +10,11 @@ export const translations = {
       catalog: 'Katalog',
       contact: 'İletişim',
       menuAria: 'Menüyü aç',
+      // Unex Lidas: grup şirketimiz (lisanslı depoculuk, Tekirdağ) — ayrı bir
+      // web sitesi (unexlidas.com.tr) olduğu için diğer nav öğeleri gibi
+      // <Link> değil, yeni sekmede açılan dış bağlantı (Faz 60).
+      groupCompany: 'Unex Lidas',
+      groupCompanyAria: "Grup şirketimiz Unex Lidas'ın web sitesine git (yeni sekmede açılır)",
     },
     home: {
       hero: {
@@ -343,6 +348,8 @@ export const translations = {
       socialInstagram: "Instagram'da takip edin",
       socialFacebook: "Facebook'ta takip edin",
       socialLinkedin: "LinkedIn'de takip edin",
+      groupCompanyLabel: 'Grup Şirketimiz',
+      groupCompanyLinkText: 'Unex Lidas — Lisanslı Depoculuk',
     },
   },
   en: {
@@ -354,6 +361,8 @@ export const translations = {
       catalog: 'Catalog',
       contact: 'Contact',
       menuAria: 'Open menu',
+      groupCompany: 'Unex Lidas',
+      groupCompanyAria: 'Visit our group company Unex Lidas (opens in a new tab)',
     },
     home: {
       hero: {
@@ -689,6 +698,8 @@ export const translations = {
       socialInstagram: 'Follow us on Instagram',
       socialFacebook: 'Follow us on Facebook',
       socialLinkedin: 'Follow us on LinkedIn',
+      groupCompanyLabel: 'Our Group Company',
+      groupCompanyLinkText: 'Unex Lidas — Licensed Warehousing',
     },
   },
 } as const;

@@ -12,7 +12,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
 import { useTransition } from './transition-context';
 import { translations } from '@/lib/translations';
@@ -27,6 +27,11 @@ const navItemsTr = [
   { href: '/kalitemiz', key: 'quality' as const },
   { href: '/katalog', key: 'catalog' as const },
 ];
+
+// Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — kendi web
+// sitesi unexlidas.com.tr'de yayında, bu yüzden dahili bir sayfa değil,
+// yeni sekmede açılan dış bağlantı (Faz 60, doğrulandı: 02.10.2026).
+const UNEX_LIDAS_URL = 'https://unexlidas.com.tr';
 
 const navItemsEn = [
   { href: '/en', key: 'home' as const },
@@ -195,6 +200,16 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <a
+            href={UNEX_LIDAS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link nav-group-company"
+            aria-label={t.groupCompanyAria}
+            onClick={() => setMobileOpen(false)}
+          >
+            {t.groupCompany} <ExternalLink size={13} />
+          </a>
           <Link
             href={switchLangHref}
             className="nav-link nav-lang-mobile"
@@ -213,6 +228,16 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          <a
+            href={UNEX_LIDAS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link nav-group-company-desktop"
+            aria-label={t.groupCompanyAria}
+          >
+            {t.groupCompany} <ExternalLink size={13} />
+          </a>
+
           <Link
             href={switchLangHref}
             className="nav-link nav-lang-desktop"

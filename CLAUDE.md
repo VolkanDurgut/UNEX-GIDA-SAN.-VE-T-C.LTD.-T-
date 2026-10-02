@@ -20,8 +20,10 @@ akışı değiştiğinde güncelle.
 - Şirketin gerçek/mevcut kurumsal sitesi `unex.com.tr` — bu site onun
   YENİDEN YAPIMI/değiştirmesi. İçerik/iletişim bilgisi tutarlılığı için
   referans alınabilir ama bu repodan bağımsız, ayrı bir sistem.
-- Grup şirketi: **Unex Lidas** — ayrı bir site/marka, buraya yönlendirme
-  linki planlanıyor (Revizyon Planı Faz 60).
+- Grup şirketi: **Unex Lidas** (`unexlidas.com.tr`, lisanslı depoculuk,
+  Tekirdağ) — ayrı bir site/marka; navbar (sağ üst, dil değiştirici ile aynı
+  satır) ve footer'da (firma bilgileri bloğunda) yeni sekmede açılan dış
+  bağlantı olarak yer alır (Faz 60, tamamlandı).
 
 ## Git iş akışı — ÖNEMLİ
 
@@ -129,8 +131,21 @@ akışı değiştiğinde güncelle.
   (Instagram/Facebook/LinkedIn) eklendi; İletişim sayfasındaki Firma
   Bilgileri şeridine WhatsApp Destek Hattı eklendi (Export departmanının
   bilinen numarası, `wa.me` linki).
-- **Faz 60 (bekliyor):** Navbar/footer'a Unex Lidas (grup şirketi) linki —
-  canlı site URL'i kullanıcıdan bekleniyor.
+- **Faz 60 (tamamlandı, 02.10.2026):** Navbar (sağ üst, `header.tsx` —
+  `header-actions` içinde masaüstü varyantı, mobil menüde ayrı bir satır)
+  ve footer'a (`footer.tsx` — firma bilgileri bloğunda, sosyal ikonların
+  hemen üstünde) Unex Lidas (`https://unexlidas.com.tr`) grup şirketi linki
+  eklendi — `target="_blank"` ile yeni sekmede açılıyor.
+  **Dikkat (bir sonraki Claude için ders):** masaüstü ve mobil varyantları
+  için ortak bir CSS taban sınıfı (`nav-group-company`) + bir de `-desktop`
+  eki kullanmak, medya sorgusundaki mobil-göster kuralının masaüstü
+  öğesini de (iki sınıfı da taşıdığı için) yanlışlıkla eşlemesine yol açtı —
+  masaüstünde link mobil menüde de aynı anda görünür hale geldi. Düzeltme:
+  masaüstü varyantı YALNIZCA `nav-group-company-desktop` sınıfını taşır,
+  paylaşılan `nav-group-company` sınıfını taşımaz (nav-lang-desktop /
+  nav-lang-mobile ikilisindeki gibi tamamen AYRI sınıf adları kullanılmalı,
+  ortak taban sınıf + ek-sınıf deseni kurulmamalı). Playwright ile hem
+  masaüstü hem mobil DOM'u ayrı ayrı kontrol edilerek yakalandı.
 - Sıradaki fazların tam listesi ve önceliklendirilmesi: kullanıcının
   "Unex Gıda Revizyon Planı" adlı dokümanında (Claude Docs artifact).
 
@@ -153,11 +168,32 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   güncellendi (02.10.2026 toplantı notu doğrultusunda — kullanıcı onayladı;
   önceki 08:00–18:00 değeri Faz 56'daki daha eski bir talimattı, üzerine
   yazıldı).
-- **Unex Lidas (grup şirketi) — HENÜZ YOK:** GitHub'da kullanıcının kendi
-  hesabında `VolkanDurgut/UNEXLIDAS` adlı bir repo var ("Unex Lidaş Tarım
-  Ürünleri Lisanslı Depoculuk A.Ş. kurumsal web sitesi") ama canlı/yayındaki
-  site URL'i herkese açık aramada bulunamadı. Navbar/footer linki (Faz 60)
-  eklenmeden önce kullanıcıdan gerçek URL istenir — tahmin edilmez.
+- **Unex Lidas (grup şirketi):** `https://unexlidas.com.tr` — kullanıcı
+  tarafından sağlandı (02.10.2026), WebFetch ile doğrulandı ("UNEX LİDAS —
+  Lisanslı Depo İşletmeciliği | Tekirdağ", şirket: "UNEX LİDAŞ Tarım
+  Ürünleri Lisanslı Depoculuk A.Ş."). Kodda `header.tsx` ve `footer.tsx`
+  içinde `UNEX_LIDAS_URL` sabiti olarak kayıtlı (Faz 60).
+
+## Bilinen "hatalı raporlar" — tarayıcı uzantısı kaynaklı (02.10.2026)
+
+- Kullanıcı production'da (`unexgida.netlify.app/iletisim`) WhatsApp Destek
+  Hattı satırını göremediğini bildirdi. `origin/main`'in o anki HEAD'inde
+  (`09bf6aa`) Playwright ile 4 farklı viewport'ta (desktop/laptop/tablet/
+  mobile) doğrulandı: satır her zaman mevcut, Firma Bilgileri şeridinin
+  5. (son) öğesi olarak doğru render ediliyor. Kod tarafında bir sorun
+  bulunamadı — muhtemel sebep Netlify deploy gecikmesi veya tarayıcı önbelleği;
+  kullanıcıdan sayfayı sert yenilemesi (Ctrl+Shift+R) istendi.
+- Kullanıcı F12 konsolunda footer'daki Instagram linkinde bir React
+  hydration-mismatch hatası (sunucu HTML'inde olmayan, istemci tarafında
+  sonradan eklenmiş bir `style` özniteliği — renk + alt çizgi) paylaştı.
+  Temiz/uzantısız bir Playwright context'inde `/`, `/iletisim`, `/en`,
+  `/en/contact` sayfalarının hiçbirinde bu hata (veya başka bir konsol
+  hatası) tekrar üretilemedi. Uygulama kodu bu `<a>` etiketine hiçbir yerde
+  `style` prop'u vermiyor — hatanın imzası (hydration sonrası, sadece bir
+  `<a>` üzerinde stil enjeksiyonu) klasik bir tarayıcı uzantısı (şifre
+  yöneticisi, link-stilleme eklentisi, reklam engelleyici vb.) belirtisiyle
+  birebir örtüşüyor. Kullanıcıya gizli/uzantısız pencerede tekrar
+  denemesi önerildi; eğer orada da tekrar ederse yeniden araştırılacak.
 
 ## Genel çalışma prensibi
 

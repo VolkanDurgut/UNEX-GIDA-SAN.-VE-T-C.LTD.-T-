@@ -91,6 +91,13 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .nav-link, .nav-contact { font-size: 14px; letter-spacing: .01em; display: flex; align-items: center; gap: 5px; position: relative; padding: 8px 0; color: var(--ink); }
 .nav-contact-mobile { display: none; }
 .nav-link.nav-lang-mobile { display: none; }
+/* Unex Lidas grup şirketi linki (Faz 60): masaüstünde header-actions
+   içindeki -desktop varyant görünür, bu .nav içindeki mobil varyant ise
+   nav-lang-mobile ile aynı mantıkla yalnızca mobil menü panelinde açılır. */
+.nav-link.nav-group-company { display: none; font-size: 13px; opacity: .78; }
+.nav-group-company-desktop { font-size: 13px; opacity: .78; padding: 8px 0; }
+.nav-group-company-desktop:hover,
+.nav-link.nav-group-company:hover { opacity: 1; }
 .nav-link:after { content: ''; height: 2px; background: var(--gold); position: absolute; bottom: 0; left: 0; right: 100%; transition: right .25s ease; }
 .nav-link:hover:after, .nav-link.active:after { right: 0; }
 .nav-contact {
@@ -812,6 +819,8 @@ a.legal-row-value.whatsapp-link:hover { color: var(--gold); }
 .footer-about p { font-size: 12px; line-height: 1.75; color: rgba(255,255,255,.65); max-width: 360px; }
 .footer-about p.footer-contact-line { display: flex; align-items: flex-start; gap: 7px; margin-top: 12px; }
 .footer-about p.footer-contact-line svg { flex-shrink: 0; margin-top: 2px; }
+.footer-about p.footer-group-company a { color: rgba(255,255,255,.65); text-decoration: none; transition: color .2s ease; }
+.footer-about p.footer-group-company a:hover { color: var(--gold); }
 .footer-social { display: flex; gap: 14px; margin-top: 16px; }
 .footer-social a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.65); transition: color .2s ease, border-color .2s ease; }
 .footer-social a:hover { color: #fff; border-color: rgba(255,255,255,.6); }
@@ -880,7 +889,9 @@ a.legal-row-value.whatsapp-link:hover { color: var(--gold); }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
   .nav-contact-desktop { display: none; }
   .nav-lang-desktop { display: none; }
+  .nav-group-company-desktop { display: none; }
   .nav-link.nav-lang-mobile { display: flex; }
+  .nav-link.nav-group-company { display: flex; }
   .nav.nav-open {
     opacity: 1;
     transform: translateY(0);
