@@ -319,7 +319,13 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .page-hero h1 span { color: var(--gold); }
 .page-hero h1 em { color: var(--gold); }
 .page-hero .eyebrow span { background: var(--gold); }
-.page-hero-content > p:last-child { max-width: 410px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.74); margin-top: 20px; }
+/* Not: `PageHero` metni bir `Reveal` (motion.div) sarmalayıcısı İÇİNDE
+   render ediyor, yani gerçek DOM'da <p> `.page-hero-content`'in DOĞRUDAN
+   çocuğu değil, torunu. Bu yüzden `p:last-of-type` (soy bazlı, derinlik
+   fark etmeksizin) kullanılıyor — `> p:last-child` (doğrudan çocuk)
+   kullanılsaydı hiçbir zaman eşleşmezdi (bkz. CLAUDE.md, Faz 66 öncesi
+   düzeltme notu). */
+.page-hero-content p:last-of-type { max-width: 410px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.74); margin-top: 24px; }
 
 /* ===== İÇ SAYFA HERO — açık (beyaz) varyasyon =====
    İki koyu/lacivert bölümün art arda gelmesini istemediğimiz sayfalarda
@@ -332,7 +338,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .page-hero-light > img { object-position: center 58%; }
 
 .page-hero-light h1 { color: var(--navy); }
-.page-hero-light .page-hero-content > p:last-child { color: rgba(34,48,87,.72); }
+.page-hero-light .page-hero-content p:last-of-type { color: rgba(34,48,87,.72); }
 
 .quality-copy { background: var(--cream); }
 .about-grid, .quality-layout { align-items: start; }

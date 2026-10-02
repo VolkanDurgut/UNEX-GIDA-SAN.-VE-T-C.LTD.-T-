@@ -70,6 +70,10 @@ export default function QualityPage() {
                 Sadece yüksek kaliteli buğday unlarımızı değil, ortaklarımıza kendi alanlarında rekabetçi
                 olmaları için gerekli araçları sağlamanın da sorumluluğunu her zaman hissediyoruz.
               </p>
+              <p>
+                Her sevkiyatta aynı formülasyon, aynı performans: standart hale getirdiğimiz üretim ve kalite
+                kontrol süreçlerimiz sayesinde, bugün aldığınız sonucu yarın da garanti ediyoruz.
+              </p>
             </div>
           </Reveal>
         </div>

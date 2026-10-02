@@ -367,6 +367,80 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     taşması/kesilme yok, ISO rozetleri ve dünya haritası overlay'iyle
     çakışma yok. Hydration regresyon kontrolü temiz.
 
+- **Bugfix (02.10.2026) — SİTE GENELİNDE `PageHero` alt metni (5 sayfa:
+  Hakkımızda, Kalitemiz, Ürünlerimiz, İletişim, Katalog) hiç doğru stil
+  almıyordu.** Kullanıcı Faz 65'teki yeni (daha uzun) Hakkımızda hero alt
+  metninin başlığa çok yapışık durduğunu fark edip "bu yazıyı biraz
+  aşağıya almalıyız" dedi — araştırma bunun kök nedeninin tek bir sayfaya
+  özgü olmadığını, sitedeki HER `PageHero` kullanımını etkileyen eski bir
+  CSS seçici hatası olduğunu ortaya çıkardı.
+  - **Kök neden**: `components/page-hero.tsx`, eyebrow/başlık/alt metni
+    bir `<Reveal>` (`motion.div`) sarmalayıcısı İÇİNDE render ediyor —
+    yani gerçek DOM'da alt metin `<p>`'si `.page-hero-content`'in
+    DOĞRUDAN çocuğu değil, torunu. Ama `app/globals.css`'teki kural
+    `.page-hero-content > p:last-child { max-width:410px; margin-top:
+    20px; font-size:15px; ... }` doğrudan-çocuk (`>`) seçici kullanıyordu
+    — bu yüzden HİÇBİR ZAMAN eşleşmedi, alt metin hep tarayıcı
+    varsayılanlarıyla (margin-top:0, max-width:none, font-size:16px,
+    yanlış renk) render edildi. Kalitemiz sayfasında metin başlığın
+    harflerine neredeyse değiyordu; diğer sayfalarda daha az fark
+    ediliyordu çünkü metinler kısaydı. Faz 65'in yeni, daha uzun
+    Hakkımızda metni container'ın tam genişliğinde (max-width
+    uygulanmadığı için) birden fazla satıra yayılınca sorun ilk kez
+    gözle görülür hale geldi.
+  - **Çözüm**: Seçici `.page-hero-content > p:last-child` →
+    `.page-hero-content p:last-of-type` (soy bazlı, sarmalayıcı derinliği
+    fark etmeksizin eşleşir) — hem `app/globals.css`'teki ana (koyu tema)
+    kuralda hem `.page-hero-light` override'ında. `margin-top` ayrıca
+    20px → 24px yapıldı (kullanıcının "biraz aşağıya" isteğine karşılık).
+  - **Doğrulama**: Playwright ile TÜM 5 sayfa (`/hakkimizda`,
+    `/kalitemiz`, `/urunlerimiz`, `/iletisim`, `/katalog`) 1366×768'de
+    kontrol edildi — hepsinde alt metin artık doğru `margin-top:24px`,
+    `max-width:410px`, `font-size:15px` alıyor; ekran görüntüleriyle
+    görsel olarak da teyit edildi (Kalitemiz'deki "yapışıklık" tamamen
+    giderildi). Hakkımızda mobilde (390×844) de kontrol edildi, taşma
+    yok. Hydration regresyonu temiz.
+  - **Ders**: `Reveal`/`motion.div` gibi bir sarmalayıcının İÇİNE render
+    edilen elemanlar için CSS yazarken `>` (doğrudan çocuk) seçicisi
+    KULLANILMAMALI — sarmalayıcı bir ara DOM katmanı ekler. Bu tür
+    durumlarda soy bazlı seçici (boşluklu, `.parent p` gibi) veya
+    sarmalayıcıya özel bir `className` tercih edilmeli. Bu hata muhtemelen
+    `PageHero`/`Reveal` ilk yazıldığından beri vardı ve hiçbir önceki Faz
+    doğrulamasında fark edilmemişti — görsel QA'de sadece metin VAR MI
+    diye değil, doğru STİLLENDİ Mİ diye de (computed style / DevTools)
+    bakılmalı, özellikle paylaşılan bileşenlerde.
+
+- **Faz 66 (02.10.2026) — "Tekrarlanabilir kalite" teması Kalitemiz
+  sayfasında vurgulandı.** Plan bu maddeyi açık bir netleştirme sorusuyla
+  işaretlemişti: *"hangi sayfalarda / hangi ifadelerle vurgulanacak, somut
+  bir örnek cümle var mı?"* Kullanıcı Burak Bey'in notunun ne anlama
+  geldiğini bilmediğini söyledi; sektör bağlamı açıklandı (B2B un/tahıl
+  alıcıları için "tekrarlanabilir kalite" = her sevkiyatın birbirinin
+  AYNI performansı göstermesi, yani parti-parti/lot-to-lot tutarlılık —
+  laboratuvar bazında tek seferlik "iyi kalite"den farklı bir kavram).
+  Kullanıcı yine "sen karar ver, uygula" dedi.
+  - **Yerleşim kararı**: Kalitemiz sayfası (`/kalitemiz`, `/en/quality`)
+    — zaten "İşinizi ileri taşırız" / ortaklık-güven temalı bölümün
+    doğal devamı. Yeni bir bölüm açmak yerine mevcut `body-copy` bloğuna
+    üçüncü bir paragraf (`p3`) eklendi; tema "Güven, kalitemizle başlar."
+    hero başlığıyla ve mevcut güven/ortaklık mesajıyla çelişmiyor,
+    tamamlıyor.
+  - **Yeni paragraf (TR)**: "Her sevkiyatta aynı formülasyon, aynı
+    performans: standart hale getirdiğimiz üretim ve kalite kontrol
+    süreçlerimiz sayesinde, bugün aldığınız sonucu yarın da garanti
+    ediyoruz."
+  - **Değişen dosyalar**: `app/kalitemiz/page.tsx` (TR, sabit kodlanmış
+    üçüncü `<p>`), `lib/translations.ts` (`tr.quality.p3` VE
+    `en.quality.p3`), `app/en/quality/page.tsx` (`{t.p3}` render edildi
+    — bu sayfa `translations.en.quality`'yi gerçekten kullanıyor).
+  - **Doğrulama**: Playwright ile TR+EN `/kalitemiz` ve `/en/quality`
+    render edildi, üç paragraf da doğru sırada ve stille görünüyor.
+    tsc/eslint ve hydration regresyonu temiz.
+  - **Not**: Diğer olası yerler (anasayfa hero'daki "kesintisiz kalite
+    anlayışıyla" ifadesi zaten yakın bir temayı taşıyor) kasıtlı olarak
+    değiştirilmedi — aynı mesajın her sayfada tekrarlanması yerine
+    Kalitemiz'de somut/tek bir vurgu tercih edildi.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

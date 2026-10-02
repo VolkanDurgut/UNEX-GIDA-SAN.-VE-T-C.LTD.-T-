@@ -67,6 +67,7 @@ export default function EnglishQualityPage() {
             <div className="body-copy">
               <p>{t.p1}</p>
               <p>{t.p2}</p>
+              <p>{t.p3}</p>
             </div>
           </Reveal>
         </div>
