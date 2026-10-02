@@ -152,7 +152,16 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
   100% { transform: translate(var(--drift), 115vh); opacity: 0; }
 }
 .hero-content { z-index: 2; }
-.hero-content { position: relative; padding-top: 150px; }
+/* Faz 64: hero metin bloğu (başlık+metin+buton) yukarı çekildi — eski
+   padding-top:150px değerinde buton, arka plan fotoğrafındaki un
+   çuvalının önünü kapatıyordu (gerçek/maksimize-edilmemiş tarayıcı
+   pencerelerinde, ~870px'in altındaki viewport yüksekliklerinde —
+   kullanıcı ekran görüntüsüyle bildirdi). object-fit:cover nedeniyle
+   çuvalın üst kenarı viewport yüksekliğinin sabit bir oranında
+   (~%58) belirir; buton ise hero üstünden sabit piksel mesafede
+   (padding-top + başlık + metin) kalır. padding-top ve hero-copy
+   margin'i azaltılarak blok ~60-70px yukarı taşındı. Bkz. CLAUDE.md. */
+.hero-content { position: relative; padding-top: 92px; }
 .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .21em; margin-bottom: 20px; }
 .eyebrow.light { color: #f9c6a8; }
 .eyebrow span { width: 25px; height: 1px; background: currentColor; display: inline-block; vertical-align: middle; margin-right: 9px; }
@@ -171,7 +180,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
   color: #fff;
   max-width: 480px;
 }
-.hero-copy { font-size: 15px; line-height: 1.7; max-width: 390px; margin: 22px 0 30px; color: rgba(255,255,255,.8); }
+.hero-copy { font-size: 15px; line-height: 1.7; max-width: 390px; margin: 16px 0 24px; color: rgba(255,255,255,.8); }
 .button {
   display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px 14px 21px;
   font-size: 11px; font-weight: 600; letter-spacing: .02em;

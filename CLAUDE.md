@@ -272,6 +272,39 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   birebir örtüşüyor. Kullanıcıya gizli/uzantısız pencerede tekrar
   denemesi önerildi; eğer orada da tekrar ederse yeniden araştırılacak.
 
+- **Faz 64 (02.10.2026) — Anasayfa hero: CTA butonu un çuvalının önünü
+  kapatıyordu.** Kullanıcı gerçek (maksimize edilmemiş, ~700-760px
+  yükseklikte) tarayıcı penceresinin ekran görüntüsünü paylaştı: altın
+  "Ürünlerimizi Keşfedin" butonu, hero arka plan fotoğrafının (`public/
+  hero-photo.jpg`) sol-alt köşesindeki un çuvallarından birinin önünü
+  kapatıyordu.
+  - **Kök neden**: `.hero-bg img { object-fit: cover; object-position:
+    right center; }` nedeniyle, çuvalın görünen dikey konumu viewport
+    YÜKSEKLİĞİNİN sabit bir oranı olarak değişiyor (~%58 — görsel
+    1900×831px, çuval üst kenarı y≈480px). Buna karşılık hero metin
+    bloğu (`.hero-content`) eskiden `padding-top: 150px` + başlık +
+    metin ile hero üstünden SABİT piksel mesafede duruyordu
+    (buton-altı ≈483px). Yükseklik arttıkça çuval aşağı iner (oransal),
+    buton sabit kalır — bu yüzden 900px gibi büyük/test ekranlarında
+    (önceki Playwright doğrulamalarında kullanılan) örtüşme
+    GÖRÜNMÜYORDU, ama kullanıcının gerçek/küçük pencere yüksekliğinde
+    örtüşme oluşuyordu. **Ders**: hero gibi `object-fit:cover` arka
+    planlı bölümlerde düzen doğrulaması SADECE büyük/maksimize viewport
+    yüksekliğinde değil, birden fazla gerçekçi yükseklikte (620-900px
+    aralığı) yapılmalı.
+  - **Çözüm**: `app/globals.css` — `.hero-content` `padding-top`
+    150px → 92px, `.hero-copy` `margin` `22px 0 30px` → `16px 0 24px`.
+    Metin bloğu ~60-70px yukarı taşındı. Mobil breakpoint (`max-width:
+    900px`, `object-position: 85% center`) kasıtlı olarak DOKUNULMADI —
+    o kırpmada çuvallar zaten görünür alanda değil, ekran görüntüleri
+    ile doğrulandı.
+  - **Doğrulama**: Playwright ile 1440px genişlikte 620/700/730/760/
+    800/900px yüksekliklerde + üç gerçek dünya çözünürlüğünde
+    (1366×768, 1280×720, 1920×1080) + mobil (390×844) ekran görüntüleri
+    alındı; hiçbirinde buton-çuval örtüşmesi yok. Mevcut regresyon
+    kontrolleri (Faz 60, WhatsApp float, hydration) tekrar çalıştırıldı,
+    hepsi temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
