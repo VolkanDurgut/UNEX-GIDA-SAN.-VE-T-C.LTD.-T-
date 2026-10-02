@@ -340,6 +340,33 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     değiştirmek yetmez, ilgili `.tsx` dosyasında da aynı metnin sabit
     kodlanmış bir kopyası olup olmadığı `grep` ile kontrol edilmeli.
 
+- **Faz 65 (02.10.2026) — Hakkımızda "BİZ KİMİZ" hero metni B2B
+  standardına uygun yenilendi.** Revizyon Planı Grup 3 maddesi. Kullanıcı
+  bir önceki fazda (Faz 64) metin kararlarını "CEO gibi yönet, kararı sen
+  ver" diyerek bana bıraktığı için bu fazda da aynı yaklaşımla doğrudan
+  final metni yazıp uyguladım (çoktan seçmeli onay turu yapılmadı).
+  - **Analiz**: Site genelinde kurulu bir hero kalıbı var — iki satırlık
+    başlık (düz + vurgulu `<em>` ikinci satır) + tek cümlelik alt metin
+    (örn. Kalitemiz: "Güven, *kalitemizle başlar.*"). Eski Hakkımızda
+    başlığı ("Kökümüz güçlü, *bakışımız ileri.*") bu kalıba uyuyordu ama
+    ikinci satırı B2B açısından soyut/anlamsızdı (somut bir değer önermesi
+    yoktu).
+  - **Değişiklik**: "kök" metaforu (sayfanın şirket tarihi bölümüyle
+    uyumlu, ayırt edici) korunarak ikinci satır somutlaştırıldı:
+    "Kökümüz güçlü, **ortaklığımız güvenilir.**" Alt metin de anasayfa
+    hero'sunun (Faz 63) "üreticilerin, fırınların ve markaların güvendiği"
+    ifadesiyle kasıtlı olarak aynı dili kullanacak şekilde yeniden
+    yazıldı — marka mesajı sayfalar arasında tutarlı kalsın diye.
+  - **Değişen dosyalar**: `app/hakkimizda/page.tsx` (TR, sabit kodlanmış
+    `PageHero` props) + `lib/translations.ts` (`tr.about.titleEm/text` VE
+    `en.about.titleEm/text` — dil parity korundu). `eyebrow` ("BİZ
+    KİMİZ"/"WHO WE ARE") ve `title` ilk satırı ("Kökümüz güçlü,"/"Strong
+    roots,") değiştirilmedi.
+  - **Doğrulama**: Playwright ile TR+EN, hem 1366×900 masaüstü hem
+    390×844 mobil görünümde ekran görüntüsü alındı — ikisinde de metin
+    taşması/kesilme yok, ISO rozetleri ve dünya haritası overlay'iyle
+    çakışma yok. Hydration regresyon kontrolü temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

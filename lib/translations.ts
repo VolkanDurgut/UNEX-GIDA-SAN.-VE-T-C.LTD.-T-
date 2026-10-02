@@ -64,8 +64,8 @@ export const translations = {
     about: {
       eyebrow: 'BİZ KİMİZ',
       title: 'Kökümüz güçlü,',
-      titleEm: 'bakışımız ileri.',
-      text: 'Kalite, dinamizm ve profesyonellik ile dünyanın dört bir yanına ulaşan bir ortaklık.',
+      titleEm: 'ortaklığımız güvenilir.',
+      text: 'Kalite, dinamizm ve profesyonellik anlayışıyla; dünyanın dört bir yanındaki üreticilerin ve markaların güvendiği bir iş ortağıyız.',
       sectionEyebrow: 'UNEX HAKKINDA',
       sectionTitle: 'Birlikte büyüyen',
       sectionTitleEm: '30+ yıllık hikaye.',
@@ -412,8 +412,8 @@ export const translations = {
     about: {
       eyebrow: 'WHO WE ARE',
       title: 'Strong roots,',
-      titleEm: 'forward vision.',
-      text: 'A partnership reaching every corner of the world through quality, dynamism and professionalism.',
+      titleEm: 'a partnership you can rely on.',
+      text: 'With quality, dynamism and professionalism, we are the business partner trusted by producers and brands around the world.',
       sectionEyebrow: 'ABOUT UNEX',
       sectionTitle: 'A 30+ year story',
       sectionTitleEm: 'of growing together.',

@@ -41,10 +41,10 @@ export default function AboutPage() {
           <>
             Kökümüz güçlü,
             <br />
-            <em>bakışımız ileri.</em>
+            <em>ortaklığımız güvenilir.</em>
           </>
         }
-        text="Kalite, dinamizm ve profesyonellik ile dünyanın dört bir yanına ulaşan bir ortaklık."
+        text="Kalite, dinamizm ve profesyonellik anlayışıyla; dünyanın dört bir yanındaki üreticilerin ve markaların güvendiği bir iş ortağıyız."
         image="/hakkimizda-hero.jpg"
         overlayImage="/export-network-map-transparent.png"
         overlayBlend="normal"
