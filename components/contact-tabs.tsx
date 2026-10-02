@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
+import { Building2, MapPin, Phone, Printer, MessageCircle, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { WizardModal } from './wizard-modal';
@@ -113,6 +113,15 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
               </span>
               <span className="legal-row-label">{t.companyFaxLabel}</span>
               <span className="legal-row-value">{t.companyFaxValue}</span>
+            </div>
+            <div className="legal-row-item">
+              <span className="legal-row-icon">
+                <MessageCircle size={20} />
+              </span>
+              <span className="legal-row-label">{t.whatsappLabel}</span>
+              <a href={t.whatsappHref} target="_blank" rel="noopener noreferrer" className="legal-row-value whatsapp-link">
+                {t.whatsappValue}
+              </a>
             </div>
           </div>
         </Reveal>

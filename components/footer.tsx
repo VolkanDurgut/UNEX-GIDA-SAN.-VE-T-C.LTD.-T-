@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Clock3, Phone, MapPin } from 'lucide-react';
+import { Clock3, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { products } from '@/lib/data';
 import { Reveal } from './motion-primitives';
 import { FlourDust } from './flour-dust';
@@ -27,6 +27,18 @@ export function Footer() {
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
   const productHref = (slug: string) => (isEnglish ? `/en/products/${slug}` : `/urunlerimiz/${slug}`);
 
+  // Sosyal medya hesapları — birden fazla bağımsız aramayla doğrulanan
+  // gerçek hesaplar (bkz. CLAUDE.md "Doğrulanmış dış bağlantılar").
+  const socialLinks = [
+    { href: 'https://www.instagram.com/unexflour/', label: t.socialInstagram, Icon: Instagram },
+    { href: 'https://www.facebook.com/unexgida/', label: t.socialFacebook, Icon: Facebook },
+    {
+      href: 'https://tr.linkedin.com/company/unex-g%C4%B1da-sanayi-ve-ticaret-limited-%C5%9Firketi',
+      label: t.socialLinkedin,
+      Icon: Linkedin,
+    },
+  ];
+
   return (
     <footer className="footer">
       <FlourDust />
@@ -42,6 +54,13 @@ export function Footer() {
               <p className="footer-contact-line">
                 <MapPin size={15} /> {c.address}
               </p>
+              <div className="footer-social">
+                {socialLinks.map(({ href, label, Icon }) => (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    <Icon size={17} />
+                  </a>
+                ))}
+              </div>
             </div>
             <div className="footer-column">
               <h4>{t.corporate}</h4>

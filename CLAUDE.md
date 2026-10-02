@@ -124,10 +124,13 @@ akışı değiştiğinde güncelle.
 - **Faz 58 (tamamlandı, 02.10.2026):** İletişim sayfası harita konumu
   düzeltmesi — kullanıcının paylaştığı Google Maps embed kodundan (gerçek
   işletme kaydı/place ID) alınan koordinatla güncellendi.
-- **Faz 59–62 (Grup 2, devam ediyor):** çalışma saatleri, Unex Lidas linki,
-  sosyal medya ikonları, WhatsApp destek hattı — bkz. aşağıdaki "Doğrulanmış
-  dış bağlantılar / bekleyen veriler" bölümü, birkaç madde kullanıcı
-  cevabı bekliyor.
+- **Faz 59, 61, 62 (tamamlandı, 02.10.2026):** çalışma saatleri 08:00–17:00'e
+  çekildi; footer'a doğrulanmış sosyal medya ikonları
+  (Instagram/Facebook/LinkedIn) eklendi; İletişim sayfasındaki Firma
+  Bilgileri şeridine WhatsApp Destek Hattı eklendi (Export departmanının
+  bilinen numarası, `wa.me` linki).
+- **Faz 60 (bekliyor):** Navbar/footer'a Unex Lidas (grup şirketi) linki —
+  canlı site URL'i kullanıcıdan bekleniyor.
 - Sıradaki fazların tam listesi ve önceliklendirilmesi: kullanıcının
   "Unex Gıda Revizyon Planı" adlı dokümanında (Claude Docs artifact).
 
@@ -137,31 +140,24 @@ Sosyal medya ve grup şirketi linkleri gibi dış/gerçek-dünya verileri asla
 tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 (ya da kullanıcı onayıyla) doğrulanır. Durum:
 
-- **Instagram:** `https://www.instagram.com/unexflour/` — doğrulandı
-  (birden fazla bağımsız aramada "Unex Gida San. Tic. Ltd. Şti." başlığıyla
-  birlikte çıktı).
-- **Facebook:** `https://www.facebook.com/unexgida/` — doğrulandı
-  (`site:facebook.com unexgida` aramasında "UNEX GIDA" başlığıyla ilk
-  sırada).
-- **LinkedIn:** İKİ farklı aday URL bulundu, hangisinin doğru/güncel
-  olduğu netleşmedi — kullanıcıya soruldu, cevap bekleniyor:
-  1. `https://tr.linkedin.com/company/unex-g%C4%B1da-sanayi-ve-ticaret-limited-%C5%9Firketi`
-  2. `https://tr.linkedin.com/company/unex-gida-san-ve-tic-ltd-sti`
-- **Unex Lidas (grup şirketi):** GitHub'da kullanıcının kendi hesabında
-  `VolkanDurgut/UNEXLIDAS` adlı bir repo var ("Unex Lidaş Tarım Ürünleri
-  Lisanslı Depoculuk A.Ş. kurumsal web sitesi") ama canlı/yayındaki site
-  URL'i herkese açık aramada bulunamadı. Navbar/footer linki eklemeden
-  önce kullanıcıdan gerçek URL istenir — tahmin edilmez.
-- **Çalışma saatleri çelişkisi:** Sitede şu an Pazartesi–Cumartesi
-  08:00–18:00 yazıyor (Faz 56, kullanıcının o zamanki DOĞRUDAN talimatıyla
-  yapıldı, PR #68 ile merge edildi). 02.10.2026 toplantı notunda (Revizyon
-  Planı Faz 59) 08:00–**17:00** geçiyor — iki kaynak çelişiyor, kullanıcıya
-  hangisinin geçerli olduğu soruldu. Netleşmeden tekrar değiştirilmez
-  (gereksiz ileri-geri ile kafa karıştırmamak için).
-- **WhatsApp destek hattı:** İletişim sayfasında gösterilen telefon
-  `+90 282 440 08 70` bir sabit hat formatında — WhatsApp için ayrı bir
-  mobil numara mı kullanılacak yoksa bu numara mı `wa.me` linkine
-  bağlanacak, netleşmedi.
+- **Instagram:** `https://www.instagram.com/unexflour/` — doğrulandı, kodda
+  (`components/footer.tsx`).
+- **Facebook:** `https://www.facebook.com/unexgida/` — doğrulandı, kodda.
+- **LinkedIn:** `https://tr.linkedin.com/company/unex-g%C4%B1da-sanayi-ve-ticaret-limited-%C5%9Firketi`
+  — iki aday arasından kullanıcı onayladı, kodda.
+- **WhatsApp Destek Hattı:** `+90 546 468 79 60` (`https://wa.me/905464687960`)
+  — kullanıcının onayladığı, Export departmanıyla aynı numara
+  (`lib/translations.ts` → `contact.departments` içinde de kayıtlı).
+  İletişim sayfası Firma Bilgileri şeridinde (`components/contact-tabs.tsx`).
+- **Çalışma saatleri:** Pazartesi–Cumartesi 08:00–**17:00** olarak
+  güncellendi (02.10.2026 toplantı notu doğrultusunda — kullanıcı onayladı;
+  önceki 08:00–18:00 değeri Faz 56'daki daha eski bir talimattı, üzerine
+  yazıldı).
+- **Unex Lidas (grup şirketi) — HENÜZ YOK:** GitHub'da kullanıcının kendi
+  hesabında `VolkanDurgut/UNEXLIDAS` adlı bir repo var ("Unex Lidaş Tarım
+  Ürünleri Lisanslı Depoculuk A.Ş. kurumsal web sitesi") ama canlı/yayındaki
+  site URL'i herkese açık aramada bulunamadı. Navbar/footer linki (Faz 60)
+  eklenmeden önce kullanıcıdan gerçek URL istenir — tahmin edilmez.
 
 ## Genel çalışma prensibi
 
