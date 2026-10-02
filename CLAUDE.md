@@ -146,6 +146,35 @@ akışı değiştiğinde güncelle.
   nav-lang-mobile ikilisindeki gibi tamamen AYRI sınıf adları kullanılmalı,
   ortak taban sınıf + ek-sınıf deseni kurulmamalı). Playwright ile hem
   masaüstü hem mobil DOM'u ayrı ayrı kontrol edilerek yakalandı.
+- **Faz 63 (tamamlandı, 02.10.2026):** WhatsApp Destek Hattı, Firma
+  Bilgileri şeridindeki statik satırdan kaldırılıp İletişim sayfasının sağ
+  alt köşesinde duran bir popup butona taşındı (kullanıcı isteği — "pop up
+  şeklinde bir wp destek hattı"). Yeni bileşen: `components/whatsapp-float.tsx`
+  — dairesel, lacivert/altın temalı, ölçülü bir "nabız" animasyonlu buton;
+  üzerine gelince/odaklanınca "WhatsApp Destek Hattı / +90 546 468 79 60"
+  etiketi sola doğru açılıyor; dokununca/tıklayınca doğrudan `wa.me`
+  linkini yeni sekmede açıyor. Sadece `ContactTabs` içinde render edildiği
+  için yalnızca `/iletisim` ve `/en/contact` sayfalarında görünür, başka
+  hiçbir sayfada değil (Playwright ile doğrulandı). Bir wizard modal
+  açıldığında (`openWizard !== null`) `hidden` prop'uyla tamamen kaldırılır.
+  **Dikkat (bir sonraki Claude için önemli ders):** bu buton ilk
+  denemede `position: fixed` olmasına rağmen viewport'un sağ-alt köşesinde
+  DEĞİL, sayfanın çok daha aşağısında (y≈2000px) görünüyordu. Sebep:
+  `app/template.tsx` her sayfa içeriğini bir `motion.div` ile sarmalıyor ve
+  Framer Motion, animasyon bittikten SONRA bile `filter: blur(0px)`
+  inline stilini DOM'da bırakıyor — CSS'te `filter`'ın `none` olmayan HER
+  değeri (transform gibi) alt öğeler için yeni bir "containing block"
+  oluşturur, bu da `position:fixed` öğeyi artık gerçek viewport'a değil o
+  sarmalayıcıya göre konumlandırır. **Çözüm:** `wizard-modal.tsx`'teki
+  AYNI desen kullanıldı — `createPortal` ile bileşen doğrudan
+  `document.body`'ye render edilir (SSR uyumluluğu için
+  `useSyncExternalStore` ile "mounted" kontrolü, `wizard-modal.tsx`'teki
+  birebir aynı desen). **Kural: bundan sonra sayfa içeriğinde
+  (layout.tsx'in DIŞINDA, yani `app/template.tsx`'in içinde) eklenecek
+  her `position:fixed` öğe mutlaka `createPortal` ile `document.body`'ye
+  render edilmeli** — aksi halde aynı konumlandırma hatası tekrarlanır.
+  Playwright ile hem `getBoundingClientRect` (gerçek viewport koordinatı)
+  hem de ekran görüntüsüyle doğrulandı.
 - Sıradaki fazların tam listesi ve önceliklendirilmesi: kullanıcının
   "Unex Gıda Revizyon Planı" adlı dokümanında (Claude Docs artifact).
 
@@ -162,8 +191,10 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   — iki aday arasından kullanıcı onayladı, kodda.
 - **WhatsApp Destek Hattı:** `+90 546 468 79 60` (`https://wa.me/905464687960`)
   — kullanıcının onayladığı, Export departmanıyla aynı numara
-  (`lib/translations.ts` → `contact.departments` içinde de kayıtlı).
-  İletişim sayfası Firma Bilgileri şeridinde (`components/contact-tabs.tsx`).
+  (`lib/translations.ts` → `contact.departments` içinde de kayıtlı; metin
+  anahtarları `contact.whatsappLabel/whatsappValue/whatsappHref`). Faz 63'ten
+  itibaren Firma Bilgileri şeridinde DEĞİL, İletişim sayfasının sağ alt
+  köşesindeki popup butonda (`components/whatsapp-float.tsx`).
 - **Çalışma saatleri:** Pazartesi–Cumartesi 08:00–**17:00** olarak
   güncellendi (02.10.2026 toplantı notu doğrultusunda — kullanıcı onayladı;
   önceki 08:00–18:00 değeri Faz 56'daki daha eski bir talimattı, üzerine
@@ -177,12 +208,14 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 ## Bilinen "hatalı raporlar" — tarayıcı uzantısı kaynaklı (02.10.2026)
 
 - Kullanıcı production'da (`unexgida.netlify.app/iletisim`) WhatsApp Destek
-  Hattı satırını göremediğini bildirdi. `origin/main`'in o anki HEAD'inde
-  (`09bf6aa`) Playwright ile 4 farklı viewport'ta (desktop/laptop/tablet/
-  mobile) doğrulandı: satır her zaman mevcut, Firma Bilgileri şeridinin
-  5. (son) öğesi olarak doğru render ediliyor. Kod tarafında bir sorun
-  bulunamadı — muhtemel sebep Netlify deploy gecikmesi veya tarayıcı önbelleği;
-  kullanıcıdan sayfayı sert yenilemesi (Ctrl+Shift+R) istendi.
+  Hattı satırını göremediğini bildirdi. O anki `origin/main` HEAD'inde
+  (`09bf6aa`) Playwright ile 4 farklı viewport'ta doğrulandı: satır her
+  zaman mevcut, Firma Bilgileri şeridinin 5. (son) öğesi olarak doğru
+  render ediliyordu — kod tarafında bir sorun bulunamadı (muhtemel sebep
+  Netlify deploy gecikmesi veya tarayıcı önbelleğiydi). **Not: bu satır
+  Faz 63'te zaten şeritten kaldırılıp sağ-alt köşe popup butonuna taşındı
+  (yukarı bakın) — bu madde artık tarihsel bir kayıt, güncel UI'da böyle
+  bir "şerit satırı" yok.**
 - Kullanıcı F12 konsolunda footer'daki Instagram linkinde bir React
   hydration-mismatch hatası (sunucu HTML'inde olmayan, istemci tarafında
   sonradan eklenmiş bir `style` özniteliği — renk + alt çizgi) paylaştı.

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Building2, MapPin, Phone, Printer, MessageCircle, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
+import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { WizardModal } from './wizard-modal';
@@ -11,6 +11,7 @@ import { FeedbackFormWizard } from './feedback-form-wizard';
 import { SampleFormWizard } from './sample-form-wizard';
 import type { WizardFormKey } from './wizard-showcase';
 import { ContactDepartments } from './contact-departments';
+import { WhatsappFloat } from './whatsapp-float';
 
 type TabKey = 'info' | 'legal' | 'forms';
 
@@ -114,15 +115,6 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
               <span className="legal-row-label">{t.companyFaxLabel}</span>
               <span className="legal-row-value">{t.companyFaxValue}</span>
             </div>
-            <div className="legal-row-item">
-              <span className="legal-row-icon">
-                <MessageCircle size={20} />
-              </span>
-              <span className="legal-row-label">{t.whatsappLabel}</span>
-              <a href={t.whatsappHref} target="_blank" rel="noopener noreferrer" className="legal-row-value whatsapp-link">
-                {t.whatsappValue}
-              </a>
-            </div>
           </div>
         </Reveal>
       </div>
@@ -211,6 +203,15 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           </div>
         </div>
       </div>
+
+      {/* ===== WhatsApp Destek Hattı — sağ alt köşe popup =====
+          Firma Bilgileri şeridindeki statik satır yerine (kullanıcı
+          isteği, 02.10.2026): sayfanın sağ alt köşesinde her zaman görünen,
+          üzerine gelindiğinde/odaklanıldığında etiketini açan bir balon
+          butonu. inert wrapper'ın İÇİNDE durduğu için bir wizard modal
+          açıldığında diğer sayfa içeriğiyle birlikte otomatik olarak
+          erişilemez hale gelir (openWizard !== null → hidden). */}
+      <WhatsappFloat lang={lang} hidden={openWizard !== null} />
       </div>
 
       {/* ===== Wizard modallar =====
