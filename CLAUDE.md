@@ -480,6 +480,42 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     `.stats` bileşeni (1 adet) hâlâ yerinde ve bozulmamış. tsc/eslint ve
     hydration regresyonu temiz.
 
+- **Faz 68 (03.10.2026) — Katalog sayfası "dijital / e-katalog" görünümüne
+  kavuşturuldu (içerik değişmedi).** Talep kapsamı net ve dardı: sadece
+  `/katalog` ve `/en/catalog` sayfalarındaki mevcut "kart yığını + indirme
+  paneli" bölümünün (`CatalogShowcase` / `CatalogCardCarousel`) GÖRÜNÜMÜ
+  iyileştirildi — ne yeni bir sayfa/bölüm eklendi ne de mevcut metin
+  içeriği (eyebrow, başlık, açıklama, sayfa/boyut/dil bilgisi, CTA, PDF
+  linki) değiştirildi; hepsi birebir aynı kaldı.
+  - `components/catalog-card-carousel.tsx`: önceden sadece 2.8 saniyede
+    bir OTOMATİK dönen, statik 4 kartlık bir yığındı. Artık gerçek bir
+    "e-katalog okuyucusu" gibi davranıyor: ok butonlarıyla (‹ ›) veya alt
+    kısımdaki sayfa noktalarıyla (`.dots` — site genelinde zaten kullanılan
+    aynı nokta-gösterge deseni, bkz. `product-preview.tsx`) manuel olarak
+    istenen sayfaya geçilebiliyor; fare alan üzerindeyken otomatik döngü
+    duraklatılıyor (`about-carousel` ile aynı desen). Kartlara ayrıca
+    hafif bir `rotateY` (3B açı) eklendi — düz bir yığın yerine, perspektif
+    içinde hafif açılı, "dijital sayfa destesi" hissi veriyor.
+  - `app/globals.css`: kart yığını artık yumuşak gradyanlı, yuvarlak
+    köşeli, hafif gölgeli bir "okuyucu çerçevesi" (`.catalog-reader-frame`)
+    içinde — bir ekran/cihazı andıran bir sunum katmanı. Altına gezinme
+    kontrolleri (`.catalog-reader-controls`: ok butonları + nokta
+    göstergesi) eklendi. Mobil breakpoint'te çerçeve padding'i küçültüldü.
+  - `lib/translations.ts`: `catalog.prevAria` / `nextAria` / `pageAria`
+    (TR+EN) eklendi — bunlar SADECE yeni etkileşimli kontrollerin ekran
+    okuyucu etiketleri (aria-label), görünür metin/pazarlama içeriği
+    DEĞİL; `products.pageAria` ve `about.prevAria/nextAria` ile aynı,
+    zaten var olan isimlendirme deseni izlendi.
+  - `components/catalog-showcase.tsx`: `<CatalogCardCarousel />` çağrısına
+    `lang={lang}` prop'u eklendi (aria-label'ların doğru dilde çıkması
+    için) — başka bir değişiklik yok.
+  - **Doğrulama**: tsc/eslint temiz. Playwright ile TR+EN `/katalog` ve
+    `/en/catalog` kontrol edildi — ok/nokta navigasyonu doğru çalışıyor,
+    CTA metni/başlık/meta bilgisi/PDF indirme linki birebir aynı kaldı,
+    hydration/console hatası yok (bilinen `ERR_TUNNEL_CONNECTION_FAILED`
+    sandbox ağ gürültüsü hariç). Masaüstü + mobil ekran görüntüleriyle
+    görsel olarak da teyit edildi.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

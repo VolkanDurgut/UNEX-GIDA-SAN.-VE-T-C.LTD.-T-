@@ -14,7 +14,7 @@ export function CatalogShowcase({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].catalog;
   return (
     <div className="catalog-showcase">
-      <CatalogCardCarousel />
+      <CatalogCardCarousel lang={lang} />
       <Reveal direction="right" delay={0.1}>
         <div className="catalog-info">
           <p className="eyebrow">{t.downloadEyebrow}</p>

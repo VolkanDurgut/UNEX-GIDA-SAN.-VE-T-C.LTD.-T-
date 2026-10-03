@@ -151,6 +151,12 @@ export const translations = {
       size: '4.1 MB',
       languages: 'TR / ENG',
       cta: 'Kataloğu İndir',
+      // Faz 68 (03.10.2026) — e-katalog görünümüne geçişle birlikte eklenen
+      // interaktif sayfa gezinme kontrollerinin erişilebilirlik etiketleri.
+      // Görünür metin/pazarlama içeriği DEĞİL — ekran okuyucular için.
+      prevAria: 'Önceki sayfa',
+      nextAria: 'Sonraki sayfa',
+      pageAria: 'Sayfa',
     },
     contact: {
       eyebrow: 'İLETİŞİME GEÇİN',
@@ -506,6 +512,9 @@ export const translations = {
       size: '4.1 MB',
       languages: 'TR / ENG',
       cta: 'Download Catalog',
+      prevAria: 'Previous page',
+      nextAria: 'Next page',
+      pageAria: 'Page',
     },
     contact: {
       eyebrow: 'GET IN TOUCH',
