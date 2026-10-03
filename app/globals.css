@@ -369,6 +369,14 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
   background: radial-gradient(ellipse 68% 68% at center, transparent 42%, #07121c 88%);
 }
 
+/* Faz 67: anasayfa için Hakkımızda'daki Stats bileşenini yeniden kullanan
+   hafif bir "güven şeridi" — hero'dan hemen sonra, anlatıya geçmeden önce
+   30+/1M+/50+ rakamlarını öne çıkarır. Aynı koyu lacivert zemin
+   (`.about-navy-block` ile aynı renk) ve ortalanmış bir eyebrow dışında
+   yeni bir görsel dil icat etmiyor. */
+.home-stats-band { background: #07121c; color: #fff; padding-top: 64px; position: relative; }
+.home-stats-band .eyebrow { margin-bottom: 36px; }
+
 .stats { padding: 0 0 90px; }
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .stat { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; gap: 12px; }
@@ -1070,6 +1078,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .stats-grid { gap: 15px; }
   .stat { padding-left: 14px; }
   .stat strong { font-size: 48px; }
+  .home-stats-band { padding-top: 48px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 38px; }
   .footer-about { grid-column: 1 / -1; }
   .contact-grid { gap: 55px; }

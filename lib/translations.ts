@@ -27,6 +27,10 @@ export const translations = {
         text: '30 yılı aşkın tecrübe, modern değirmencilik teknolojisi ve kesintisiz kalite anlayışıyla; dünyanın dört bir yanındaki üreticilerin, fırınların ve markaların güvendiği buğday unu tedarikçisi.',
         cta: 'Ürünlerimizi Keşfedin',
       },
+      // Faz 67 (03.10.2026): hero'nun hemen altına, Stats bileşenini
+      // (30+ yıl / 1M+ ton / 50+ ülke) yeniden kullanan bir "güven şeridi"
+      // eklendi — bkz. CLAUDE.md.
+      statsEyebrow: 'RAKAMLARLA UNEX GIDA',
       about: {
         title: 'Lezzetin başladığı',
         titleEm: 'yerde.',
@@ -376,6 +380,7 @@ export const translations = {
         text: 'With over 30 years of experience, modern milling technology and an unwavering commitment to quality, we are the wheat flour supplier trusted by manufacturers, bakeries and brands around the world.',
         cta: 'Discover Our Products',
       },
+      statsEyebrow: 'UNEX GIDA IN NUMBERS',
       about: {
         title: 'Where flavor',
         titleEm: 'begins.',

@@ -6,6 +6,7 @@ import { AboutSummary } from '@/components/about-summary';
 import { Together } from '@/components/together';
 import { ProductPreview } from '@/components/product-preview';
 import { Reveal } from '@/components/motion-primitives';
+import { Stats } from '@/components/stats';
 import { translations } from '@/lib/translations';
 
 export const metadata: Metadata = {
@@ -30,9 +31,18 @@ export const metadata: Metadata = {
 
 export default function EnglishHomePage() {
   const t = translations.en.home.statement;
+  const statsEyebrow = translations.en.home.statsEyebrow;
   return (
     <main>
       <Hero lang="en" />
+
+      <section className="home-stats-band">
+        <div className="container">
+          <p className="eyebrow center">{statsEyebrow}</p>
+        </div>
+        <Stats lang="en" />
+      </section>
+
       <AboutSummary lang="en" />
       <ProductPreview lang="en" />
       <Together lang="en" />
