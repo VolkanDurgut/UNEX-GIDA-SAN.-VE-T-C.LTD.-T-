@@ -6,7 +6,6 @@ import { AboutSummary } from '@/components/about-summary';
 import { Together } from '@/components/together';
 import { ProductPreview } from '@/components/product-preview';
 import { Reveal } from '@/components/motion-primitives';
-import { Stats } from '@/components/stats';
 
 export const metadata: Metadata = {
   alternates: {
@@ -22,14 +21,6 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-
-      <section className="home-stats-band">
-        <div className="container">
-          <p className="eyebrow center">RAKAMLARLA UNEX GIDA</p>
-        </div>
-        <Stats />
-      </section>
-
       <AboutSummary />
       <ProductPreview />
       <Together />

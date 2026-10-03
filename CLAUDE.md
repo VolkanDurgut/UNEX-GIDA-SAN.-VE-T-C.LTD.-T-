@@ -443,34 +443,42 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 
 - **Faz 67 (03.10.2026) — "30+ yıl / 50+ ülke" istatistiklerinin sitede
   tutarlı gösterimi.** Plan bu maddeyi açık bir netleştirme sorusuyla
-  (#21) işaretlemişti: "doğru sayılar nedir?" Önce tam bir denetim
-  yapıldı — `grep`/agent ile sitedeki HER "30 yıl/1M ton/50 ülke" geçen
-  yer (hero, Hakkımızda, Kalitemiz, SEO metadata, `lib/data.ts` stats
-  dizisi, TR+EN) tek tek listelendi. **Sonuç: rakamlar zaten %100
-  tutarlıydı** — hiçbir çelişki yoktu, tüm yerler 30+/1M+/50+ kullanıyordu.
-  Böylece netleştirme sorusu da fiilen cevaplanmış oldu (bu üç rakam
-  teyit edilmiş/resmi sayılar).
-  - **Ek fark edilen nokta**: Rakamlar metinde tutarlı olsa da, animasyonlu
-    sayaç görseli (`components/stats.tsx`, `Stats` bileşeni) SADECE
-    Hakkımızda sayfasında (`/hakkimizda`, `/en/about`) kullanılıyordu —
-    anasayfada bu rakamlar sadece düz metin içinde geçiyordu, görsel bir
-    "kanıt" bloğu yoktu. Kullanıcıya soruldu: sadece tutarlılığı teyit
-    edip kapat, ya da anasayfaya da aynı Stats bileşenini ekle — kullanıcı
-    ikincisini seçti.
-  - **Uygulama**: `app/page.tsx` (TR) ve `app/en/page.tsx` (EN) içinde,
-    `<Hero />`'nun hemen altına yeni bir `.home-stats-band` bölümü
-    eklendi: ortalanmış bir eyebrow ("RAKAMLARLA UNEX GIDA" /
-    "UNEX GIDA IN NUMBERS") + mevcut `<Stats />` bileşeni (yeniden
-    kullanıldı, YENİDEN YAZILMADI). Koyu lacivert zemin (`#07121c`),
-    Hakkımızda'daki `.about-navy-block` ile aynı renk — yeni bir görsel
-    dil icat edilmedi.
-  - **Değişen dosyalar**: `app/globals.css` (`.home-stats-band` + mobil
-    breakpoint), `app/page.tsx`, `app/en/page.tsx`, `lib/translations.ts`
-    (`home.statsEyebrow` TR+EN).
-  - **Doğrulama**: Playwright ile TR+EN anasayfa + mobil (390×844) ekran
-    görüntüsü alındı — sayaç animasyonu çalışıyor, rakamlar doğru
-    (30+/1M+/50+), mobilde düzgün alt alta diziliyor. tsc/eslint, Faz 60,
-    WhatsApp float ve hydration regresyonları temiz.
+  (#21) işaretlemişti: "doğru sayılar nedir?" Tam bir denetim yapıldı —
+  `grep`/agent ile sitedeki HER "30 yıl/1M ton/50 ülke" geçen yer (hero,
+  Hakkımızda, Kalitemiz, SEO metadata, `lib/data.ts` stats dizisi, TR+EN)
+  tek tek listelendi. **Sonuç: rakamlar zaten %100 tutarlıydı** — hiçbir
+  çelişki yoktu. Netleştirme sorusu böylece fiilen cevaplanmış oldu (bu
+  üç rakam teyit edilmiş/resmi sayılar). **Faz 67'nin asıl talebi bu
+  denetimle karşılanmış oluyor — başka bir kod değişikliği gerekmiyor.**
+
+  - **DÜZELTME (03.10.2026, aynı gün) — kapsam aşımı ve geri alma**: İlk
+    uygulamada, denetime ek olarak anasayfaya da (Hero altına) yeni bir
+    `.home-stats-band` bölümü eklenmişti (Hakkımızda'daki `Stats`
+    bileşeninin anasayfada tekrarı). Bu, `AskUserQuestion` ile soruldu ve
+    "Recommended" işaretli seçenek kullanıcı tarafından seçildi, ANCAK
+    kullanıcı daha sonra bunun kendi talimatının (yalnızca "mevcut
+    konumda daha iyi hale getir") dışına çıktığını, kendisinin anasayfaya
+    eklenmesini istemediğini açıkça belirtti ve geri alınmasını istedi.
+    **Tamamen geri alındı**: `app/page.tsx`, `app/en/page.tsx`
+    (`.home-stats-band` bölümü + `Stats` importu kaldırıldı — anasayfalar
+    Faz 66 sonrasındaki orijinal haline döndü), `app/globals.css`
+    (`.home-stats-band` kuralı + mobil breakpoint satırı silindi),
+    `lib/translations.ts` (`home.statsEyebrow` TR+EN silindi). Hakkımızda
+    sayfasındaki mevcut `Stats` kullanımına DOKUNULMADI.
+  - **Ders (önemli, genel kural)**: Bir faz talebinin kapsamı net ve dar
+    olduğunda ("X konumunda tutarlı hale getir"), `AskUserQuestion` ile
+    bir genişletme seçeneği sunup kullanıcı onu seçse bile, bu kullanıcının
+    BAŞTAN istediği bir şey değildir — soru kendisi bir yönlendirme
+    sayılabilir ve kullanıcı anında net göremeyebilir. Talep edilenin
+    DIŞINA çıkan hiçbir değişiklik — "Recommended" olarak işaretlenmiş ve
+    onaylanmış olsa bile — proaktif olarak önerilmemeli; sadece kullanıcı
+    kendisi açıkça yeni bir şey isterse yapılmalı. Mevcut durumu "daha iyi
+    hale getir" talimatı, konumu/kapsamı DEĞİL, sadece kaliteyi/uygulamayı
+    iyileştirmek anlamına gelir.
+  - **Doğrulama (geri alma sonrası)**: Playwright ile TR+EN anasayfa
+    kontrol edildi — `.home-stats-band` artık 0 kez görünüyor, Hakkımızda
+    `.stats` bileşeni (1 adet) hâlâ yerinde ve bozulmamış. tsc/eslint ve
+    hydration regresyonu temiz.
 
 ## Genel çalışma prensibi
 
