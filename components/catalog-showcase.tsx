@@ -1,20 +1,19 @@
 import { Download, FileText, HardDrive, Globe2 } from 'lucide-react';
 import { Reveal } from './motion-primitives';
-import { CatalogCardCarousel } from './catalog-card-carousel';
+import { CatalogFlipbook } from './catalog-flipbook';
 import { translations, type Lang } from '@/lib/translations';
 
 /**
- * Katalog sayfasının "İndirme Merkezi" bölümü: kataloğun kendi gerçek
- * 4 sayfasından oluşan, kademeli ve hafif sağa yatık, "havada asılı"
- * hissi veren bir kompozisyon (lojistik, buğday tecrübesi, ürün
- * portföyü, sertifikalar) — kartlar döngüsel olarak yer değiştiriyor —
- * ile birlikte, gerçek indirme linkine sahip zengin bir bilgi paneli.
+ * Katalog sayfasının "İndirme Merkezi" bölümü: solda kataloğun gerçek
+ * 11 sayfasını baştan sona çevirerek okutan bir e-katalog/flipbook
+ * okuyucu (bkz. catalog-flipbook.tsx), sağda ise gerçek indirme
+ * linkine sahip bilgi paneli (metin ve PDF içeriği değişmedi).
  */
 export function CatalogShowcase({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].catalog;
   return (
     <div className="catalog-showcase">
-      <CatalogCardCarousel lang={lang} />
+      <CatalogFlipbook lang={lang} />
       <Reveal direction="right" delay={0.1}>
         <div className="catalog-info">
           <p className="eyebrow">{t.downloadEyebrow}</p>

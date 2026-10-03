@@ -157,6 +157,8 @@ export const translations = {
       prevAria: 'Önceki sayfa',
       nextAria: 'Sonraki sayfa',
       pageAria: 'Sayfa',
+      expandAria: 'Kataloğu büyüt',
+      closeAria: 'Kapat',
     },
     contact: {
       eyebrow: 'İLETİŞİME GEÇİN',
@@ -515,6 +517,8 @@ export const translations = {
       prevAria: 'Previous page',
       nextAria: 'Next page',
       pageAria: 'Page',
+      expandAria: 'Expand catalog',
+      closeAria: 'Close',
     },
     contact: {
       eyebrow: 'GET IN TOUCH',

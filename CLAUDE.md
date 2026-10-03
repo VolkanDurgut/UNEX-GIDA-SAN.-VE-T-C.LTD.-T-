@@ -516,6 +516,58 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     sandbox ağ gürültüsü hariç). Masaüstü + mobil ekran görüntüleriyle
     görsel olarak da teyit edildi.
 
+  - **DÜZELTME (03.10.2026, aynı gün) — yetersiz uygulama ve yeniden yapım**:
+    Kullanıcı bu ilk uygulamayı ("kart yığını" önizlemesinin interaktif
+    hale getirilmesi) yetersiz buldu: "dijital/e-katalog" ifadesiyle
+    kastettiği şey, kataloğun GERÇEK 11 sayfasının TAMAMININ sitede
+    çevrilerek okunabildiği bir okuyucuydu (Issuu/Flipsnack tarzı
+    flipbook), 4 pazarlama görselinin stilize bir animasyonu değil. Ben bu
+    netleştirmeyi önce yapmadan kendi yorumumla ilerledim — kullanıcı
+    haklı olarak bunu eleştirdi. `AskUserQuestion` ile netleştirildikten
+    sonra tamamen yeniden yapıldı:
+    - PDF'in 11 gerçek sayfası `pdftoppm` ile görsele çevrildi
+      (`public/katalog-sayfalar/sayfa-01..11.jpg`, 150dpi) — içerik
+      birebir PDF'teki ile aynı, sadece görüntüleme formatı.
+    - `react-pageflip` (StPageFlip) kütüphanesi eklendi; gerçek sayfa
+      kıvırma/çevirme animasyonlu bir okuyucu (`components/
+      catalog-flipbook.tsx`) kataloğun kendi sayfaları üzerinde çalışıyor.
+      `catalog-card-carousel.tsx` tamamen kaldırıldı (yerini aldı).
+    - PDF'in kapak (1) ve arka kapak (11) sayfaları tekli A4 yatay oranda
+      (~1.41:1), ama 2-10 arası sayfalar PDF'in kendi orijinal tasarımında
+      zaten ÇİFT genişlikte "yayılma" (spread, ~2.83:1) — okuyucunun kutu
+      oranı bu baskın orana göre ayarlandı; hiçbir sayfa kırpılmadı
+      (`object-fit: contain`), sadece kapak sayfalarında yanlarda hafif
+      boşluk var (içerik kaybı yok).
+    - Okuma alanı sayfanın yarım sütununda küçük kaldığından, gerçek
+      e-katalog okuyucularının standart özelliği olan bir "Büyüt" (tam
+      ekrana yakın modal) eklendi — `Maximize2` ikonlu buton, ESC/backdrop
+      ile kapanıyor, inline okuyucuyla sayfa senkronizasyonu çift yönlü.
+    - **Önemli teknik ders**: `react-pageflip`, `children`'ı DÜZ bir DOM
+      düğümü dizisi bekliyor (her birine doğrudan `ref` iliştiriyor); bunu
+      ayrı bir React bileşenine (`<FlipPages />`) sarmalamak kütüphanenin
+      hiçbir sayfa yükleyememesine yol açtı (sessiz başarısızlık) —
+      sayfalar düz bir `.map()` dizisi olarak kalmalı.
+    - **İkinci teknik ders**: modal `position:fixed` ile render edildiğinde
+      `app/template.tsx`'teki sayfa geçişi `motion.div`'i (`filter:
+      blur(...)`) yeni bir CSS containing-block yarattığından modal
+      viewport yerine o öğeye göre konumlanıyordu — `wizard-modal.tsx`'te
+      zaten çözülmüş aynı sorun; aynı çözüm (`createPortal` ile doğrudan
+      `document.body`'ye render) uygulandı.
+    - **Doğrulama (yeniden yapım sonrası)**: tsc/eslint temiz. Playwright
+      ile TR+EN `/katalog` ve `/en/catalog`: 11 sayfa doğru yükleniyor,
+      ok/sayaç navigasyonu doğru, büyüt/kapat/backdrop-tıklama/ESC hepsi
+      çalışıyor, modal açılıp kapandığında inline okuyucu doğru sayfaya
+      senkronize oluyor, CTA/başlık/meta/PDF linki birebir aynı kaldı,
+      sitenin tamamında (anasayfa, Hakkımızda, Kalitemiz, Ürünlerimiz,
+      İletişim, Katalog TR+EN) hydration/console hatası yok. Masaüstü +
+      mobil ekran görüntüleriyle (inline + büyütülmüş modal) görsel olarak
+      da teyit edildi.
+    - **Ders (genel)**: "dijital/e-katalog" gibi muğlak olabilecek bir
+      talepte, ilk yorumum yanlış çıktığında zaman kaybetmek yerine daha
+      baştan somut referans seçenekleriyle (`AskUserQuestion`) netleştirmek
+      gerekiyordu — ileride benzer muğlak ifadeler için önce netleştir,
+      sonra inşa et.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
