@@ -46,9 +46,7 @@ export default function EnglishCatalogPage() {
       />
       <section className="section-padding catalog-section">
         <FlourDust />
-        <div className="container">
-          <CatalogShowcase lang="en" />
-        </div>
+        <CatalogShowcase lang="en" />
       </section>
     </main>
   );

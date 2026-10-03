@@ -43,9 +43,7 @@ export default function CatalogPage() {
       />
       <section className="section-padding catalog-section">
         <FlourDust />
-        <div className="container">
-          <CatalogShowcase />
-        </div>
+        <CatalogShowcase />
       </section>
     </main>
   );

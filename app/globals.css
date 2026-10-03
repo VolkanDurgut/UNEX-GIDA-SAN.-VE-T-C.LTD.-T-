@@ -855,7 +855,23 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 }
 
 .catalog-section { position: relative; overflow: hidden; }
-.catalog-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; position: relative; z-index: 2; }
+
+/* Faz 68 (03.10.2026, 2. düzeltme) — kullanıcı dijital katalog okuyucunun
+   ekranın GERÇEK yarısı kadar yer kaplamasını istedi (önceden `.container`
+   içinde, max 1180px'lik dar bir sütuna sıkışıyordu). Bu yüzden
+   `.catalog-showcase`, sayfasında artık `.container` İÇİNDE değil, doğrudan
+   tam genişlikte render ediliyor (bkz. catalog-showcase.tsx) ve kendi iki
+   eşit yarısını (1fr 1fr) kendi iç padding'leriyle oluşturuyor — sol yarı
+   (okuyucu) ekran kenarına yakın, sağ yarı (bilgi paneli) okunabilir bir
+   max-width ile. */
+.catalog-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; width: 100%; position: relative; z-index: 2; }
+/* `min-width: 0`: CSS Grid'de çıplak `1fr` sütunların varsayılan
+   `min-width: auto` davranışı, hücreyi İÇERİĞİNİN (burada: page-flip'in
+   JS ile piksel genişliği atadığı okuyucu) doğal/min-content boyutuna göre
+   büyütür — gerçek %50/%50 bölünmeyi bozar. Bu klasik grid/flex tuzağını
+   kapatmak için sıfırlıyoruz. */
+.catalog-showcase > .catalog-reader { min-width: 0; padding: 0 40px 0 min(64px, 5vw); }
+.catalog-showcase > .catalog-showcase-info { min-width: 0; padding: 0 min(64px, 5vw) 0 40px; max-width: 640px; }
 
 /* Faz 68 (03.10.2026, düzeltme) — gerçek sayfa-çevirme (flipbook) okuyucu.
    Kullanıcı ilk uygulamayı ("kart yığını" önizlemesi) yeterli bulmadı ve
@@ -866,11 +882,16 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
    çevrilerek okunabiliyor. İçerik (metinler, indirme linki) değişmedi. */
 .catalog-reader { display: flex; flex-direction: column; align-items: center; }
 .catalog-reader-frame {
-  position: relative; width: 100%; padding: 28px;
+  position: relative; width: 100%; padding: 28px; overflow: hidden;
   border-radius: 20px; background: linear-gradient(165deg, rgba(255,255,255,.92), rgba(255,255,255,.5));
   border: 1px solid rgba(34,48,87,.1); box-shadow: 0 30px 60px rgba(34,48,87,.1);
   display: flex; justify-content: center;
 }
+/* Modal içindeki okuyucu için de aynı taşma güvenliği — bkz. catalog-flipbook.tsx
+   useFlipbookResize notu: react-pageflip kendi genişliğini yalnızca bir kez
+   ölçtüğü için, olası bir geçici yanlış ölçümde komşu öğelerin üzerine
+   taşmasını bu `overflow:hidden` engeller. */
+.catalog-modal-frame { position: relative; width: 100%; overflow: hidden; display: flex; justify-content: center; }
 .catalog-flipbook { margin: 0 auto; }
 .catalog-flip-page { position: relative; width: 100%; height: 100%; background: #fff; overflow: hidden; }
 
@@ -1111,6 +1132,11 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .hero-scroll { display: none; }
 
   .about-grid, .quality-layout, .together-grid, .contact-grid, .detail-grid, .catalog-showcase { grid-template-columns: 1fr; gap: 42px; }
+  /* Tam genişlik yarı-bölme sadece masaüstünde anlamlı; mobilde tek sütuna
+     döndüğünde, `.container`'ın bıraktığı standart kenar boşluğunu (32px)
+     burada elle veriyoruz çünkü bu bölüm artık `.container` içinde değil. */
+  .catalog-showcase { padding: 0 32px; }
+  .catalog-showcase > .catalog-reader, .catalog-showcase > .catalog-showcase-info { padding: 0; max-width: none; }
   .intro-heading { margin-bottom: 40px; }
   .section-padding { padding: 74px 0; }
   .intro-copy { padding-top: 0; }
@@ -1148,6 +1174,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 
 @media (max-width: 560px) {
   .container { width: calc(100% - 32px); }
+  .catalog-showcase { padding: 0 16px; }
   .hero-script { font-size: 34px; }
   .hero-copy { font-size: 14px; }
   .section-heading { align-items: flex-start; gap: 20px; flex-direction: column; }

@@ -568,6 +568,87 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
       gerekiyordu — ileride benzer muğlak ifadeler için önce netleştir,
       sonra inşa et.
 
+  - **DÜZELTME 2 (03.10.2026, aynı gün) — okuyucu alanı büyütüldü (ekranın
+    yarısı) + bunun ortaya çıkardığı taşma hatası düzeltildi**: Kullanıcı
+    ekran görüntüsü üzerinde kırmızı kutuyla işaretleyerek net bir talep
+    iletti — "ekranı ikiye böldüğünü düşün, yarısı dijital katalog
+    kapsamalı." Bu dar/somut bir büyütme talebiydi (yeni bölüm/konum
+    değil), doğrudan uygulandı:
+    - `app/katalog/page.tsx`, `app/en/catalog/page.tsx`: `CatalogShowcase`
+      artık `.container` (max 1180px) İÇİNDE değil, `section-padding
+      catalog-section` içinde doğrudan tam genişlikte (`FlourDust`'ın
+      yanında) render ediliyor.
+    - `app/globals.css`: `.catalog-showcase` artık `1fr 1fr` 2 sütunlu,
+      tam genişlikte bir grid (`.catalog-reader` solda, bilgi paneli
+      sağda), her sütunun kendi iç padding'i var. Mobilde (`≤900px`) tek
+      sütuna düşüyor.
+    - **Teknik ders 1 (CSS Grid `min-width:auto`)**: Bare `1fr` grid
+      track'leri varsayılan olarak `min-width:auto` taşır — bu, bir
+      track'in içeriğinin intrinsic/min-content genişliği (burada:
+      flipbook'un JS ile belirlediği piksel genişliği) `1fr` payından
+      BÜYÜKSE track'in o payı aşmasına izin verir. Sonuç: sol sütun
+      1920px ekranda 960px (gerçek %50) yerine 1062px ölçüyordu. Çözüm:
+      `.catalog-showcase > .catalog-reader` ve `.catalog-showcase >
+      .catalog-showcase-info`'ya `min-width: 0` eklendi — artık her ikisi
+      de Playwright ile doğrulanan tam %50/%50 bölünüyor.
+    - **Teknik ders 2 (react-pageflip/page-flip'in "stretch" modu gerçekte
+      responsive DEĞİL — EN ÖNEMLİ DERS)**: `size="stretch"` ayarıyla bile
+      kütüphane kendi genişliğini otomatik/dinamik ölçmüyor. Kaynağı
+      (`node_modules/page-flip/src/UI/UI.ts` kurucusu) okunarak
+      doğrulandı: kütüphane, KURULUM ANINDA, konteyner elemanına BİR KEZ
+      `style.minWidth = settings.minWidth + 'px'` (ve `maxWidth =
+      settings.maxWidth*2 + 'px'`) yazıyor ve bunu SONRA ASLA
+      güncellemiyor — `pageFlip().update()` çağrısı bile sadece iç çizim
+      matematiğini (`boundsRect`/sayfa yönü) yeniden hesaplıyor, bu statik
+      CSS'e dokunmuyor. Pratik sonucu: tasarım zamanında sabit, "bol"
+      (geniş) bir `minWidth` seçmek (ör. 900px) — konteyner gerçekte daha
+      dar olduğu her an (ör. yarım ekran düzeninde dar bir masaüstü
+      genişliğinde) — okuyucunun kendi çerçevesinin dışına taşmasına
+      (komşu metin sütunune binmesine) yol açıyor; `ResizeObserver` ile
+      `update()` çağırmak bunu ÇÖZMÜYOR çünkü sorun ölçüm değil, statik
+      CSS tabanı. **Doğru çözüm**: `ResizeObserver` ile konteynerin GERÇEK
+      genişliğini ölçüp, `<HTMLFlipBook>`'u `key={genişlik}` ile her
+      anlamlı genişlik değişiminde TAMAMEN YENİDEN KURMAK — `minWidth`/
+      `maxWidth`'i her seferinde o anki ölçülen genişliğe (küçük bir
+      toleransla) eşitlemek. Böylece CSS taban değeri hiçbir zaman
+      konteynerden büyük olamıyor (taşma imkansız) ve `blockWidth <
+      minWidth*2` koşulu da her zaman doğru kalıyor (okuyucu hep
+      tek-sayfa modunda kalıyor, kazara 2-sayfalı "landscape" spread
+      moduna geçmiyor — bu bizim için önemli çünkü sayfalarımızın çoğu
+      zaten PDF'in kendi "yayılma" görselleri, ikişer ikişer eşleştirilmesi
+      yanlış olurdu). Uygulama: `components/catalog-flipbook.tsx` içinde
+      `useMeasuredWidth(ref, fallback)` hook'u (debounce'lu
+      `ResizeObserver`) + `sizeForWidth(width, min)` yardımcı fonksiyonu;
+      hem inline hem modal okuyucu kendi çerçevesini ayrı ayrı ölçüp ayrı
+      ayrı yeniden kuruluyor. `.catalog-reader-frame` ve yeni
+      `.catalog-modal-frame`'e ayrıca `overflow: hidden` eklendi (ek
+      güvenlik önlemi — ölçüm/yeniden kurma arasındaki kısa anlarda bile
+      görsel taşma olmaz).
+    - **Genel kural (ileride benzer kütüphaneler için)**: Bir kütüphane
+      "responsive"/"stretch" bir mod sunuyor diye bunun gerçekten
+      `ResizeObserver` tabanlı dinamik yeniden ölçüm yaptığı
+      VARSAYILMAMALI — "stretch" çoğu zaman sadece "kurulduğu anda
+      konteynerine göre bir kerelik ölçüm" anlamına gelebilir. Şüphe
+      duyulduğunda kütüphanenin kaynağı (`node_modules/<paket>/src`)
+      doğrudan okunarak gerçek davranış doğrulanmalı; varsayımla ilerlemek
+      (ör. "ResizeObserver + update() yeter" varsayımı) yanlış çıkabilir
+      ve bu tam olarak burada yaşandı (ilk denemem, update()'in statik CSS
+      tabanını değiştirmediğini gözden kaçırdı).
+    - **Doğrulama**: tsc/eslint temiz. Playwright ile 1366/1536/1920px
+      masaüstü genişliklerinde taşma YOK (önceden `x:-54, width:900` gibi
+      hem sol hem sağ taşma vardı, şimdi `flipBox` her zaman `frameBox`
+      sınırları içinde); ayrıca kırılma noktasına yakın dar genişlik
+      (920px) ve tablet (1024px) genişliğinde de taşma yok. Metin
+      kırpılması ("Unex Gıda" → "nex Gıda" gibi) tamamen giderildi — ekran
+      görüntüsüyle de teyit edildi. Tüm etkileşimler (ok/sayaç navigasyonu,
+      büyüt modalı açma/kapama, ESC, backdrop tıklama, inline↔modal sayfa
+      senkronizasyonu çift yönlü) Playwright ile uçtan uca test edildi,
+      hepsi doğru çalışıyor. Sitenin TAMAMI (anasayfa, Hakkımızda,
+      Kalitemiz, Ürünlerimiz, İletişim, Katalog — TR+EN, 12 sayfa)
+      hydration/konsol hatası için tek tek kontrol edildi, hepsi temiz.
+      Masaüstü (1920, 1366), kırılma noktası (920, 1024) ve mobil (390)
+      genişliklerinde ekran görüntüleriyle görsel olarak da teyit edildi.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

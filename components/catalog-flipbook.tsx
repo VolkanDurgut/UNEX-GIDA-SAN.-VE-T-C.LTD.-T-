@@ -37,13 +37,28 @@ interface SizeBounds {
   maxHeight: number;
 }
 
-/* İnline (katalog sayfasındaki yarım sütun) önizleme boyutu. */
-const INLINE_SIZE: SizeBounds = { width: 520, height: 184, minWidth: 320, maxWidth: 960, minHeight: 113, maxHeight: 340 };
-/* "Büyüt" modalındaki okuma boyutu — minWidth, modal konteynerinin olası
-   en geniş haline göre (2×minWidth > konteyner) her zaman tek-sayfa modunda
-   kalacak şekilde hesaplandı (bkz. page-flip kütüphanesinin orientation
-   mantığı: blockWidth < minWidth*2 ise tek sayfa). */
-const MODAL_SIZE: SizeBounds = { width: 900, height: 318, minWidth: 600, maxWidth: 1100, minHeight: 212, maxHeight: 389 };
+/* Kataloğun 2-10. sayfaları PDF'te zaten ÇİFT genişlikte birer "yayılma"
+   (spread) olarak tasarlanmış (bkz. aşağıdaki bileşen notu) — kutu oranı bu
+   baskın (9/11 sayfa) orana göre sabitlendi. */
+const PAGE_RATIO = 3508 / 1241; // ≈ 2.8267
+
+const MIN_INLINE_WIDTH = 240;
+const MIN_MODAL_WIDTH = 240;
+
+function sizeForWidth(width: number, min: number): SizeBounds {
+  const w = Math.max(min, Math.round(width));
+  const h = Math.round(w / PAGE_RATIO);
+  // page-flip, `UI` kurucusunda `minWidth`/`minHeight` değerini bir kez
+  // CSS `min-width`/`min-height` olarak DOM'a yazıyor ve bunu asla
+  // güncellemiyor (bkz. aşağıdaki `useMeasuredWidth` notu) — bu yüzden
+  // minWidth/maxWidth'i, ölçülen konteyner genişliğinin KENDİSİNE
+  // (küçük bir toleransla) sabitliyoruz: böylece hem CSS taşması hiç
+  // oluşmaz (min değer konteynerden büyük olamaz) hem de `blockWidth <
+  // minWidth*2` koşulu her zaman doğru kalıp okuyucu asla 2 sayfalı
+  // ("landscape") moda geçmez — her sayfa (zaten birer yayılma) tek
+  // başına, konteynerin tam genişliğinde gösterilir.
+  return { width: w, height: h, minWidth: w - 2, maxWidth: w + 2, minHeight: h - 2, maxHeight: h + 2 };
+}
 
 const SHARED_SETTINGS = {
   size: 'stretch' as const,
@@ -76,6 +91,55 @@ function renderPages(sizes: string) {
       <Image src={src} alt="" fill sizes={sizes} style={{ objectFit: 'contain' }} />
     </div>
   ));
+}
+
+/**
+ * `react-pageflip`, kurulum anında `page-flip`'in `UI` sınıfı aracılığıyla
+ * konteyner elemanına BİR KEZ `min-width`/`max-width` CSS'i yazıyor (ayarda
+ * verilen `minWidth`/`maxWidth`'e göre) ve bunu sonradan ASLA
+ * güncellemiyor — `pageFlip().update()` bile sadece dahili çizim
+ * matematiğini (boundsRect/orientation) yeniden hesaplıyor, bu statik
+ * CSS'e dokunmuyor (kaynağı okunarak doğrulandı: `page-flip/src/UI/UI.ts`
+ * kurucusu, `page-flip/src/Render/Render.ts` `update()`). Bu site artık
+ * ekranın yarısını kaplayan, viewport genişliğine göre değişen bir
+ * konteynerde render edildiğinden, sabit bir `minWidth` tasarım
+ * sabiti seçmek — konteyner o sabitten daha dar olduğu her an — okuyucunun
+ * kendi çerçevesinin dışına taşmasına yol açıyordu (bkz. CLAUDE.md'deki
+ * ders). Çözüm: konteynerin GERÇEK genişliğini `ResizeObserver` ile ölçüp,
+ * `<HTMLFlipBook>`'u her anlamlı genişlik değişiminde `key` ile YENİDEN
+ * KURARAK (bkz. bileşen gövdesindeki `key={...}` kullanımı) `minWidth`'i
+ * her zaman o anki konteyner genişliğine eşitliyoruz — böylece CSS tabanı
+ * hiçbir zaman konteynerden büyük olamıyor (taşma yok) ve `blockWidth <
+ * minWidth*2` koşulu da her zaman doğru kalıyor (okuyucu hep tek-sayfa
+ * modunda, asla 2 sayfalı "landscape" moda geçmiyor). */
+function useMeasuredWidth(ref: React.RefObject<HTMLDivElement | null>, fallback: number) {
+  const [width, setWidth] = useState(fallback);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+
+    let frame = 0;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const next = entry.contentRect.width;
+      // Gürültüyü/mikro-salınımları azaltmak için bir animasyon karesi
+      // geciktir ve 4px'in altındaki değişiklikleri (yeniden kurmaya değmez)
+      // yok say.
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setWidth((prev) => (Math.abs(prev - next) >= 4 ? next : prev));
+      });
+    });
+    observer.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [ref]);
+
+  return width;
 }
 
 /**
@@ -113,9 +177,18 @@ export function CatalogFlipbook({ lang = 'tr' }: { lang?: Lang }) {
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
   const inlineRef = useRef<FlipBookRef | null>(null);
   const modalRef = useRef<FlipBookRef | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const modalFrameRef = useRef<HTMLDivElement | null>(null);
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const wasExpanded = useRef(false);
+
+  // Konteynerlerin gerçek genişliğini ölç; okuyucu bu genişliğe göre
+  // yeniden kurulacak (bkz. `useMeasuredWidth` üstündeki not).
+  const inlineWidth = useMeasuredWidth(frameRef, 600);
+  const modalWidth = useMeasuredWidth(modalFrameRef, 900);
+  const inlineSize = sizeForWidth(inlineWidth, MIN_INLINE_WIDTH);
+  const modalSize = sizeForWidth(modalWidth, MIN_MODAL_WIDTH);
 
   const handleInlineFlip = useCallback((e: { data: number }) => setPage(e.data), []);
   const handleModalFlip = useCallback((e: { data: number }) => setPage(e.data), []);
@@ -150,17 +223,18 @@ export function CatalogFlipbook({ lang = 'tr' }: { lang?: Lang }) {
 
   return (
     <div className="catalog-reader">
-      <div className="catalog-reader-frame">
+      <div className="catalog-reader-frame" ref={frameRef}>
         <HTMLFlipBook
+          key={`inline-${inlineSize.width}`}
           ref={inlineRef as any}
           className="catalog-flipbook"
           style={{}}
-          {...INLINE_SIZE}
+          {...inlineSize}
           {...SHARED_SETTINGS}
-          startPage={0}
+          startPage={page}
           onFlip={handleInlineFlip}
         >
-          {renderPages('(max-width: 900px) 90vw, 555px')}
+          {renderPages('(max-width: 900px) 90vw, 48vw')}
         </HTMLFlipBook>
 
         <button type="button" className="catalog-reader-expand" onClick={() => setExpanded(true)} aria-label={t.expandAria}>
@@ -188,17 +262,20 @@ export function CatalogFlipbook({ lang = 'tr' }: { lang?: Lang }) {
                   <X size={20} />
                 </button>
 
-                <HTMLFlipBook
-                  ref={modalRef as any}
-                  className="catalog-flipbook"
-                  style={{}}
-                  {...MODAL_SIZE}
-                  {...SHARED_SETTINGS}
-                  startPage={page}
-                  onFlip={handleModalFlip}
-                >
-                  {renderPages('(max-width: 900px) 92vw, 1000px')}
-                </HTMLFlipBook>
+                <div className="catalog-modal-frame" ref={modalFrameRef}>
+                  <HTMLFlipBook
+                    key={`modal-${modalSize.width}`}
+                    ref={modalRef as any}
+                    className="catalog-flipbook"
+                    style={{}}
+                    {...modalSize}
+                    {...SHARED_SETTINGS}
+                    startPage={page}
+                    onFlip={handleModalFlip}
+                  >
+                    {renderPages('(max-width: 900px) 92vw, 1000px')}
+                  </HTMLFlipBook>
+                </div>
 
                 <div className="catalog-reader-controls catalog-modal-controls">
                   <button type="button" className="catalog-reader-arrow" onClick={modalPrev} aria-label={t.prevAria}>
