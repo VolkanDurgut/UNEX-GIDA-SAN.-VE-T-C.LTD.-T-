@@ -478,14 +478,15 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .button:disabled { opacity: .6; cursor: not-allowed; }
 .form-error { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: #c0392b; }
 
-/* Numune Talep Formu — ürün çoklu seçim alanı. Global input/select/textarea
-   sıfırlaması (border:0; width:100%) checkbox'ları bozacağı için
+/* Wizard formlarındaki onay kutusu / radyo seçimi. Global input/select/textarea
+   sıfırlaması (border:0; width:100%) checkbox ve radyo'ları bozacağı için
    .checkbox-item içindeki input'u ayrıca hedefliyoruz. */
 .checkbox-fieldset { border: 0; margin: 0 0 17px; padding: 0; }
 .checkbox-fieldset legend { display: block; width: 100%; padding: 0; font-size: 11px; color: var(--gray); margin-bottom: 12px; }
 .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
 .checkbox-item { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink); cursor: pointer; }
-.checkbox-item input[type='checkbox'] {
+.checkbox-item input[type='checkbox'],
+.checkbox-item input[type='radio'] {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -494,7 +495,8 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   accent-color: var(--navy);
   cursor: pointer;
 }
-.checkbox-item input[type='checkbox']:disabled { cursor: not-allowed; opacity: .55; }
+.checkbox-item input[type='checkbox']:disabled,
+.checkbox-item input[type='radio']:disabled { cursor: not-allowed; opacity: .55; }
 
 /* ===== İLETİŞİM FORMLARI — WIZARD MODAL (Mesaj Gönder ve sonraki fazlarda
    diğer formlar) =====
@@ -591,6 +593,28 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 
 .wizard-step-content { display: flex; flex-direction: column; }
 .wizard-step-content label { margin-bottom: 20px; }
+.wizard-step-content .checkbox-item { margin-bottom: 0; }
+
+/* İş Müracaat Formu (Faz 70) — bölüm başlıkları ve tekrarlayan satır
+   grupları (aile, eğitim, iş deneyimi, referanslar). Çok alanlı adımlar
+   uzun olduğundan panelin `.wizard-form-pane` kaydırması kullanılır. */
+.wizard-section-title { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--navy); margin: 4px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.wizard-step-content .wizard-section-title:not(:first-child) { margin-top: 18px; }
+.wizard-row-group { margin-bottom: 18px; }
+.wizard-row-group > textarea { margin-top: 4px; }
+.wizard-row-title { font-size: 11px; color: var(--gray); margin-bottom: 0; }
+.wizard-row-grid { display: grid; gap: 0 16px; }
+.wizard-row-grid label { margin-bottom: 20px; }
+.wizard-row-grid-2 { grid-template-columns: 1fr 1fr; }
+.wizard-row-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.wizard-row-grid-job { grid-template-columns: 1.6fr 1fr; }
+.wizard-row-grid-family { grid-template-columns: 1.5fr 64px 1.3fr; }
+.checkbox-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.wizard-declaration { margin-top: 26px; padding: 20px 22px; background: var(--cream); border-left: 3px solid var(--gold); }
+.wizard-declaration .wizard-section-title { border-bottom: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 10px; }
+.wizard-declaration > p:not(.form-error) { font-size: 12.5px; line-height: 1.7; color: var(--ink); margin-bottom: 16px; }
+.wizard-declaration .checkbox-item { align-items: flex-start; font-weight: 600; color: var(--navy); }
+.wizard-declaration .checkbox-item input { margin-top: 2px; flex: 0 0 auto; }
 
 /* Adımlar arası (İleri/Geri) kısa geçiş loader'ı */
 .wizard-step-loading { display: flex; align-items: center; justify-content: center; min-height: 200px; }
@@ -631,6 +655,10 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .wizard-showcase-mark { display: none; }
   .wizard-form-pane { padding: 28px 20px; }
   .wizard-step-dot-label { display: none; }
+  .wizard-row-grid-2, .wizard-row-grid-3, .wizard-row-grid-job { grid-template-columns: 1fr; }
+  .wizard-row-grid-family { grid-template-columns: 1fr 64px; }
+  .wizard-row-grid-family input:last-child { grid-column: 1 / -1; }
+  .wizard-declaration { padding: 16px; }
 }
 
 /* ===== İLETİŞİM FORMLARI — İKON-BUTON ALT NAVİGASYONU (Kumport ilhamlı) ===== */

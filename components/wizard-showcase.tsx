@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { Send, MessageSquareWarning, PackageSearch, type LucideIcon } from 'lucide-react';
+import { Send, MessageSquareWarning, Briefcase, type LucideIcon } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 
-export type WizardFormKey = 'message' | 'feedback' | 'sample';
+export type WizardFormKey = 'message' | 'feedback' | 'application';
 
 type WizardShowcaseProps = {
   lang: Lang;
@@ -20,10 +20,10 @@ type WizardShowcaseProps = {
 const FORM_ICONS: Record<WizardFormKey, LucideIcon> = {
   message: Send,
   feedback: MessageSquareWarning,
-  sample: PackageSearch,
+  application: Briefcase,
 };
 
-/** Üç wizard formunun (Mesaj Gönder / Geri Bildirim Formu / Numune Talep
+/** Üç wizard formunun (Mesaj Gönder / Geri Bildirim Formu / İş Müracaat
  *  Formu) ortak sol vitrin paneli: marka + adım sayacı + döngüsel değerler
  *  metni + diğer iki forma kısayol + alt marka ibaresi. Tek yerden
  *  yönetildiği için (ör. logo boyutu) görsel tutarlılık her üç formda
@@ -38,7 +38,7 @@ export function WizardShowcase({ lang, step, totalSteps, currentForm, onNavigate
     [
       { key: 'message', label: c.navMessage },
       { key: 'feedback', label: c.navFeedback },
-      { key: 'sample', label: c.navSample },
+      { key: 'application', label: c.navApplication },
     ] as const
   ).filter((f) => f.key !== currentForm);
 

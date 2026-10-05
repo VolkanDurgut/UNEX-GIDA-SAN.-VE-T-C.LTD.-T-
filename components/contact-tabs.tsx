@@ -2,13 +2,13 @@
 
 import { useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, PackageSearch } from 'lucide-react';
+import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, Briefcase } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { WizardModal } from './wizard-modal';
 import { ContactFormWizard } from './contact-form-wizard';
 import { FeedbackFormWizard } from './feedback-form-wizard';
-import { SampleFormWizard } from './sample-form-wizard';
+import { JobApplicationWizard } from './job-application-wizard';
 import type { WizardFormKey } from './wizard-showcase';
 import { ContactDepartments } from './contact-departments';
 import { WhatsappFloat } from './whatsapp-float';
@@ -22,7 +22,7 @@ type TabKey = 'info' | 'legal' | 'forms';
  *    departman kartları.
  *  - Ticari Bilgiler: vergi dairesi/no, KEP.
  *  - İletişim Formları: Kumport'un ikon-buton alt navigasyonundan esinlenen
- *    bir seçici ile Mesaj Gönder / Geri Bildirim Formu / Numune Talep
+ *    bir seçici ile Mesaj Gönder / Geri Bildirim Formu / İş Müracaat
  *    Formu'ndan biri açılır — üçü de temaya uygun, adım adım wizard modal
  *    içinde, ortak WizardShowcase vitrinini paylaşır. */
 export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
@@ -45,7 +45,7 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const formsNav: { key: WizardFormKey; label: string; icon: ReactNode }[] = [
     { key: 'message', label: t.navMessage, icon: <Send size={20} /> },
     { key: 'feedback', label: t.navFeedback, icon: <MessageSquareWarning size={20} /> },
-    { key: 'sample', label: t.navSample, icon: <PackageSearch size={20} /> },
+    { key: 'application', label: t.navApplication, icon: <Briefcase size={20} /> },
   ];
 
   const closeWizard = () => setOpenWizard(null);
@@ -67,7 +67,7 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const formParam = searchParams.get('form');
   if (formParam && formParam !== handledFormParam) {
     setHandledFormParam(formParam);
-    if (formParam === 'message' || formParam === 'feedback' || formParam === 'sample') {
+    if (formParam === 'message' || formParam === 'feedback' || formParam === 'application') {
       setActive('forms');
       setOpenWizard(formParam);
     }
@@ -224,8 +224,8 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       <WizardModal isOpen={openWizard === 'feedback'} onClose={closeWizard} ariaLabel={t.navFeedback}>
         <FeedbackFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
       </WizardModal>
-      <WizardModal isOpen={openWizard === 'sample'} onClose={closeWizard} ariaLabel={t.navSample}>
-        <SampleFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
+      <WizardModal isOpen={openWizard === 'application'} onClose={closeWizard} ariaLabel={t.navApplication}>
+        <JobApplicationWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
       </WizardModal>
     </div>
   );

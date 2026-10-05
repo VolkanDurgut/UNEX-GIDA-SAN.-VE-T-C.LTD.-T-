@@ -683,6 +683,75 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     pressed` doğru; mobilde (390px) yatay taşma yok; site geneli (14 sayfa,
     ürün detayları dahil) hydration/konsol hatası yok.
 
+- **Faz 70 (05.10.2026) — İletişim sayfasında Numune Talep Formu
+  kaldırıldı, yerine İş Müracaat Formu (İş Başvuru ve Bilgi Formu)
+  eklendi (TR + EN).** Kaynak: kullanıcının ilettiği "Başvuru Formu.docx".
+  - **Form içeriği** docx ile birebir (alan adları/sırası): Kimlik
+    (Ad Soyad, Doğum Yeri/Tarihi, Cinsiyet, T.C. Kimlik No, Telefon,
+    E-posta, Askerlik Durumu, Adres), Aile (Medeni Durum + Eş/Anne/Baba/
+    Çocuk 1-4: ad-soyad, yaş, meslek/okul), Eğitim (İlköğretim/Lise/
+    Yükseköğrenim/Lisansüstü/Diğer + Yabancı Dil ×2 + Bilgisayar ×3 +
+    Sürücü Belgesi), İş Deneyimi ×3, Referanslar ×3, Kişisel Bilgiler
+    (sağlık, seyahat engeli, sigara/alkol, adli sicil, hobiler), Görev
+    (başvurulan görev, talep edilen ücret, son ücret) ve docx'teki **beyan
+    metni** (zorunlu onay kutusu). Docx'teki beyan metninin boşlukları
+    kaynakta zaten bitişikti ("bilgilerimiengeçongün…"); anlam
+    değiştirilmeden doğru boşluklarla yazıldı. **Fotoğraf alanı** kullanıcı
+    kararıyla web formuna alınmadı (Storage/yükleme güvenliği gerektirmesin
+    diye). Docx'teki "Tarih" = gönderim zamanı (`created_at`), "İmza" =
+    beyan onay kutusu.
+  - **Mimari**: yeni `components/job-application-wizard.tsx` (6 adım:
+    Kimlik → Aile → Eğitim & Yetkinlik → İş Deneyimi → Kişisel & Görev →
+    Gözden Geçir+Beyan), diğer wizard'larla aynı kabuk (`WizardModal`,
+    `WizardShowcase`). `WizardFormKey` artık `'message' | 'feedback' |
+    'application'`; sorgu parametresi `?form=application`. Sekme etiketi
+    "İş Müracaat Formu" (kullanıcının kullandığı ad); form başlığı docx'teki
+    "İş Başvuru ve Bilgi Formu". İstemci doğrulaması: zorunlu alanlar, geçerli
+    e-posta, doğum tarihi aralığı ve **T.C. kimlik no resmi sağlama
+    algoritması** (11 hane, ilk hane ≠ 0, 10./11. hane kontrolü).
+  - **Kaldırılanlar**: `components/sample-form-wizard.tsx`, `lib/countries.ts`
+    (yalnızca numune formunda kullanılıyordu — ölü kod olmasın diye silindi),
+    `translations.ts` → `sampleForm`/`sampleWizard`/`contact.navSample`
+    (TR+EN). `?form=sample` artık geçersiz (sessizce yok sayılır).
+    **`numune_talep_formu` Supabase tablosu SİLİNMEDİ** (kullanıcı yalnızca
+    formun sitedeki yerinden kaldırılmasını istedi; geçmiş veri varsa
+    korunur).
+  - **VERİTABANI (kod deposunun DIŞINDA, canlı Supabase)**: proje
+    `unex-web-formlari` (`mfsoqrmjkrkyohhstlgz`). **Önemli keşif**: kurum
+    Supabase **free** planda ve proje **7 gün hareketsizlikten sonra
+    otomatik duraklatılmıştı (INACTIVE)** — yani canlı sitedeki TÜM formlar
+    (Mesaj/Geri Bildirim) sessizce çalışmıyordu. Kullanıcı yetkisiyle proje
+    geri yüklendi (`ACTIVE_HEALTHY`). **Free planda bu tekrar olabilir**:
+    site/forms düzenli trafik almazsa proje yine duraklar; kalıcı çözüm
+    Pro plan ya da periyodik bir "keep-alive" isteğidir (kullanıcıya
+    bildirildi, henüz uygulanmadı). Yeni migration: `create_is_basvuru_formu`
+    — tablo `public.is_basvuru_formu`, RLS açık, `anon_insert_only`
+    (yalnızca INSERT; okuma kapalı), diğer form tablolarıyla aynı model.
+    Anon INSERT açık olduğu için tüm sütunlara uzunluk/biçim `CHECK`
+    kısıtları, jsonb dizilerine boyut sınırı, `beyan_onayi = true` zorunluluğu
+    ve T.C. no için `^[1-9][0-9]{10}$` kontrolü konuldu. Tekrarlayan satırlar
+    (aile, eğitim, iş deneyimi, referanslar) `jsonb`, dil/bilgisayar `text[]`.
+    Form alanlarına eklenen/çıkarılan her değişiklik bu tabloda ayrı bir
+    migration gerektirir (`list_migrations` ile geçmiş görülebilir).
+  - **KVKK uyarısı (kullanıcıya iletildi, uygulanmadı)**: form T.C. kimlik
+    no, sağlık ve adli sicil gibi **özel nitelikli kişisel veri** topluyor.
+    Şirketin hukuk/İK birimince hazırlanmış bir KVKK aydınlatma metni ve
+    açık rıza metni forma eklenmeli; bu metin uydurulamaz (hukuki taahhüt).
+    Tablo yalnızca Supabase paneli/service role ile okunabilir; erişimi
+    yetkili İK kullanıcılarıyla sınırlı tutun.
+  - **Sandbox kısıtı**: sandbox'tan `*.supabase.co` erişimi kurumsal
+    politika gereği kapalı (`connect_rejected`) — gerçek gönderim sandbox'ta
+    test edilemez. Bunun yerine Playwright'ta `page.route` ile istek
+    yakalanıp, YAKALANAN GERÇEK YÜK Supabase MCP ile `anon` rolü altında
+    geri alınan (`rollback`) bir işlemde çalıştırıldı — şema/kısıt/RLS
+    uyumu kanıtlandı, tabloda test verisi kalmadı.
+  - **Doğrulama**: tsc/eslint temiz. Playwright (TR+EN): nav'da 3 form
+    (Numune yok), 6 adım, zorunlu alan/T.C./e-posta/beyan hataları, yaş
+    alanı rakam filtresi, gözden geçirme özeti, başarı ekranı; derin
+    bağlantı `?form=application`; eski `?form=sample` hata vermiyor;
+    mobil (390px) yatay taşma yok, ESC ile kapanma; site geneli (14 sayfa)
+    hydration/konsol hatası yok.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

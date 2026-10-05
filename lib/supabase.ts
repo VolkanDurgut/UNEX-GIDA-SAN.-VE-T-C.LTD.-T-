@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Bu client, sadece web formlarının (Mesaj Gönder / Geri Bildirim / Numune
-// Talep) gönderimi için ayrılmış, izole bir Supabase projesine bağlanır.
+// Bu client, sadece web formlarının (Mesaj Gönder / Geri Bildirim / İş
+// Müracaat) gönderimi için ayrılmış, izole bir Supabase projesine bağlanır.
 // Kullanılan anahtar "publishable" (anon) anahtardır — tarayıcıda görünmesi
 // güvenlik sorunu değildir, çünkü veritabanı tarafında satır düzeyi
 // güvenlik (RLS) yalnızca INSERT işlemine izin verir; okuma/güncelleme/

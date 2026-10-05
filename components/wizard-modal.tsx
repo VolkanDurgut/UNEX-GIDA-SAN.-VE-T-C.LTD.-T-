@@ -26,7 +26,7 @@ const getServerSnapshot = () => false;
  *  sadece arka plan karartma, açılış/kapanış animasyonu, ESC/backdrop ile
  *  kapatma ve sayfa kaydırmasını kilitleme işini yapar. İçerik (vitrin +
  *  wizard adımları) her formun kendi bileşeninde (örn. ContactFormWizard)
- *  tanımlanır, böylece Geri Bildirim ve Numune Talep formları da aynı
+ *  tanımlanır, böylece Geri Bildirim ve İş Müracaat formları da aynı
  *  kabuğu kullanarak kendi adım mantıklarını kurabilir.
  *
  *  React Portal ile doğrudan document.body'ye render edilir: sayfadaki
