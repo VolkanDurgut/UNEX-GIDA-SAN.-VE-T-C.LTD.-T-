@@ -409,6 +409,27 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .cert-note { max-width: 560px; margin: 0 auto; font-size: 14px; color: var(--soft); line-height: 1.6; }
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 18px; }
 
+/* Ürünlerimiz — kullanım alanı filtresi (Faz 69). Görsel dil, İletişim
+   sayfasındaki `.contact-tabs-bar` ile aynı: tek çerçeve, ince ayraçlar,
+   aktif öğe navy→gold degrade. */
+.product-filter {
+  display: flex; flex-wrap: wrap;
+  border: 1px solid var(--line); background: #fff;
+  box-shadow: 0 14px 34px rgba(34,48,87,.07);
+}
+.product-filter-chip {
+  flex: 1 1 auto; padding: 16px 22px;
+  font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .01em;
+  text-align: center; color: var(--navy); background: transparent;
+  border: 0; border-right: 1px solid var(--line); cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+.product-filter-chip:last-child { border-right: 0; }
+.product-filter-chip:hover:not(.active) { background: var(--cream); }
+.product-filter-chip.active { background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 145%); color: #fff; }
+.product-filter-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.product-filter-count { margin: 16px 0 34px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+
 /* "İşinizi ileri taşırız" — ihracat ağı görseli (gerçek fotoğraf, beyaz
    zeminde kart görünümünde). */
 .page-hero-map-overlay { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .9; pointer-events: none; }

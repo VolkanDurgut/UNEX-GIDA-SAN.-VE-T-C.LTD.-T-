@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import { products } from '@/lib/data';
 import { PageHero } from '@/components/page-hero';
-import { ProductCard } from '@/components/product-card';
-import { RevealGroup, RevealItem } from '@/components/motion-primitives';
+import { ProductFilterGrid } from '@/components/product-filter-grid';
 import { translations } from '@/lib/translations';
 
 export const metadata: Metadata = {
@@ -49,13 +47,7 @@ export default function EnglishProductsPage() {
       />
       <section className="section-padding product-list-section">
         <div className="container">
-          <RevealGroup className="product-grid">
-            {products.map((product) => (
-              <RevealItem key={product.slug}>
-                <ProductCard product={product} lang="en" />
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <ProductFilterGrid lang="en" />
         </div>
       </section>
     </main>

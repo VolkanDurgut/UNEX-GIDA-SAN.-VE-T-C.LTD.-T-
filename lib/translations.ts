@@ -84,6 +84,16 @@ export const translations = {
       eyebrow: 'UNEX PALETİ',
       title: 'Ürünlerimiz',
       text: 'Her un, iyi bir fikrin ve daha iyi bir lezzetin başlangıcıdır.',
+      filterAria: 'Ürünleri kullanım alanına göre filtrele',
+      filterAll: 'Tümü',
+      resultLabelOne: 'ürün listeleniyor',
+      resultLabelMany: 'ürün listeleniyor',
+      categories: {
+        biscuit: 'Bisküvi & Kurabiye',
+        bread: 'Ekmek & Fırıncılık',
+        pasta: 'Makarna & Erişte',
+        general: 'Genel Kullanım',
+      },
     },
     productDetail: {
       eyebrow: 'UNEX UN SERİSİ',
@@ -441,6 +451,16 @@ export const translations = {
       eyebrow: 'THE UNEX PALETTE',
       title: 'Our Products',
       text: 'Every flour is the start of a good idea and an even better flavor.',
+      filterAria: 'Filter products by application',
+      filterAll: 'All',
+      resultLabelOne: 'product shown',
+      resultLabelMany: 'products shown',
+      categories: {
+        biscuit: 'Biscuits & Cookies',
+        bread: 'Bread & Bakery',
+        pasta: 'Pasta & Noodles',
+        general: 'General Purpose',
+      },
     },
     productDetail: {
       eyebrow: 'UNEX FLOUR RANGE',

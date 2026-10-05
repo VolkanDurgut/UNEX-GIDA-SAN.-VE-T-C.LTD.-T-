@@ -649,6 +649,40 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
       Masaüstü (1920, 1366), kırılma noktası (920, 1024) ve mobil (390)
       genişliklerinde ekran görüntüleriyle görsel olarak da teyit edildi.
 
+- **Faz 69 (05.10.2026) — Ürünlerimiz sayfasına kullanım alanı filtresi
+  eklendi (TR + EN).** Kullanıcı örnek olarak "Baklavalık" dedi, ANCAK
+  ürün verisinde (`lib/data.ts`, 6 un) baklava/börek için tanımlı hiçbir
+  ürün yok ve gerçek Unex ürün yapısında buna dair bir kanıt bulunamadı —
+  hangi ürünün hangi kullanıma uygun olduğu gerçek-dünya/ticari bir bilgi
+  olduğundan tahmin edilmedi. `AskUserQuestion` ile netleştirildi;
+  kullanıcı "mevcut verilerden türet" seçeneğini seçti.
+  - **Kategoriler** (yalnızca ürün açıklamalarında zaten yazan kullanım
+    alanlarından): Bisküvi & Kurabiye (Biscuit Flour), Ekmek & Fırıncılık
+    (Baker, Baker Plus, Super Baker), Makarna & Erişte (Noodle and Pasta),
+    Genel Kullanım (Multi-Purpose). Her ürün tek kategoride. "Baklavalık"
+    YOK — gelecekte böyle bir ürün eklenirse `ProductCategory` tipine +
+    `productCategories` dizisine + `translations.ts` → `products.categories`
+    (TR+EN) eklenmeli.
+  - **Değişen dosyalar**: `lib/data.ts` (`ProductCategory`,
+    `productCategories`, `Product.category`), `lib/translations.ts`
+    (`products.filterAria/filterAll/resultLabelOne/resultLabelMany/
+    categories`, TR+EN), yeni `components/product-filter-grid.tsx`
+    (istemci bileşeni: çipler + `ProductCard` ızgarası), `app/urunlerimiz/
+    page.tsx` ve `app/en/products/page.tsx` (ızgara yerine
+    `<ProductFilterGrid />`), `app/globals.css` (`.product-filter*`).
+  - **Tasarım**: İletişim sayfasındaki `.contact-tabs-bar` ile aynı görsel
+    dil (tek çerçeve, ince ayraç, aktif öğe navy→gold degrade); mobilde
+    `flex-wrap`. Filtre değişince `RevealGroup` `key` ile yeniden kurulup
+    standart reveal animasyonu tekrar oynuyor. Canlı bölge (`aria-live`)
+    "N ürün listeleniyor" metni EN'de tekil/çoğul ayrımlı ("1 product
+    shown" / "3 products shown").
+  - **Dokunulmayanlar**: ürün detay sayfaları, anasayfa ürün önizlemesi
+    (`product-preview.tsx`), `ProductCard`, ürün metinleri/özellikleri.
+  - **Doğrulama**: tsc/eslint temiz. Playwright ile TR+EN: 5 çipin hepsi
+    doğru ürünleri listeliyor, "Tümü"ye dönüşte 6 ürün, aktif çip/`aria-
+    pressed` doğru; mobilde (390px) yatay taşma yok; site geneli (14 sayfa,
+    ürün detayları dahil) hydration/konsol hatası yok.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

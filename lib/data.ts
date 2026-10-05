@@ -1,6 +1,15 @@
+/** Ürünlerimiz sayfasındaki filtre kategorileri (Faz 69). Yalnızca ürün
+ *  açıklamalarında zaten yazan kullanım alanlarından türetildi — yeni bir
+ *  ürün/iddia eklenmedi. Yeni bir kategori eklerken `translations.ts`
+ *  içindeki `products.categories` (TR+EN) de güncellenmeli. */
+export type ProductCategory = 'biscuit' | 'bread' | 'pasta' | 'general';
+
+export const productCategories: ProductCategory[] = ['biscuit', 'bread', 'pasta', 'general'];
+
 export type Product = {
   name: string;
   slug: string;
+  category: ProductCategory;
   use: string;
   image?: string;
   description: string;
@@ -11,6 +20,7 @@ export const products: Product[] = [
   {
     name: 'Biscuit Flour',
     slug: 'biscuit-flour',
+    category: 'biscuit',
     use: 'Bisküvi ve kurabiye',
     image: '/biscuit-flour.png',
     description: 'Lezzetin unu. Bisküvi, gofret, kek, samosa ve anjera ekmeği üretiminde kullanılabilir.',
@@ -24,6 +34,7 @@ export const products: Product[] = [
   {
     name: 'Multi-Purpose Flour',
     slug: 'multi-purpose-flour',
+    category: 'general',
     use: 'Günlük tarifler',
     image: '/multi-purpose-flour.png',
     description: 'Çok yönlü kullanım alanına sahiptir. Kek, hamur işleri, chapati ve roti ekmeği üretiminde kullanılabilir.',
@@ -37,6 +48,7 @@ export const products: Product[] = [
   {
     name: 'Baker Flour',
     slug: 'baker-flour',
+    category: 'bread',
     use: 'El yapımı ekmek',
     image: '/baker-flour.png',
     description:
@@ -51,6 +63,7 @@ export const products: Product[] = [
   {
     name: 'Baker Plus Flour',
     slug: 'baker-plus-flour',
+    category: 'bread',
     use: 'Özel ekmek çeşitleri',
     image: '/baker-plus-flour.png',
     description:
@@ -65,6 +78,7 @@ export const products: Product[] = [
   {
     name: 'Super Baker Flour',
     slug: 'super-baker-flour',
+    category: 'bread',
     use: 'Profesyonel fırıncılık',
     image: '/super-baker-flour.png',
     description:
@@ -79,6 +93,7 @@ export const products: Product[] = [
   {
     name: 'Noodle and Pasta Flour',
     slug: 'noodle-and-pasta-flour',
+    category: 'pasta',
     use: 'Makarna ve erişte',
     image: '/noodle-and-pasta-flour.png',
     description: 'Sofranızdaki lezzet. Son ürüne mükemmel bir renk kazandırır. Noodle ve makarna üretiminde kullanılabilir.',
