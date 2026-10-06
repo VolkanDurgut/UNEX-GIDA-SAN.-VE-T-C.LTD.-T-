@@ -33,7 +33,7 @@ type FormState = {
   tcNo: string;
   phone: string;
   email: string;
-  military: string;
+  military: '' | 'yapti' | 'muaf' | 'tecilli' | 'yapmadi';
   address: string;
   marital: '' | 'evli' | 'bekar' | 'dul';
   family: Record<FamilyKey, FamilyRow>;
@@ -226,7 +226,7 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
       tc_kimlik_no: form.tcNo,
       telefon: trimmed(form.phone),
       email: trimmed(form.email),
-      askerlik_durumu: orNull(form.military),
+      askerlik_durumu: form.military || null,
       adres: trimmed(form.address),
       medeni_durum: form.marital || null,
       aile: familyRows,
@@ -411,10 +411,23 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
                           <input required type="email" maxLength={160} placeholder={t.emailPlaceholder} value={form.email} onChange={text('email')} disabled={isSending} />
                         </label>
                       </div>
-                      <label>
-                        {t.militaryLabel}
-                        <input maxLength={120} value={form.military} onChange={text('military')} disabled={isSending} />
-                      </label>
+                      <fieldset className="checkbox-fieldset">
+                        <legend>{t.militaryLabel}</legend>
+                        <div className="checkbox-grid">
+                          {t.militaryOptions.map((option) => (
+                            <label key={option.value} className="checkbox-item">
+                              <input
+                                type="radio"
+                                name="job-military"
+                                checked={form.military === option.value}
+                                onChange={() => setField('military', option.value as FormState['military'])}
+                                disabled={isSending}
+                              />
+                              <span>{option.label}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
                       <label>
                         {t.addressLabel}
                         <textarea required rows={3} maxLength={500} value={form.address} onChange={text('address')} disabled={isSending} />
@@ -670,7 +683,7 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
                         {reviewRow(t.tcLabel, form.tcNo)}
                         {reviewRow(t.phoneLabel, form.phone.trim())}
                         {reviewRow(t.emailLabel, form.email.trim())}
-                        {reviewRow(t.militaryLabel, form.military.trim())}
+                        {reviewRow(t.militaryLabel, optionLabel(t.militaryOptions, form.military))}
                         {reviewRow(t.addressLabel, form.address.trim(), true)}
                         {reviewRow(t.maritalLabel, optionLabel(t.maritalOptions, form.marital))}
                         {payloadPreview.aile.length > 0 &&

@@ -752,6 +752,16 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     mobil (390px) yatay taşma yok, ESC ile kapanma; site geneli (14 sayfa)
     hydration/konsol hatası yok.
 
+### Faz 70 revizyonu — Askerlik Durumu hazır seçenek
+
+- Askerlik Durumu serbest metin yerine radio seçimi: Yaptı / Muaf / Tecilli / Yapmadı
+  (EN: Completed / Exempt / Deferred / Not completed). DB değerleri:
+  `yapti | muaf | tecilli | yapmadi`. Alan isteğe bağlı kalır.
+- DB: `is_basvuru_formu_askerlik_durumu_check` bu 4 değerle sınırlandı
+  (migration `is_basvuru_askerlik_durumu_enum`). Kural `NOT VALID` eklendi:
+  yeni kayıtlar için geçerli, eski test kaydındaki serbest metin ("Yapıldı.")
+  silinmeden korundu.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
