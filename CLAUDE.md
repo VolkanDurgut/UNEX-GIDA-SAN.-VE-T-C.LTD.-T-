@@ -762,6 +762,65 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   yeni kayıtlar için geçerli, eski test kaydındaki serbest metin ("Yapıldı.")
   silinmeden korundu.
 
+- **Faz 71 (06.10.2026) — "Fiyat Teklifi Al" akışı: filtre sihirbazı +
+  WhatsApp İhracat hattına yönlendirme (TR + EN).** Revizyon Planı'ndaki
+  tek satırlık madde ve plandaki açık soru #6 ("hangi sorular sorulacak?")
+  kullanıcıyla netleştirildi: **butonun yeri = SADECE navbar** (kullanıcı
+  navbar'ı seçti, kararı bana bıraktı; başka sayfaya/bölüme eklenmedi),
+  **soru sayısı = 2–3 en doğru soru** (teklif için, WhatsApp İhracat hattına
+  gelene kadar talebi filtrelemek). Kullanıcı gerçek bir teklif yazışması
+  örneği paylaştı: fiyat USD/MT (ton) bazında, varış yeri bir ülke/liman
+  (Bata/Malabo) — soru seti buna göre kuruldu.
+  - **3 soru (3 adım)**: (1) Ürün — `lib/data.ts`'teki 6 mevcut un +
+    "Henüz karar vermedim, önerinizi isteyin"; (2) Tahmini miktar — yalnızca
+    rakam, **ton (MT)** cinsinden tam sayı (1–7 hane); virgül/nokta kabul
+    edilmez (1,000 ↔ 1.0 yanlış okunma riskini ortadan kaldırmak için
+    rakam dışı karakterler otomatik atılır); (3) Varış ülkesi / limanı —
+    serbest metin (≤80 karakter, boşluk/satır sonu tek boşluğa indirgenir).
+    Son adımda mesajın özeti gösterilir. **Fiyat, kapasite, teslim süresi
+    veya ambalaj iddiası YOKTUR**; hiçbir ürün özelliği tahmin edilmedi.
+  - **Yönlendirme**: sihirbaz veritabanına HİÇBİR şey yazmaz (yeni tablo/
+    RLS/KVKK yüzeyi yok). Yanıtlardan TR/EN hazır mesaj üretilir ve
+    `contact.whatsappHref` (`https://wa.me/905464687960`, **İhracat
+    departmanıyla aynı numara**, bkz. `contact.departments`) + `?text=`
+    (encodeURIComponent) ile açılır. Son düğme gerçek bir `<a target=_blank
+    rel=noopener>` (pop-up engelleyiciye takılmaz); `onClick` doğrulama
+    yapar, geçersizse `preventDefault`. Tıklayınca "WhatsApp'a
+    yönlendirildiniz" ekranı + "açılmadıysa buraya tıklayın" bağlantısı.
+    **Not**: kodda numaranın belirli bir kişiye (ör. "Harun Bey") ait
+    olduğunu doğrulayan bir kayıt yok; yalnızca İhracat hattı olarak
+    kayıtlı. UI'da isim geçmez.
+  - **Dosyalar**: yeni `components/quote-wizard.tsx`; `components/header.tsx`
+    (masaüstü: `header-actions` içinde "Fiyat Teklifi Al" çerçeveli düğme,
+    İletişim'in solunda; mobil: menü panelinde İletişim'in üstünde dolu
+    düğme; modal `WizardModal` ile); `components/wizard-modal.tsx`
+    (isteğe bağlı `panelClassName` prop'u — mevcut formlar etkilenmedi);
+    `lib/translations.ts` (`nav.quote/quoteAria`, `quoteWizard.*` TR+EN);
+    `app/globals.css` (`.nav-quote-desktop/-mobile`, `.wizard-panel-compact`,
+    `.quote-*`).
+  - **Dersler**: (1) Faz 60 dersi uygulandı — masaüstü/mobil varyantları
+    tamamen ayrı sınıf adları (`nav-quote-desktop` / `nav-quote-mobile`),
+    ortak taban sınıf yok. (2) **Dar masaüstü (901–1099px)**: yeni düğme sağ
+    bloğa ~140px eklediği için "İletişim" düğmesi ekran dışına taşıyordu
+    (TR 901px'de 974px); hiçbir mevcut öğe gizlenmeden o aralıkta boşluklar
+    daraltıldı (`@media (min-width:901px) and (max-width:1099px)`); 901–
+    1280px aralığında TR+EN ölçülerek taşma/çakışma olmadığı doğrulandı.
+    Düğme metni `white-space: nowrap` (aksi hâlde 3 satıra kırılıp 64–84px
+    yüksekliğe çıkıyordu). (3) **Body kilidi sıralaması**: mobil menü
+    `body.style.overflow='hidden'` yapar; modal aynı anda açılırsa menünün
+    cleanup'ı modalın kilidini ezerdi. Çözüm: menüyü kapatıp 60ms sonra
+    modalı açmak — kapanışta `overflow` boş dizeye dönüyor (Playwright ile
+    doğrulandı).
+  - **Doğrulama**: tsc/eslint temiz. Playwright: TR+EN masaüstü/mobil
+    uçtan uca (boş adımda hata, miktar filtresi `5x0a0,0`→`5000`, geçersiz
+    gönderimde yönlendirme engeli, üretilen `wa.me` URL'si decode edilince
+    doğru TR/EN metin, başarı ekranı, ESC/kapat/yeniden açınca sıfırlanma),
+    İletişim sayfasında mevcut 3 wizard'ın bozulmadığı ve WhatsApp balonunun
+    modalın altında kaldığı, 14 sayfa × 2 viewport hydration/konsol temiz.
+    **Bilinen, bu faz DIŞI ve önceden var olan**: `/en/quality` mobilde
+    (390px) 12px yatay taşma (`.body-copy` içindeki EN metin) ve Faz 68'den
+    kalan katalog LCP (`loading="eager"`) dev uyarısı — dokunulmadı.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

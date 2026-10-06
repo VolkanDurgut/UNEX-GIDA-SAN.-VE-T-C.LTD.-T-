@@ -12,10 +12,12 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FileText, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
 import { useTransition } from './transition-context';
 import { translations } from '@/lib/translations';
+import { WizardModal } from './wizard-modal';
+import { QuoteWizard } from './quote-wizard';
 
 // Türkçe sayfaların EN karşılığı henüz yayınlanmadığı sürece nav linki
 // mevcut Türkçe adrese düşer (fallback). İlgili sayfanın İngilizcesi
@@ -45,6 +47,7 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [homeScrolled, setHomeScrolled] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { isTransitioning, skipNextTransitionRef } = useTransition();
   const reduceMotion = useReducedMotion();
 
@@ -113,6 +116,16 @@ export function Header() {
   }, [mobileOpen]);
 
   const transparent = isHomepage && !homeScrolled;
+
+  // Fiyat Teklifi sihirbazı (Faz 71). Mobil menüden açılırken önce menü
+  // kapanır: menü kapanırken `body.style.overflow` sıfırlanır; modal aynı
+  // anda açılırsa kendi "hidden" kilidini bu sıfırlama ezerdi. Menünün
+  // kapanma geçişi (0.28s) bittikten sonra açmak sıralamayı garanti eder.
+  const openQuote = () => setQuoteOpen(true);
+  const openQuoteFromMobile = () => {
+    setMobileOpen(false);
+    window.setTimeout(openQuote, 60);
+  };
 
   // ===== Scroll ile dönen logo (UnexLidas projesinden uyarlanmıştır) =====
   // Kaydırma miktarına ORANTILI olarak logoyu 3D Y-ekseninde döndürür.
@@ -222,6 +235,9 @@ export function Header() {
           >
             {isEnglish ? 'TR' : 'EN'}
           </Link>
+          <button type="button" className="nav-quote-mobile" onClick={openQuoteFromMobile}>
+            <FileText size={15} /> {t.quote}
+          </button>
           <Link href={contactHref} className="nav-contact nav-contact-mobile" onClick={() => setMobileOpen(false)}>
             {t.contact} <ArrowUpRight size={15} />
           </Link>
@@ -250,11 +266,24 @@ export function Header() {
             {isEnglish ? 'TR' : 'EN'}
           </Link>
 
+          <button type="button" className="nav-quote-desktop" onClick={openQuote} aria-label={t.quoteAria}>
+            {t.quote}
+          </button>
+
           <Link href={contactHref} className="nav-contact nav-contact-desktop">
             {t.contact} <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
+
+      <WizardModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        ariaLabel={translations[lang].quoteWizard.ariaLabel}
+        panelClassName="wizard-panel-compact"
+      >
+        <QuoteWizard lang={lang} onClose={() => setQuoteOpen(false)} />
+      </WizardModal>
     </motion.header>
   );
 }

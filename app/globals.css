@@ -106,6 +106,34 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 }
 .nav-contact:hover { background: var(--gold); filter: brightness(1.04); }
 .menu-button { display: none; }
+/* Fiyat Teklifi Al (Faz 71). Masaüstü ve mobil varyantları KASITLI olarak
+   birbirinden tamamen ayrı sınıf adları taşır (bkz. Faz 60 dersi: ortak
+   taban sınıf + ek sınıf deseni medya sorgusunda iki varyantı birden
+   eşleştiriyordu). Masaüstünde ana "İletişim" düğmesini ezmeyen, çerçeveli
+   ikincil bir düğme; mobil menü panelinde ise tam genişlikte dolu düğme. */
+.nav-quote-desktop {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 17px; font-size: 14px; letter-spacing: .01em; line-height: 20px; white-space: nowrap;
+  color: var(--navy); background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.nav-quote-desktop:hover,
+.nav-quote-desktop:focus-visible { background: var(--gold); color: #fff; box-shadow: inset 0 0 0 1.5px var(--gold); }
+.header-transparent .nav-quote-desktop { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85); }
+.header-transparent .nav-quote-desktop:hover,
+.header-transparent .nav-quote-desktop:focus-visible { background: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.nav-quote-mobile { display: none; }
+/* Dar masaüstü (hamburger menüye geçmeden hemen önceki 901–1099px):
+   yeni "Fiyat Teklifi Al" düğmesi sağ blokta ek genişlik tükettiği için
+   "İletişim" düğmesi ekran dışına taşıyordu (TR'de 901px'de ~105px).
+   Hiçbir öğe gizlenmeden yalnızca boşluklar/yazı boyutu daraltılır. */
+@media (min-width: 901px) and (max-width: 1099px) {
+  .header-inner { gap: 14px; }
+  .nav { gap: 18px; }
+  .header-actions { gap: 12px; }
+  .nav-quote-desktop { padding: 12px 13px; font-size: 13px; }
+}
 
 /* ===== HERO (tam ekran, tek görsel + gradyan + canlı metin) ===== */
 .hero {
@@ -642,6 +670,33 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .wizard-success h4 { font-size: 22px; color: var(--navy); }
 .wizard-success p { font-size: 13px; color: var(--soft); margin-bottom: 18px; }
 
+/* Fiyat Teklifi sihirbazı (Faz 71) — kompakt panel + 3 soruluk akış. */
+.wizard-panel.wizard-panel-compact { max-width: 620px; }
+.quote-intro { font-size: 13px; line-height: 1.65; color: var(--gray); margin: -10px 0 24px; }
+.quote-option-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quote-option { align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, background .2s; }
+.quote-option:hover { border-color: rgba(34,48,87,.35); }
+.quote-option:has(input:checked) { border-color: var(--navy); background: var(--cream); }
+.quote-option input[type='radio'] { margin-top: 2px; flex: 0 0 auto; }
+.quote-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.quote-option-text strong { font-size: 13px; font-weight: 600; color: var(--navy); }
+.quote-option-text small { font-size: 11px; color: var(--soft); }
+.quote-option-list .quote-option:last-child { grid-column: 1 / -1; }
+.quote-quantity-row { display: flex; align-items: flex-end; gap: 14px; }
+.quote-quantity-row input { flex: 1; min-width: 0; }
+.quote-unit { flex: 0 0 auto; padding-bottom: 11px; font-size: 13px; font-weight: 600; color: var(--navy); }
+.quote-hint { display: block; margin-top: 8px; font-size: 11px; color: var(--soft); }
+.quote-summary { margin-top: 4px; padding: 16px 18px; background: var(--cream); border-left: 3px solid var(--gold); gap: 12px; }
+.quote-summary-title { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
+.quote-summary .wizard-review-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.quote-send-note { margin-top: 12px; font-size: 11.5px; color: var(--soft); text-align: right; }
+.quote-reopen { font-size: 12px; color: var(--gold); text-decoration: underline; margin-bottom: 18px; }
+.quote-send-disabled { opacity: .6; pointer-events: none; }
+@media (max-width: 560px) {
+  .quote-option-list { grid-template-columns: 1fr; }
+  .quote-send-note { text-align: left; }
+}
+
 @media (max-width: 760px) {
   .wizard-backdrop { padding: 0; align-items: flex-end; }
   .wizard-panel { max-width: 100%; max-height: 92vh; }
@@ -1100,6 +1155,13 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
     transition: opacity .28s var(--ease-out, ease), transform .28s var(--ease-out, ease), visibility 0s linear .28s;
   }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
+  .nav-quote-desktop { display: none; }
+  .nav-quote-mobile {
+    display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px; font-size: 14px; letter-spacing: .01em; line-height: 20px;
+    color: #fff; background: var(--gold); transition: filter .2s;
+  }
+  .nav-quote-mobile:hover { filter: brightness(1.04); }
   .nav-contact-desktop { display: none; }
   .nav-lang-desktop { display: none; }
   .nav-group-company-desktop { display: none; }

@@ -9,6 +9,9 @@ type WizardModalProps = {
   isOpen: boolean;
   onClose: () => void;
   ariaLabel: string;
+  /** İsteğe bağlı ek sınıf — varsayılan (geniş) panel yerine kompakt bir
+   *  panel isteyen formlar için (ör. Fiyat Teklifi sihirbazı, Faz 71). */
+  panelClassName?: string;
   children: ReactNode;
 };
 
@@ -35,7 +38,7 @@ const getServerSnapshot = () => false;
  *  oluşturursa, position:fixed olan bu modal artık o üst öğeye göre değil
  *  gerçek viewport'a göre konumlanır — özellikle mobilde bu olmadan modal
  *  ekran dışına kayabiliyordu. */
-export function WizardModal({ isOpen, onClose, ariaLabel, children }: WizardModalProps) {
+export function WizardModal({ isOpen, onClose, ariaLabel, panelClassName, children }: WizardModalProps) {
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
@@ -69,7 +72,7 @@ export function WizardModal({ isOpen, onClose, ariaLabel, children }: WizardModa
           onClick={onClose}
         >
           <motion.div
-            className="wizard-panel"
+            className={`wizard-panel${panelClassName ? ` ${panelClassName}` : ''}`}
             role="dialog"
             aria-modal="true"
             aria-label={ariaLabel}
