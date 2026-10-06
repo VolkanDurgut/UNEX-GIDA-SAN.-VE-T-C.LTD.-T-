@@ -11,6 +11,7 @@ const TOTAL_STEPS = 3;
 const STEP_TRANSITION_MS = 300;
 const ADVICE_VALUE = 'advice';
 const MAX_QUANTITY_DIGITS = 7;
+const MAX_NOTE_LENGTH = 500;
 
 type StepError = 'product' | 'quantity' | 'destination' | null;
 
@@ -38,6 +39,7 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   const [product, setProduct] = useState('');
   const [quantity, setQuantity] = useState('');
   const [destination, setDestination] = useState('');
+  const [note, setNote] = useState('');
   const [stepError, setStepError] = useState<StepError>(null);
   const [isStepLoading, setIsStepLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -52,6 +54,9 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   // Tek satıra indirgenmiş, kırpılmış varış yeri (WhatsApp mesajında satır
   // sonu / fazladan boşluk bozulma yaratmasın).
   const cleanDestination = destination.replace(/\s+/g, ' ').trim();
+  // Ziyaretçinin kendi yazdığı isteğe bağlı mesaj: satır sonları korunur,
+  // baştaki/sondaki boşluk ve 2'den fazla ardışık boş satır temizlenir.
+  const cleanNote = note.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   const quantityNumber = quantity ? Number(quantity) : 0;
   const quantityValid = Number.isInteger(quantityNumber) && quantityNumber > 0;
 
@@ -62,11 +67,10 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   const quantityLabel = quantityValid ? `${quantityNumber} ${t.messageUnit}` : '';
 
   const message = [
-    t.messageGreeting,
-    '',
     `${t.messageProduct}: ${productLabel}`,
     `${t.messageQuantity}: ${quantityLabel}`,
     `${t.messageDestination}: ${cleanDestination}`,
+    ...(cleanNote ? ['', cleanNote] : []),
     '',
     t.messageThanks,
   ].join('\n');
@@ -264,6 +268,15 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
                           }}
                         />
                         <span className="quote-hint">{t.destinationHint}</span>
+                      </label>
+                      <label>
+                        {t.noteLabel}
+                        <textarea
+                          rows={2}
+                          maxLength={MAX_NOTE_LENGTH}
+                          value={note}
+                          onChange={(event) => setNote(event.target.value)}
+                        />
                       </label>
                       <div className="wizard-review quote-summary">
                         <p className="quote-summary-title">{t.summaryTitle}</p>

@@ -882,6 +882,25 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   isteyin") ve `destinationPlaceholder` ("Örn. Malabo, Ekvator Ginesi" —
   gerçek bir müşteri teslimat noktasını andırıyor).
 
+### Faz 71 revizyonu 3 — Karşılama satırı kaldırıldı, isteğe bağlı kendi mesaj alanı
+
+- Kullanıcı (06.10.2026): WhatsApp mesajının "Merhaba, Unex Gıda web sitesi
+  üzerinden fiyat teklifi almak istiyorum." satırı kaldırılsın; ziyaretçi
+  ürün/miktar/varış yerini seçtikten sonra kendi mesajını da yazabilsin.
+- `messageGreeting` (TR+EN) silindi. Mesaj artık doğrudan `Ürün / Miktar /
+  Varış yeri` satırlarıyla başlar; ardından (varsa) ziyaretçinin notu, en
+  sonda mevcut `messageThanks` satırı (kullanıcı yalnızca karşılama satırını
+  istedi, "Teşekkürler." bilerek korundu — ayrıca raporlandı).
+- Son adıma (Varış Yeri) isteğe bağlı `<textarea>` eklendi
+  (`noteLabel`: "Mesajınız (isteğe bağlı)" / "Your message (optional)"; max
+  500 karakter; satır sonları korunur, 3+ ardışık boş satır 2'ye indirilir,
+  baş/son boşluk temizlenir). Boşsa mesaja hiçbir şey eklenmez. Özet kartına
+  not satırı EKLENMEDİ (zaten kutuda görünüyor; kart sığmıyordu).
+- Yeni alan sığsın diye yalnızca kart içi boşluklar sıkılaştırıldı
+  (`.quote-wizard` kapsamlı: h3/steps-bar/label/summary/textarea). 800px+
+  yükseklikte son adım kaydırmasız sığar; 768px laptopta ~28px kaydırılır
+  (gönder butonu her zaman sabit görünür).
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
