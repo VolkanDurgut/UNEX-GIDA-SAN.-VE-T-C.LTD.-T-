@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { products } from '@/lib/data';
@@ -29,6 +30,9 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   const t = translations[lang].quoteWizard;
   const contact = translations[lang].contact;
   const productUse = translations[lang].productUse;
+  // Ürün detay sayfalarıyla aynı kaynak (`product.specs`) ve aynı etiket
+  // çevirisi: EN'de Kül→Ash / Nem→Moisture; TR etiketler zaten Türkçe.
+  const specLabels: Record<string, string> = lang === 'en' ? translations.en.specLabels : {};
 
   const [step, setStep] = useState(0);
   const [product, setProduct] = useState('');
@@ -116,6 +120,10 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
 
   return (
     <div className="wizard-form-pane quote-wizard">
+      <div className="quote-brand">
+        <Image src="/logo.png" alt="Unex Gıda" width={40} height={40} />
+        <span>UNEX GIDA</span>
+      </div>
       <p className="eyebrow">{t.eyebrow}</p>
       <h3>
         {t.title} {t.titleEm}
@@ -137,171 +145,185 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
         </div>
       ) : (
         <>
-          <p className="quote-intro">{t.intro}</p>
+          <div className="quote-body">
+            <p className="quote-intro">{t.intro}</p>
 
-          <div className="wizard-steps-bar">
-            {t.steps.map((label, i) => (
-              <div key={label} className={`wizard-step-dot${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}>
-                <span className="wizard-step-dot-index">{i < step ? <Check size={12} /> : i + 1}</span>
-                <span className="wizard-step-dot-label">{label}</span>
-              </div>
-            ))}
-          </div>
+            <div className="wizard-steps-bar">
+              {t.steps.map((label, i) => (
+                <div key={label} className={`wizard-step-dot${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}>
+                  <span className="wizard-step-dot-index">{i < step ? <Check size={12} /> : i + 1}</span>
+                  <span className="wizard-step-dot-label">{label}</span>
+                </div>
+              ))}
+            </div>
 
-          <AnimatePresence mode="wait">
-            {isStepLoading ? (
-              <motion.div
-                key="loading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="wizard-step-loading"
-                role="status"
-                aria-live="polite"
-              >
-                <Loader2 size={26} className="wizard-spinner" />
-                <span className="sr-only">{t.loadingLabel}</span>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={step}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.25 }}
-                className="wizard-step-content"
-              >
-                {step === 0 && (
-                  <fieldset className="checkbox-fieldset">
-                    <legend>{t.productLabel}</legend>
-                    <div className="quote-option-list">
-                      {products.map((p) => (
-                        <label key={p.slug} className="checkbox-item quote-option">
+            <AnimatePresence mode="wait">
+              {isStepLoading ? (
+                <motion.div
+                  key="loading"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="wizard-step-loading"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <Loader2 size={26} className="wizard-spinner" />
+                  <span className="sr-only">{t.loadingLabel}</span>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.25 }}
+                  className="wizard-step-content"
+                >
+                  {step === 0 && (
+                    <fieldset className="checkbox-fieldset">
+                      <legend>{t.productLabel}</legend>
+                      <div className="quote-option-list">
+                        {products.map((p) => (
+                          <label key={p.slug} className="checkbox-item quote-option">
+                            <input
+                              type="radio"
+                              name="quote-product"
+                              checked={product === p.slug}
+                              onChange={() => {
+                                setProduct(p.slug);
+                                setStepError(null);
+                              }}
+                            />
+                            <span className="quote-option-text">
+                              <span className="quote-option-head">
+                                <strong>{p.name}</strong>
+                                <small>{productUse[p.slug as keyof typeof productUse] ?? p.use}</small>
+                              </span>
+                              <span className="quote-specs">
+                                {p.specs.map(([label, value]) => (
+                                  <span className="quote-spec" key={label}>
+                                    <em>{specLabels[label] ?? label}</em>
+                                    <b>{value}</b>
+                                  </span>
+                                ))}
+                              </span>
+                            </span>
+                          </label>
+                        ))}
+                        <label className="checkbox-item quote-option">
                           <input
                             type="radio"
                             name="quote-product"
-                            checked={product === p.slug}
+                            checked={product === ADVICE_VALUE}
                             onChange={() => {
-                              setProduct(p.slug);
+                              setProduct(ADVICE_VALUE);
                               setStepError(null);
                             }}
                           />
                           <span className="quote-option-text">
-                            <strong>{p.name}</strong>
-                            <small>{productUse[p.slug as keyof typeof productUse] ?? p.use}</small>
+                            <strong>{t.productAdvice}</strong>
                           </span>
                         </label>
-                      ))}
-                      <label className="checkbox-item quote-option">
+                      </div>
+                    </fieldset>
+                  )}
+
+                  {step === 1 && (
+                    <label>
+                      {t.quantityLabel}
+                      <div className="quote-quantity-row">
                         <input
-                          type="radio"
-                          name="quote-product"
-                          checked={product === ADVICE_VALUE}
-                          onChange={() => {
-                            setProduct(ADVICE_VALUE);
+                          inputMode="numeric"
+                          autoComplete="off"
+                          maxLength={MAX_QUANTITY_DIGITS}
+                          placeholder={t.quantityPlaceholder}
+                          value={quantity}
+                          onChange={(event) => {
+                            setQuantity(event.target.value.replace(/\D/g, '').slice(0, MAX_QUANTITY_DIGITS));
                             setStepError(null);
                           }}
                         />
-                        <span className="quote-option-text">
-                          <strong>{t.productAdvice}</strong>
-                        </span>
-                      </label>
-                    </div>
-                  </fieldset>
-                )}
-
-                {step === 1 && (
-                  <label>
-                    {t.quantityLabel}
-                    <div className="quote-quantity-row">
-                      <input
-                        inputMode="numeric"
-                        autoComplete="off"
-                        maxLength={MAX_QUANTITY_DIGITS}
-                        placeholder={t.quantityPlaceholder}
-                        value={quantity}
-                        onChange={(event) => {
-                          setQuantity(event.target.value.replace(/\D/g, '').slice(0, MAX_QUANTITY_DIGITS));
-                          setStepError(null);
-                        }}
-                      />
-                      <span className="quote-unit">{t.quantityUnit}</span>
-                    </div>
-                    <span className="quote-hint">{t.quantityHint}</span>
-                  </label>
-                )}
-
-                {step === 2 && (
-                  <>
-                    <label>
-                      {t.destinationLabel}
-                      <input
-                        maxLength={80}
-                        autoComplete="off"
-                        placeholder={t.destinationPlaceholder}
-                        value={destination}
-                        onChange={(event) => {
-                          setDestination(event.target.value);
-                          setStepError(null);
-                        }}
-                      />
-                      <span className="quote-hint">{t.destinationHint}</span>
+                        <span className="quote-unit">{t.quantityUnit}</span>
+                      </div>
+                      <span className="quote-hint">{t.quantityHint}</span>
                     </label>
-                    <div className="wizard-review quote-summary">
-                      <p className="quote-summary-title">{t.summaryTitle}</p>
-                      <div className="wizard-review-row">
-                        <span>{t.summaryProduct}</span>
-                        <strong>{productLabel}</strong>
-                      </div>
-                      <div className="wizard-review-row">
-                        <span>{t.summaryQuantity}</span>
-                        <strong>{quantityLabel}</strong>
-                      </div>
-                      <div className="wizard-review-row">
-                        <span>{t.summaryDestination}</span>
-                        <strong>{cleanDestination || '—'}</strong>
-                      </div>
-                    </div>
-                  </>
-                )}
+                  )}
 
-                {stepError && (
-                  <p className="form-error" role="alert">
-                    <AlertTriangle size={16} /> {errorMessage}
-                  </p>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+                  {step === 2 && (
+                    <>
+                      <label>
+                        {t.destinationLabel}
+                        <input
+                          maxLength={80}
+                          autoComplete="off"
+                          placeholder={t.destinationPlaceholder}
+                          value={destination}
+                          onChange={(event) => {
+                            setDestination(event.target.value);
+                            setStepError(null);
+                          }}
+                        />
+                        <span className="quote-hint">{t.destinationHint}</span>
+                      </label>
+                      <div className="wizard-review quote-summary">
+                        <p className="quote-summary-title">{t.summaryTitle}</p>
+                        <div className="wizard-review-row">
+                          <span>{t.summaryProduct}</span>
+                          <strong>{productLabel}</strong>
+                        </div>
+                        <div className="wizard-review-row">
+                          <span>{t.summaryQuantity}</span>
+                          <strong>{quantityLabel}</strong>
+                        </div>
+                        <div className="wizard-review-row">
+                          <span>{t.summaryDestination}</span>
+                          <strong>{cleanDestination || '—'}</strong>
+                        </div>
+                      </div>
+                    </>
+                  )}
 
-          <div className="wizard-nav-buttons">
-            {step > 0 ? (
-              <button type="button" className="button wizard-back-button" onClick={goBack} disabled={isStepLoading}>
-                <ArrowLeft size={16} /> {t.backCta}
-              </button>
-            ) : (
-              <span />
-            )}
-
-            {step < TOTAL_STEPS - 1 ? (
-              <button type="button" className="button button-gold" onClick={goNext} disabled={isStepLoading}>
-                {t.nextCta} <ArrowRight size={17} />
-              </button>
-            ) : (
-              <a
-                className={`button button-gold${isStepLoading ? ' quote-send-disabled' : ''}`}
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-disabled={isStepLoading}
-                onClick={handleSend}
-              >
-                <MessageCircle size={17} /> {t.sendCta}
-              </a>
-            )}
+                  {stepError && (
+                    <p className="form-error" role="alert">
+                      <AlertTriangle size={16} /> {errorMessage}
+                    </p>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-          {step === TOTAL_STEPS - 1 && <p className="quote-send-note">{t.sendNote}</p>}
+
+          <div className="quote-footer">
+            <div className="wizard-nav-buttons">
+              {step > 0 ? (
+                <button type="button" className="button wizard-back-button" onClick={goBack} disabled={isStepLoading}>
+                  <ArrowLeft size={16} /> {t.backCta}
+                </button>
+              ) : (
+                <span />
+              )}
+
+              {step < TOTAL_STEPS - 1 ? (
+                <button type="button" className="button button-gold" onClick={goNext} disabled={isStepLoading}>
+                  {t.nextCta} <ArrowRight size={17} />
+                </button>
+              ) : (
+                <a
+                  className={`button button-gold${isStepLoading ? ' quote-send-disabled' : ''}`}
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-disabled={isStepLoading}
+                  onClick={handleSend}
+                >
+                  <MessageCircle size={17} /> {t.sendCta}
+                </a>
+              )}
+            </div>
+            {step === TOTAL_STEPS - 1 && <p className="quote-send-note">{t.sendNote}</p>}
+          </div>
         </>
       )}
     </div>

@@ -671,17 +671,36 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .wizard-success p { font-size: 13px; color: var(--soft); margin-bottom: 18px; }
 
 /* Fiyat Teklifi sihirbazı (Faz 71) — kompakt panel + 3 soruluk akış. */
-.wizard-panel.wizard-panel-compact { max-width: 620px; }
-.quote-intro { font-size: 13px; line-height: 1.65; color: var(--gray); margin: -10px 0 24px; }
-.quote-option-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.quote-option { align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, background .2s; }
+.wizard-panel.wizard-panel-compact { max-width: 680px; }
+/* Teklif kartı: üstte marka, başlık ve alt düğmeler sabit; yalnızca orta
+   kısım (.quote-body) kayar — kart uzun olsa da "İleri" hep görünür. */
+.wizard-panel-compact .wizard-form-pane { padding: 32px 36px 26px; }
+.quote-wizard { overflow: hidden; }
+.quote-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 20px; }
+.quote-brand img { display: block; width: 40px; height: 40px; object-fit: contain; }
+.quote-brand span { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .12em; color: var(--navy); }
+.quote-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-right: -12px; padding-right: 12px; }
+.quote-footer { flex: 0 0 auto; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.quote-footer .wizard-nav-buttons { margin-top: 0; }
+/* Kapatma düğmesi varsayılan olarak beyaz-üstü-beyaz (koyu vitrin
+   panelinin üzerine tasarlanmıştı); bu kartta vitrin yok, bu yüzden lacivert. */
+.wizard-panel-compact .wizard-close { background: rgba(34,48,87,.08); color: var(--navy); }
+.wizard-panel-compact .wizard-close:hover { background: rgba(34,48,87,.16); }
+.quote-wizard h3 { margin-bottom: 14px; }
+.quote-intro { font-size: 13px; line-height: 1.65; color: var(--gray); margin: 0 0 22px; }
+.quote-option-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.quote-option { align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, background .2s; }
 .quote-option:hover { border-color: rgba(34,48,87,.35); }
 .quote-option:has(input:checked) { border-color: var(--navy); background: var(--cream); }
 .quote-option input[type='radio'] { margin-top: 2px; flex: 0 0 auto; }
-.quote-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.quote-option-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; width: 100%; min-width: 0; }
+.quote-option-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.quote-specs { display: grid; grid-template-columns: repeat(4, 66px); gap: 0 10px; }
+.quote-spec { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.quote-spec em { font-style: normal; font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+.quote-spec b { font-size: 11px; font-weight: 600; color: var(--navy); white-space: nowrap; }
 .quote-option-text strong { font-size: 13px; font-weight: 600; color: var(--navy); }
 .quote-option-text small { font-size: 11px; color: var(--soft); }
-.quote-option-list .quote-option:last-child { grid-column: 1 / -1; }
 .quote-quantity-row { display: flex; align-items: flex-end; gap: 14px; }
 .quote-quantity-row input { flex: 1; min-width: 0; }
 .quote-unit { flex: 0 0 auto; padding-bottom: 11px; font-size: 13px; font-weight: 600; color: var(--navy); }
@@ -692,9 +711,23 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .quote-send-note { margin-top: 12px; font-size: 11.5px; color: var(--soft); text-align: right; }
 .quote-reopen { font-size: 12px; color: var(--gold); text-decoration: underline; margin-bottom: 18px; }
 .quote-send-disabled { opacity: .6; pointer-events: none; }
+@media (max-width: 640px) {
+  .quote-option-text { grid-template-columns: 1fr; }
+  .quote-specs { grid-template-columns: repeat(4, 1fr); gap: 0 10px; }
+}
 @media (max-width: 560px) {
-  .quote-option-list { grid-template-columns: 1fr; }
+  .quote-specs { grid-template-columns: repeat(2, 1fr); gap: 8px 14px; }
   .quote-send-note { text-align: left; }
+}
+@media (max-width: 760px) {
+  .wizard-panel-compact .wizard-form-pane { padding: 24px 20px 20px; }
+}
+/* Kısa ekranlarda (ör. 640–720px yüksekliğindeki dizüstü) ikincil giriş
+   paragrafı gizlenir ki ürün listesine daha fazla yer kalsın. */
+@media (max-height: 720px) {
+  .quote-intro { display: none; }
+  .quote-brand { margin-bottom: 14px; }
+  .wizard-panel-compact .wizard-steps-bar { margin-bottom: 20px; }
 }
 
 @media (max-width: 760px) {

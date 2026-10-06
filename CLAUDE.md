@@ -821,6 +821,46 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
     (390px) 12px yatay taşma (`.body-copy` içindeki EN metin) ve Faz 68'den
     kalan katalog LCP (`loading="eager"`) dev uyarısı — dokunulmadı.
 
+### Faz 71 revizyonu — Teklif kartında ürün spekleri + Unex logosu
+
+- Kullanıcı isteği (06.10.2026): teklif sihirbazının ürün adımında **ürün
+  spekleri** görünsün ve açılan kartta **Unex logosu** olsun. Kapsam yalnızca
+  `components/quote-wizard.tsx` + `.quote-*` / `.wizard-panel-compact` CSS'i;
+  navbar, diğer wizard'lar ve ürün sayfaları DEĞİŞMEDİ.
+- **Spekler**: her ürün satırında `lib/data.ts` → `product.specs`
+  (Protein / Gluten / Kül / Nem) — ürün detay sayfalarıyla AYNI kaynak, yeni
+  veri uydurulmadı. EN'de etiketler detay sayfasındaki gibi
+  `translations.en.specLabels` ile çevrilir (Kül→Ash, Nem→Moisture).
+  **Bilinen tutarsızlık (önceden var)**: spek DEĞERLERİ (`%9,5 min.`)
+  hem EN detay sayfasında hem bu kartta TR biçiminde (virgüllü, `%` önde)
+  gösteriliyor; EN için `9.5% min.` biçimi istenirse üç yerde birlikte
+  (`lib/data.ts` formatlayıcı) düzeltilmeli.
+- **Logo**: kartın en üstünde `/logo.png` + "UNEX GIDA" (header/wizard
+  vitrini ile aynı marka bloğu, lacivert yazı).
+- **Düzen**: kart uzadığı için üst kısım (marka/başlık) ve alt düğmeler
+  sabit, yalnızca orta kısım (`.quote-body`) kayar — kısa ekranda (640px
+  yükseklik) bile "İleri" hep görünür; `max-height:720px`'te ikincil giriş
+  paragrafı gizlenir. Spek sütunları sabit genişlikte (`66px`) olduğu için
+  kartlar arasında dikey hizalı; ≤640px'te spekler isim altına iner, ≤560px'te
+  2×2.
+- **Düzeltilen kendi eksiğim**: `.wizard-close` varsayılan olarak
+  beyaz-üstü-beyaz (koyu vitrin panelinin üzerine tasarlanmıştı) olduğundan
+  teklif kartında kapatma (X) düğmesi GÖRÜNMÜYORDU. Yalnızca
+  `.wizard-panel-compact` için lacivert yapıldı. **Not (dokunulmadı)**:
+  aynı beyaz-üstü-beyaz durumu diğer wizard'larda (Mesaj/Geri Bildirim/İş
+  Müracaat) da olabilir — kullanıcı istemedikçe değiştirilmedi.
+- **Dersler**: (1) Kayan (`overflow:auto`) bir alanın ilk çocuğuna NEGATİF
+  üst margin verilirse içerik alanın dışına taşıp KIRPILIR (giriş paragrafı
+  yarım görünüyordu) — kayan alan içinde negatif margin kullanılmaz.
+  (2) Aynı satır bileşenlerinin (spek sütunları) kartlar arasında hizalı
+  olması için `auto` değil sabit genişlikli grid sütunları kullanılmalı.
+- **Doğrulama**: tsc/eslint temiz. Playwright (TR+EN; 1280×800, 1366×640,
+  700×800, 390×844): 6 ürünün spekleri `data.ts` ile birebir, taşma yok,
+  logo yüklü, alt düğmeler ekranda, X görünür; önceki tüm akış testleri
+  (doğrulama, `wa.me` mesajı, mobil menü→modal, kilit sıfırlama, ESC)
+  tekrar geçti; 14 sayfa × 2 viewport konsol temiz (yalnızca bilinen
+  `/en/quality` mobil taşma ve katalog LCP dev uyarısı).
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
