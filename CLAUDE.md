@@ -988,6 +988,23 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   yerde." bloğu) ve "UNEX UN SERİSİ" / "UNEX FLOUR RANGE" ("Ürünlerimiz").
   Faz 67 kuralı gereği anasayfaya onaysız metin eklenmez.
 
+### Faz 75 — Hareket dili
+
+- `lib/motion.ts`: tek hareket jetonu seti — `EASE`, `DURATION` (fast .25 /
+  base .6 / slow .9), `RISE` (40px; eskiden 56), `STAGGER` (.12). CSS tarafında
+  eşleniği `--ease-out`, `--duration-*`. Yeni animasyon yazılırken sabit değer
+  değil bu jetonlar kullanılır.
+- `components/motion-primitives.tsx`: `Reveal` artık `.reveal` ve (ekrana girene
+  kadar) `.reveal-pending` sınıfı taşır. `globals.css` bu sınıflarla koreografi
+  yapar: önce eyebrow çizgisi açılır (ortada ise iki yana), ardından H2 (.12s),
+  ardından `.body-copy`/`.intro-copy` (.24s) belirir. Reduced-motion'da hepsi
+  statik (`prefers-reduced-motion: no-preference` bloğu içinde).
+- `hero.tsx` ve `stats.tsx`: süre/gecikme aynı, yalnızca eğri/jeton birleştirildi.
+- Bilinen, bu fazdan bağımsız: dev modunda `/en/quality` yüklemesinde
+  `page-transition-overlay` kaynaklı hydration uyarısı (Faz 75 öncesinde de var).
+- Not: eski yol haritasındaki "Faz 72–75 medya" numaraları kullanıldı; medya
+  fazları yeniden numaralanacak (Galeri → Faz 76).
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

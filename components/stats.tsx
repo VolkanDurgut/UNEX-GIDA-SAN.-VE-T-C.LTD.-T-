@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { CalendarClock, Wheat, Globe } from 'lucide-react';
 import { stats } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
+import { DURATION, EASE, STAGGER } from '@/lib/motion';
 
 const ICONS = [CalendarClock, Wheat, Globe];
 
@@ -48,7 +49,7 @@ export function Stats({ lang = 'tr' }: { lang?: Lang }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
+              transition={{ duration: DURATION.base, delay: index * STAGGER, ease: EASE }}
             >
               {Icon ? (
                 <div className="stat-icon">

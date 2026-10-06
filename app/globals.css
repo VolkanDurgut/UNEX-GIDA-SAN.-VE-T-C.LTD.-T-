@@ -210,6 +210,21 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
    (modal) etiketlerinde çizgi yok. */
 .about-navy-block .eyebrow, .quality-navy-block .eyebrow { color: #f9c6a8; }
 .wizard-form-pane .eyebrow::before, .wizard-form-pane .eyebrow::after { display: none; }
+/* ===== Hareket dili (Faz 75): bölüm girişi koreografisi =====
+   Sıra: etiket çizgisi dışa doğru açılır → başlık yerine oturur → metin.
+   Yalnız `Reveal` (components/motion-primitives.tsx) içindeki öğeler:
+   blok görünene kadar `.reveal-pending`. Süre/eğri jetonları: lib/motion.ts
+   ve :root --ease-out. Azaltılmış hareket tercihinde hiçbiri uygulanmaz. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .eyebrow::before { transform-origin: right center; }
+  .reveal .eyebrow::after { transform-origin: left center; }
+  .reveal .eyebrow::before, .reveal .eyebrow::after { transition: transform .7s var(--ease-out) .15s; }
+  .reveal-pending .eyebrow::before, .reveal-pending .eyebrow::after { transform: scaleX(0); }
+  .reveal h2 { transition: opacity .8s var(--ease-out) .12s, transform .8s var(--ease-out) .12s; }
+  .reveal-pending h2 { opacity: 0; transform: translateY(18px); }
+  .reveal :is(.body-copy, .intro-copy) { transition: opacity .8s var(--ease-out) .24s, transform .8s var(--ease-out) .24s; }
+  .reveal-pending :is(.body-copy, .intro-copy) { opacity: 0; transform: translateY(14px); }
+}
 /* Faz 63 düzeltmesi (02.10.2026): hero başlığı kısa süreliğine Open Sans'a
    çevrilmişti (bkz. git geçmişi) ama kullanıcı gerçek unex.com.tr sitesinin
    ekran görüntüsünü paylaşıp düzeltti — hero başlığı orada da bir el
