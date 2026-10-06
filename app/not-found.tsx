@@ -16,7 +16,7 @@ export default function NotFound() {
       <section className="status-page">
         <div className="container status-page-content">
           <p className="eyebrow">
-            <span /> 404
+            404
           </p>
           <h1>Bu sayfa un ufak olmuş.</h1>
           <p>Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.</p>

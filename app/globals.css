@@ -202,7 +202,14 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .hero-content { position: relative; padding-top: 92px; }
 .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .21em; margin-bottom: 20px; }
 .eyebrow.light { color: #f9c6a8; }
-.eyebrow span { width: 25px; height: 1px; background: currentColor; display: inline-block; vertical-align: middle; margin-right: 9px; }
+.eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-right: 12px; }
+/* Ortalanmış eyebrow'lar: çizgi iki yanda (simetrik). Yeni ortalı eyebrow
+   için `.center` sınıfı yeter; bağlam kuralları mevcut ortalı bölümler içindir. */
+.eyebrow.center::after, .about-heading-centered .eyebrow::after, .intro-heading:not(.intro-heading-left) .eyebrow::after, .statement-certs .eyebrow::after, .contact-departments > .eyebrow::after, .contact-map-section > .eyebrow::after, .status-page-content .eyebrow::after { content: ""; width: 25px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-left: 12px; }
+/* Koyu zeminli bölümlerde tek renk (eyebrow.light ile aynı). Sihirbaz
+   (modal) etiketlerinde çizgi yok. */
+.about-navy-block .eyebrow, .quality-navy-block .eyebrow { color: #f9c6a8; }
+.wizard-form-pane .eyebrow::before, .wizard-form-pane .eyebrow::after { display: none; }
 /* Faz 63 düzeltmesi (02.10.2026): hero başlığı kısa süreliğine Open Sans'a
    çevrilmişti (bkz. git geçmişi) ama kullanıcı gerçek unex.com.tr sitesinin
    ekran görüntüsünü paylaşıp düzeltti — hero başlığı orada da bir el
@@ -237,7 +244,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .about-grid, .quality-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
 .intro-heading { text-align: center; max-width: 920px; margin: 0 auto 64px; }
 .intro-heading h2 { font-size: var(--h2-section); white-space: normal; }
-.eyebrow.center { display: flex; justify-content: center; }
+.eyebrow.center { display: flex; justify-content: center; align-items: center; }
 .quality-copy h2 { font-size: var(--h2-section); color: var(--navy); }
 .intro-heading h2 { color: var(--navy); }
 .section-heading-centered { display: flex; justify-content: center; margin-bottom: 42px; }
@@ -356,7 +363,6 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .page-hero h1 { font-size: clamp(46px, 7vw, 88px); font-weight: 600; letter-spacing: -.065em; line-height: .95; }
 .page-hero h1 span { color: var(--gold); }
 .page-hero h1 em { color: var(--gold); }
-.page-hero .eyebrow span { background: var(--gold); }
 /* Not: `PageHero` metni bir `Reveal` (motion.div) sarmalayıcısı İÇİNDE
    render ediyor, yani gerçek DOM'da <p> `.page-hero-content`'in DOĞRUDAN
    çocuğu değil, torunu. Bu yüzden `p:last-of-type` (soy bazlı, derinlik
@@ -386,7 +392,6 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
    şeridi) kaplayacak şekilde bir kez, en dışta render ediliyor. ===== */
 .about-navy-block { position: relative; overflow: hidden; background: #07121c; color: #fff; }
 .about-navy-block h2 { font-size: var(--h2-section); color: #fff; }
-.about-navy-block .eyebrow { color: #fff; }
 .about-navy-block .body-copy p { color: rgba(255,255,255,.78); }
 .about-navy-content { padding: 90px 0 56px; position: relative; z-index: 2; }
 .about-navy-block > .stats { position: relative; z-index: 2; }

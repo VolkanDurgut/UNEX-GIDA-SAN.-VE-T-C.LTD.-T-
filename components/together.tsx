@@ -69,7 +69,7 @@ export function Together({ lang = 'tr' }: { lang?: Lang }) {
         <div className="together-copy">
           <Reveal delay={0.1}>
             <p className="eyebrow light">
-              <span /> {t.eyebrow}
+              {t.eyebrow}
             </p>
             <h2>
               {t.title}

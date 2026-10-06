@@ -20,7 +20,7 @@ export default function ErrorBoundary({
       <section className="status-page">
         <div className="container status-page-content">
           <p className="eyebrow">
-            <span /> Beklenmedik hata
+            Beklenmedik hata
           </p>
           <h1>Bir şeyler ters gitti.</h1>
           <p>Sayfa yüklenirken beklenmedik bir sorun oluştu. Tekrar deneyebilir ya da anasayfaya dönebilirsiniz.</p>

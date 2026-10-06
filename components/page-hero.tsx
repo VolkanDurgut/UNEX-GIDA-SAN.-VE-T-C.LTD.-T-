@@ -76,7 +76,7 @@ export function PageHero({
             </div>
           ) : null}
           <p className={theme === 'light' ? 'eyebrow' : 'eyebrow light'}>
-            <span /> {eyebrow}
+            {eyebrow}
           </p>
           <h1>{title}</h1>
           <p>{text}</p>

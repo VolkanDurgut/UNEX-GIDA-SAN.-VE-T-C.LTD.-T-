@@ -966,6 +966,28 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   bağlandı. Doğrulama: 14 sayfa × 1440/1024/768/390/360 — taşma ve konsol
   hatası yok.
 
+### Faz 74 — Tek eyebrow kalıbı (çizgi + küçük büyük harf)
+
+- Kullanıcı (06.10.2026): referans site analizinden öneri #2. Ölçüm: çizgi
+  yalnızca sayfa kahramanlarında ve "SÖZÜMÜZ"de vardı (JSX `<span />`);
+  sayfa içi bölüm etiketlerinde yoktu; koyu zeminde üç farklı renk (beyaz /
+  turuncu / şeftali) vardı.
+- `app/globals.css`: çizgi artık `.eyebrow::before` (25×1px, turuncu, 12px
+  boşluk) — JSX `<span />` kaldırıldı (page-hero, together, error,
+  not-found). Ortalı eyebrow'larda çizgi iki yanda (`::after`):
+  `.eyebrow.center` (yeni ortalı etiket için bu sınıf yeter) + mevcut ortalı
+  bağlamlar (Hakkımızda başlık, sertifikalar, iletişim ×2, durum sayfaları,
+  anasayfa "Ürünlerimiz" bloğu). Koyu bölümlerde (`.about-navy-block`,
+  `.quality-navy-block`) metin rengi `.eyebrow.light` ile aynı (#f9c6a8).
+  Sihirbaz (modal) etiketleri hariç (`.wizard-form-pane`).
+- Statement/CTA bantlarına eyebrow EKLENMEDİ (kapanış CTA'sı, küçük kademe).
+- Doğrulama: 15 sayfa × 1440/1024/390/360 — her eyebrow'da çizgi var, ortalılarda
+  iki yan çizgi, taşma/2+ satır yok, konsol hatası yok.
+- **Anasayfa etiketleri ayrı pakette (kullanıcı onayı bekliyor):**
+  "BUĞDAY UNU TEDARİKÇİSİ" / "WHEAT FLOUR SUPPLIER" ("Lezzetin başladığı
+  yerde." bloğu) ve "UNEX UN SERİSİ" / "UNEX FLOUR RANGE" ("Ürünlerimiz").
+  Faz 67 kuralı gereği anasayfaya onaysız metin eklenmez.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
