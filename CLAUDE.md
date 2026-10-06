@@ -1005,6 +1005,20 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 - Not: eski yol haritasındaki "Faz 72–75 medya" numaraları kullanıldı; medya
   fazları yeniden numaralanacak (Galeri → Faz 76).
 
+### Medya — Hakkımızda tanıtım videosu yenilendi
+
+- `public/hakkimizda-tanitim.mp4` kullanıcının ürettiği yeni videoyla değiştirildi
+  (10 sn, 1280×720, h264, 24 fps). İçerik: Unex Baker Plus Flour çuvalı, un
+  dökme, yumurta, ekmek kırma sahneleri (sıcak, fırın mutfağı tonu).
+- Videonun ses kanalı vardı; video zaten `muted` oynadığı için ses çıkarıldı
+  (`-an`, görüntü yeniden kodlanmadı) ve `+faststart` eklendi (3.8 MB → 3.6 MB).
+- Kullanım: `app/hakkimizda/page.tsx` ve `app/en/about/page.tsx`
+  (`.about-video-frame` + koyu radyal sönümleme). Kod değişmedi; sönümleme yeni
+  parlak görüntüde de temiz çalışıyor (masaüstü + mobil kontrol edildi).
+- Ana sayfadaki `anasayfa-tanitim.mp4` (about-summary) bu fazda DEĞİŞMEDİ.
+- Dev konsolunda footer Instagram bağlantısında çıkan hydration uyarısı
+  (`style` color/underline) kullanıcı tarayıcı eklentisinden gelir, koddan değil.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
