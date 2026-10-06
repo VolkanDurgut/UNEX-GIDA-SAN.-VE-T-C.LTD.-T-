@@ -18,6 +18,15 @@
   --cream: #ffffff;
   --line: #dedbd4;
 
+  /* --- H2 başlık ölçeği (Faz 73): 3 kademe + tek ağırlık + tek harf aralığı.
+     Yeni bir H2 eklerken kademe seç: büyük (vitrin, yalnız "Birlikte
+     Büyüyoruz"), orta (bölüm başlığı), küçük (bant/vurgu başlığı). --- */
+  --h2-display: clamp(55px, 7vw, 94px);
+  --h2-section: clamp(38px, 5vw, 64px);
+  --h2-compact: clamp(28px, 4vw, 46px);
+  --h2-weight: 600;
+  --h2-tracking: -.045em;
+
   /* --- Aralık (spacing) ölçeği --- */
   --space-1: 4px;
   --space-2: 8px;
@@ -71,6 +80,7 @@ button, input, textarea { font: inherit; }
 button { cursor: pointer; border: 0; background: none; color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3, h4 { font-family: var(--font-poppins), sans-serif; line-height: 1.12; }
+h2 { font-weight: var(--h2-weight); letter-spacing: var(--h2-tracking); }
 h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color: var(--gold); font-style: normal; }
 
 .site-shell { min-height: 100vh; overflow-x: hidden; }
@@ -226,10 +236,10 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .intro-section { background: var(--cream); }
 .about-grid, .quality-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
 .intro-heading { text-align: center; max-width: 920px; margin: 0 auto 64px; }
-.intro-heading h2 { font-size: clamp(28px, 4.2vw, 60px); white-space: normal; }
+.intro-heading h2 { font-size: var(--h2-section); white-space: normal; }
 .eyebrow.center { display: flex; justify-content: center; }
-.quality-copy h2 { font-size: clamp(40px, 5vw, 68px); color: var(--navy); font-weight: 600; letter-spacing: -.045em; }
-.intro-heading h2 { color: var(--navy); font-weight: 600; letter-spacing: -.045em; }
+.quality-copy h2 { font-size: var(--h2-section); color: var(--navy); }
+.intro-heading h2 { color: var(--navy); }
 .section-heading-centered { display: flex; justify-content: center; margin-bottom: 42px; }
 .intro-copy { max-width: 480px; }
 .intro-copy p, .body-copy p { font-size: 15px; line-height: 1.85; color: var(--gray); margin-bottom: 22px; }
@@ -284,7 +294,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .floating-object { position: absolute; width: auto; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
 .wheat-glow { position: absolute; width: 560px; height: 560px; border-radius: 50%; background: rgba(232,124,72,.08); filter: blur(70px); right: -150px; top: 10%; }
 .together-copy { position: relative; padding-left: 35px; }
-.together h2 { font-size: clamp(55px, 7vw, 94px); font-weight: 600; letter-spacing: -.07em; line-height: .85; margin-bottom: 46px; color: #fff; }
+.together h2 { font-size: var(--h2-display); line-height: .85; margin-bottom: 46px; color: #fff; }
 .together h2 em { color: var(--gold); }
 .value-list { display: grid; gap: 16px; }
 .value-item { display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgba(255,255,255,.75); }
@@ -294,7 +304,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 /* ===== ÜRÜNLER (anasayfa önizleme) ===== */
 .products-section { background: #fff; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 42px; }
-.section-heading h2, .catalog-section h2, .related h2 { font-size: clamp(38px, 5vw, 62px); color: var(--navy); letter-spacing: -.05em; }
+.section-heading h2, .catalog-section h2, .related h2 { font-size: var(--h2-section); color: var(--navy); }
 .related-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(235px, 1fr); grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
 .product-card { min-width: 0; transition: transform .3s; cursor: pointer; display: block; }
@@ -320,7 +330,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 /* ===== ALT CTA BANT ===== */
 .statement-band { background: #fff; color: var(--navy); border-top: 1px solid #eeeae2; }
 .statement-inner { display: flex; align-items: center; gap: 24px; padding: 65px 0; }
-.statement-inner h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 500; letter-spacing: -.04em; flex: 1; color: var(--navy); }
+.statement-inner h2 { font-size: var(--h2-compact); flex: 1; color: var(--navy); }
 .statement-inner h2 em { color: var(--gold); }
 .statement-inner svg { color: var(--gold); }
 
@@ -370,13 +380,12 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 
 .quality-copy { background: var(--cream); }
 .about-grid, .quality-layout { align-items: start; }
-.quality-copy h2 { font-size: clamp(38px, 5vw, 64px); }
 
 /* ===== HAKKIMIZDA: "Birlikte büyüyen" + İstatistikler — tek, kesintisiz
    lacivert blok. FlourDust bu bloğun tamamını (başlık alanı + istatistik
    şeridi) kaplayacak şekilde bir kez, en dışta render ediliyor. ===== */
 .about-navy-block { position: relative; overflow: hidden; background: #07121c; color: #fff; }
-.about-navy-block h2 { font-size: clamp(38px, 5vw, 64px); color: #fff; font-weight: 600; letter-spacing: -.045em; }
+.about-navy-block h2 { font-size: var(--h2-section); color: #fff; }
 .about-navy-block .eyebrow { color: #fff; }
 .about-navy-block .body-copy p { color: rgba(255,255,255,.78); }
 .about-navy-content { padding: 90px 0 56px; position: relative; z-index: 2; }
@@ -411,7 +420,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 /* Kalitemiz — Hijyen & Gıda Güvenliği: footer ile birebir aynı lacivert
    zemin (#07121c) + un tozu. */
 .quality-navy-block { position: relative; overflow: hidden; background: #07121c; color: #fff; }
-.quality-navy-block h2 { color: #fff; }
+.quality-navy-block h2 { font-size: var(--h2-section); color: #fff; margin-bottom: 28px; }
 .quality-navy-block .body-copy p { color: rgba(255,255,255,.78); }
 .quality-navy-block .section-padding { position: relative; z-index: 2; }
 
@@ -494,7 +503,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .contact-section, .catalog-section, .related { background: var(--cream); }
 .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; }
 .contact-details { max-width: 640px; }
-.contact-details h2 { font-size: clamp(40px, 5vw, 64px); color: var(--navy); letter-spacing: -.05em; margin-bottom: 46px; }
+.contact-details h2 { font-size: var(--h2-section); color: var(--navy); margin-bottom: 46px; }
 .contact-item { display: flex; gap: 16px; margin: 23px 0; color: var(--gold); }
 .contact-item strong { font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--navy); }
 .contact-item p { font-size: 13px; line-height: 1.65; color: var(--gray); max-width: 270px; margin-top: 6px; }
@@ -1096,7 +1105,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .catalog-modal-close:hover { border-color: var(--gold); color: var(--gold); }
 .catalog-modal-controls { margin-top: 22px; }
 
-.catalog-info h2 { font-size: clamp(34px, 4vw, 54px); color: var(--navy); letter-spacing: -.04em; font-weight: 600; margin-bottom: 16px; }
+.catalog-info h2 { font-size: var(--h2-compact); color: var(--navy); margin-bottom: 16px; }
 .catalog-meta { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0 30px; }
 .catalog-meta span { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--soft); }
 .catalog-meta svg { color: var(--gold); }
@@ -1336,8 +1345,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .hero-script { font-size: 34px; }
   .hero-copy { font-size: 14px; }
   .section-heading { align-items: flex-start; gap: 20px; flex-direction: column; }
-  .intro-section h2, .about-navy-block h2, .quality-copy h2 { font-size: 43px; }
-  .together h2 { font-size: 70px; }
+  :root { --h2-section: 43px; --h2-display: 70px; }
   .product-grid { grid-template-columns: 1fr; gap: 30px; }
   .product-visual { height: 345px; }
   .stats-grid { grid-template-columns: 1fr; gap: 25px; }

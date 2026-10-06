@@ -941,6 +941,31 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   kategorisinin ilk karesi olacak; öncesinde kullanıcıdan kişi/yıl/tesis
   bilgisi, yayın izni ve mümkünse taranmış orijinal alınmalı.
 
+### Faz 73 — Ortak H2 başlık ölçeği (3 kademe, tek ağırlık, tek harf aralığı)
+
+- Kullanıcı (06.10.2026): referans site analizinden çıkan öneri #1 seçildi.
+  Ölçüm: tüm H2'ler 94/64/62/60/54/46/16 px, 400/500/600 ağırlık ve
+  -.04…-.07em harf aralığıyla dağınıktı.
+- `app/globals.css` `:root` jetonları: `--h2-display` clamp(55,7vw,94) —
+  YALNIZ "Birlikte Büyüyoruz" (anasayfa vitrin); `--h2-section`
+  clamp(38,5vw,64) — bölüm başlıkları (anasayfa intro/Ürünlerimiz, Hakkımızda,
+  Kalitemiz ×2, "İlginizi çekebilir"); `--h2-compact` clamp(28,4vw,46) —
+  statement bantları ve katalog başlığı. `--h2-weight: 600`,
+  `--h2-tracking: -.045em`; global `h2 { font-weight; letter-spacing }` tek
+  kaynak, tek tek H2 kurallarındaki ağırlık/harf aralığı silindi. ≤560px:
+  `--h2-section: 43px; --h2-display: 70px` (eski mobil override'ların yerine).
+  Yeni H2 eklerken bir kademe seç; yeni font-size yazma.
+- Görünür sonuçlar: statement bantları 500→600; "İlginizi çekebilir"
+  400→600; katalog başlığı 54→46px; "Birlikte Büyüyoruz" harf aralığı
+  -.07→-.045em (hafif açıldı, boyut aynı).
+- **Kalitemiz hijyen başlığı** ("Temiz üretim, güvenli sonuç." / EN: "Clean
+  production, safe results.") şimdiye kadar stilsizdi (16px/400, gövde metni
+  gibi); artık "orta" kademe + 28px alt boşluk. Bu, tek büyük görünür farktı
+  ve kullanıcıya ayrıca bildirildi.
+- `.contact-details h2` (iletişim sayfasında H2 yok, ölü kural) da jetona
+  bağlandı. Doğrulama: 14 sayfa × 1440/1024/768/390/360 — taşma ve konsol
+  hatası yok.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
