@@ -390,12 +390,6 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
    CSS mask-image bazı tarayıcılarda tutarsız çalışabiliyor. Zeminle
    birebir aynı renkte radyal bir gradyan katmanı ise her tarayıcıda
    garanti çalışır — çünkü maskeleme değil, düz bir renk bindirmesidir. */
-/* Arşiv fotoğrafı (Hakkımızda): hikaye metni ile istatistik satırı arasında,
-   ortalanmış, çerçeveli, sıcak tonlu portre. Filtre yalnızca görünümde —
-   dosya rötuşsuz. Küçük boyut (≤400px) baskı kusurlarını gizler. */
-.about-archive { width: min(100%, 400px); margin: 72px auto 0; padding: 10px; border: 1px solid rgba(232, 124, 72, .55); background: rgba(255, 255, 255, .04); }
-.about-archive img { display: block; width: 100%; height: auto; filter: sepia(.3) contrast(1.04) brightness(.96); }
-@media (max-width: 640px) { .about-archive { width: min(100%, 320px); margin-top: 48px; } }
 .about-video-frame { position: relative; }
 .about-video-frame video { display: block; width: 100%; height: auto; }
 .about-video-fade {

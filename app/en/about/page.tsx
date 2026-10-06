@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import { ArrowRight, Handshake } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
@@ -83,19 +82,6 @@ export default function EnglishAboutPage() {
                 <video src="/hakkimizda-tanitim.mp4" autoPlay loop muted playsInline aria-hidden="true" />
                 <div className="about-video-fade" aria-hidden="true" />
               </div>
-            </Reveal>
-          </div>
-          <div className="container">
-            <Reveal>
-              <figure className="about-archive">
-                <Image
-                  src="/hakkimizda-arsiv.jpg"
-                  alt="Black-and-white archive photograph of milling machinery"
-                  width={840}
-                  height={1120}
-                  sizes="(max-width: 640px) 80vw, 400px"
-                />
-              </figure>
             </Reveal>
           </div>
         </div>

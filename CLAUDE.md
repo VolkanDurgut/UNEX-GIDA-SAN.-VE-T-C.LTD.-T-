@@ -925,6 +925,22 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   placeholder #7b8397; miktar satırında birim dikey ortalı. Diğer formların
   stili değişmedi. 800px yükseklikte son adım ~1px kayar (fiilen sığar).
 
+### Faz 72 revizyonu — Arşiv fotoğrafı siteden kaldırıldı (Faz 76 Galeri'ye ertelendi)
+
+- Kullanıcı (06.10.2026): ortada tek başına duran fotoğrafın yerleşimi kötü
+  bulundu ("nereye koydun"). Önerdiğim ("yanında altyazı") ile teslim ettiğim
+  (altyazısız, tek başına) arasında fark vardı; bu eksiklik teslim öncesi
+  söylenmedi — ders: önerilen tasarım, gerekli içerik (altyazı vb.)
+  olmadan eksik kalacaksa teslimde önceden belirtilir. Kullanıcı
+  "Galeri fazına ertele" seçti.
+- Hakkımızda TR+EN'den `about-archive` bloğu, ilgili CSS ve
+  `public/hakkimizda-arsiv.jpg` kaldırıldı (Hakkımızda sayfaları Faz 72
+  öncesiyle birebir aynı). Teklif formundaki kutulu alan değişikliği KALDI.
+- Fotoğraf git geçmişinde (0aea4b5) duruyor:
+  `git show 0aea4b5:public/hakkimizda-arsiv.jpg`. Faz 76 Galeri'de "Arşiv"
+  kategorisinin ilk karesi olacak; öncesinde kullanıcıdan kişi/yıl/tesis
+  bilgisi, yayın izni ve mümkünse taranmış orijinal alınmalı.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
