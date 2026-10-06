@@ -390,6 +390,12 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
    CSS mask-image bazı tarayıcılarda tutarsız çalışabiliyor. Zeminle
    birebir aynı renkte radyal bir gradyan katmanı ise her tarayıcıda
    garanti çalışır — çünkü maskeleme değil, düz bir renk bindirmesidir. */
+/* Arşiv fotoğrafı (Hakkımızda): hikaye metni ile istatistik satırı arasında,
+   ortalanmış, çerçeveli, sıcak tonlu portre. Filtre yalnızca görünümde —
+   dosya rötuşsuz. Küçük boyut (≤400px) baskı kusurlarını gizler. */
+.about-archive { width: min(100%, 400px); margin: 72px auto 0; padding: 10px; border: 1px solid rgba(232, 124, 72, .55); background: rgba(255, 255, 255, .04); }
+.about-archive img { display: block; width: 100%; height: auto; filter: sepia(.3) contrast(1.04) brightness(.96); }
+@media (max-width: 640px) { .about-archive { width: min(100%, 320px); margin-top: 48px; } }
 .about-video-frame { position: relative; }
 .about-video-frame video { display: block; width: 100%; height: auto; }
 .about-video-fade {
@@ -688,7 +694,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .wizard-panel-compact .wizard-close:hover { background: rgba(34,48,87,.16); }
 .quote-wizard h3 { margin-bottom: 18px; }
 .quote-wizard .wizard-steps-bar { margin-bottom: 22px; }
-.quote-wizard .wizard-step-content label:not(.checkbox-item) { margin-bottom: 12px; }
+.quote-wizard .wizard-step-content label:not(.checkbox-item) { margin-bottom: 10px; }
 .quote-option-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .quote-option { align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, background .2s; }
 .quote-option:hover { border-color: rgba(34,48,87,.35); }
@@ -702,15 +708,27 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .quote-spec b { font-size: 11px; font-weight: 600; color: var(--navy); white-space: nowrap; }
 .quote-option-text strong { font-size: 13px; font-weight: 600; color: var(--navy); }
 .quote-option-text small { font-size: 11px; color: var(--soft); }
-.quote-quantity-row { display: flex; align-items: flex-end; gap: 14px; }
-.quote-quantity-row input { flex: 1; min-width: 0; }
-.quote-unit { flex: 0 0 auto; padding-bottom: 11px; font-size: 13px; font-weight: 600; color: var(--navy); }
+.quote-quantity-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.quote-quantity-row input { flex: 1; min-width: 0; margin-top: 0; }
+.quote-unit { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--navy); }
 .quote-hint { display: block; margin-top: 8px; font-size: 11px; color: var(--soft); }
 .quote-summary { margin-top: 4px; padding: 12px 18px; background: var(--cream); border-left: 3px solid var(--gold); gap: 8px; }
 .quote-summary .wizard-review-row { padding-bottom: 8px; }
 .quote-summary-title { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
 .quote-summary .wizard-review-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.quote-wizard textarea { min-height: 48px; max-height: 140px; }
+/* Teklif sihirbazı: yazılabilir alanlar net görünsün (kutulu alan, belirgin
+   kenarlık, odakta turuncu halka). Yalnızca .quote-wizard kapsamı — diğer
+   formların alt çizgili stili değişmez. Radyo/onay kutuları hariç. */
+.quote-wizard input:not([type='radio']):not([type='checkbox']),
+.quote-wizard textarea { padding: 11px 14px; border: 1.5px solid #8f99b0; background: #f4f6fa; color: var(--ink); font-size: 14px; font-weight: 500; }
+.quote-wizard input:not([type='radio']):not([type='checkbox']):hover,
+.quote-wizard textarea:hover { border-color: var(--navy); }
+.quote-wizard input:not([type='radio']):not([type='checkbox']):focus,
+.quote-wizard textarea:focus { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(232, 124, 72, .35); }
+.quote-wizard input::placeholder, .quote-wizard textarea::placeholder { color: #7b8397; opacity: 1; }
+.quote-wizard .wizard-step-content label:not(.checkbox-item) { font-size: 12px; font-weight: 600; color: var(--navy); }
+.quote-wizard .quote-hint { font-weight: 400; }
+.quote-wizard textarea { padding-top: 9px; padding-bottom: 9px; min-height: 46px; max-height: 140px; }
 .quote-send-note { margin-top: 12px; font-size: 11.5px; color: var(--soft); text-align: right; }
 .quote-reopen { font-size: 12px; color: var(--gold); text-decoration: underline; margin-bottom: 18px; }
 .quote-send-disabled { opacity: .6; pointer-events: none; }

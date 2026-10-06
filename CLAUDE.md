@@ -901,6 +901,30 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   yükseklikte son adım kaydırmasız sığar; 768px laptopta ~28px kaydırılır
   (gönder butonu her zaman sabit görünür).
 
+### Faz 72 — Hakkımızda arşiv fotoğrafı + teklif formunda net alanlar
+
+- Kullanıcı (06.10.2026) eski, siyah-beyaz bir değirmen fotoğrafı verdi ve
+  yerleşimi bana bıraktı; "Hakkımızda → 30+ yıllık hikaye, hikaye metni ile
+  istatistik satırı arası" (öneri A) seçildi. Anasayfa kasıtlı olarak
+  kullanılmadı (Faz 67 kuralı).
+- `public/hakkimizda-arsiv.jpg` (840×1120, ~150 KB; kaynak 1200×1600 telefon
+  fotoğrafı, rötuşsuz — yalnızca yeniden boyutlandırıldı). `app/hakkimizda/page.tsx`
+  ve `app/en/about/page.tsx`: `<figure className="about-archive">` +
+  `next/image`, `Reveal` ile. CSS: ortalanmış 400px (mobil ≤640px: 320px),
+  10px iç boşluk + ince turuncu çerçeve, `filter: sepia(.3) contrast(1.04)
+  brightness(.96)` (yalnızca görünümde).
+- **Altyazı YOK, alt metin nötr** ("Arşivden siyah-beyaz fotoğraf: değirmen
+  makineleri"): fotoğraftaki kişi, yıl ve tesis bilgisi kullanıcıdan
+  alınmadı → tahmin edilmedi. Kullanıcıya sorulan, yanıtlanmamış noktalar:
+  kişi/tarih/tesis (altyazı için), yayın izni, taranmış orijinal. Bilgi
+  gelirse `figcaption` eklenir ve gerekirse daha net bir tarama ile görsel
+  değiştirilir.
+- Teklif sihirbazı (`.quote-wizard` kapsamı): yazılabilir alanlar alt çizgili
+  yerine kutulu — 1.5px #8f99b0 kenarlık, #f4f6fa zemin, hover'da lacivert,
+  odakta lacivert kenarlık + turuncu halka; etiketler 12px/600 lacivert;
+  placeholder #7b8397; miktar satırında birim dikey ortalı. Diğer formların
+  stili değişmedi. 800px yükseklikte son adım ~1px kayar (fiilen sığar).
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
