@@ -686,8 +686,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
    panelinin üzerine tasarlanmıştı); bu kartta vitrin yok, bu yüzden lacivert. */
 .wizard-panel-compact .wizard-close { background: rgba(34,48,87,.08); color: var(--navy); }
 .wizard-panel-compact .wizard-close:hover { background: rgba(34,48,87,.16); }
-.quote-wizard h3 { margin-bottom: 14px; }
-.quote-intro { font-size: 13px; line-height: 1.65; color: var(--gray); margin: 0 0 22px; }
+.quote-wizard h3 { margin-bottom: 22px; }
 .quote-option-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .quote-option { align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, background .2s; }
 .quote-option:hover { border-color: rgba(34,48,87,.35); }
@@ -722,10 +721,9 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 @media (max-width: 760px) {
   .wizard-panel-compact .wizard-form-pane { padding: 24px 20px 20px; }
 }
-/* Kısa ekranlarda (ör. 640–720px yüksekliğindeki dizüstü) ikincil giriş
-   paragrafı gizlenir ki ürün listesine daha fazla yer kalsın. */
+/* Kısa ekranlarda (ör. 640–720px yüksekliğindeki dizüstü) başlık bloğu
+   sıkılaştırılır ki ürün listesine daha fazla yer kalsın. */
 @media (max-height: 720px) {
-  .quote-intro { display: none; }
   .quote-brand { margin-bottom: 14px; }
   .wizard-panel-compact .wizard-steps-bar { margin-bottom: 20px; }
 }

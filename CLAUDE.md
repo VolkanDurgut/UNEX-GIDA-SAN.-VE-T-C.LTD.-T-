@@ -93,6 +93,14 @@ akışı değiştiğinde güncelle.
   revizyonlarında bu her zaman göz önünde tutulur (bkz. Revizyon Planı
   Grup 3 — hero metinleri, "Biz Kimiz" metni gibi maddeler özellikle
   B2B standardına çekilecek).
+- **Marka tonu / dolgu metin kuralı (06.10.2026, kullanıcı talimatı):** Unex
+  emtia devleriyle çalışan bir marka; arayüzde kendi kendini anlatan,
+  açıklaması gereksiz, "samimi yardımcı" tonunda dolgu metin (ör. teklif
+  kartındaki "Üç kısa soruyu yanıtlayın; bilgilerinizi hazır bir mesaj olarak
+  ... iletelim") KULLANILMAZ. Yeni bir arayüz/metin yazarken veya mevcut
+  bir ekranı görürken böyle metin fark edersem **kullanıcıya belirtirim**
+  (kapsam dışıysa kendi başıma silmem/değiştirmem, rapora yazarım). Test:
+  "Bu cümle olmasa ziyaretçi bir şey kaybeder mi?" — kaybetmiyorsa gereksizdir.
 - İçerik kararları **Burak Bey** (müşteri tarafında onay mercii) üzerinden
   kullanıcıya iletiliyor; büyük metin/ton değişiklikleri kullanıcı onayı
   olmadan tek taraflı yazılmaz.
@@ -860,6 +868,19 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   (doğrulama, `wa.me` mesajı, mobil menü→modal, kilit sıfırlama, ESC)
   tekrar geçti; 14 sayfa × 2 viewport konsol temiz (yalnızca bilinen
   `/en/quality` mobil taşma ve katalog LCP dev uyarısı).
+
+### Faz 71 revizyonu 2 — Teklif kartından gereksiz giriş metni kaldırıldı
+
+- Kullanıcı (06.10.2026): kartın başlığı altındaki giriş cümlesi çok gereksiz
+  duruyor, marka ve emtia devleriyle çalışan bir şirketiz. `quoteWizard.intro`
+  (TR+EN), bileşendeki `<p className="quote-intro">` ve `.quote-intro` CSS'i
+  kaldırıldı; h3 alt boşluğu 14→22px, ekranda ~1 ürün daha görünüyor.
+- Bu turda kartta tespit edilip **değiştirilmeden kullanıcıya raporlanan**
+  benzer metinler: `sendNote` ("WhatsApp açılır, mesaj hazır gelir; göndermeniz
+  yeterli."), `quantityHint`, `destinationHint`, `summaryTitle` ("WhatsApp
+  mesajınız"), `sentIntro`, `productAdvice` ("Henüz karar vermedim, önerinizi
+  isteyin") ve `destinationPlaceholder` ("Örn. Malabo, Ekvator Ginesi" —
+  gerçek bir müşteri teslimat noktasını andırıyor).
 
 ## Genel çalışma prensibi
 

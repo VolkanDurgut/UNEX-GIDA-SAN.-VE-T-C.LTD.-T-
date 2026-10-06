@@ -146,8 +146,6 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
       ) : (
         <>
           <div className="quote-body">
-            <p className="quote-intro">{t.intro}</p>
-
             <div className="wizard-steps-bar">
               {t.steps.map((label, i) => (
                 <div key={label} className={`wizard-step-dot${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}>
