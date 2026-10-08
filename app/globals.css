@@ -110,6 +110,25 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .nav-link.nav-group-company:hover { opacity: 1; }
 .nav-link:after { content: ''; height: 2px; background: var(--gold); position: absolute; bottom: 0; left: 0; right: 100%; transition: right .25s ease; }
 .nav-link:hover:after, .nav-link.active:after { right: 0; }
+/* "Kurumsal" açılır menüsü (Kalitemiz, İhracat). Masaüstünde düğmenin altında
+   açılan kart; mobil menü panelinde (≤900px) aynı öğe satır içi akordeon olur. */
+.nav-dropdown { position: relative; display: flex; align-items: center; }
+.nav-dropdown-toggle { background: none; border: 0; font: inherit; font-size: 14px; cursor: pointer; }
+.nav-dropdown-toggle svg { transition: transform .2s ease; }
+.nav-dropdown-toggle.open svg { transform: rotate(180deg); }
+.nav-dropdown-menu {
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); min-width: 190px;
+  background: #fff; border: 1px solid #eeeae2; box-shadow: 0 18px 34px rgba(17,20,24,.12);
+  padding: 8px; display: flex; flex-direction: column; z-index: 60;
+  animation: nav-dropdown-in .18s var(--ease-out, ease);
+}
+.nav-sublink { display: block; padding: 11px 14px; font-size: 14px; color: var(--ink); white-space: nowrap; transition: background .15s, color .15s; }
+.nav-sublink:hover, .nav-sublink:focus-visible { background: var(--cream); color: var(--gold); }
+.nav-sublink.active { color: var(--navy); font-weight: 600; box-shadow: inset 2px 0 0 var(--gold); }
+.header-transparent .nav-dropdown-menu .nav-sublink { color: var(--ink); }
+.header-transparent .nav-dropdown-menu .nav-sublink:hover { color: var(--gold); }
+.header-transparent .nav-dropdown-menu .nav-sublink.active { color: var(--navy); }
+@keyframes nav-dropdown-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .nav-contact {
   background: var(--navy); color: #fff; padding: 12px 18px 12px 17px; transition: background .2s, filter .2s;
   clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
@@ -1251,6 +1270,14 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
     transition: opacity .28s var(--ease-out, ease), transform .28s var(--ease-out, ease), visibility 0s linear .28s;
   }
   .nav-contact-mobile { display: flex; width: 100%; justify-content: center; }
+  .nav-dropdown { flex-direction: column; align-items: flex-start; width: 100%; }
+  .nav-dropdown-menu {
+    position: static; transform: none; min-width: 0; width: 100%; margin-top: 6px; padding: 0 0 0 14px;
+    background: transparent; border: 0; box-shadow: none; animation: none; border-left: 1px solid #eeeae2;
+  }
+  .nav-sublink { padding: 10px 14px; }
+  .nav-sublink:hover, .nav-sublink:focus-visible { background: transparent; }
+  .header-transparent .nav.nav-open .nav-dropdown-toggle { color: var(--ink); }
   .nav-quote-desktop { display: none; }
   .nav-quote-mobile {
     display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px;

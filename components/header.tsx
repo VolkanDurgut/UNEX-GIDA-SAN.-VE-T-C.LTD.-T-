@@ -12,7 +12,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, FileText, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ExternalLink, FileText, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
 import { useTransition } from './transition-context';
 import { translations } from '@/lib/translations';
@@ -26,8 +26,13 @@ const navItemsTr = [
   { href: '/', key: 'home' as const },
   { href: '/hakkimizda', key: 'about' as const },
   { href: '/urunlerimiz', key: 'products' as const },
-  { href: '/kalitemiz', key: 'quality' as const },
   { href: '/katalog', key: 'catalog' as const },
+];
+
+// "Kurumsal" açılır menüsü (Kalitemiz + İhracat). Navbar sırası:
+// Anasayfa · Kurumsal ▾ · Hakkımızda · Ürünlerimiz · Katalog.
+const corporateItemsTr = [
+  { href: '/kalitemiz', key: 'quality' as const },
   { href: '/ihracat', key: 'export' as const },
 ];
 
@@ -40,8 +45,11 @@ const navItemsEn = [
   { href: '/en', key: 'home' as const },
   { href: '/en/about', key: 'about' as const },
   { href: '/en/products', key: 'products' as const },
-  { href: '/en/quality', key: 'quality' as const },
   { href: '/en/catalog', key: 'catalog' as const },
+];
+
+const corporateItemsEn = [
+  { href: '/en/quality', key: 'quality' as const },
   { href: '/en/export', key: 'export' as const },
 ];
 
@@ -50,6 +58,9 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [homeScrolled, setHomeScrolled] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [corporateOpen, setCorporateOpen] = useState(false);
+  const corporateRef = useRef<HTMLDivElement>(null);
+  const corporateButtonRef = useRef<HTMLButtonElement>(null);
   const { isTransitioning, skipNextTransitionRef } = useTransition();
   const reduceMotion = useReducedMotion();
 
@@ -60,6 +71,11 @@ export function Header() {
     href: item.href,
     label: t[item.key],
   }));
+  const corporateItems = (isEnglish ? corporateItemsEn : corporateItemsTr).map((item) => ({
+    href: item.href,
+    label: t[item.key],
+  }));
+  const corporateActive = corporateItems.some((item) => item.href === pathname);
   const homeHref = isEnglish ? '/en' : '/';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
 
@@ -118,6 +134,32 @@ export function Header() {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
+
+  // "Kurumsal" açılır menüsü: dışarı tıklayınca veya Escape ile kapanır
+  // (Escape'te odak düğmeye döner). Bir bağlantıya tıklanınca `closeMenus` kapatır.
+  useEffect(() => {
+    if (!corporateOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!corporateRef.current?.contains(event.target as Node)) setCorporateOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setCorporateOpen(false);
+        corporateButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [corporateOpen]);
+
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setCorporateOpen(false);
+  };
 
   const transparent = isHomepage && !homeScrolled;
 
@@ -200,19 +242,58 @@ export function Header() {
             SADECE "transparent header + menü kapalı" durumuna kısıtlıyoruz. */}
         <button
           className={`menu-button ${transparent && !mobileOpen ? 'menu-button-transparent' : ''}`}
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setCorporateOpen(false);
+          }}
           aria-label={t.menuAria}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
         <nav className={`nav ${mobileOpen ? 'nav-open' : ''}`}>
-          {navItems.map((item) => (
+          {navItems.slice(0, 1).map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`nav-link ${pathname === item.href ? 'active' : ''}`}
-              onClick={() => setMobileOpen(false)}
+              onClick={closeMenus}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <div className="nav-dropdown" ref={corporateRef}>
+            <button
+              type="button"
+              ref={corporateButtonRef}
+              className={`nav-link nav-dropdown-toggle ${corporateActive ? 'active' : ''} ${corporateOpen ? 'open' : ''}`}
+              aria-expanded={corporateOpen}
+              aria-controls="nav-corporate-menu"
+              onClick={() => setCorporateOpen((open) => !open)}
+            >
+              {t.corporate} <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {corporateOpen && (
+              <div className="nav-dropdown-menu" id="nav-corporate-menu">
+                {corporateItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`nav-sublink ${pathname === item.href ? 'active' : ''}`}
+                    onClick={closeMenus}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          {navItems.slice(1).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${pathname === item.href ? 'active' : ''}`}
+              onClick={closeMenus}
             >
               {item.label}
             </Link>

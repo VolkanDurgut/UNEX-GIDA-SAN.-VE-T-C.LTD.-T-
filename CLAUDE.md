@@ -1130,6 +1130,30 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   içinde, taşma yok; ok/geri/büyüt/ESC çalışıyor; TR+EN; 16 sayfa × 5
   genişlik regresyon temiz.
 
+### Navbar "Kurumsal" açılır menüsü (08.10.2026)
+
+- Kullanıcı: navbar'da "Kurumsal" sekmesi, tıklayınca içinde **Kalitemiz** ve
+  **İhracat** olsun. Sıra (kullanıcının örneği): Anasayfa · Kurumsal ▾ ·
+  Hakkımızda · Ürünlerimiz · Katalog. Kalitemiz ve İhracat üst düzey nav'dan
+  çıktı (EN: Corporate ▾ → Quality / Export). Hakkımızda üst düzeyde KALDI.
+- `components/header.tsx`: `navItemsTr/En` artık home/about/products/catalog;
+  `corporateItemsTr/En` (quality, export). "Kurumsal" bir `<button>` (sayfa
+  değil, bağlantı yok): tıklayınca `.nav-dropdown-menu` açılır; dışarı tıklama,
+  Escape (odak düğmeye döner), bir bağlantıya tıklama ve mobil menü düğmesi
+  kapatır (`closeMenus`). Çocuk sayfalardan birindeyken düğme `active`
+  (alt çizgi), açık menüde ilgili alt bağlantı vurgulu. `aria-expanded`/
+  `aria-controls` var. `nav.corporate` (TR+EN) eklendi.
+- Masaüstünde düğmenin altında beyaz kart; mobilde (≤900px) aynı öğe satır içi
+  akordeon (sol çizgili, girintili). Anasayfada şeffaf header'da düğme beyaz,
+  açılan kart her zaman açık zemin/koyu metin. Tek DOM öğesi, CSS ile uyum
+  sağlar (Faz 60 dersi: ayrı mobil/masaüstü kopyası gerekmedi).
+- Footer "Kurumsal" sütunu, sitemap ve dil haritaları DEĞİŞMEDİ (footer'da
+  Kalitemiz/İhracat bağlantıları duruyor).
+- Doğrulama: tsc/eslint temiz; Playwright TR+EN: sıra, açma/kapama (Escape,
+  dışarı tıklama), alt bağlantı navigasyonu, aktif durum, dil değiştirici,
+  mobil akordeon (menü kapanır, body kilidi sıfırlanır), 901–1280px menü/nav
+  taşması yok; 16 sayfa × 5 genişlik regresyon temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya
