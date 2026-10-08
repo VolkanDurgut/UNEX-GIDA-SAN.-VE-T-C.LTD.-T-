@@ -28,6 +28,7 @@ export function Footer() {
   const productsHref = isEnglish ? '/en/products' : '/urunlerimiz';
   const qualityHref = isEnglish ? '/en/quality' : '/kalitemiz';
   const catalogHref = isEnglish ? '/en/catalog' : '/katalog';
+  const exportHref = isEnglish ? '/en/export' : '/ihracat';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
   const productHref = (slug: string) => (isEnglish ? `/en/products/${slug}` : `/urunlerimiz/${slug}`);
 
@@ -79,6 +80,7 @@ export function Footer() {
               <Link href={productsHref}>{nav.products}</Link>
               <Link href={qualityHref}>{nav.quality}</Link>
               <Link href={catalogHref}>{nav.catalog}</Link>
+              <Link href={exportHref}>{nav.export}</Link>
               <Link href={contactHref}>{nav.contact}</Link>
             </div>
             <div className="footer-column">

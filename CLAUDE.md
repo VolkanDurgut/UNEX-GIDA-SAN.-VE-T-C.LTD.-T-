@@ -1084,6 +1084,31 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   X rengi doğru (masaüstü lacivert, mobil beyaz), tıklayınca kapanıyor ve body
   kilidi sıfırlanıyor; teklif mesajı (notlu/notsuz, TR/EN) "Teşekkürler" içermiyor.
 
+### İhracat sayfası (09.10.2026) — `/ihracat` ve `/en/export`
+
+- Kullanıcı: "İhracat sekmesi/sayfası eklenecek", örnek olarak Eksun'un ihracat
+  sayfasını verdi, "bize göre metin" ve "mevcut kaynaklarımızla" dedi. Rakip
+  araştırması yalnızca kullanıcının verdiği Eksun ekran görüntüsüyle yapılabildi
+  (site robots.txt ile kapalı, web aramaları kullanılabilir içerik döndürmedi).
+- Yapı: koyu hero (dünya ağı haritası overlay'i, fotoğrafsız) → iki paragraf →
+  sertifika şeridi → `Stats` (30+/1M+/50+) → "İhracat departmanı" iletişim
+  satırı (e-posta, telefon, WhatsApp). Ortak gövde `components/export-page-content.tsx`
+  (TR+EN, `lang` prop'u); metin `translations.*.exportPage`, menü `nav.export`.
+- **Yalnızca mevcut kaynaklardan**: rakamlar `lib/data.ts` stats; paragraflar
+  Hakkımızda/Kalitemiz'deki mevcut ifadeler; sertifika metinleri `quality.certs*`;
+  iletişim `contact.departments[1]` + `contact.whatsappHref`. Bölge, kapasite,
+  liman, fuar, Incoterm vb. iddia EKLENMEDİ (doğrulanmış veri gelirse eklenir).
+- Menü: Katalog'dan sonra "İhracat"/"Export"; footer Kurumsal sütunu; sitemap;
+  TR↔EN dil haritaları. Dar masaüstü (901–1099px) aralığında 6. öğe sağ bloğu
+  taşırdığı için `.header-inner/.nav/.header-actions` boşlukları 10/13/10px'e
+  indirildi; 901–1280px'te taşma yok ("Unex Lidas"/"About Us" kırılması
+  değişiklikten ÖNCE de vardı).
+- Not: Telefon ve WhatsApp aynı numara (İhracat hattı) — iki satır bilerek
+  ayrı (arama / mesaj eylemi).
+- Doğrulama: tsc/eslint temiz; Playwright TR+EN × 1920/1440/1024/901/768/390
+  taşma/konsol temiz; link, dil değiştirici, footer, mobil menü doğrulandı;
+  16 sayfa × 5 genişlik regresyon temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

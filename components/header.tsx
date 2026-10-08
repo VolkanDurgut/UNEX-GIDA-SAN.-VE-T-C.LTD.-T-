@@ -28,6 +28,7 @@ const navItemsTr = [
   { href: '/urunlerimiz', key: 'products' as const },
   { href: '/kalitemiz', key: 'quality' as const },
   { href: '/katalog', key: 'catalog' as const },
+  { href: '/ihracat', key: 'export' as const },
 ];
 
 // Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — kendi web
@@ -41,6 +42,7 @@ const navItemsEn = [
   { href: '/en/products', key: 'products' as const },
   { href: '/en/quality', key: 'quality' as const },
   { href: '/en/catalog', key: 'catalog' as const },
+  { href: '/en/export', key: 'export' as const },
 ];
 
 export function Header() {
@@ -71,6 +73,7 @@ export function Header() {
     '/urunlerimiz': '/en/products',
     '/kalitemiz': '/en/quality',
     '/katalog': '/en/catalog',
+    '/ihracat': '/en/export',
     '/iletisim': '/en/contact',
   };
   const enToTrMap: Record<string, string> = {
@@ -79,6 +82,7 @@ export function Header() {
     '/en/products': '/urunlerimiz',
     '/en/quality': '/kalitemiz',
     '/en/catalog': '/katalog',
+    '/en/export': '/ihracat',
     '/en/contact': '/iletisim',
   };
   const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
