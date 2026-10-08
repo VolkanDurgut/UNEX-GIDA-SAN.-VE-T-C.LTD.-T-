@@ -1109,6 +1109,27 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   taşma/konsol temiz; link, dil değiştirici, footer, mobil menü doğrulandı;
   16 sayfa × 5 genişlik regresyon temiz.
 
+### İhracat sayfası revizyonu + katalog okuyucusu büyütüldü (08.10.2026)
+
+- Kullanıcı: İhracat sayfasındaki istatistik bandı (Hakkımızda'da var) ve
+  "İhracat departmanı" iletişim bölümü (İletişim'de var) başka sayfada
+  kullanıldığı için kaldırılsın ("ikisi birden"). Sayfa artık: hero → iki
+  paragraf → sertifika şeridi → footer. `export-page-content.tsx`,
+  `exportPage.contact*/emailLabel/phoneLabel` (TR+EN) ve `.export-stats-block`/
+  `.export-contact*` CSS'i silindi.
+- Katalog (`/katalog`, `/en/catalog`): dijital katalog okuyucusu çok küçük
+  bulundu. Sayfalar ≈2.8:1 yayılma görselleri olduğundan okuyucunun boyu
+  genişliğine bağlı; ≥901px'te grid `1.4fr 1fr` (eskiden `1fr 1fr`), okuyucu
+  sütunu iç boşlukları (sol `min(48px,4vw)`, sağ 28px) ve çerçeve padding'i
+  (28→18px) daraltıldı. 1536px'te okuyucu 575→782px genişlik (yükseklik
+  ≈203→277px), 1920px'te 1006×356. 901–1100px'te bilgi paneli padding 28px.
+  ≤900px tek sütun, davranış aynı (büyük okuma için "Büyüt" modalı).
+  Flipbook kendi genişliğini ResizeObserver ile yeniden ölçtüğü için kod
+  değişmedi (yalnızca CSS).
+- Doğrulama: tsc/eslint temiz; Playwright 1920–901 arası okuyucu çerçeve
+  içinde, taşma yok; ok/geri/büyüt/ESC çalışıyor; TR+EN; 16 sayfa × 5
+  genişlik regresyon temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

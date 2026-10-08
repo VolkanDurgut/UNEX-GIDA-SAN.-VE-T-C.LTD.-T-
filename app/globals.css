@@ -205,7 +205,7 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-right: 12px; }
 /* Ortalanmış eyebrow'lar: çizgi iki yanda (simetrik). Yeni ortalı eyebrow
    için `.center` sınıfı yeter; bağlam kuralları mevcut ortalı bölümler içindir. */
-.eyebrow.center::after, .about-heading-centered .eyebrow::after, .intro-heading:not(.intro-heading-left) .eyebrow::after, .statement-certs .eyebrow::after, .export-contact-head .eyebrow::after, .contact-departments > .eyebrow::after, .contact-map-section > .eyebrow::after, .status-page-content .eyebrow::after { content: ""; width: 25px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-left: 12px; }
+.eyebrow.center::after, .about-heading-centered .eyebrow::after, .intro-heading:not(.intro-heading-left) .eyebrow::after, .statement-certs .eyebrow::after, .contact-departments > .eyebrow::after, .contact-map-section > .eyebrow::after, .status-page-content .eyebrow::after { content: ""; width: 25px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-left: 12px; }
 /* Koyu zeminli bölümlerde tek renk (eyebrow.light ile aynı). Sihirbaz
    (modal) etiketlerinde çizgi yok. */
 .about-navy-block .eyebrow, .quality-navy-block .eyebrow { color: #f9c6a8; }
@@ -469,25 +469,6 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
 .export-body p:last-child { margin-bottom: 0; }
 .export-certs { padding: 56px 0; }
 .export-certs .cert-badges-image { margin-bottom: 0; }
-.export-stats-block { position: relative; overflow: hidden; background: #07121c; padding-top: 80px; }
-.export-stats-block > .stats { position: relative; z-index: 2; }
-.export-contact-head { text-align: center; margin-bottom: 44px; }
-.export-contact-head .eyebrow { justify-content: center; }
-.export-contact-head h2 { font-size: var(--h2-compact); color: var(--navy); }
-.export-contact-head h2 em { color: var(--gold); }
-.export-contact-list { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #eeeae2; }
-.export-contact-list li { display: flex; flex-direction: column; gap: 8px; padding: 28px 28px 8px; border-left: 1px solid #eeeae2; }
-.export-contact-list li:first-child { border-left: 0; }
-.export-contact-list svg { color: var(--gold); }
-.export-contact-list span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
-.export-contact-list a { font-size: 17px; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
-.export-contact-list a:hover { color: var(--gold); }
-@media (max-width: 760px) {
-  .export-contact-list { grid-template-columns: 1fr; }
-  .export-contact-list li { border-left: 0; border-top: 1px solid #eeeae2; padding: 22px 0 6px; }
-  .export-contact-list li:first-child { border-top: 0; }
-  .export-stats-block { padding-top: 56px; }
-}
 .cert-note { max-width: 560px; margin: 0 auto; font-size: 14px; color: var(--soft); line-height: 1.6; }
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 18px; }
 
@@ -1084,8 +1065,13 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
    JS ile piksel genişliği atadığı okuyucu) doğal/min-content boyutuna göre
    büyütür — gerçek %50/%50 bölünmeyi bozar. Bu klasik grid/flex tuzağını
    kapatmak için sıfırlıyoruz. */
-.catalog-showcase > .catalog-reader { min-width: 0; padding: 0 40px 0 min(64px, 5vw); }
+.catalog-showcase > .catalog-reader { min-width: 0; padding: 0 28px 0 min(48px, 4vw); }
 .catalog-showcase > .catalog-showcase-info { min-width: 0; padding: 0 min(64px, 5vw) 0 40px; max-width: 640px; }
+/* Dijital katalog sayfaları geniş (≈2.8:1) yayılma görselleri olduğundan okuyucunun
+   boyu genişliğine bağlıdır; geniş masaüstünde okuyucu sütununa daha fazla pay
+   verilir (bilgi paneli metni kısa). ≤900px tek sütun. */
+@media (min-width: 901px) { .catalog-showcase { grid-template-columns: 1.4fr 1fr; } }
+@media (min-width: 901px) and (max-width: 1100px) { .catalog-showcase > .catalog-showcase-info { padding: 0 28px 0 28px; } }
 
 /* Faz 68 (03.10.2026, düzeltme) — gerçek sayfa-çevirme (flipbook) okuyucu.
    Kullanıcı ilk uygulamayı ("kart yığını" önizlemesi) yeterli bulmadı ve
@@ -1096,7 +1082,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
    çevrilerek okunabiliyor. İçerik (metinler, indirme linki) değişmedi. */
 .catalog-reader { display: flex; flex-direction: column; align-items: center; }
 .catalog-reader-frame {
-  position: relative; width: 100%; padding: 28px; overflow: hidden;
+  position: relative; width: 100%; padding: 18px; overflow: hidden;
   border-radius: 20px; background: linear-gradient(165deg, rgba(255,255,255,.92), rgba(255,255,255,.5));
   border: 1px solid rgba(34,48,87,.1); box-shadow: 0 30px 60px rgba(34,48,87,.1);
   display: flex; justify-content: center;

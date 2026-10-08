@@ -128,11 +128,6 @@ export const translations = {
       text: 'Üreticilerden fırınlara, markalardan ticaret şirketlerine uzanan müşteri ağımıza, her sevkiyatta aynı kalitede buğday unu ulaştırıyoruz.',
       p1: "Otuz yılı aşkın süredir uluslararası buğday unu ve emtia piyasalarında faaliyet gösteriyoruz. Bugün 50'den fazla ülkeye ihracat yapıyor, 1.000.000 tonun üzerinde buğday unu işlemiş bir deneyimle ortaklarımıza hizmet veriyoruz.",
       p2: 'Hem tedarikçi hem alıcı tarafta edindiğimiz piyasa deneyimini ihracat ortaklarımızın lehine kullanıyoruz. Her sevkiyatta aynı formülasyon, aynı performans; istikrarlı tedarik, şeffaf iletişim ve uzmanlığımızı paylaşan uzun vadeli bir çözüm ortaklığı hedefliyoruz.',
-      contactEyebrow: 'İHRACAT DEPARTMANI',
-      contactTitle: 'İhracat ekibimize',
-      contactTitleEm: 'doğrudan ulaşın.',
-      emailLabel: 'E-posta',
-      phoneLabel: 'Telefon',
     },
     quality: {
       eyebrow: 'KALİTEMİZ',
@@ -536,11 +531,6 @@ export const translations = {
       text: 'We deliver wheat flour of the same quality, shipment after shipment, to a customer network of producers, bakeries, brands and trading companies.',
       p1: 'We have operated in international wheat flour and commodity markets for more than thirty years. Today we export to more than 50 countries and serve our partners with experience from processing over 1,000,000 tons of wheat flour.',
       p2: 'We put the market experience we have gained on both the supplier and buyer side to work for our export partners. The same formulation and the same performance in every shipment; consistent supply, transparent communication and a long-term partnership that shares our expertise.',
-      contactEyebrow: 'EXPORT DEPARTMENT',
-      contactTitle: 'Reach our export team',
-      contactTitleEm: 'directly.',
-      emailLabel: 'E-mail',
-      phoneLabel: 'Phone',
     },
     quality: {
       eyebrow: 'QUALITY',
