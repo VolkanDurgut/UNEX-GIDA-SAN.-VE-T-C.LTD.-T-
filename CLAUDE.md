@@ -1019,6 +1019,52 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 - Dev konsolunda footer Instagram bağlantısında çıkan hydration uyarısı
   (`style` color/underline) kullanıcı tarayıcı eklentisinden gelir, koddan değil.
 
+### Faz 70 revizyonu 2 — İş Müracaat Formu sadeleştirildi (4 alan + CV)
+
+- Kullanıcı (08.10.2026): "iş başvuru kısmını yanlış yaptık" — form yalnızca
+  **Adınız, Soyadınız, Telefon, E-Mail + CV yükleme alanı** olacak. Faz 70'te
+  anlatılan 6 adımlı uzun form (T.C. no, aile, eğitim, deneyim, referans,
+  sağlık, adli sicil, maaş, beyan) ve T.C. kimlik doğrulaması KALDIRILDI.
+- `components/job-application-wizard.tsx` baştan yazıldı (tek ekran, adım
+  çubuğu yok; `WizardModal`/`WizardShowcase` kabuğu aynı). CV **isteğe bağlı**
+  (etiket "CV (isteğe bağlı)"); zorunlu yapmak istenirse `handleSubmit`te
+  `!cv` kontrolü + etiket değişir. PDF/DOC/DOCX, ≤5 MB; tür uzantıdan
+  doğrulanır (`file.type` .doc/.docx için boş gelebilir). Reddedilen dosya
+  seçimi sıfırlanır + hata gösterilir.
+- `components/wizard-showcase.tsx`: `totalSteps === 1` iken "01 / 01" sayacı
+  gizlenir (diğer iki form etkilenmedi — 01/03 doğrulandı).
+- `lib/translations.ts` → `jobForm` (TR+EN) küçültüldü; başlık "İş Başvuru
+  Formu" / "Job Application Form" ("Bilgi Formu" artık geçerli değil).
+  `sentIntro` metni olduğu gibi korundu.
+- CSS: `.job-wizard` kapsamında kutulu net alanlar (teklif formuyla aynı dil)
+  + `.job-cv-*` dosya alanı. Ölü kurallar silindi (`wizard-section-title`,
+  `wizard-row-group/-title`, `wizard-row-grid-3/-job/-family`,
+  `checkbox-grid-3`, `wizard-declaration*`). Mesaj/Geri Bildirim formları
+  alt çizgili stilde kaldı.
+- **VERİTABANI (canlı Supabase `unex-web-formlari`, migration
+  `create_is_basvuru_cv`)**: tablo `public.is_basvuru_cv` (ad, soyad, telefon,
+  email, cv_yolu, cv_dosya_adi, dil, created_at; uzunluk/e-posta/yol `CHECK`),
+  RLS açık, anon yalnızca INSERT. Özel bucket `cv-dosyalari` (public=false,
+  5 MB, yalnız pdf/doc/docx MIME); `storage.objects` için anon yalnızca INSERT
+  ve ad deseni `<uuid>.(pdf|doc|docx)` — okuma/listeleme/silme/üzerine yazma
+  YOK. Dosya adı tahmin edilemez UUID; asıl ad `cv_dosya_adi`'nda.
+  Önce dosya yüklenir, sonra satır eklenir (satır eklenemezse yetim dosya
+  kalabilir; anon silemediği için panelden temizlenir).
+- **Eski `is_basvuru_formu` tablosu SİLİNMEDİ** (1 test kaydı var; artık
+  kullanılmıyor). CV'leri ve başvuruları okumak için Supabase paneli /
+  service role gerekir (Storage → cv-dosyalari, Table Editor → is_basvuru_cv).
+- **KVKK**: form hâlâ kişisel veri + CV topluyor; şirketin onaylı aydınlatma
+  metni forma EKLENMEDİ (metin uydurulmaz). Hâlâ açık madde.
+- Doğrulama: tsc/eslint temiz; Playwright (TR+EN × 1366/390): boş gönderim,
+  geçersiz e-posta, .exe ve 5.3 MB reddi, geçerli PDF ile başarı; yakalanan
+  istekler = storage POST + `is_basvuru_cv` POST (gövde şemayla uyumlu); CV'siz
+  gönderim ve sunucu hatası (hata mesajı) ; ESC ile kapanma; 14 sayfa × 5
+  genişlik taşma/konsol temiz. DB tarafı `anon` rolüyle geri alınan işlemde
+  test edildi (geçerli ekleme OK; boş ad/geçersiz e-posta/kötü yol/ kötü dosya
+  adı/başka bucket reddedildi; select/delete kapalı); tabloda test verisi yok.
+  Sandbox'tan gerçek Supabase'e istek gidemediği için gerçek yükleme canlıda
+  bir kez denenmeli.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

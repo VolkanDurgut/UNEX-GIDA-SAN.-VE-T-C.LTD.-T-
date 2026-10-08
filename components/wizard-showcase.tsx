@@ -48,10 +48,13 @@ export function WizardShowcase({ lang, step, totalSteps, currentForm, onNavigate
         <Image src="/logo.png" alt="Unex Gıda" width={34} height={34} />
         <span>UNEX GIDA</span>
       </div>
-      <div className="wizard-showcase-top">
-        <span className="wizard-showcase-step">{String(step + 1).padStart(2, '0')}</span>
-        <span className="wizard-showcase-total">/ {String(totalSteps).padStart(2, '0')}</span>
-      </div>
+      {/* Tek ekranlı formda (İş Müracaat) "01 / 01" sayacı anlamsız; gizlenir. */}
+      {totalSteps > 1 && (
+        <div className="wizard-showcase-top">
+          <span className="wizard-showcase-step">{String(step + 1).padStart(2, '0')}</span>
+          <span className="wizard-showcase-total">/ {String(totalSteps).padStart(2, '0')}</span>
+        </div>
+      )}
       <div className="wizard-showcase-body">
         <p className="wizard-showcase-eyebrow">{w.showcaseEyebrow}</p>
         <p className="wizard-showcase-text">{showcaseText}</p>

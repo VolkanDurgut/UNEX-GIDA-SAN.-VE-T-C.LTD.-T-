@@ -652,26 +652,31 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .wizard-step-content label { margin-bottom: 20px; }
 .wizard-step-content .checkbox-item { margin-bottom: 0; }
 
-/* İş Müracaat Formu (Faz 70) — bölüm başlıkları ve tekrarlayan satır
-   grupları (aile, eğitim, iş deneyimi, referanslar). Çok alanlı adımlar
-   uzun olduğundan panelin `.wizard-form-pane` kaydırması kullanılır. */
-.wizard-section-title { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--navy); margin: 4px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.wizard-step-content .wizard-section-title:not(:first-child) { margin-top: 18px; }
-.wizard-row-group { margin-bottom: 18px; }
-.wizard-row-group > textarea { margin-top: 4px; }
-.wizard-row-title { font-size: 11px; color: var(--gray); margin-bottom: 0; }
 .wizard-row-grid { display: grid; gap: 0 16px; }
 .wizard-row-grid label { margin-bottom: 20px; }
 .wizard-row-grid-2 { grid-template-columns: 1fr 1fr; }
-.wizard-row-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-.wizard-row-grid-job { grid-template-columns: 1.6fr 1fr; }
-.wizard-row-grid-family { grid-template-columns: 1.5fr 64px 1.3fr; }
-.checkbox-grid-3 { grid-template-columns: repeat(3, 1fr); }
-.wizard-declaration { margin-top: 26px; padding: 20px 22px; background: var(--cream); border-left: 3px solid var(--gold); }
-.wizard-declaration .wizard-section-title { border-bottom: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 10px; }
-.wizard-declaration > p:not(.form-error) { font-size: 12.5px; line-height: 1.7; color: var(--ink); margin-bottom: 16px; }
-.wizard-declaration .checkbox-item { align-items: flex-start; font-weight: 600; color: var(--navy); }
-.wizard-declaration .checkbox-item input { margin-top: 2px; flex: 0 0 auto; }
+
+/* İş Müracaat Formu (Faz 70 revizyonu 2) — tek ekran: ad, soyad, telefon, e-mail + CV.
+   Yazılabilir alanlar teklif formundaki gibi kutulu ve net (yalnızca
+   .job-wizard kapsamı; Mesaj/Geri Bildirim formlarının stili değişmez). */
+.job-wizard input:not([type='radio']):not([type='checkbox']):not([type='file']) { padding: 11px 14px; border: 1.5px solid #8f99b0; background: #f4f6fa; color: var(--ink); font-size: 14px; font-weight: 500; }
+.job-wizard input:not([type='radio']):not([type='checkbox']):not([type='file']):hover { border-color: var(--navy); }
+.job-wizard input:not([type='radio']):not([type='checkbox']):not([type='file']):focus { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(232, 124, 72, .35); }
+.job-wizard input::placeholder { color: #7b8397; opacity: 1; }
+.job-wizard label, .job-cv-label { font-size: 12px; font-weight: 600; color: var(--navy); }
+.job-cv { margin-bottom: 8px; }
+.job-cv-label { display: block; margin-bottom: 8px; }
+.job-cv-box { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border: 1.5px dashed #8f99b0; background: #f4f6fa; transition: border-color .2s; }
+.job-cv-box:hover, .job-cv-box:focus-within { border-color: var(--navy); }
+.job-cv-icon { flex: 0 0 auto; color: var(--soft); }
+.job-cv-name { flex: 1; min-width: 0; font-size: 13.5px; color: #7b8397; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-cv-name.has-file { color: var(--ink); font-weight: 500; }
+.job-cv-button { flex: 0 0 auto; padding: 9px 16px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
+.job-cv-button:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.job-cv-button:disabled, .job-cv-remove:disabled { opacity: .55; cursor: not-allowed; }
+.job-cv-remove { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; background: transparent; color: var(--soft); cursor: pointer; }
+.job-cv-remove:hover:not(:disabled) { color: #c0392b; }
+.job-cv-hint { display: block; margin-top: 8px; font-size: 11px; color: var(--soft); }
 
 /* Adımlar arası (İleri/Geri) kısa geçiş loader'ı */
 .wizard-step-loading { display: flex; align-items: center; justify-content: center; min-height: 200px; }
@@ -786,10 +791,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .wizard-showcase-mark { display: none; }
   .wizard-form-pane { padding: 28px 20px; }
   .wizard-step-dot-label { display: none; }
-  .wizard-row-grid-2, .wizard-row-grid-3, .wizard-row-grid-job { grid-template-columns: 1fr; }
-  .wizard-row-grid-family { grid-template-columns: 1fr 64px; }
-  .wizard-row-grid-family input:last-child { grid-column: 1 / -1; }
-  .wizard-declaration { padding: 16px; }
+  .wizard-row-grid-2 { grid-template-columns: 1fr; }
 }
 
 /* ===== İLETİŞİM FORMLARI — İKON-BUTON ALT NAVİGASYONU (Kumport ilhamlı) ===== */
