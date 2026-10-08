@@ -586,6 +586,13 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   transition: background .2s ease;
 }
 .wizard-close:hover { background: rgba(255,255,255,.26); }
+/* Masaüstünde düğme koyu vitrinin değil beyaz form panelinin üzerine düşer
+   (vitrin solda); beyaz-üstü-beyaz görünmez kalıyordu → lacivert. Mobilde
+   vitrin üstte olduğundan düğme koyu zemin üzerinde kalır, beyaz kalır. */
+@media (min-width: 761px) {
+  .wizard-panel:not(.wizard-panel-compact) .wizard-close { background: rgba(34,48,87,.08); color: var(--navy); }
+  .wizard-panel:not(.wizard-panel-compact) .wizard-close:hover { background: rgba(34,48,87,.16); }
+}
 
 .wizard-layout { display: flex; width: 100%; }
 

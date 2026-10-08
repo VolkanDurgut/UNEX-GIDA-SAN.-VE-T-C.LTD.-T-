@@ -1065,6 +1065,25 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   Sandbox'tan gerçek Supabase'e istek gidemediği için gerçek yükleme canlıda
   bir kez denenmeli.
 
+### Küçük düzeltmeler (08.10.2026) — "Teşekkürler." satırı + masaüstü kapatma (X) düğmesi
+
+- **WhatsApp teklif mesajı**: kullanıcı kararıyla sondaki "Teşekkürler." / "Thank
+  you." satırı kaldırıldı (`quoteWizard.messageThanks` TR+EN silindi). Mesaj
+  artık `Ürün / Miktar / Varış yeri` (+ varsa kullanıcının notu) ile biter.
+- **Kapatma (X) düğmesi**: masaüstünde (≥761px) Mesaj Gönder, Geri Bildirim ve
+  İş Müracaat formlarında düğme beyaz formun üzerine düştüğü için beyaz-üstü-
+  beyaz görünmüyordu → `.wizard-panel:not(.wizard-panel-compact) .wizard-close`
+  lacivert (kompakt teklif kartında zaten böyleydi). Mobilde (≤760px) vitrin
+  üstte ve koyu olduğu için düğme beyaz KALDI. Hepsi `globals.css`, JSX yok.
+- Bilinen, dokunulmayan: `wizard-modal.tsx` kapatma düğmesinin `aria-label`'ı
+  "Kapat" olarak sabit (EN sayfada da Türkçe okunur).
+- Kullanıcı kararları (aynı tarih): İş Müracaat'ta **CV isteğe bağlı kalır**;
+  başvurular Supabase'de birikir, bildirim/e-posta İSTENMEDİ (ihtiyaç halinde
+  panelden bakılacak); **KVKK metni sonraya bırakıldı** (hâlâ açık).
+- Doğrulama: tsc/eslint temiz; Playwright 1366/1024/800/390 × TR/EN × 3 form:
+  X rengi doğru (masaüstü lacivert, mobil beyaz), tıklayınca kapanıyor ve body
+  kilidi sıfırlanıyor; teklif mesajı (notlu/notsuz, TR/EN) "Teşekkürler" içermiyor.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

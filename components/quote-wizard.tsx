@@ -71,8 +71,6 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
     `${t.messageQuantity}: ${quantityLabel}`,
     `${t.messageDestination}: ${cleanDestination}`,
     ...(cleanNote ? ['', cleanNote] : []),
-    '',
-    t.messageThanks,
   ].join('\n');
   const whatsappUrl = `${contact.whatsappHref}?text=${encodeURIComponent(message)}`;
 

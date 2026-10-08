@@ -288,7 +288,6 @@ export const translations = {
       messageUnit: 'ton (MT)',
       messageDestination: 'Varış yeri',
       messageAdvice: 'Henüz karar vermedim, önerinizi rica ederim',
-      messageThanks: 'Teşekkürler.',
     },
     contactWizard: {
       showcaseEyebrow: 'DEĞERLERİMİZ',
@@ -676,7 +675,6 @@ export const translations = {
       messageUnit: 'MT',
       messageDestination: 'Destination',
       messageAdvice: 'Not decided yet, please advise',
-      messageThanks: 'Thank you.',
     },
     contactWizard: {
       showcaseEyebrow: 'OUR VALUES',
