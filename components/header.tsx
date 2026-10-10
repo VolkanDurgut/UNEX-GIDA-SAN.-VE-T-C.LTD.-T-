@@ -61,6 +61,12 @@ export function Header() {
   const [corporateOpen, setCorporateOpen] = useState(false);
   const corporateRef = useRef<HTMLDivElement>(null);
   const corporateButtonRef = useRef<HTMLButtonElement>(null);
+  // Fare üzerine gelince açılma (yalnızca masaüstünde, fare imleciyle): menü
+  // "hover ile açıldı" ise tıklama onu KAPATMAZ, açık tutar (sabitler); kapanma
+  // için kısa bir gecikme, fare düğmeyle kart arasında geçerken menünün
+  // titremesini önler.
+  const openedByHover = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { isTransitioning, skipNextTransitionRef } = useTransition();
   const reduceMotion = useReducedMotion();
 
@@ -140,10 +146,14 @@ export function Header() {
   useEffect(() => {
     if (!corporateOpen) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!corporateRef.current?.contains(event.target as Node)) setCorporateOpen(false);
+      if (!corporateRef.current?.contains(event.target as Node)) {
+        openedByHover.current = false;
+        setCorporateOpen(false);
+      }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        openedByHover.current = false;
         setCorporateOpen(false);
         corporateButtonRef.current?.focus();
       }
@@ -156,7 +166,50 @@ export function Header() {
     };
   }, [corporateOpen]);
 
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
+
+  const isDesktopMouse = (event: React.PointerEvent) =>
+    event.pointerType === 'mouse' && window.matchMedia('(min-width: 901px)').matches;
+
+  const onCorporatePointerEnter = (event: React.PointerEvent) => {
+    if (!isDesktopMouse(event)) return;
+    clearCloseTimer();
+    if (!corporateOpen) {
+      openedByHover.current = true;
+      setCorporateOpen(true);
+    }
+  };
+
+  const onCorporatePointerLeave = (event: React.PointerEvent) => {
+    if (!isDesktopMouse(event) || !openedByHover.current) return;
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setCorporateOpen(false);
+    }, 180);
+  };
+
+  const onCorporateClick = () => {
+    clearCloseTimer();
+    if (corporateOpen && openedByHover.current) {
+      // Hover ile açılmıştı: tıklama menüyü sabitler (kapatmaz).
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setCorporateOpen((open) => !open);
+  };
+
   const closeMenus = () => {
+    clearCloseTimer();
+    openedByHover.current = false;
     setMobileOpen(false);
     setCorporateOpen(false);
   };
@@ -245,6 +298,7 @@ export function Header() {
           onClick={() => {
             setMobileOpen(!mobileOpen);
             setCorporateOpen(false);
+            openedByHover.current = false;
           }}
           aria-label={t.menuAria}
         >
@@ -262,14 +316,19 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <div className="nav-dropdown" ref={corporateRef}>
+          <div
+            className="nav-dropdown"
+            ref={corporateRef}
+            onPointerEnter={onCorporatePointerEnter}
+            onPointerLeave={onCorporatePointerLeave}
+          >
             <button
               type="button"
               ref={corporateButtonRef}
               className={`nav-link nav-dropdown-toggle ${corporateActive ? 'active' : ''} ${corporateOpen ? 'open' : ''}`}
               aria-expanded={corporateOpen}
               aria-controls="nav-corporate-menu"
-              onClick={() => setCorporateOpen((open) => !open)}
+              onClick={onCorporateClick}
             >
               {t.corporate} <ChevronDown size={14} aria-hidden="true" />
             </button>

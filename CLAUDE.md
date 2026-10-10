@@ -1154,6 +1154,26 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   mobil akordeon (menü kapanır, body kilidi sıfırlanır), 901–1280px menü/nav
   taşması yok; 16 sayfa × 5 genişlik regresyon temiz.
 
+### Kurumsal menüsü — fare üzerine gelince açılma (10.10.2026)
+
+- Kullanıcı: "Kurumsal menüsü: fare üzerine gelince de açılması" eklensin.
+  Tıklama ile açma/kapama AYNEN korundu; hover ek davranış.
+- `components/header.tsx`: `.nav-dropdown` sarmalayıcısında `onPointerEnter/
+  Leave`. Yalnızca **fare imleci** (`pointerType==='mouse'`) ve **≥901px**
+  masaüstünde çalışır; dokunmatik ekranda (tablet) ve mobil menüde hover açmaz,
+  dokunma/tıklama eskisi gibi aç/kapa yapar. Fare ayrılınca 180ms gecikmeyle
+  kapanır (düğme→kart geçişinde titreme olmasın) + kartın üstünde 14px'lik
+  görünmez köprü (`.nav-dropdown-menu::before`).
+- Hover ile açılmışken düğmeye TIKLAMAK menüyü kapatmaz, **sabitler** (tıklayıp
+  kapatma ikinci tıklamada); sabitlenmiş menü fare çıkınca kapanmaz. Escape,
+  dışarı tıklama, bağlantı tıklaması ve mobil menü düğmesi `openedByHover`
+  bayrağını sıfırlar (`closeMenus`). Klavye (Enter/Escape) değişmedi.
+- Doğrulama: tsc/eslint temiz; Playwright (fare): hover açar, boşluktan karta
+  geçince açık kalır, ayrılınca kapanır, hover+tık sabitler, ikinci tık kapatır,
+  alt bağlantı navigasyonu, yeni sayfada tekrar hover, Escape, klavye; dokunmatik
+  1100px: ilk dokunuş açar (hemen kapanmaz), ikinci kapatır; 600px fare: hover
+  açmaz, tık açar; 16 sayfa × 5 genişlik regresyon temiz.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

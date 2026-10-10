@@ -122,6 +122,8 @@ h1 em, h2 em { font-family: var(--font-caveat), cursive; font-weight: 500; color
   padding: 8px; display: flex; flex-direction: column; z-index: 60;
   animation: nav-dropdown-in .18s var(--ease-out, ease);
 }
+/* Düğme ile kart arasındaki 14px boşlukta fare menüden çıkmış sayılmasın (hover açılışı). */
+.nav-dropdown-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
 .nav-sublink { display: block; padding: 11px 14px; font-size: 14px; color: var(--ink); white-space: nowrap; transition: background .15s, color .15s; }
 .nav-sublink:hover, .nav-sublink:focus-visible { background: var(--cream); color: var(--gold); }
 .nav-sublink.active { color: var(--navy); font-weight: 600; box-shadow: inset 2px 0 0 var(--gold); }
@@ -1275,6 +1277,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
     position: static; transform: none; min-width: 0; width: 100%; margin-top: 6px; padding: 0 0 0 14px;
     background: transparent; border: 0; box-shadow: none; animation: none; border-left: 1px solid #eeeae2;
   }
+  .nav-dropdown-menu::before { display: none; }
   .nav-sublink { padding: 10px 14px; }
   .nav-sublink:hover, .nav-sublink:focus-visible { background: transparent; }
   .header-transparent .nav.nav-open .nav-dropdown-toggle { color: var(--ink); }
