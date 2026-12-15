@@ -8,6 +8,7 @@ import { products } from '@/lib/data';
 import { Reveal } from './motion-primitives';
 import { FlourDust } from './flour-dust';
 import { translations } from '@/lib/translations';
+import { premiumContent, meetingHref } from '@/lib/premium-content';
 
 // Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — header.tsx'teki
 // ile aynı doğrulanmış URL (Faz 60, 02.10.2026).
@@ -82,6 +83,7 @@ export function Footer() {
               <Link href={catalogHref}>{nav.catalog}</Link>
               <Link href={exportHref}>{nav.export}</Link>
               <Link href={contactHref}>{nav.contact}</Link>
+              <Link href={meetingHref(lang)}>{premiumContent[lang].nav.meeting}</Link>
             </div>
             <div className="footer-column">
               <h4>{t.productGroups}</h4>

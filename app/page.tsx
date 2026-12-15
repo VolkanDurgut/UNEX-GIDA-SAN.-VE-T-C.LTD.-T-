@@ -1,11 +1,5 @@
-import Link from 'next/link';
-import { Sparkles, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Hero } from '@/components/hero';
-import { AboutSummary } from '@/components/about-summary';
-import { Together } from '@/components/together';
-import { ProductPreview } from '@/components/product-preview';
-import { Reveal } from '@/components/motion-primitives';
+import { PremiumHome } from '@/components/premium-home';
 
 export const metadata: Metadata = {
   alternates: {
@@ -17,27 +11,8 @@ export const metadata: Metadata = {
   },
 };
 
+// GÖREV 008/F — Tasarım 2 premium ana sayfa. Önceki bölümlerin onaylı
+// metinleri PremiumHome içinde aynen kullanılır (bkz. lib/premium-content.ts).
 export default function HomePage() {
-  return (
-    <main>
-      <Hero />
-      <AboutSummary />
-      <ProductPreview />
-      <Together />
-
-      <section className="statement-band">
-        <Reveal className="container statement-inner">
-          <Sparkles size={25} />
-          <h2>
-            Her tarifin bir başlangıcı vardır.
-            <br />
-            <em>Sizinkini değerli kılın.</em>
-          </h2>
-          <Link href="/iletisim" className="button button-gold">
-            Bize Ulaşın <ArrowRight size={17} />
-          </Link>
-        </Reveal>
-      </section>
-    </main>
-  );
+  return <PremiumHome lang="tr" />;
 }

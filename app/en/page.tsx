@@ -1,12 +1,5 @@
-import Link from 'next/link';
-import { Sparkles, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Hero } from '@/components/hero';
-import { AboutSummary } from '@/components/about-summary';
-import { Together } from '@/components/together';
-import { ProductPreview } from '@/components/product-preview';
-import { Reveal } from '@/components/motion-primitives';
-import { translations } from '@/lib/translations';
+import { PremiumHome } from '@/components/premium-home';
 
 export const metadata: Metadata = {
   title: 'Unex Gıda | Wheat Flour Production and Export',
@@ -29,27 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishHomePage() {
-  const t = translations.en.home.statement;
-  return (
-    <main>
-      <Hero lang="en" />
-      <AboutSummary lang="en" />
-      <ProductPreview lang="en" />
-      <Together lang="en" />
-
-      <section className="statement-band">
-        <Reveal className="container statement-inner">
-          <Sparkles size={25} />
-          <h2>
-            {t.title}
-            <br />
-            <em>{t.titleEm}</em>
-          </h2>
-          <Link href="/en/contact" className="button button-gold">
-            {t.cta} <ArrowRight size={17} />
-          </Link>
-        </Reveal>
-      </section>
-    </main>
-  );
+  return <PremiumHome lang="en" />;
 }

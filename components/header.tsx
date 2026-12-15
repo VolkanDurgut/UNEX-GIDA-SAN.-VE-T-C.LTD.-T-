@@ -12,12 +12,13 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, ExternalLink, FileText, Menu, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, ChevronDown, ExternalLink, FileText, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
 import { useTransition } from './transition-context';
 import { translations } from '@/lib/translations';
 import { WizardModal } from './wizard-modal';
 import { QuoteWizard } from './quote-wizard';
+import { premiumContent, meetingHref } from '@/lib/premium-content';
 
 // Türkçe sayfaların EN karşılığı henüz yayınlanmadığı sürece nav linki
 // mevcut Türkçe adrese düşer (fallback). İlgili sayfanın İngilizcesi
@@ -84,6 +85,9 @@ export function Header() {
   const corporateActive = corporateItems.some((item) => item.href === pathname);
   const homeHref = isEnglish ? '/en' : '/';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
+  // GÖREV 008/F: Görüşme Planla — Fiyat Teklifi Al'dan AYRI ticari işlev.
+  const pm = premiumContent[lang].nav;
+  const meetingPath = meetingHref(lang);
 
   // Sayfa bazında TR <-> EN dil değiştirme haritası. Her yeni sayfanın
   // İngilizce sürümü yayına girdiğinde buraya bir satır (veya ürün detay
@@ -97,6 +101,7 @@ export function Header() {
     '/katalog': '/en/catalog',
     '/ihracat': '/en/export',
     '/iletisim': '/en/contact',
+    '/gorusme-planla': '/en/schedule-a-meeting',
   };
   const enToTrMap: Record<string, string> = {
     '/en': '/',
@@ -106,6 +111,7 @@ export function Header() {
     '/en/catalog': '/katalog',
     '/en/export': '/ihracat',
     '/en/contact': '/iletisim',
+    '/en/schedule-a-meeting': '/gorusme-planla',
   };
   const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
   const productSlugEn = pathname.match(/^\/en\/products\/(.+)$/);
@@ -266,7 +272,7 @@ export function Header() {
 
   return (
     <motion.header
-      className={`header ${transparent ? 'header-transparent' : ''}`}
+      className={`header header-dark ${transparent ? 'header-transparent' : ''}`}
       initial={{ y: -90, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
@@ -294,7 +300,7 @@ export function Header() {
             kalmalı (X ikonu okunaklı olsun diye) — bu yüzden beyazlığı
             SADECE "transparent header + menü kapalı" durumuna kısıtlıyoruz. */}
         <button
-          className={`menu-button ${transparent && !mobileOpen ? 'menu-button-transparent' : ''}`}
+          className="menu-button menu-button-transparent"
           onClick={() => {
             setMobileOpen(!mobileOpen);
             setCorporateOpen(false);
@@ -382,6 +388,9 @@ export function Header() {
           <button type="button" className="nav-quote-mobile" onClick={openQuoteFromMobile}>
             <FileText size={15} /> {t.quote}
           </button>
+          <Link href={meetingPath} className="nav-meeting-mobile" onClick={() => setMobileOpen(false)}>
+            <CalendarDays size={15} /> {pm.meeting}
+          </Link>
           <Link href={contactHref} className="nav-contact nav-contact-mobile" onClick={() => setMobileOpen(false)}>
             {t.contact} <ArrowUpRight size={15} />
           </Link>
@@ -410,12 +419,16 @@ export function Header() {
             {isEnglish ? 'TR' : 'EN'}
           </Link>
 
+          <Link href={contactHref} className="nav-contact nav-contact-desktop">
+            {t.contact} <ArrowUpRight size={15} />
+          </Link>
+
           <button type="button" className="nav-quote-desktop" onClick={openQuote} aria-label={t.quoteAria}>
             {t.quote}
           </button>
 
-          <Link href={contactHref} className="nav-contact nav-contact-desktop">
-            {t.contact} <ArrowUpRight size={15} />
+          <Link href={meetingPath} className="nav-meeting-desktop" aria-label={pm.meetingAria}>
+            <CalendarDays size={16} aria-hidden="true" /> <span>{pm.meeting}</span>
           </Link>
         </div>
       </div>

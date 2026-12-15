@@ -1479,3 +1479,267 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* =====================================================================
+   GÖREV 008/F — TASARIM 2 (lacivert, sinematik, premium)
+   Bu blok yalnızca yeni sınıflar ve "header-dark" uyarlamasını içerir;
+   önceki kurallar silinmedi. Renkler mevcut paletten türetilmiştir
+   (--navy, --gold); yeni marka rengi eklenmedi.
+   ===================================================================== */
+:root {
+  --ph-navy-deep: #18223f;
+  --ph-sand: #f7f2ea;
+  --ph-radius: 28px;
+}
+
+/* ----- Lacivert header (bütün sayfalar) ----- */
+.header.header-dark { background: rgba(24,34,63,.95); border-bottom-color: rgba(255,255,255,.08); }
+.header.header-dark.header-transparent { background: linear-gradient(to bottom, rgba(12,20,40,.62), rgba(12,20,40,0)); backdrop-filter: none; border-bottom-color: transparent; }
+.header-dark .brand span, .header-dark .nav-link { color: #fff; }
+.header-dark .nav-dropdown-menu .nav-sublink { color: var(--ink); }
+.header-dark .nav-dropdown-menu .nav-sublink:hover { color: var(--gold); }
+.header-dark .nav-dropdown-menu .nav-sublink.active { color: var(--navy); }
+.header-dark .nav-quote-desktop { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.72); border-radius: 999px; }
+.header-dark .nav-quote-desktop:hover, .header-dark .nav-quote-desktop:focus-visible { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px #fff; color: #fff; }
+.header-dark .nav-contact.nav-contact-desktop { background: transparent; clip-path: none; padding: 8px 0; color: #fff; }
+.header-dark .nav-contact.nav-contact-desktop:hover { background: transparent; color: #f9c6a8; filter: none; }
+.nav-meeting-desktop {
+  display: inline-flex; align-items: center; gap: 7px; padding: 11px 18px; border-radius: 999px;
+  background: var(--gold); color: #fff; font-size: 14px; letter-spacing: .01em; line-height: 20px; white-space: nowrap;
+  transition: background .2s, box-shadow .2s;
+}
+.nav-meeting-desktop:hover, .nav-meeting-desktop:focus-visible { background: var(--gold-hover); box-shadow: 0 10px 22px rgba(232,124,72,.3); }
+.nav-meeting-mobile { display: none; }
+@media (min-width: 901px) and (max-width: 1239px) {
+  .nav-meeting-desktop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-meeting-desktop { padding: 11px; }
+}
+@media (max-width: 900px) {
+  .nav-meeting-desktop { display: none; }
+  .header-dark .nav .nav-link, .header-dark .nav .nav-dropdown-toggle { color: var(--ink); }
+  .nav-meeting-mobile {
+    display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px;
+    font-size: 14px; line-height: 20px; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy);
+  }
+}
+
+/* ----- Ortak premium tipografi ve düğmeler ----- */
+.premium-home, .meeting-page { background: var(--ph-sand); }
+.ph-eyebrow { color: #f9c6a8; font-size: 12px; font-weight: 600; letter-spacing: .32em; margin-bottom: 18px; }
+.ph-label { color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .24em; margin-bottom: 14px; }
+.ph-label-light { color: #f9c6a8; }
+.ph-h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.03em; color: var(--navy); font-weight: 600; }
+.ph-h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; letter-spacing: -.02em; color: var(--navy); font-weight: 600; }
+.ph-h2-light { color: #fff; }
+.ph-text { font-size: 16px; line-height: 1.7; color: var(--gray); margin-top: 16px; max-width: 46ch; }
+.ph-text-sm { font-size: 15px; }
+.ph-text-light { color: rgba(255,255,255,.82); }
+.ph-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
+  font-size: 15px; font-weight: 600; letter-spacing: .01em; line-height: 1.2; white-space: nowrap;
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.ph-btn-sm { padding: 12px 20px; font-size: 14px; margin-top: 26px; }
+.ph-btn-gold { background: var(--gold); color: #fff; box-shadow: 0 12px 26px rgba(232,124,72,.28); }
+.ph-btn-gold:hover, .ph-btn-gold:focus-visible { background: var(--gold-hover); transform: translateY(-1px); }
+.ph-btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.8); }
+.ph-btn-ghost:hover, .ph-btn-ghost:focus-visible { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px #fff; }
+.ph-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 600; font-size: 15px; color: var(--navy); border-bottom: 1.5px solid var(--gold); padding-bottom: 4px; }
+.ph-link:hover { color: var(--gold); }
+.ph-link-light { color: #fff; }
+.ph-link-light:hover { color: #f9c6a8; }
+.premium-home a:focus-visible, .premium-home button:focus-visible, .meeting-page a:focus-visible { outline: 2px solid #f9c6a8; outline-offset: 3px; }
+.ph-section { padding: 28px 0; }
+.ph-section-tight { padding-top: 0; }
+
+/* ----- 1. Hero ----- */
+.ph-hero { position: relative; min-height: 640px; height: min(100svh, 900px); display: flex; align-items: center; overflow: hidden; background: var(--ph-navy-deep); color: #fff; isolation: isolate; }
+.ph-hero-media { position: absolute; inset: 0; z-index: -2; }
+.ph-hero-still, .ph-hero-video { object-fit: cover; object-position: 62% center; }
+.ph-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-hero-shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(24,34,63,.94) 0%, rgba(24,34,63,.82) 34%, rgba(24,34,63,.25) 62%, rgba(24,34,63,.05) 100%),
+  linear-gradient(to top, rgba(24,34,63,.55) 0%, rgba(24,34,63,0) 35%); }
+.ph-video-toggle { position: absolute; right: 24px; bottom: 96px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(24,34,63,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); backdrop-filter: blur(6px); }
+.ph-video-toggle:hover { background: rgba(24,34,63,.8); }
+.ph-layer { position: absolute; pointer-events: none; user-select: none; z-index: 0; }
+.ph-wheat-left { left: -6%; bottom: -4%; width: min(46vw, 620px); transform-origin: left bottom; rotate: -16deg; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+.ph-wheat-right { right: 31%; top: 9%; width: min(16vw, 230px); rotate: 18deg; filter: drop-shadow(0 18px 26px rgba(0,0,0,.35)); opacity: .96; }
+.ph-flour-burst { left: 34%; bottom: -2%; width: min(44vw, 640px); opacity: .9; }
+.ph-flour-mound { right: 6%; bottom: -9%; width: min(30vw, 420px); opacity: .95; }
+.ph-hero-content { position: relative; z-index: 2; padding-top: 70px; }
+.ph-hero-title { font-family: var(--font-caveat), cursive; font-weight: 600; font-size: clamp(58px, 7.4vw, 112px); line-height: .92; letter-spacing: -.01em; max-width: 9.5ch; color: #fff; }
+.ph-hero-copy { margin-top: 24px; max-width: 520px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.86); }
+.ph-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ----- 2. Yönlendirme şeridi ----- */
+.ph-strip { position: relative; z-index: 3; margin-top: -56px; }
+.ph-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 22px; box-shadow: 0 24px 50px rgba(24,34,63,.14); overflow: hidden; }
+.ph-strip-item { display: flex; align-items: center; gap: 16px; padding: 26px 26px; transition: background .2s; }
+.ph-strip-item + .ph-strip-item { border-left: 1px solid #eee7dc; }
+.ph-strip-item:hover { background: #fbf6ef; }
+.ph-strip-item img { flex: none; width: 44px; height: 44px; }
+.ph-strip-item strong { display: block; font-family: var(--font-poppins), sans-serif; font-size: 16px; color: var(--navy); font-weight: 600; }
+.ph-strip-item small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); }
+
+/* ----- 3. Ürünler ----- */
+.ph-products { position: relative; padding: 96px 0 70px; overflow: hidden; }
+.ph-products-motif { position: absolute; left: -40px; top: 40px; width: 220px; opacity: .12; rotate: -12deg; pointer-events: none; }
+.ph-products-grid { display: grid; grid-template-columns: minmax(260px, .75fr) 1.9fr; gap: 40px; align-items: center; }
+.ph-products-stage { position: relative; min-width: 0; padding-bottom: 40px; }
+.ph-products-track { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ph-product-link { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.ph-product-image { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; transition: transform .35s var(--ease-out, ease); }
+.ph-product-image img { object-fit: contain; filter: drop-shadow(0 16px 18px rgba(24,34,63,.18)); }
+.ph-product-link:hover .ph-product-image { transform: translateY(-8px) rotate(-1.5deg); }
+.ph-product-name { font-family: var(--font-poppins), sans-serif; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.25; }
+.ph-product-link:hover .ph-product-name { color: var(--gold); }
+.ph-grains { position: absolute; z-index: 1; left: -40px; bottom: 6px; width: 210px; pointer-events: none; }
+.ph-flour-base { position: absolute; z-index: 1; right: -30px; bottom: -6px; width: 260px; opacity: .9; pointer-events: none; }
+.ph-track-nav { display: none; }
+
+/* ----- 4. Üretim ----- */
+.ph-production { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; background: linear-gradient(120deg, var(--navy) 0%, var(--ph-navy-deep) 100%); border-radius: var(--ph-radius); overflow: hidden; min-height: 420px; }
+.ph-production-photo { position: relative; min-height: 320px; }
+.ph-production-photo img { object-fit: cover; }
+.ph-production-copy { position: relative; z-index: 2; padding: 56px 56px 56px 50px; align-self: center; }
+.ph-production-wheat { position: absolute; right: -60px; bottom: -40px; width: 380px; opacity: .55; rotate: -8deg; pointer-events: none; z-index: 1; }
+
+/* ----- 5. Kalite + ihracat ----- */
+.ph-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ph-card { display: grid; grid-template-columns: .95fr 1fr; border-radius: var(--ph-radius); overflow: hidden; min-height: 300px; }
+.ph-card-quality { background: #fff; box-shadow: 0 18px 40px rgba(24,34,63,.08); }
+.ph-card-export { background: linear-gradient(140deg, var(--ph-navy-deep), var(--navy)); }
+.ph-card-photo { position: relative; min-height: 240px; }
+.ph-card-photo img { object-fit: cover; }
+.ph-card-map img { object-fit: contain; padding: 18px; }
+.ph-card-copy { padding: 36px 32px; align-self: center; }
+
+/* ----- 6. Birlikte Büyüyoruz: Tasarım 2 lacivertine uyarlama ----- */
+.premium-home .together { background: radial-gradient(ellipse at 20% 30%, #2b3b6b 0%, var(--ph-navy-deep) 60%); margin-top: 56px; }
+
+/* ----- 7. Görüşme çağrısı ----- */
+.ph-section-cta { padding: 56px 0 90px; }
+.ph-cta { position: relative; display: flex; align-items: center; gap: 28px; padding: 42px 48px; border-radius: var(--ph-radius); overflow: hidden; background: linear-gradient(110deg, var(--ph-navy-deep), var(--navy)); color: #fff; }
+.ph-cta-wheat { position: absolute; right: -80px; top: -40px; width: 420px; opacity: .35; rotate: 12deg; pointer-events: none; }
+.ph-cta-icon { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.ph-cta-title { position: relative; flex: 1; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; color: #fff; font-weight: 600; }
+.ph-cta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ----- Görüşme Planla sayfası ----- */
+.meeting-hero { position: relative; min-height: 520px; display: flex; align-items: flex-end; padding: 150px 0 80px; overflow: hidden; color: #fff; isolation: isolate; }
+.meeting-hero-bg { object-fit: cover; z-index: -2; }
+.meeting-hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(24,34,63,.95) 0%, rgba(24,34,63,.8) 45%, rgba(24,34,63,.3) 100%); }
+.meeting-hero-wheat { position: absolute; right: 6%; bottom: -60px; width: 240px; height: auto; rotate: 16deg; opacity: .9; pointer-events: none; }
+.meeting-hero-content h1 { font-size: clamp(40px, 5vw, 68px); }
+.meeting-notice { display: flex; gap: 12px; align-items: flex-start; padding: 18px 22px; border-radius: 16px; background: #fff; border-left: 4px solid var(--gold); color: var(--ink); font-size: 15px; line-height: 1.6; margin: 24px 0 48px; box-shadow: 0 10px 24px rgba(24,34,63,.06); }
+.meeting-notice svg { flex: none; margin-top: 2px; color: var(--gold); }
+.meeting-block { margin-bottom: 56px; }
+.meeting-topics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px; list-style: none; padding: 0; }
+.meeting-topics li { display: flex; gap: 14px; padding: 22px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(24,34,63,.06); }
+.meeting-topics svg { flex: none; color: var(--gold); margin-top: 2px; }
+.meeting-topics strong { display: block; font-family: var(--font-poppins), sans-serif; color: var(--navy); font-size: 17px; }
+.meeting-topics small { display: block; margin-top: 4px; font-size: 14px; color: var(--soft); line-height: 1.55; }
+.meeting-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+.meeting-channel { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border-radius: 18px; background: var(--navy); color: #fff; transition: background .2s, transform .2s; }
+.meeting-channel:hover { background: var(--ph-navy-deep); transform: translateY(-2px); }
+.meeting-channel svg:first-child { color: #f9c6a8; }
+.meeting-channel strong { font-family: var(--font-poppins), sans-serif; font-size: 18px; }
+.meeting-channel small { font-size: 14px; color: rgba(255,255,255,.78); line-height: 1.55; }
+.meeting-channel-arrow { position: absolute; right: 22px; top: 26px; }
+.meeting-quote-note { margin-top: 22px; font-size: 14px; color: var(--gray); }
+
+/* ----- Responsive ----- */
+@media (max-width: 1100px) {
+  .ph-products-grid { grid-template-columns: 1fr; }
+  .ph-duo { grid-template-columns: 1fr; }
+  .ph-wheat-right { display: none; }
+}
+@media (max-width: 900px) {
+  .ph-strip-grid { grid-template-columns: repeat(2, 1fr); }
+  .ph-strip-item:nth-child(3) { border-left: 0; }
+  .ph-strip-item:nth-child(n+3) { border-top: 1px solid #eee7dc; }
+  .ph-production { grid-template-columns: 1fr; }
+  .ph-production-photo { min-height: 260px; }
+  .ph-production-copy { padding: 36px 28px 44px; }
+  .ph-cta { flex-direction: column; align-items: flex-start; }
+  .meeting-channels { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ph-hero { height: auto; min-height: 100svh; align-items: flex-start; }
+  .ph-hero-content { padding-top: 120px; padding-bottom: 150px; }
+  .ph-hero-shade { background: linear-gradient(180deg, rgba(24,34,63,.92) 0%, rgba(24,34,63,.78) 52%, rgba(24,34,63,.25) 100%); }
+  .ph-hero-still, .ph-hero-video { object-position: 50% center; }
+  .ph-hero-copy { font-size: 15px; }
+  .ph-actions { flex-direction: column; align-items: stretch; max-width: 320px; }
+  .ph-actions .ph-btn { justify-content: center; }
+  .ph-wheat-left { width: 82vw; left: auto; right: -34vw; bottom: 8%; rotate: -24deg; opacity: .95; }
+  .ph-flour-burst { left: -10%; width: 90vw; bottom: 0; }
+  .ph-flour-mound { width: 52vw; right: -8%; }
+  .ph-video-toggle { bottom: 76px; right: 16px; }
+  .ph-strip { margin-top: -40px; }
+  .ph-strip-item { flex-direction: column; text-align: center; gap: 8px; padding: 18px 10px; }
+  .ph-strip-item small { display: none; }
+  .ph-strip-item strong { font-size: 13px; }
+  .ph-strip-item img { width: 34px; height: 34px; }
+  .ph-products { padding: 64px 0 40px; }
+  .ph-products-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 8px; scrollbar-width: none; }
+  .ph-products-track::-webkit-scrollbar { display: none; }
+  .ph-product { flex: 0 0 38%; scroll-snap-align: start; }
+  .ph-track-nav { display: flex; justify-content: center; gap: 12px; margin-top: 14px; position: relative; z-index: 2; }
+  .ph-track-nav button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy); box-shadow: 0 6px 16px rgba(24,34,63,.12); }
+  .ph-grains { width: 140px; left: -30px; }
+  .ph-flour-base { width: 170px; }
+  .ph-card { grid-template-columns: 1fr; }
+  .ph-card-photo { min-height: 200px; }
+  .ph-card-copy { padding: 28px 24px 32px; }
+  .ph-cta { padding: 32px 24px; }
+  .ph-cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .ph-cta-actions .ph-btn { justify-content: center; }
+  .ph-production-wheat { width: 240px; }
+  .meeting-topics { grid-template-columns: 1fr; }
+  .meeting-hero { padding: 120px 0 56px; min-height: 440px; }
+  .meeting-hero-wheat { width: 150px; right: -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-product-link:hover .ph-product-image, .ph-btn-gold:hover, .meeting-channel:hover { transform: none; }
+}
+
+/* 008/F ince ayarlar (ilk tarayıcı kontrolü sonrası) */
+.header-dark .brand span { white-space: nowrap; }
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .header-dark .nav { gap: 22px; }
+  .header-dark .header-actions { gap: 16px; }
+}
+.ph-hero-title { max-width: 12ch; }
+.ph-wheat-left { left: -9%; bottom: -20%; width: min(34vw, 480px); rotate: -28deg; }
+.ph-products-stage { padding-bottom: 84px; }
+.ph-grains { bottom: -18px; width: 190px; }
+.ph-flour-base { bottom: -40px; width: 230px; }
+.ph-card-map img { padding: 6px; }
+.footer { background: var(--ph-navy-deep); }
+@media (max-width: 760px) {
+  .ph-wheat-left { left: auto; right: -34vw; bottom: 8%; width: 82vw; rotate: -24deg; }
+  .ph-products-stage { padding-bottom: 50px; }
+}
+.header-dark .nav-link, .header-dark .nav-group-company-desktop, .header-dark .nav-contact-desktop, .header-dark .nav-dropdown-toggle { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1099px) {
+  /* Logo görünür kalır; yalnızca "UNEX GIDA" yazısı gizlenir (bağlantının
+     aria-label'ı mevcut). */
+  .header-dark .brand span { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .header-dark .nav { gap: 16px; }
+  .header-dark .header-actions { gap: 12px; }
+}
+.header-dark .brand { min-width: max-content; flex-shrink: 0; }
+@media (min-width: 901px) and (max-width: 999px) {
+  .header-dark .nav { gap: 10px; }
+  .header-dark .header-actions { gap: 8px; }
+  .header-dark .nav-link, .header-dark .nav-dropdown-toggle, .header-dark .nav-contact.nav-contact-desktop { font-size: 13px; }
+  .header-dark .nav-group-company-desktop { font-size: 12px; }
+  .header-dark .nav-quote-desktop { padding: 10px 12px; font-size: 12.5px; }
+  .header-dark .brand img { width: 40px; height: 40px; }
+}
+.ph-hero-shade { pointer-events: none; }
+.header-dark .brand > div { flex-shrink: 0; }
