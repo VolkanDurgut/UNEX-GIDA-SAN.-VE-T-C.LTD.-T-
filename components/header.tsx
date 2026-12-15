@@ -283,14 +283,17 @@ export function Header() {
             <Image
               src="/logo.png"
               alt="Unex Gıda"
-              width={47}
-              height={47}
+              width={64}
+              height={64}
               priority
               className="brand-logo"
               style={{ opacity: isTransitioning ? 0 : 1, transition: 'opacity .15s' }}
             />
           </motion.div>
-          <span>UNEX GIDA</span>
+          <span className="brand-word">
+            <b>UNEX</b>
+            <small>GIDA</small>
+          </span>
         </Link>
 
         {/* Anasayfada header transparanken (sayfa en üstteyken) menü KAPALI
@@ -373,6 +376,14 @@ export function Header() {
           >
             {t.groupCompany} <ExternalLink size={13} />
           </a>
+          {/* 008/G-1: Tasarım 2 yerleşimi — İletişim, masaüstünde menünün son öğesi. */}
+          <Link
+            href={contactHref}
+            className={`nav-link nav-contact-inline ${pathname === contactHref ? 'active' : ''}`}
+            onClick={closeMenus}
+          >
+            {t.contact}
+          </Link>
           <Link
             href={switchLangHref}
             className="nav-link nav-lang-mobile"
@@ -397,35 +408,24 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <a
-            href={UNEX_LIDAS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link nav-group-company-desktop"
-            aria-label={t.groupCompanyAria}
-          >
-            {t.groupCompany} <ExternalLink size={13} />
-          </a>
+          <button type="button" className="nav-quote-desktop" onClick={openQuote} aria-label={t.quoteAria}>
+            <FileText size={16} aria-hidden="true" /> <span>{t.quote}</span>
+          </button>
 
           <Link
             href={switchLangHref}
-            className="nav-link nav-lang-desktop"
+            className="nav-lang-switch"
             aria-label={isEnglish ? 'Türkçe' : 'English'}
             scroll={false}
             onClick={() => {
               skipNextTransitionRef.current = true;
+              setMobileOpen(false);
             }}
           >
-            {isEnglish ? 'TR' : 'EN'}
+            <span className={isEnglish ? '' : 'is-current'}>TR</span>
+            <i aria-hidden="true" />
+            <span className={isEnglish ? 'is-current' : ''}>EN</span>
           </Link>
-
-          <Link href={contactHref} className="nav-contact nav-contact-desktop">
-            {t.contact} <ArrowUpRight size={15} />
-          </Link>
-
-          <button type="button" className="nav-quote-desktop" onClick={openQuote} aria-label={t.quoteAria}>
-            {t.quote}
-          </button>
 
           <Link href={meetingPath} className="nav-meeting-desktop" aria-label={pm.meetingAria}>
             <CalendarDays size={16} aria-hidden="true" /> <span>{pm.meeting}</span>

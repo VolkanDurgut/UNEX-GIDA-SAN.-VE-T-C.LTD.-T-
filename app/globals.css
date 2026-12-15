@@ -1743,3 +1743,90 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 }
 .ph-hero-shade { pointer-events: none; }
 .header-dark .brand > div { flex-shrink: 0; }
+
+/* =====================================================================
+   GÖREV 008/G-1 — Header / navigasyon: Tasarım 2 yerleşimi
+   Referans: logo solda · 7 öğeli menü ortada · sağda dil + tek ana CTA.
+   Bu blok yalnızca header'ı etkiler; diğer bölümlere dokunmaz.
+   ===================================================================== */
+.header.header-dark,
+.header.header-dark.header-transparent {
+  background: var(--ph-navy-deep); backdrop-filter: none;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: box-shadow .3s ease;
+}
+.header.header-dark:not(.header-transparent) { box-shadow: 0 10px 30px rgba(8,14,30,.28); }
+.header-dark .header-inner { width: min(1320px, calc(100% - 64px)); gap: 32px; }
+
+/* Logo: gerçek dosya, renk/oran değişmeden; yalnızca boyut ve hafif ışık. */
+.header-dark .brand { gap: 12px; }
+.header-dark .brand img { width: 64px; height: 64px; filter: drop-shadow(0 0 10px rgba(255,255,255,.16)); }
+.header-dark .brand-word { display: flex; flex-direction: column; line-height: 1; color: #fff; font-family: var(--font-poppins), 'Poppins', sans-serif; }
+.header-dark .brand-word b { font-size: 22px; font-weight: 700; letter-spacing: .06em; }
+.header-dark .brand-word small { margin-top: 6px; font-size: 10px; font-weight: 500; letter-spacing: .62em; color: rgba(255,255,255,.78); }
+
+/* Menü: Inter 500, eşit aralık, turuncu alt çizgi. */
+.header-dark .nav { gap: 34px; }
+.header-dark .nav-link,
+.header-dark .nav-dropdown-toggle { font-size: 15px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.88); padding: 10px 0; transition: color .15s; }
+.header-dark .nav-link:hover,
+.header-dark .nav-link.active,
+.header-dark .nav-dropdown-toggle.open { color: #fff; }
+.header-dark .nav-link:after { height: 2px; bottom: 0; border-radius: 2px; }
+.header-dark .nav-link.nav-group-company { display: flex; opacity: 1; gap: 5px; }
+.header-dark .nav-link.nav-group-company svg { opacity: .7; }
+.header-dark .nav-contact-inline { display: flex; }
+.header-dark .nav-group-company-desktop,
+.header-dark .nav-contact-desktop { display: none; }
+
+/* Sağ blok: Fiyat Teklifi Al (ikincil) · TR|EN · Görüşme Planla (ana CTA). */
+.header-dark .header-actions { gap: 22px; }
+.header-dark .nav-quote-desktop {
+  box-shadow: none; background: transparent; border-radius: 0; padding: 10px 0; gap: 8px;
+  font-size: 15px; font-weight: 500; color: rgba(255,255,255,.88);
+}
+.header-dark .nav-quote-desktop:hover,
+.header-dark .nav-quote-desktop:focus-visible { background: transparent; box-shadow: none; color: #fff; }
+.header-dark .nav-quote-desktop svg { color: #f3a67c; }
+.nav-lang-switch { display: inline-flex; align-items: center; gap: 9px; padding: 10px 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.5); transition: color .15s; }
+.nav-lang-switch .is-current { color: #fff; }
+.nav-lang-switch i { width: 1px; height: 14px; background: rgba(255,255,255,.28); }
+.nav-lang-switch:hover { color: rgba(255,255,255,.85); }
+.header-dark .nav-meeting-desktop { height: 42px; padding: 0 22px; gap: 9px; font-size: 15px; font-weight: 500; box-shadow: 0 8px 20px rgba(232,124,72,.22); }
+
+/* Dar masaüstü: önce yazı-imza, sonra ikincil etiketler küçülür; hiçbir işlev gizlenmez. */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .header-dark .header-inner { gap: 24px; }
+  .header-dark .nav { gap: 24px; }
+  .header-dark .header-actions { gap: 18px; }
+  .header-dark .nav-link, .header-dark .nav-dropdown-toggle, .header-dark .nav-quote-desktop { font-size: 14px; }
+  .header-dark .brand-word { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1239px) {
+  .header-dark .nav { gap: 18px; }
+  .header-dark .header-actions { gap: 14px; }
+  .header-dark .nav-quote-desktop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .header-dark .nav-meeting-desktop { width: 42px; padding: 0; justify-content: center; }
+  .header-dark .brand img { width: 56px; height: 56px; }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  .header-dark .header-inner { width: calc(100% - 40px); gap: 14px; }
+  .header-dark .nav { gap: 13px; }
+  .header-dark .nav-link, .header-dark .nav-dropdown-toggle { font-size: 13px; }
+  .header-dark .brand img { width: 50px; height: 50px; }
+}
+
+/* Mobil çubuk: logo solda · TR|EN · hamburger (referans sırası). */
+@media (max-width: 900px) {
+  .header-dark .header-inner { width: calc(100% - 40px); }
+  .header-dark .brand img { width: 52px; height: 52px; }
+  .header-dark .brand-word { display: flex; }
+  .header-dark .brand-word b { font-size: 19px; }
+  .header-dark .brand-word small { font-size: 9px; margin-top: 5px; }
+  .header-dark .header-actions { order: 2; justify-self: end; gap: 0; }
+  .header-dark .menu-button { order: 3; color: #fff; }
+  .header-dark .nav-quote-desktop, .header-dark .nav-meeting-desktop { display: none; }
+  .header-dark .nav-lang-switch { padding: 10px 4px; }
+  .header-dark .nav .nav-lang-mobile, .header-dark .nav .nav-contact-inline { display: none; }
+  .header-dark .nav .nav-link, .header-dark .nav .nav-dropdown-toggle { color: var(--ink); font-size: 15px; }
+}
