@@ -1,0 +1,125 @@
+.showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: clip visible;
+  color: #18223f;
+  padding: clamp(72px, 7vw, 122px) 0 clamp(46px, 5vw, 86px);
+  background: radial-gradient(ellipse at 50% 45%, #fffdf8, transparent 72%);
+}
+.showcase::before {
+  content: '';
+  position: absolute;
+  inset: -65px 0 100%;
+  background: linear-gradient(white, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  width: min(88%, 1520px);
+  margin: auto;
+}
+.intro h2 {
+  font: 600 clamp(48px, 5.7vw, 100px)/1.1 var(--font-poppins), sans-serif;
+  letter-spacing: -.055em;
+  color: #18223f;
+}
+.intro > div { max-width: 26em; text-align: right; }
+.intro p { font-size: clamp(16px, 1.28vw, 21px); line-height: 1.5; text-wrap: balance; }
+.intro a { display: inline-flex; gap: 10px; align-items: center; margin-top: 12px; font-weight: 600; color: #945514; }
+.intro a:hover { text-decoration: underline; }
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(94%, 2020px);
+  margin: auto;
+  padding: clamp(46px, 5vw, 90px) 0 12px;
+}
+.track::before, .track::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 7px 6px #81592722);
+}
+.track::before {
+  background-image: url(/premium/gv-02-bugday-taneleri.webp);
+  width: 17%; aspect-ratio: 2; left: -5%; bottom: 16%;
+  rotate: 9deg;
+}
+.track::after {
+  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  width: 37%; aspect-ratio: 2; right: -9%; bottom: 9%;
+  opacity: .85;
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #18223f;
+  font: 600 clamp(13px, 1.1vw, 21px)/1.35 var(--font-poppins), sans-serif;
+  perspective: 960px;
+}
+.product:focus-visible { outline: 2px solid #945514; outline-offset: -2px; }
+.pack {
+  display: block;
+  position: relative;
+  width: 125%;
+  aspect-ratio: 1;
+  margin-bottom: 22px;
+  pointer-events: none;
+  transition: transform .45s cubic-bezier(.2,.7,.25,1);
+}
+.pack::before {
+  content: '';
+  position: absolute;
+  inset: 92% 7% -6%;
+  background: radial-gradient(ellipse, #45321966, transparent 69%);
+}
+.pack img { object-fit: contain; filter: drop-shadow(4px 10px 8px #44312126); }
+/* PNG dosyalarındaki farklı şeffaf alt kenarları dengele. */
+.product:first-child .pack img { translate: 0 4.8%; }
+.product:is(:nth-child(2), :nth-child(5), :nth-child(6)) .pack img { translate: 0 2.5%; }
+.product:is(:hover,:focus-visible) { color: #945514; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .product:is(:hover,:focus-visible) .pack { transform: translateY(-9px) rotateY(-8deg) rotateX(3deg) scale(1.035); }
+}
+.controls { display: none; }
+@media (max-width: 900px) {
+  .intro { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .intro h2 { font-size: clamp(38px, 11vw, 60px); }
+  .intro > div { text-align: left; }
+  .intro p { text-wrap: pretty; }
+  .track {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 30px 5vw 24px;
+    scroll-padding-inline: 5vw;
+  }
+  .product { scroll-snap-align: start; flex: 0 0 35%; font-size: 16px; }
+  .pack { width: 119%; margin-bottom: 16px; }
+  .track::before { left: 0; width: 29vw; bottom: 21%; }
+  .track::after { left: 45vw; width: 64vw; bottom: 19%; }
+  .controls { display: flex; align-items: center; gap: 10px; margin: 0 6%; }
+  .rail { height: 2px; background: #18223f24; flex: 1; margin-right: 18px; }
+  .rail span { display: block; width: 33.333%; height: 100%; background: #ac741f; }
+  .controls button {
+    display: grid; place-items: center; width: 46px; height: 46px;
+    color: white; background: #18223f; border-radius: 50%;
+  }
+  .controls button:disabled { opacity: .4; cursor: default; }
+}
+@media (max-width: 540px) {
+  .product { flex-basis: 65%; }
+  .track::after { left: 62vw; }
+}

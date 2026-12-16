@@ -1830,3 +1830,107 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .header-dark .nav .nav-lang-mobile, .header-dark .nav .nav-contact-inline { display: none; }
   .header-dark .nav .nav-link, .header-dark .nav .nav-dropdown-toggle { color: var(--ink); font-size: 15px; }
 }
+
+/* 008/G-2 — Ana sayfa açılışı */
+.header.header-dark.home-float {
+  background: transparent; border: none; box-shadow: none;
+  height: 104px; pointer-events: none;
+}
+.header.header-dark.home-float:not(.header-transparent) { box-shadow: none; }
+.home-float .header-inner { width: 94%; max-width: 1760px; gap: 12px; }
+.home-float .header-inner > * { pointer-events: auto; }
+.home-float .brand { filter: drop-shadow(0 2px 8px #07183466); }
+.home-float .brand-word { display: none; }
+.home-float .brand img { width: clamp(68px,6vw,90px); height: auto; }
+.home-float .header-actions { gap: 8px; }
+.home-float .nav-lang-switch, .home-float .menu-button,
+.home-float .nav-quote-desktop, .home-float .nav-meeting-desktop {
+  border-radius: 40px; background: #101e39ed; color: white;
+  height: 44px; padding: 0 15px; font-size: 13px; box-shadow: none; white-space: nowrap;
+}
+.home-float .nav-lang-switch { order: -1; gap: 5px; padding: 0 12px; }
+.home-float .nav-lang-switch .is-current { color: #ffc492; }
+.home-float .nav-quote-desktop { background: #ffffffef; color: #142340; }
+.home-float .nav-quote-desktop svg, .home-float .nav-meeting-desktop svg { display: none; }
+.home-float .header-actions > :hover, .home-float .header-actions > :focus-visible { background: #314771; color: white; }
+@media (min-width: 901px) {
+  .home-float .nav {
+    justify-self: center; gap: 0; background: #101e39f2; padding: 5px; border-radius: 60px;
+    box-shadow: 0 6px 24px #0a183624; white-space: nowrap;
+  }
+  .home-float .nav .nav-link { font-size: clamp(12px,1vw,15px); padding: 0 clamp(8px,1vw,18px); height: 42px; border-radius: 40px; color: white; }
+  .home-float .nav .nav-link:after { display: none; }
+  .home-float .nav .nav-link:hover { background: #ffffff20; }
+  .home-float .nav .nav-link.active { background: white; color: #122442; }
+}
+@media (min-width: 1120px) {
+  .home-float .header-actions :is(.nav-quote-desktop,.nav-meeting-desktop) span { position: static; clip: auto; width: auto; height: auto; }
+  .home-float .nav-meeting-desktop { width: auto; }
+}
+@media (max-width: 1119px) {
+  .home-float .nav-quote-desktop svg, .home-float .nav-meeting-desktop svg { display: block; color: inherit; }
+  .home-float .header-actions :is(.nav-quote-desktop,.nav-meeting-desktop) { width: 44px; justify-content: center; padding: 0; }
+}
+.ph-hero.ph-hero-g2 {
+  height: auto; min-height: 100svh; align-items: flex-end; margin-bottom: 56px;
+  --edge: 5vw;
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .home-float .nav .nav-link { padding: 0 7px; }
+}
+.ph-shot { position: absolute; inset: 0; transition: opacity 1s ease; }
+.ph-shot[aria-hidden="true"] { opacity: 0; }
+.ph-shot :is(img,video) { object-position: center; }
+.ph-hero-g2 .ph-hero-shade {
+  background: linear-gradient(0deg,#07152fc9,transparent 54%), linear-gradient(115deg,#09183742,transparent 65%);
+}
+.ph-hero-g2 .ph-hero-content { margin: 0; padding: 140px var(--edge) max(100px,14svh); width: 100%; pointer-events: none; }
+.ph-hero-g2 .ph-hero-title { max-width: 15ch; font-size: clamp(58px,6.2vw,104px); line-height: .98; text-shadow: 0 3px 22px #07132d80; }
+.ph-hero-g2 .ph-actions { margin-top: 26px; flex-direction: row; }
+.ph-hero-g2 .ph-btn {
+  pointer-events: auto; border-radius: 60px; background: white; color: #122340;
+  padding: 5px 5px 5px 26px; gap: 20px; font-size: 17px; box-shadow: 0 8px 28px #08163433;
+}
+.ph-hero-g2 .ph-btn svg { width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: #132442; color: white; }
+.ph-hero-g2 .ph-btn:hover svg { background: #bc5525; }
+.ph-controls, .ph-down { position: absolute; bottom: 30px; z-index: 4; display: flex; align-items: center; color: white; }
+.ph-controls { right: 3%; gap: 8px; }
+.ph-controls button, .ph-down { display: grid; place-items: center; height: 44px; width: 44px; border-radius: 50%; color: white; }
+.ph-controls button { background: #0b1d3b99; border: 1px solid #ffffff66; }
+.ph-controls button:hover, .ph-down:hover { background: #112441; }
+.ph-down { left: calc(50% - 22px); background: transparent; }
+.ph-l { position: absolute; pointer-events: none; bottom: -28px; left: 30%; width: 100px; }
+.ph-l img { display: block; width: 100%; }
+.ph-l-burst { left: calc(30% - 70px); width: 210px; opacity: .55; }
+.ph-l-wheat { width: 76px; bottom: -34px; }
+@media (max-width: 900px) {
+  .header.header-dark.home-float { height: 82px; }
+  .home-float .menu-button { display: grid; place-items: center; width: 44px; padding: 0; margin: 0; }
+  .home-float .nav-lang-switch { padding: 0 12px; }
+  .home-float .nav.nav-open { top: 82px; max-height: calc(100dvh - 82px); overflow-y: auto; }
+  .home-float .brand img { width: 60px; }
+  .ph-hero-g2 .ph-hero-content { padding: 110px 6vw 124px; }
+  .ph-hero-g2 .ph-hero-title { font-size: clamp(44px,12vw,72px); }
+  .ph-hero-g2 .ph-btn { font-size: 14px; padding-left: 18px; gap: 12px; }
+  .ph-hero-g2 .ph-btn svg { width: 40px; height: 40px; padding: 10px; }
+  .ph-controls { gap: 2px; right: 2%; }
+  .ph-controls, .ph-down { bottom: 24px; }
+  .ph-l-wheat { left: 13%; width: 62px; }
+  .ph-l-burst { left: -12px; width: 150px; }
+}
+@media (max-width: 760px) { .ph-hero.ph-hero-g2 { margin-bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { .ph-shot { transition: none; } }
+@media (max-width: 350px) { .ph-controls { gap: 0; right: 2px; } }
+
+/* 008/G-3 — Tarlalı açılış karesi kendi doğal ön planını taşır. */
+.ph-shot:first-child img { object-position: 50% 54%; }
+.ph-hero-g2:has(.ph-shot:first-child[aria-hidden="false"]) .ph-l { visibility: hidden; }
+.ph-hero-g2:has(.ph-shot:first-child[aria-hidden="false"]) .ph-hero-shade {
+  background: radial-gradient(ellipse 46% 40% at 14% 69%, rgb(9 19 39 / 38%), transparent);
+}
+@media (max-aspect-ratio: 1/1) {
+  .ph-shot:first-child img { object-position: 53% 50%; }
+  .ph-hero-g2:has(.ph-shot:first-child[aria-hidden="false"]) .ph-hero-shade {
+    background: radial-gradient(ellipse 90% 24% at 26% 73%, rgb(16 21 32 / 48%), transparent);
+  }
+}

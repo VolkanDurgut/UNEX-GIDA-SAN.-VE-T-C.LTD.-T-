@@ -1,0 +1,47 @@
+.story {
+  position: relative;
+  background: white;
+  overflow: clip visible;
+  padding-bottom: clamp(136px, 12vw, 200px);
+}
+.inner {
+  width: min(88%, 1440px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 44% 54%;
+  gap: 2%;
+  align-items: center;
+}
+.copy { position: relative; z-index: 1; color: #122343; }
+.copy h2 {
+  font: 600 clamp(48px, 6.65vw, 110px)/.99 var(--font-poppins), sans-serif;
+  letter-spacing: -.06em;
+}
+.copy span { display: block; color: #bc791b; }
+.copy p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.55; max-width: 22em; margin-top: 28px; text-wrap: pretty; }
+.scene { position: relative; aspect-ratio: 1.16; pointer-events: none; }
+.scene > div {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url(/premium/hamurdan-lezzete.webp) no-repeat;
+  background-size: 200% 200%;
+  filter: drop-shadow(2px 12px 11px #50280135);
+}
+.scene .trail {
+  top: -38%; left: -55%; width: 101%; aspect-ratio: 2;
+  background: url(/premium/gv-04-un-parcaciklari.webp) center/contain no-repeat;
+  scale: -1 1;
+  rotate: 10deg;
+  opacity: .62;
+  mask-image: radial-gradient(ellipse closest-side, black 42%, transparent);
+}
+.scene .pizza { width: 58%; right: 0; top: 11%; background-position: right top; }
+.scene .loaf { width: 53%; left: 1%; top: 0; background-position: left top; rotate: -16deg; }
+.scene .pasta { width: 38%; right: 6%; bottom: 0; background-position: right bottom; }
+.scene .pastry { width: 46%; left: 17%; bottom: -1%; background-position: left bottom; rotate: 8deg; }
+@media (max-width: 760px) {
+  .inner { display: flex; flex-direction: column-reverse; gap: 42px; align-items: stretch; }
+  .scene .trail { left: -9%; top: -37%; width: 85%; }
+  .copy h2 { font-size: clamp(45px, 13.5vw, 82px); }
+  .copy p { margin-top: 18px; }
+}

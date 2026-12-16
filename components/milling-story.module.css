@@ -1,0 +1,70 @@
+.story {
+  position: relative;
+  isolation: isolate;
+  margin-top: -56px;
+  background: linear-gradient(white 78%, #f7f3eb);
+  overflow: clip visible;
+  scroll-margin-top: 0;
+}
+.inner {
+  width: min(88%, 1440px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding: clamp(84px, 12svh, 144px) 0 56px;
+}
+.copy { z-index: 1; padding-bottom: 12%; color: #122343; }
+.copy h2 {
+  font: 600 clamp(56px, 7.1vw, 116px)/.99 var(--font-poppins), sans-serif;
+  letter-spacing: -.06em;
+}
+.copy span { display: block; color: #bc791b; }
+.copy p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.55; max-width: 23em; margin-top: 28px; text-wrap: balance; }
+.scene { position: relative; aspect-ratio: 1; pointer-events: none; width: min(100%, max(530px, 78svh)); justify-self: center; }
+.scene > * { position: absolute; background: center/contain no-repeat; }
+.scene .mill {
+  inset: 0;
+  width: 100%;
+  filter: drop-shadow(0 16px 16px #1724421c);
+  mask-image: linear-gradient(black 66%, transparent 82%);
+}
+.scene .rear {
+  width: 68%; height: 28%; top: -13%; left: 8%;
+  background-image: url(/premium/gv-01b-bugday-basaklari.webp);
+  rotate: 54deg;
+}
+.scene .grain {
+  width: 11%; height: 7%; left: 55%; top: 11%;
+  background-image: url(/premium/gv-02-bugday-taneleri.webp);
+  rotate: 64deg;
+}
+.scene .front {
+  width: 38%; height: 55%; left: -6%; bottom: -3%;
+  background-image: url(/premium/gv-01c-bugday-basagi.webp);
+  rotate: 9deg;
+  filter: drop-shadow(6px 12px 10px #7b4e151f);
+}
+.scene .stream {
+  left: 45%; top: 68%; width: 24%; height: 33%;
+  background: url(/premium/gv-04-un-parcaciklari.webp) center/100% 100% no-repeat;
+  rotate: -12deg;
+  transform-origin: top;
+  mask-image: radial-gradient(ellipse closest-side, black 40%, transparent);
+  filter: brightness(1.06);
+}
+.scene .dust {
+  width: 90%; height: 43%; left: 10%; bottom: -12%;
+  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  filter: drop-shadow(0 12px 14px #77614135);
+}
+@media (max-width: 760px) {
+  .story { margin-top: -40px; }
+  .inner { display: block; padding: 106px 0 40px; }
+  .copy { position: relative; padding-bottom: 0; }
+  .copy h2 { font-size: clamp(50px, 14vw, 82px); }
+  .copy p { margin-top: 18px; max-width: 20em; }
+  .scene { width: auto; margin: 21vw -6vw 0; }
+  .scene .rear { rotate: 36deg; left: -5%; top: -9%; }
+  .scene .front { left: 0; bottom: 0; }
+}

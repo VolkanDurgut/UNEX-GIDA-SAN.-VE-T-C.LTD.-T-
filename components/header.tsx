@@ -272,7 +272,7 @@ export function Header() {
 
   return (
     <motion.header
-      className={`header header-dark ${transparent ? 'header-transparent' : ''}`}
+      className={`header header-dark ${isHomepage ? 'home-float' : ''} ${transparent ? 'header-transparent' : ''}`}
       initial={{ y: -90, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
