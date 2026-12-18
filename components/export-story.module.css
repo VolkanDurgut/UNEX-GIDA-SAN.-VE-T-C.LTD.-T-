@@ -1,0 +1,80 @@
+.world {
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 77% 25%, #1c4267, transparent 48%),
+    linear-gradient(120deg, #10294a, #081d39 48%, #041126);
+  color: white;
+}
+.layout {
+  max-width: 1770px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: clamp(48px, 4vw, 72px) 6vw;
+}
+.copy { position: relative; z-index: 1; }
+.copy span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .21em;
+  color: #f2cd8d;
+}
+.copy span::before { content: ''; width: 48px; height: 2px; background: #f49139; }
+.copy h2 {
+  margin: 28px 0;
+  font-weight: 700;
+  font-size: min(6.2vw, 110px);
+  letter-spacing: -.058em;
+  line-height: 1.06;
+  color: #fffdf6;
+}
+.copy strong { display: block; color: #efbf76; font-weight: inherit; }
+.copy p { max-width: 40ch; width: 92%; font-size: clamp(16px, 1.24vw, 22px); line-height: 1.75; color: #dbe4ef; }
+.copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 26px;
+  border-radius: 60px;
+  margin-top: 30px;
+  background: linear-gradient(105deg, #ffcf80, #ffa045);
+  color: #081b35;
+  font-weight: 600;
+}
+.copy a:hover { background: #ffcb7c; }
+.copy a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.earth {
+  position: relative;
+  width: 94%;
+  justify-self: end;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 23%, #2f587b, #113459 35%, #061831 68%, #020919 85%);
+  box-shadow: -2px -2px 4px #ffe4adad, -15px -12px 60px #ffc47629, 0 40px 70px #010918a6;
+}
+.earth canvas, .earth::after { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.earth::after {
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle at 28% 21%, #fff3c621, transparent 32%, #00091944 59%, #000717ed 83%);
+  box-shadow: inset 6px 7px 14px #ffe2a555, inset 0 0 3px #addcff;
+}
+@keyframes drift { from { translate: 0 4%; } to { translate: 0 -4%; } }
+@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .earth { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@media (max-width: 850px) {
+  .world { background: radial-gradient(ellipse at 50% 70%, #21426a, transparent 55%), #081e3a; }
+  .layout { display: flex; flex-direction: column; gap: 44px; padding: 58px 7% 44px; }
+  .copy { width: 100%; }
+  .copy h2 { font-size: min(12.8vw, 78px); margin: 20px 0; }
+  .copy p { width: 100%; }
+  .copy a { margin-top: 22px; }
+  .earth { width: min(100%, 470px); }
+}
