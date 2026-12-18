@@ -1,17 +1,10 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight, CalendarDays, Info, MessageCircle, Phone, Send } from 'lucide-react';
+import { MeetingPlanner } from './meeting-planner';
+import { ArrowRight, MessageCircle, Phone, Send } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent } from '@/lib/premium-content';
 import { Reveal } from './motion-primitives';
 
-/**
- * GÖREV 008/F — Görüşme Planla bilgi sayfası (TR /gorusme-planla, EN
- * /en/schedule-a-meeting). GERÇEK REZERVASYON OLUŞTURMAZ ve yeni veri
- * kaydı açmaz: ziyaretçiyi mevcut mesaj formuna, WhatsApp destek hattına
- * veya telefona yönlendirir. Sağlayıcı entegrasyonu (ör. Microsoft
- * Bookings) ayrı görevdir.
- */
 export function MeetingInfo({ lang = 'tr' }: { lang?: Lang }) {
   const m = premiumContent[lang].meeting;
   const c = translations[lang].contact;
@@ -20,43 +13,9 @@ export function MeetingInfo({ lang = 'tr' }: { lang?: Lang }) {
 
   return (
     <main className="meeting-page">
-      <section className="meeting-hero">
-        <Image src="/media/dji0077-1920.webp" alt="" fill priority sizes="100vw" className="meeting-hero-bg" />
-        <div className="meeting-hero-shade" />
-        <Image src="/premium/gv-01c-bugday-basagi.webp" alt="" aria-hidden="true" width={700} height={996} className="meeting-hero-wheat" />
-        <div className="container meeting-hero-content">
-          <p className="ph-eyebrow">{m.eyebrow}</p>
-          <h1 className="ph-h2 ph-h2-light">
-            {m.title} <em>{m.titleEm}</em>
-          </h1>
-          <p className="ph-text ph-text-light">{m.text}</p>
-        </div>
-      </section>
-
+      <MeetingPlanner key={lang} lang={lang} />
       <section className="ph-section">
         <div className="container">
-          <p className="meeting-notice" role="note">
-            <Info size={18} aria-hidden="true" /> {m.notice}
-          </p>
-
-          <Reveal className="meeting-block">
-            <p className="ph-label">{m.topicsEyebrow}</p>
-            <h2 className="ph-h3">
-              {m.topicsTitle} <em>{m.topicsTitleEm}</em>
-            </h2>
-            <ul className="meeting-topics">
-              {m.topics.map((topic) => (
-                <li key={topic.title}>
-                  <CalendarDays size={20} aria-hidden="true" />
-                  <span>
-                    <strong>{topic.title}</strong>
-                    <small>{topic.text}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
           <Reveal className="meeting-block">
             <p className="ph-label">{m.channelsEyebrow}</p>
             <h2 className="ph-h3">

@@ -22,7 +22,9 @@ import { products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { DURATION, EASE } from '@/lib/motion';
-import { Reveal } from './motion-primitives';
+import meeting from './meeting.module.css';
+import { ExportStory } from './export-story';
+import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
@@ -167,62 +169,23 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
 
       <ProductionStory lang={lang} />
 
-      {/* ===== 5. Kalite ve dünya pazarları ===== */}
-      <section className="ph-section ph-section-tight">
-        <div className="container ph-duo">
-          <Reveal className="ph-card ph-card-quality">
-            <div className="ph-card-photo">
-              <Image src="/media/fabrika-laboratuvar-1600.webp" alt={p.quality.photoAlt} fill sizes="(max-width: 900px) 100vw, 25vw" />
-            </div>
-            <div className="ph-card-copy">
-              <p className="ph-label">{p.quality.eyebrow}</p>
-              <h3 className="ph-h3">
-                {t.quality.title} <em>{t.quality.titleEm}</em>
-              </h3>
-              <p className="ph-text ph-text-sm">{t.quality.text}</p>
-              <Link href={r.quality} className="ph-link">
-                {p.quality.cta} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-          <Reveal className="ph-card ph-card-export" delay={0.1}>
-            <div className="ph-card-photo ph-card-map">
-              <Image src="/export-network-map-transparent.png" alt={p.export.mapAlt} fill sizes="(max-width: 900px) 100vw, 25vw" />
-            </div>
-            <div className="ph-card-copy">
-              <p className="ph-label ph-label-light">{p.export.eyebrow}</p>
-              <h3 className="ph-h3 ph-h2-light">
-                {t.exportPage.title} <em>{t.exportPage.titleEm}</em>
-              </h3>
-              <p className="ph-text ph-text-sm ph-text-light">{t.exportPage.text}</p>
-              <Link href={r.export} className="ph-link ph-link-light">
-                {p.export.cta} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <QualityStory lang={lang} href={r.quality} />
+      <ExportStory lang={lang} href={r.export} />
 
-      {/* ===== 7. Birlikte çalışalım — görüşme çağrısı ===== */}
-      <section className="ph-section ph-section-cta">
-        <div className="container">
-          <Reveal className="ph-cta">
-            <motion.img src="/premium/gv-01b-bugday-basaklari.webp" alt="" aria-hidden="true" className="ph-cta-wheat" />
-            <span className="ph-cta-icon" aria-hidden="true">
-              <CalendarDays size={30} />
-            </span>
-            <h2 className="ph-cta-title">
-              {t.home.statement.title} <em>{t.home.statement.titleEm}</em>
-            </h2>
-            <div className="ph-cta-actions">
-              <Link href={meetingHref(lang)} className="ph-btn ph-btn-gold">
-                <CalendarDays size={17} aria-hidden="true" /> {p.cta.meeting}
-              </Link>
-              <Link href={r.contact} className="ph-btn ph-btn-ghost">
-                {p.cta.contact} <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
+      <section id="meeting" className={meeting.invite} aria-labelledby="invite-heading">
+        <div className={meeting.photo}>
+          <Image src="/media/unex-meeting.jpeg" alt={lang === 'tr' ? 'UNEX toplantı odası' : 'UNEX meeting room'} fill sizes="(max-width: 850px) 100vw, 48vw" />
+        </div>
+        <div>
+          <span className={meeting.kicker}>UNEX GIDA</span>
+          <h2 id="invite-heading">{lang === 'tr' ? 'Birlikte Yeni' : 'Let’s Create'}
+            <strong>{lang === 'tr' ? 'Fırsatlar Yaratalım.' : 'New Opportunities Together.'}</strong>
+          </h2>
+          <p>{lang === 'tr' ? 'Ürünlerimizi, üretim kabiliyetlerimizi ve iş birliği fırsatlarımızı birlikte değerlendirelim.' : 'Let’s explore our products, production capabilities and ways to work together.'}</p>
+          <div className={meeting.actions}>
+            <Link href={meetingHref(lang)} className={meeting.primary}><CalendarDays size={19} aria-hidden />{p.cta.meeting}</Link>
+            <Link href={r.contact}>{p.cta.contact} <ArrowRight size={17} aria-hidden /></Link>
+          </div>
         </div>
       </section>
     </main>
