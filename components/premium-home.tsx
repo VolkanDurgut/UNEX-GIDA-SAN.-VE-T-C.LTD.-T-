@@ -16,20 +16,19 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, ChevronsDown } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ChevronsDown } from 'lucide-react';
 import shelf from './product-showcase.module.css';
 import { products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { DURATION, EASE } from '@/lib/motion';
-import meeting from './meeting.module.css';
+import { MeetingInvite } from './meeting-invite';
 import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
-import { HomeContact } from './home-contact';
 
 const routes = {
   tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/kalitemiz', export: '/ihracat', about: '/hakkimizda', contact: '/iletisim' },
@@ -173,23 +172,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <QualityStory lang={lang} href={r.quality} />
       <ExportStory lang={lang} href={r.export} />
 
-      <section id="meeting" className={meeting.invite} aria-labelledby="invite-heading">
-        <div className={meeting.photo}>
-          <Image src="/media/unex-meeting.jpeg" alt={lang === 'tr' ? 'UNEX toplantı odası' : 'UNEX meeting room'} fill sizes="(max-width: 850px) 100vw, 48vw" />
-        </div>
-        <div>
-          <span className={meeting.kicker}>UNEX GIDA</span>
-          <h2 id="invite-heading">{lang === 'tr' ? 'Birlikte Yeni' : 'Let’s Create'}
-            <strong>{lang === 'tr' ? 'Fırsatlar Yaratalım.' : 'New Opportunities Together.'}</strong>
-          </h2>
-          <p>{lang === 'tr' ? 'Ürünlerimizi, üretim kabiliyetlerimizi ve iş birliği fırsatlarımızı birlikte değerlendirelim.' : 'Let’s explore our products, production capabilities and ways to work together.'}</p>
-          <div className={meeting.actions}>
-            <Link href={meetingHref(lang)} className={meeting.primary}><CalendarDays size={19} aria-hidden />{p.cta.meeting}</Link>
-            <Link href={r.contact}>{p.cta.contact} <ArrowRight size={17} aria-hidden /></Link>
-          </div>
-        </div>
-      </section>
-      <HomeContact lang={lang} />
+      <MeetingInvite lang={lang} contactHref={r.contact} />
     </main>
   );
 }

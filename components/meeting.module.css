@@ -1,17 +1,11 @@
-.invite,.planner { color:#10294c; background:#faf7ef; }
-.invite { display:grid; grid-template-columns:48% 46%; gap:6%; align-items:center; padding:clamp(60px,7vw,130px) 6%; scroll-margin-top:80px; }
-.photo { position:relative; aspect-ratio:1.34; overflow:hidden; border-radius:5vw 1vw; box-shadow:0 28px 50px -32px #12264175; }
-.photo img { object-fit:cover; transform:scale(1.11); }
+.planner { color:#10294c; background:#faf7ef; }
 .kicker { display:flex; gap:14px; align-items:center; font-size:13px; letter-spacing:.2em; font-weight:700; color:#896024; }
 .kicker::before { content:''; width:44px; height:2px; background:#d69b42; }
-.invite h2 { font-size:clamp(38px,4.25vw,90px); font-weight:700; letter-spacing:-.055em; line-height:1.08; margin:22px 0; color:inherit; }
-.invite strong { display:block; color:#a16e21; font-weight:600; }
-.invite p { max-width:41ch; font-size:clamp(16px,1.25vw,22px); color:#42536b; line-height:1.7; }
-.actions,.controls { display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-top:30px; }
-.actions a,.controls button { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:600; min-height:44px; }
-.actions .primary,.controls .primary { padding:15px 24px; background:#10294c; border-radius:50px; color:white; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-top:30px; }
+.controls button { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:600; min-height:44px; }
+.controls .primary { padding:15px 24px; background:#10294c; border-radius:50px; color:white; }
 .primary svg { color:#ffd08b; }
-.actions .primary:hover,.controls .primary:hover { background:#20456d; }
+.controls .primary:hover { background:#20456d; }
 .planner { padding:clamp(115px,10vw,166px) 5% 32px; }
 .panel { display:grid; grid-template-columns:29% 71%; max-width:1160px; margin:auto; background:white; border-radius:32px; overflow:hidden; box-shadow:0 20px 70px #10294c10; }
 .panel aside { padding:48px 10%; background:linear-gradient(165deg,#132f54 35%,#091932c9),url('/media/dji0077-960.webp') center bottom/cover; color:white; }
@@ -27,7 +21,7 @@
 .body small { display:block; color:#886020; font-size:14px; letter-spacing:.1em; margin-bottom:9px; }
 .notice,.schedule p { font-size:14px; line-height:1.55; color:#495d74; margin:12px 0 22px; }
 .panel button { font:inherit; border:none; background:none; color:inherit; cursor:pointer; }
-.body :is(button,input,select,textarea):focus-visible,.invite.invite a:focus-visible { outline:3px solid #b37311; outline-offset:3px; }
+.body :is(button,input,select,textarea):focus-visible { outline:3px solid #b37311; outline-offset:3px; }
 .options,.fields,.schedule { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .options button { border:1px solid #d3dae3; border-radius:18px; padding:22px; display:flex; align-items:center; text-align:left; gap:15px; min-height:104px; font-weight:600; }
 .options svg { color:#a16e21; flex-shrink:0; }
@@ -55,14 +49,7 @@
 .review dl div { display:grid; grid-template-columns:40% 1fr; gap:5px; margin-bottom:5px; }
 .review dt { color:#536478; }
 .review dd { margin:0; }
-@media (prefers-reduced-motion:no-preference) {
-  .photo img { transition:transform 1s ease; }
-  .photo:hover img { transform:scale(1.145); }
-}
 @media(max-width:850px) {
-  .invite { display:flex; flex-direction:column; align-items:stretch; gap:32px; }
-  .photo { aspect-ratio:1.55; border-radius:42px 12px; }
-  .invite h2 { font-size:clamp(34px,8.8vw,58px); }
   .panel { display:block; border-radius:20px; }
   .planner { padding:92px 4% 10px; }
   .panel aside { padding:22px; }

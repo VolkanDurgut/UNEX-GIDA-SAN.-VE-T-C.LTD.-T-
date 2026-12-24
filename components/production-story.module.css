@@ -48,7 +48,7 @@
 }
 .copy em { color: #ab7624; font-family: Georgia, serif; font-weight: 400; }
 .studio p { color: #45576c; line-height: 1.75; max-width: 45ch; font-size: clamp(16px, 1.18vw, 21px); margin: 0; }
-.copy button {
+.copy a {
   margin-top: 30px;
   display: inline-flex;
   align-items: center;
@@ -57,13 +57,11 @@
   font-weight: 600;
   color: white;
   background: var(--ink);
-  border: 0;
   border-radius: 50px;
   padding: 16px 26px;
-  cursor: pointer;
 }
-.copy button svg { color: #ffcf77; }
-.copy button:hover { background: #214575; }
+.copy a svg { color: #ffcf77; }
+.copy a:hover { background: #214575; }
 .inside { padding: 5vw 6vw 0; grid-template-columns: 1fr 55%; }
 .inside img { width: 100%; height: auto; border-radius: 2vw; }
 .inside h3 { font-size: clamp(30px, 3vw, 50px); }

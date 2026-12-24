@@ -1,9 +1,9 @@
 .world {
+  position: relative;
   scroll-margin-top: 76px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 77% 25%, #1c4267, transparent 48%),
-    linear-gradient(120deg, #10294a, #081d39 48%, #041126);
-  color: white;
+  background: radial-gradient(ellipse closest-side at 74% 50%, #e9f0f8, transparent), #fff;
+  color: #10294c;
 }
 .layout {
   max-width: 1770px;
@@ -13,6 +13,34 @@
   align-items: center;
   padding: clamp(48px, 4vw, 72px) 6vw;
 }
+.globe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .8s;
+  mask-image: linear-gradient(transparent, #000 38px calc(100% - 38px), transparent);
+}
+.world[data-globe='ready'] .globe { opacity: 1; }
+/* Yakın başlangıç karesinde metnin okunurluğunu korur. */
+.world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fffffff2 10%, #ffffffc4 32%, transparent 52%);
+}
+.marker { position: absolute; z-index: 1; top: -5px; left: -5px; width: 10px; height: 10px; pointer-events: none; opacity: 0; }
+.world:not([data-globe='ready']) .marker { visibility: hidden; }
+.marker::before, .marker::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.marker::before { background: #fff8df; box-shadow: 0 0 14px 2px #ff9a43; }
+.marker::after { border: 2px solid #fff1cd; animation: signal 2.2s ease-out infinite; }
+@keyframes signal { from { scale: 1; opacity: .9; } to { scale: 5.4; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .globe { transition: none; }
+  .marker::after { animation: none; opacity: 0; }
+}
 .copy { position: relative; z-index: 1; }
 .copy span {
   display: flex;
@@ -21,7 +49,7 @@
   font-weight: 600;
   font-size: 13px;
   letter-spacing: .21em;
-  color: #f2cd8d;
+  color: #8a5a1a;
 }
 .copy span::before { content: ''; width: 48px; height: 2px; background: #f49139; }
 .copy h2 {
@@ -30,10 +58,10 @@
   font-size: min(6.2vw, 110px);
   letter-spacing: -.058em;
   line-height: 1.06;
-  color: #fffdf6;
+  color: #10294c;
 }
-.copy strong { display: block; color: #efbf76; font-weight: inherit; }
-.copy p { max-width: 40ch; width: 92%; font-size: clamp(16px, 1.24vw, 22px); line-height: 1.75; color: #dbe4ef; }
+.copy strong { display: block; color: #c4731c; font-weight: inherit; }
+.copy p { max-width: 40ch; width: 92%; font-size: clamp(16px, 1.24vw, 22px); line-height: 1.75; color: #3f5268; }
 .copy a {
   display: inline-flex;
   align-items: center;
@@ -46,31 +74,22 @@
   font-weight: 600;
 }
 .copy a:hover { background: #ffcb7c; }
-.copy a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.copy a:focus-visible { outline: 3px solid #10294c; outline-offset: 5px; }
 .earth {
   position: relative;
+  z-index: 1;
   width: 94%;
   justify-self: end;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 23%, #2f587b, #113459 35%, #061831 68%, #020919 85%);
-  box-shadow: -2px -2px 4px #ffe4adad, -15px -12px 60px #ffc47629, 0 40px 70px #010918a6;
+  cursor: grab;
+  touch-action: pan-y;
 }
-.earth canvas, .earth::after { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
-.earth::after {
-  content: '';
-  pointer-events: none;
-  background: radial-gradient(circle at 28% 21%, #fff3c621, transparent 32%, #00091944 59%, #000717ed 83%);
-  box-shadow: inset 6px 7px 14px #ffe2a555, inset 0 0 3px #addcff;
-}
-@keyframes drift { from { translate: 0 4%; } to { translate: 0 -4%; } }
-@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .earth { animation: drift linear both; animation-timeline: view(); }
-  }
-}
+.earth:active { cursor: grabbing; }
+.world[data-globe='image'] .earth { cursor: default; background: url(/media/earth-still.webp) center/107% no-repeat; box-shadow: 0 0 46px #5c8fdb80; }
 @media (max-width: 850px) {
-  .world { background: radial-gradient(ellipse at 50% 70%, #21426a, transparent 55%), #081e3a; }
+  .world { background: radial-gradient(ellipse closest-side at 50% 74%, #e9f0f8, transparent), #fff; }
+  .world::after { display: none; }
   .layout { display: flex; flex-direction: column; gap: 44px; padding: 58px 7% 44px; }
   .copy { width: 100%; }
   .copy h2 { font-size: min(12.8vw, 78px); margin: 20px 0; }
