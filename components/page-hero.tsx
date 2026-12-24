@@ -15,6 +15,9 @@ export function PageHero({
   badgesImage,
   theme = 'dark',
   flourDust = false,
+  action,
+  imageClassName,
+  unoptimizedImage = false,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -51,15 +54,18 @@ export function PageHero({
   theme?: 'dark' | 'light';
   /** Fotoğrafın arkasında/üzerinde süzülen un tozu efekti (bkz. Hero, Kalitemiz). */
   flourDust?: boolean;
+  action?: ReactNode;
+  imageClassName?: string;
+  unoptimizedImage?: boolean;
 }) {
   return (
-    <section className={`page-hero ${theme === 'light' ? 'page-hero-light' : ''}`}>
+    <section className={`page-hero ph-hero ph-hero-g2 inner-hero ${theme === 'light' ? 'page-hero-light' : ''}`}>
       {video && image ? (
         <HeroShowcase video={video} image={image} />
       ) : video ? (
         <video className="page-hero-video" src={video} autoPlay loop muted playsInline aria-hidden="true" />
       ) : image ? (
-        <Image src={image} alt="" fill priority sizes="100vw" />
+        <Image src={image} alt="" fill priority sizes="100vw" className={imageClassName} unoptimized={unoptimizedImage} />
       ) : null}
       {overlayImage ? (
         <div className={overlayBlend === 'normal' ? 'page-hero-map-overlay page-hero-map-overlay-normal' : 'page-hero-map-overlay'}>
@@ -68,18 +74,19 @@ export function PageHero({
       ) : null}
       <div className="page-hero-shade" />
       {flourDust ? <FlourDust /> : null}
-      <div className="container page-hero-content">
+      <div className="container ph-hero-content page-hero-content">
         <Reveal>
           {badgesImage ? (
             <div className="page-hero-badges">
               <Image src={badgesImage} alt="ISO ve Helal sertifikaları" width={1151} height={180} />
             </div>
           ) : null}
-          <p className={theme === 'light' ? 'eyebrow' : 'eyebrow light'}>
+          <p className="ph-eyebrow">
             {eyebrow}
           </p>
-          <h1>{title}</h1>
-          <p>{text}</p>
+          <h1 className="ph-hero-title">{title}</h1>
+          <p className="ph-hero-copy">{text}</p>
+          {action && <div className="ph-actions">{action}</div>}
         </Reveal>
       </div>
     </section>

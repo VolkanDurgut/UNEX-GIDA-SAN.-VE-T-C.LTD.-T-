@@ -30,7 +30,7 @@ const navItemsTr = [
   { href: '/katalog', key: 'catalog' as const },
 ];
 
-// "Kurumsal" açılır menüsü (Kalitemiz + İhracat). Navbar sırası:
+// "Kurumsal" açılır menüsü (Üretim + Kalitemiz + İhracat). Navbar sırası:
 // Anasayfa · Kurumsal ▾ · Hakkımızda · Ürünlerimiz · Katalog.
 const corporateItemsTr = [
   { href: '/kalitemiz', key: 'quality' as const },
@@ -78,10 +78,13 @@ export function Header() {
     href: item.href,
     label: t[item.key],
   }));
-  const corporateItems = (isEnglish ? corporateItemsEn : corporateItemsTr).map((item) => ({
-    href: item.href,
-    label: t[item.key],
-  }));
+  const corporateItems = [
+    isEnglish ? { href: '/en/production', label: 'Production' } : { href: '/uretim', label: 'Üretim' },
+    ...(isEnglish ? corporateItemsEn : corporateItemsTr).map((item) => ({
+      href: item.href,
+      label: t[item.key],
+    })),
+  ];
   const corporateActive = corporateItems.some((item) => item.href === pathname);
   const homeHref = isEnglish ? '/en' : '/';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
@@ -98,6 +101,7 @@ export function Header() {
     '/hakkimizda': '/en/about',
     '/urunlerimiz': '/en/products',
     '/kalitemiz': '/en/quality',
+    '/uretim': '/en/production',
     '/katalog': '/en/catalog',
     '/ihracat': '/en/export',
     '/iletisim': '/en/contact',
@@ -108,6 +112,7 @@ export function Header() {
     '/en/about': '/hakkimizda',
     '/en/products': '/urunlerimiz',
     '/en/quality': '/kalitemiz',
+    '/en/production': '/uretim',
     '/en/catalog': '/katalog',
     '/en/export': '/ihracat',
     '/en/contact': '/iletisim',
@@ -272,7 +277,7 @@ export function Header() {
 
   return (
     <motion.header
-      className={`header header-dark ${isHomepage ? 'home-float' : ''} ${transparent ? 'header-transparent' : ''}`}
+      className={`header header-dark home-float ${transparent ? 'header-transparent' : ''}`}
       initial={{ y: -90, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}

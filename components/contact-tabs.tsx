@@ -1,19 +1,21 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck, Send, MessageSquareWarning, Briefcase } from 'lucide-react';
+import { ArrowUpRight, Building2, MapPin, Phone, Printer, Landmark, Receipt, ShieldCheck } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { WizardModal } from './wizard-modal';
 import { ContactFormWizard } from './contact-form-wizard';
 import { FeedbackFormWizard } from './feedback-form-wizard';
 import { JobApplicationWizard } from './job-application-wizard';
-import type { WizardFormKey } from './wizard-showcase';
+import { contactFormOptions, type WizardFormKey } from './contact-form-options';
 import { ContactDepartments } from './contact-departments';
 import { WhatsappFloat } from './whatsapp-float';
+import styles from './contact-forms.module.css';
 
 type TabKey = 'info' | 'legal' | 'forms';
+const formWizards = { message: ContactFormWizard, feedback: FeedbackFormWizard, application: JobApplicationWizard };
 
 /** İletişim sayfasını Kumport'un sekmeli iletişim sayfasından esinlenerek
  *  (ama kendi navy/gold, clip-path köşe kesikli tema dilimizle) üç mantıksal
@@ -27,9 +29,12 @@ type TabKey = 'info' | 'legal' | 'forms';
  *    içinde, ortak WizardShowcase vitrinini paylaşır. */
 export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
   const t = translations[lang].contact;
+  const closeLabel = lang === 'tr' ? 'Kapat' : 'Close';
   const [active, setActive] = useState<TabKey>('info');
   // Üç formdan en fazla biri aynı anda açık olabilir: null = hiçbiri açık değil.
   const [openWizard, setOpenWizard] = useState<WizardFormKey | null>(null);
+  const formTrigger = useRef<HTMLButtonElement>(null);
+  const formsTab = useRef<HTMLButtonElement>(null);
   const searchParams = useSearchParams();
   // "?form=message" ile hangi değere kadar uygulandığını takip eder — aynı
   // parametre için tekrar tekrar wizard açmaz (ör. kullanıcı wizard'ı
@@ -42,13 +47,28 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
     { key: 'forms', label: t.tabForms },
   ];
 
-  const formsNav: { key: WizardFormKey; label: string; icon: ReactNode }[] = [
-    { key: 'message', label: t.navMessage, icon: <Send size={20} /> },
-    { key: 'feedback', label: t.navFeedback, icon: <MessageSquareWarning size={20} /> },
-    { key: 'application', label: t.navApplication, icon: <Briefcase size={20} /> },
-  ];
+  const handleTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const current = tabs.findIndex((tab) => tab.key === active);
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft': next = (current + tabs.length - 1) % tabs.length; break;
+      case 'ArrowRight': next = (current + 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setActive(tabs[next].key);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
 
-  const closeWizard = () => setOpenWizard(null);
+  const formsNav = contactFormOptions(lang);
+  const ActiveWizard = openWizard ? formWizards[openWizard] : null;
+  const activeTitle = formsNav.find(({ key }) => key === openWizard)?.title ?? t.tabForms;
+  const closeWizard = useCallback(() => {
+    setOpenWizard(null);
+    requestAnimationFrame(() => (formTrigger.current ?? formsTab.current)?.focus());
+  }, []);
   // Vitrindeki "Başka bir konu mu?" linkinden gelen geçiş: mevcut wizard
   // kapanıp hedef form doğrudan açılır (sekmeye dönmeye gerek kalmadan).
   const navigateToForm = (key: WizardFormKey) => setOpenWizard(key);
@@ -99,14 +119,16 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
                 <MapPin size={20} />
               </span>
               <span className="legal-row-label">{t.companyAddressLabel}</span>
-              <span className="legal-row-value">{t.address}</span>
+              <span className="legal-row-value"><a href="#contact-location">{t.address}</a></span>
             </div>
             <div className="legal-row-item">
               <span className="legal-row-icon">
                 <Phone size={20} />
               </span>
               <span className="legal-row-label">{t.phoneLabel}</span>
-              <span className="legal-row-value">{t.companyPhoneValue}</span>
+              <span className="legal-row-value">
+                <a href={`tel:${t.companyPhoneValue.replace(/[^+\d]/g, '')}`}>{t.companyPhoneValue}</a>
+              </span>
             </div>
             <div className="legal-row-item">
               <span className="legal-row-icon">
@@ -120,13 +142,17 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       </div>
 
       <div className="container">
-        <div className="contact-tabs-bar" role="tablist">
+        <div className="contact-tabs-bar" role="tablist" aria-label={translations[lang].nav.contact} onKeyDown={handleTabKey}>
           {tabs.map((tab) => (
             <button
               key={tab.key}
               type="button"
               role="tab"
+              id={`contact-tab-${tab.key}`}
+              aria-controls={`contact-panel-${tab.key}`}
               aria-selected={active === tab.key}
+              tabIndex={active === tab.key ? 0 : -1}
+              ref={tab.key === 'forms' ? formsTab : undefined}
               className={`contact-tab${active === tab.key ? ' active' : ''}`}
               onClick={() => setActive(tab.key)}
             >
@@ -141,11 +167,11 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           olduğu için bu sekme yalnızca departman e-postalarına ayrılmıştır
           — Kumport'taki "Departman Mail Adresleri" gradyan başlığıyla
           birebir aynı. */}
-      <div className="contact-tab-panel" hidden={active !== 'info'}>
+      <div className="contact-tab-panel" role="tabpanel" id="contact-panel-info" aria-labelledby="contact-tab-info" hidden={active !== 'info'}>
         <div className="container">
           <Reveal delay={0.1}>
             <div>
-              <p className="gradient-title-bar">{t.departmentsBarTitle}</p>
+              <h3 className="gradient-title-bar">{t.departmentsBarTitle}</h3>
               <ContactDepartments lang={lang} />
             </div>
           </Reveal>
@@ -153,7 +179,7 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
       </div>
 
       {/* ===== Ticari Bilgiler ===== */}
-      <div className="contact-tab-panel" hidden={active !== 'legal'}>
+      <div className="contact-tab-panel" role="tabpanel" id="contact-panel-legal" aria-labelledby="contact-tab-legal" tabIndex={0} hidden={active !== 'legal'}>
         <div className="container">
           <div className="legal-row">
             <div className="legal-row-item">
@@ -185,19 +211,26 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           Kumport'un ikon-buton alt navigasyonundan esinlenilmiştir: hangi
           formun doldurulacağı bir ikon+etiket satırından seçilir — üçü de
           temaya uygun, adım adım bir wizard modal açar (aşağıda). */}
-      <div className="contact-tab-panel" hidden={active !== 'forms'}>
+      <div className="contact-tab-panel" role="tabpanel" id="contact-panel-forms" aria-labelledby="contact-tab-forms" hidden={active !== 'forms'}>
         <div className="container">
-          <div className="forms-nav">
-            {formsNav.map((item) => (
+          <div className={styles.cards}>
+            {formsNav.map(({ key, title, description, icon: Icon }) => (
               <button
-                key={item.key}
+                key={key}
                 type="button"
-                className={`forms-nav-item${openWizard === item.key ? ' active' : ''}`}
-                onClick={() => setOpenWizard(item.key)}
-                aria-current={openWizard === item.key}
+                className={styles.card}
+                onClick={(event) => {
+                  formTrigger.current = event.currentTarget;
+                  setOpenWizard(key);
+                }}
+                aria-haspopup="dialog"
+                aria-describedby={`contact-form-description-${key}`}
+                aria-labelledby={`contact-form-title-${key}`}
               >
-                <span className="forms-nav-icon">{item.icon}</span>
-                <span className="forms-nav-label">{item.label}</span>
+                <span className={styles.cardIcon}><Icon size={21} aria-hidden="true" /></span>
+                <span className={styles.cardTitle} id={`contact-form-title-${key}`}>{title}</span>
+                <span className={styles.cardDescription} id={`contact-form-description-${key}`}>{description}</span>
+                <ArrowUpRight className={styles.cardArrow} size={19} aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -218,14 +251,15 @@ export function ContactTabs({ lang = 'tr' }: { lang?: Lang }) {
           Sekme panellerinin "hidden" özniteliğinden etkilenmemesi için
           contact-tabs kökünün en dışına, tüm panellerin dışına
           yerleştirildi. Aynı anda en fazla biri açık olur (openWizard). */}
-      <WizardModal isOpen={openWizard === 'message'} onClose={closeWizard} ariaLabel={t.navMessage}>
-        <ContactFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
-      </WizardModal>
-      <WizardModal isOpen={openWizard === 'feedback'} onClose={closeWizard} ariaLabel={t.navFeedback}>
-        <FeedbackFormWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
-      </WizardModal>
-      <WizardModal isOpen={openWizard === 'application'} onClose={closeWizard} ariaLabel={t.navApplication}>
-        <JobApplicationWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />
+      <WizardModal
+        isOpen={openWizard !== null}
+        onClose={closeWizard}
+        ariaLabel={activeTitle}
+        closeLabel={closeLabel}
+        panelClassName={styles.dialog}
+        manageFocus
+      >
+        {ActiveWizard && <ActiveWizard lang={lang} onClose={closeWizard} onNavigateToForm={navigateToForm} />}
       </WizardModal>
     </div>
   );

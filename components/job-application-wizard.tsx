@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import { ArrowRight, AlertTriangle, Check, FileText, X } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { supabase } from '@/lib/supabase';
-import { WizardShowcase, type WizardFormKey } from './wizard-showcase';
+import { WizardShowcase } from './wizard-showcase';
+import type { WizardFormKey } from './contact-form-options';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type FieldError = 'required' | 'email' | 'cvType' | 'cvSize' | null;
@@ -146,7 +147,7 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
 
   return (
     <div className="wizard-layout">
-      <WizardShowcase lang={lang} step={0} totalSteps={1} currentForm="application" onNavigateToForm={onNavigateToForm} />
+      <WizardShowcase lang={lang} currentForm="application" onNavigateToForm={onNavigateToForm} />
 
       <div className="wizard-form-pane job-wizard">
         <p className="eyebrow">{t.eyebrow}</p>

@@ -3,13 +3,7 @@
 import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-
-/** Unex Gıda'nın gerçek bina konumu — kullanıcının paylaştığı Google Maps
- *  işletme kaydından (place ID "UNEX GIDA SAN. VE TİC.LTD.ŞTİ") alındı
- *  (02.10.2026, Faz 58). Önceki değer sadece İstiklal Mahallesi'nin
- *  merkezini gösteriyordu (mahalle düzeyinde geocode, bina değil) ve bu
- *  ~1,3 km'lik sapma "yanlış konum" şikayetine yol açmıştı. */
-const UNEX_COORDS: [number, number] = [40.99747697135207, 27.49702517607595];
+import { contactCoordinates } from '@/lib/contact-location';
 
 /** Leaflet'in varsayılan mavi damla marker'ı yerine markaya uygun,
  *  laciver/gold bir "pin" — harici bir görsel dosyasına ihtiyaç duymadan
@@ -24,7 +18,7 @@ const unexIcon = L.divIcon({
 export function ContactMap() {
   return (
     <MapContainer
-      center={UNEX_COORDS}
+      center={contactCoordinates}
       zoom={15}
       scrollWheelZoom={false}
       className="contact-map-canvas"
@@ -40,7 +34,7 @@ export function ContactMap() {
         subdomains="abc"
         maxZoom={19}
       />
-      <Marker position={UNEX_COORDS} icon={unexIcon} />
+      <Marker position={contactCoordinates} icon={unexIcon} />
     </MapContainer>
   );
 }

@@ -3,12 +3,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Clock3, Phone, MapPin, Instagram, Facebook, Linkedin, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { products } from '@/lib/data';
-import { Reveal } from './motion-primitives';
-import { FlourDust } from './flour-dust';
 import { translations } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
+import closing from './home-closing.module.css';
 
 // Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — header.tsx'teki
 // ile aynı doğrulanmış URL (Faz 60, 02.10.2026).
@@ -45,70 +44,57 @@ export function Footer() {
     },
   ];
 
+  const corporateLinks = [
+    [homeHref, nav.home], [aboutHref, nav.about], [qualityHref, nav.quality],
+    [exportHref, nav.export], [catalogHref, nav.catalog], [contactHref, nav.contact],
+    [meetingHref(lang), premiumContent[lang].nav.meeting],
+  ];
+
   return (
-    <footer className="footer">
-      <FlourDust />
-      <div className="container">
-        <Reveal>
-          <div className="footer-top">
-            <div className="footer-about">
-              <Image src="/logo.png" alt="Unex Gıda" width={74} height={74} />
-              <p>{t.about}</p>
-              <p className="footer-contact-line">
-                <Phone size={15} /> {c.companyPhoneValue}
-              </p>
-              <p className="footer-contact-line">
-                <MapPin size={15} /> {c.address}
-              </p>
-              <p className="footer-contact-line footer-group-company">
-                <ExternalLink size={15} />
-                <a href={UNEX_LIDAS_URL} target="_blank" rel="noopener noreferrer">
-                  {t.groupCompanyLabel}: {t.groupCompanyLinkText}
+    <footer className={closing.footer} lang={lang}>
+      <div className={closing.footerInner}>
+        <div className={closing.footerGrid}>
+          <div className={closing.brand}>
+            <Link href={homeHref} aria-label={`UNEX GIDA — ${nav.home}`}>
+              <Image src="/logo.png" alt="" width={96} height={96} />
+            </Link>
+            <p>{t.about}</p>
+            <div className={closing.social}>
+              {socialLinks.map(({ href, label, Icon }) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon size={18} aria-hidden="true" />
                 </a>
-              </p>
-              <div className="footer-social">
-                {socialLinks.map(({ href, label, Icon }) => (
-                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                    <Icon size={17} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="footer-column">
-              <h4>{t.corporate}</h4>
-              <Link href={homeHref}>{nav.home}</Link>
-              <Link href={aboutHref}>{nav.about}</Link>
-              <Link href={productsHref}>{nav.products}</Link>
-              <Link href={qualityHref}>{nav.quality}</Link>
-              <Link href={catalogHref}>{nav.catalog}</Link>
-              <Link href={exportHref}>{nav.export}</Link>
-              <Link href={contactHref}>{nav.contact}</Link>
-              <Link href={meetingHref(lang)}>{premiumContent[lang].nav.meeting}</Link>
-            </div>
-            <div className="footer-column">
-              <h4>{t.productGroups}</h4>
-              {products.map((product) => (
-                <Link key={product.slug} href={productHref(product.slug)}>
-                  {product.name}
-                </Link>
               ))}
             </div>
-            <div className="footer-column">
-              <h4>{t.hours}</h4>
-              <p>
-                <Clock3 size={15} /> {t.weekdays}
-                <br />
-                {t.weekdayHours}
-              </p>
-              <p>{t.sunday}</p>
-            </div>
           </div>
-        </Reveal>
-
-        <div className="footer-bottom">
-          <span>Copyright © {new Date().getFullYear()} {t.copyright}</span>
+          <nav aria-labelledby="home-footer-corporate">
+            <h2 id="home-footer-corporate">{t.corporate}</h2>
+            <ul>{corporateLinks.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </nav>
+          <nav aria-labelledby="home-footer-products">
+            <h2 id="home-footer-products">{t.productGroups}</h2>
+            <ul>
+              <li><Link href={productsHref}>{nav.products}</Link></li>
+              {products.map(({ slug, name }) => <li key={slug}><Link href={productHref(slug)}>{name}</Link></li>)}
+            </ul>
+          </nav>
+          <div>
+            <h2>{nav.contact}</h2>
+            <address>
+              <a href={`tel:${c.companyPhoneValue.replace(/[^+\d]/g, '')}`}>{c.companyPhoneValue}</a>
+              <a href={`mailto:${c.email}`}>{c.email}</a>
+              <span>{c.address}</span>
+            </address>
+            <p className={closing.hours}><strong>{t.hours}</strong><br />{t.weekdays} {t.weekdayHours}<br />{t.sunday}</p>
+            <a className={closing.group} href={UNEX_LIDAS_URL} target="_blank" rel="noopener noreferrer">
+              {t.groupCompanyLinkText}<ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className={closing.copyright}>
+          <span>© {new Date().getFullYear()} {t.copyright}</span>
           <span>{t.rights}</span>
-          <span className="footer-mark">{t.mark}</span>
+          <span>{t.mark}</span>
         </div>
       </div>
     </footer>

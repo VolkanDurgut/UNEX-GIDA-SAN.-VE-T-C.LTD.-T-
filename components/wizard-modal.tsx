@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -9,6 +9,8 @@ type WizardModalProps = {
   isOpen: boolean;
   onClose: () => void;
   ariaLabel: string;
+  closeLabel?: string;
+  manageFocus?: boolean;
   /** İsteğe bağlı ek sınıf — varsayılan (geniş) panel yerine kompakt bir
    *  panel isteyen formlar için (ör. Fiyat Teklifi sihirbazı, Faz 71). */
   panelClassName?: string;
@@ -38,14 +40,34 @@ const getServerSnapshot = () => false;
  *  oluşturursa, position:fixed olan bu modal artık o üst öğeye göre değil
  *  gerçek viewport'a göre konumlanır — özellikle mobilde bu olmadan modal
  *  ekran dışına kayabiliyordu. */
-export function WizardModal({ isOpen, onClose, ariaLabel, panelClassName, children }: WizardModalProps) {
+export function WizardModal({ isOpen, onClose, ariaLabel, closeLabel = 'Kapat', manageFocus = false, panelClassName, children }: WizardModalProps) {
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!mounted || !isOpen || !manageFocus) return;
+    const frame = requestAnimationFrame(() => closeRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [ariaLabel, isOpen, manageFocus, mounted]);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab' || !manageFocus || !panelRef.current) return;
+
+      const panel = panelRef.current;
+      const controls = Array.from(panel.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex]',
+      )).filter((element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0);
+      const edge = event.shiftKey ? controls.at(-1) : controls[0];
+      const boundary = event.shiftKey ? controls[0] : controls.at(-1);
+      if (edge && (!panel.contains(document.activeElement) || document.activeElement === boundary)) {
+        event.preventDefault();
+        edge.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
 
@@ -56,7 +78,7 @@ export function WizardModal({ isOpen, onClose, ariaLabel, panelClassName, childr
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, manageFocus, onClose]);
 
   if (!mounted) return null;
 
@@ -72,6 +94,7 @@ export function WizardModal({ isOpen, onClose, ariaLabel, panelClassName, childr
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             className={`wizard-panel${panelClassName ? ` ${panelClassName}` : ''}`}
             role="dialog"
             aria-modal="true"
@@ -82,8 +105,8 @@ export function WizardModal({ isOpen, onClose, ariaLabel, panelClassName, childr
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(event) => event.stopPropagation()}
           >
-            <button type="button" className="wizard-close" onClick={onClose} aria-label="Kapat">
-              <X size={20} />
+            <button ref={closeRef} type="button" className="wizard-close" onClick={onClose} aria-label={closeLabel}>
+              <X size={20} aria-hidden="true" />
             </button>
             {children}
           </motion.div>

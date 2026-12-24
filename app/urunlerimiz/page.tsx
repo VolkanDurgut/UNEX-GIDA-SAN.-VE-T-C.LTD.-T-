@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { ProductFilterGrid } from '@/components/product-filter-grid';
+import { ProductListing } from '@/components/product-listing';
 
 export const metadata: Metadata = {
   title: 'Ürünlerimiz',
@@ -29,19 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  return (
-    <main className="page-main">
-      <PageHero
-        eyebrow="UNEX PALETİ"
-        title={<>Ürünlerimiz<span>.</span></>}
-        text="Her un, iyi bir fikrin ve daha iyi bir lezzetin başlangıcıdır."
-        video="/urunlerimiz-hero.mp4"
-      />
-      <section className="section-padding product-list-section">
-        <div className="container">
-          <ProductFilterGrid />
-        </div>
-      </section>
-    </main>
-  );
+  return <ProductListing lang="tr" />;
 }

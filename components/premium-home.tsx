@@ -29,6 +29,7 @@ import { ProductionStory } from './production-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
+import { HomeContact } from './home-contact';
 
 const routes = {
   tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/kalitemiz', export: '/ihracat', about: '/hakkimizda', contact: '/iletisim' },
@@ -188,6 +189,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           </div>
         </div>
       </section>
+      <HomeContact lang={lang} />
     </main>
   );
 }

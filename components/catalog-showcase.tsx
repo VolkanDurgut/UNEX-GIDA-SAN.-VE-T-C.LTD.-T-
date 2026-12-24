@@ -1,51 +1,32 @@
-import { Download, FileText, HardDrive, Globe2 } from 'lucide-react';
+import { Download, FileText, Globe2, HardDrive } from 'lucide-react';
 import { Reveal } from './motion-primitives';
 import { CatalogFlipbook } from './catalog-flipbook';
 import { translations, type Lang } from '@/lib/translations';
+import styles from './catalog-page.module.css';
 
-/**
- * Katalog sayfasının "İndirme Merkezi" bölümü: solda kataloğun gerçek
- * 11 sayfasını baştan sona çevirerek okutan bir e-katalog/flipbook
- * okuyucu (bkz. catalog-flipbook.tsx), sağda ise gerçek indirme
- * linkine sahip bilgi paneli (metin ve PDF içeriği değişmedi).
- *
- * Bu bölüm artık `.container`'ın (max 1180px) İÇİNDE değil, kendi
- * sayfasında (`app/katalog/page.tsx`, `app/en/catalog/page.tsx`) doğrudan
- * tam genişlikte render ediliyor — ekranı yaklaşık iki eşit yarıya bölen
- * bir ızgara (bkz. globals.css `.catalog-showcase`), böylece dijital
- * katalog okuyucu, kullanıcının istediği gibi ekranın gerçek yarısı
- * kadar yer kaplıyor (önceden dar, ortalanmış bir sütuna sıkışmıştı).
- */
-export function CatalogShowcase({ lang = 'tr' }: { lang?: Lang }) {
+export function CatalogShowcase({ lang }: { lang: Lang }) {
   const t = translations[lang].catalog;
+
   return (
-    <div className="catalog-showcase">
-      <CatalogFlipbook lang={lang} />
-      <Reveal direction="right" delay={0.1} className="catalog-showcase-info">
-        <div className="catalog-info">
-          <p className="eyebrow">{t.downloadEyebrow}</p>
-          <h2>
-            {t.downloadTitle} <em>{t.downloadTitleEm}</em>
-          </h2>
-          <div className="body-copy">
-            <p>{t.downloadText}</p>
-          </div>
-          <div className="catalog-meta">
-            <span>
-              <FileText size={16} /> {t.pages}
-            </span>
-            <span>
-              <HardDrive size={16} /> {t.size}
-            </span>
-            <span>
-              <Globe2 size={16} /> {t.languages}
-            </span>
-          </div>
-          <a href="/unex-gida-katalog.pdf" download className="button button-gold">
-            {t.cta} <Download size={16} />
-          </a>
-        </div>
+    <div className={styles.showcase}>
+      <Reveal className={styles.info}>
+        <p className="ph-label">{t.downloadEyebrow}</p>
+        <h2 className="ph-h2" id="catalog-title">
+          {t.downloadTitle} <em>{t.downloadTitleEm}</em>
+        </h2>
+        <p className={styles.description}>{t.downloadText}</p>
+        <ul className={styles.metadata}>
+          <li><FileText size={16} aria-hidden="true" /> {t.pages}</li>
+          <li><HardDrive size={16} aria-hidden="true" /> {t.size}</li>
+          <li><Globe2 size={16} aria-hidden="true" /> {t.languages}</li>
+        </ul>
+        <a href="/unex-gida-katalog.pdf" download className="ph-btn ph-btn-gold">
+          {t.cta} <Download size={17} aria-hidden="true" />
+        </a>
       </Reveal>
+      <div className={styles.reader}>
+        <CatalogFlipbook lang={lang} />
+      </div>
     </div>
   );
 }

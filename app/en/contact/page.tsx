@@ -1,10 +1,5 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { PageHero } from '@/components/page-hero';
-import { Reveal } from '@/components/motion-primitives';
-import { ContactMapLoader } from '@/components/contact-map-loader';
-import { ContactTabs } from '@/components/contact-tabs';
-import { translations } from '@/lib/translations';
+import { ContactPageContent } from '@/components/contact-page-content';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -31,42 +26,5 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishContactPage() {
-  const t = translations.en.contact;
-
-  return (
-    <main className="page-main">
-      <PageHero
-        eyebrow={t.eyebrow}
-        title={
-          <>
-            {t.title}
-            <br />
-            <em>{t.titleEm}</em>
-          </>
-        }
-        text={t.text}
-        video="/iletisim-hero.mp4"
-      />
-
-      <section className="section-padding contact-section">
-        {/* ContactTabs "?form=message" gibi bir sorgu parametresini okumak
-            için useSearchParams kullanıyor — Next.js bu hook'u kullanan
-            bileşenlerin bir Suspense sınırı içinde olmasını zorunlu kılıyor
-            (aksi halde statik derleme sırasında hata verir). */}
-        <Suspense fallback={null}>
-          <ContactTabs lang="en" />
-        </Suspense>
-
-        <div className="container">
-          <Reveal delay={0.1}>
-            <div className="contact-map-section">
-              <p className="eyebrow">{t.mapEyebrow}</p>
-              <h3>{t.mapTitle}</h3>
-              <ContactMapLoader />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </main>
-  );
+  return <ContactPageContent lang="en" />;
 }

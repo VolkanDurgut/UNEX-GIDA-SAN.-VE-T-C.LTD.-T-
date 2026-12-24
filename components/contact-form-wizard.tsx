@@ -5,7 +5,9 @@ import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2 } from 'lucide-rea
 import { AnimatePresence, motion } from 'framer-motion';
 import { translations, type Lang } from '@/lib/translations';
 import { supabase } from '@/lib/supabase';
-import { WizardShowcase, type WizardFormKey } from './wizard-showcase';
+import { WizardShowcase } from './wizard-showcase';
+import type { WizardFormKey } from './contact-form-options';
+import { ContactFormSteps } from './contact-form-steps';
 
 const TOTAL_STEPS = 3;
 
@@ -73,7 +75,7 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
     setStepError(false);
     setIsStepLoading(true);
     transitionTimeout.current = setTimeout(() => {
-      setStep((s) => Math.min(s + 1, 2));
+      setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1));
       setIsStepLoading(false);
     }, STEP_TRANSITION_MS);
   };
@@ -116,22 +118,13 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
 
   return (
     <div className="wizard-layout">
-      <WizardShowcase lang={lang} step={step} totalSteps={TOTAL_STEPS} currentForm="message" onNavigateToForm={onNavigateToForm} />
+      <WizardShowcase lang={lang} currentForm="message" onNavigateToForm={onNavigateToForm} />
 
       <div className="wizard-form-pane">
         <p className="eyebrow">{t.eyebrow}</p>
         <h3>{t.title}</h3>
 
-        {!isSent && (
-          <div className="wizard-steps-bar">
-            {stepLabels.map((label, i) => (
-              <div key={label} className={`wizard-step-dot${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}>
-                <span className="wizard-step-dot-index">{i < step ? <Check size={12} /> : i + 1}</span>
-                <span className="wizard-step-dot-label">{label}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        {!isSent && <ContactFormSteps labels={stepLabels} step={step} />}
 
         {isSent ? (
           <div className="wizard-success">
@@ -214,7 +207,7 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
                   </>
                 )}
 
-                {step === 2 && (
+                {step === TOTAL_STEPS - 1 && (
                   <div className="wizard-review">
                     <div className="wizard-review-row">
                       <span>{t.nameLabel}</span>
@@ -259,7 +252,7 @@ export function ContactFormWizard({ lang = 'tr', onClose, onNavigateToForm }: Co
                 <span />
               )}
 
-              {step < 2 ? (
+              {step < TOTAL_STEPS - 1 ? (
                 <button type="button" className="button button-gold" onClick={goNext} disabled={isStepLoading}>
                   {w.nextCta} <ArrowRight size={17} />
                 </button>

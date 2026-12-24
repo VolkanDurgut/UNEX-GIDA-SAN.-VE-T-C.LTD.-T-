@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { ProductFilterGrid } from '@/components/product-filter-grid';
-import { translations } from '@/lib/translations';
+import { ProductListing } from '@/components/product-listing';
 
 export const metadata: Metadata = {
   title: 'Our Products',
@@ -30,26 +28,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EnglishProductsPage() {
-  const t = translations.en.products;
-  return (
-    <main className="page-main">
-      <PageHero
-        eyebrow={t.eyebrow}
-        title={
-          <>
-            {t.title}
-            <span>.</span>
-          </>
-        }
-        text={t.text}
-        video="/urunlerimiz-hero.mp4"
-      />
-      <section className="section-padding product-list-section">
-        <div className="container">
-          <ProductFilterGrid lang="en" />
-        </div>
-      </section>
-    </main>
-  );
+export default function ProductsPage() {
+  return <ProductListing lang="en" />;
 }

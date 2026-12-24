@@ -4,7 +4,7 @@ import { products } from '@/lib/data';
 const siteUrl = 'https://www.unex.com.tr';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/hakkimizda', '/kalitemiz', '/urunlerimiz', '/katalog', '/ihracat', '/iletisim', '/gorusme-planla'].map((path) => ({
+  const staticRoutes = ['', '/hakkimizda', '/uretim', '/en/production', '/kalitemiz', '/urunlerimiz', '/katalog', '/ihracat', '/iletisim', '/gorusme-planla'].map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: 'monthly' as const,
     priority: path === '' ? 1 : 0.7,

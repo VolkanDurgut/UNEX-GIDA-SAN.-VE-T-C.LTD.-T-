@@ -21,7 +21,13 @@ Kaynak, kullanıcının 008/K-1 sonrasındaki açık onayı ve 008/K-2 talimatı
 - Rezervasyon araştırması görsel geliştirmeleri durdurmaz.
 - Görsel olarak onaylanan geliştirmeler düzenli Git commitleriyle korunur. Main ve canlı yayın ayrı kullanıcı onayına tabidir.
 
+## Premium tasarımın siteye yayılması
+
+008/M-1 kullanıcı kararıyla premium dönüşüm ana sayfanın ötesine genişletildi. Mevcut bütün Türkçe ve İngilizce sayfalar, ortak bileşenler, formlar ve kullanıcı etkileşimleri, onaylanan premium tasarım sistemi ve kalıcı Toru Un referansı doğrultusunda ele alınacak. Mevcut işlevler korunacak. Her sayfanın tasarımı ayrı kullanıcı onayına sunulacak. 008/L ve 008/L-1 nihai görsel onayıyla ana sayfanın 12 bölümünün görsel onayı tamamlandı. Teknik kabul ve yayın ayrı onaya tabidir.
+
 ## 008/M teknik takip
+
+009/A kararıyla ana sayfanın 12 bölümünün görsel onayı ve normal Chrome oturumundaki TR/EN açılış doğrulaması kayda alındı. Kapsamlı teknik kabul maddeleri daha sonraki aşamada ele alınacak. İlk alt sayfa teslimi Hakkımızda ve About Us’tır. Mevcut işlevler ve onaylı ana sayfa korunarak her yeni sayfa ayrı görsel onaya sunulur. [009/A envanteri ve ortak tasarım planı](009A-PREMIUM-SITE-DONUSUMU.md).
 
 - Üretim bölümünde gözlemlenen kaydırma uyarısının nedeni doğrulanacak. Uyarının tam metni ve gözlem koşulları üretim kaydında korunur.
 - Dünya küresinin sayısal FPS ölçümü masaüstü ve mobilde yapılacak.

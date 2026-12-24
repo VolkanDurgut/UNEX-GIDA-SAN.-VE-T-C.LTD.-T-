@@ -1,54 +1,40 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { products } from '@/lib/data';
+import type { Lang } from '@/lib/translations';
 import { RevealGroup, RevealItem } from './motion-primitives';
+import styles from './quality-page.module.css';
 
-/** Paket ağırlıkları veri modelinde yok (bagların üzerinde basılı) —
- *  gerçek kataloğa göre burada eşleniyor. */
-const WEIGHTS: Record<string, string> = {
-  'biscuit-flour': '25kg',
-  'multi-purpose-flour': '25kg',
-  'baker-flour': '50kg',
-  'baker-plus-flour': '50kg',
-  'super-baker-flour': '50kg',
-  'noodle-and-pasta-flour': '25kg',
-};
+// Package weights follow the existing catalog.
+const packages = [
+  ['baker-plus-flour', 50],
+  ['biscuit-flour', 25],
+  ['super-baker-flour', 50],
+  ['baker-flour', 50],
+  ['multi-purpose-flour', 25],
+  ['noodle-and-pasta-flour', 25],
+] as const;
 
-const SLUGS = [
-  'baker-plus-flour',
-  'biscuit-flour',
-  'super-baker-flour',
-  'baker-flour',
-  'multi-purpose-flour',
-  'noodle-and-pasta-flour',
-];
+export function QualityProductShowcase({ lang, studio = false }: { lang: Lang; studio?: boolean }) {
+  const productPath = lang === 'tr' ? '/urunlerimiz' : '/en/products';
 
-/**
- * "İşinizi ileri taşırız" bölümü için: 6 gerçek ürünümüz, Türk bayrağı
- * rozetli, tek düzenli bir 2x3 ızgarada. Kullanıcı bölüme scroll ettiğinde
- * kartlar sırayla (staggered) belirir — sitenin geri kalanında zaten
- * kanıtlanmış RevealGroup/RevealItem deseni, yeni/riskli bir animasyon
- * icat etmek yerine.
- */
-export function QualityProductShowcase() {
   return (
-    <RevealGroup className="quality-product-grid">
-      {SLUGS.map((slug) => {
-        const product = products.find((p) => p.slug === slug);
-        if (!product || !product.image) return null;
+    <RevealGroup className={styles.products}>
+      {packages.map(([slug, weight]) => {
+        const product = products.find((entry) => entry.slug === slug);
+        if (!product?.image) return null;
         return (
           <RevealItem key={slug}>
-            <div className="quality-product-card">
-              <span className="quality-product-flag" aria-hidden="true">
-                🇹🇷
+            <Link className={styles.product} href={`${productPath}/${slug}`}>
+              <span className={styles.productImage}>
+                <Image src={studio ? `/media/export-${slug}.webp` : product.image} alt="" fill
+                  style={studio ? { objectFit: 'cover', padding: 0, mixBlendMode: 'multiply', filter: 'none' } : undefined}
+                  sizes="(max-width: 460px) 40vw, (max-width: 820px) 27vw, 170px" />
               </span>
-              <Image src={product.image} alt={product.name} width={92} height={120} />
-              <div className="quality-product-shadow" aria-hidden="true" />
-              <p>
-                {product.name}
-                <br />
-                <span>{WEIGHTS[slug]}</span>
-              </p>
-            </div>
+              <span className={styles.productName}>{product.name}</span>
+              <span className={styles.productMeta}>{weight} kg <ArrowUpRight size={16} aria-hidden="true" /></span>
+            </Link>
           </RevealItem>
         );
       })}

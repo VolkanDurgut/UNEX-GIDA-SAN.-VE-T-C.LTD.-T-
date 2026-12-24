@@ -5,7 +5,9 @@ import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2 } from 'lucide-rea
 import { AnimatePresence, motion } from 'framer-motion';
 import { translations, type Lang } from '@/lib/translations';
 import { supabase } from '@/lib/supabase';
-import { WizardShowcase, type WizardFormKey } from './wizard-showcase';
+import { WizardShowcase } from './wizard-showcase';
+import type { WizardFormKey } from './contact-form-options';
+import { ContactFormSteps } from './contact-form-steps';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -123,7 +125,7 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
 
   return (
     <div className="wizard-layout">
-      <WizardShowcase lang={lang} step={step} totalSteps={TOTAL_STEPS} currentForm="feedback" onNavigateToForm={onNavigateToForm} />
+      <WizardShowcase lang={lang} currentForm="feedback" onNavigateToForm={onNavigateToForm} />
 
       <div className="wizard-form-pane">
         <p className="eyebrow">{t.eyebrow}</p>
@@ -131,16 +133,7 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
           {t.title} {t.titleEm}
         </h3>
 
-        {!isSent && (
-          <div className="wizard-steps-bar">
-            {stepLabels.map((label, i) => (
-              <div key={label} className={`wizard-step-dot${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}>
-                <span className="wizard-step-dot-index">{i < step ? <Check size={12} /> : i + 1}</span>
-                <span className="wizard-step-dot-label">{label}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        {!isSent && <ContactFormSteps labels={stepLabels} step={step} />}
 
         {isSent ? (
           <div className="wizard-success">

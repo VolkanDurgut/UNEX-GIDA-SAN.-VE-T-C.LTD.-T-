@@ -1,0 +1,114 @@
+.tour {
+  --paper: #f8f3eb;
+  --ink: #18223f;
+  --edge: max(6vw, (100vw - 1320px) / 2);
+  color: var(--ink);
+  background: var(--paper);
+  overflow: clip;
+}
+.hero, .end {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: white;
+}
+.hero {
+  min-height: 94svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 175px var(--edge) 10vh;
+  overflow: hidden;
+}
+.hero picture, .hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hero img, .frame img { object-fit: cover; }
+.hero::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(0deg, #101a35eb, transparent 70%), linear-gradient(95deg,#14244e66,transparent 72%);
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(.74rem,1vw,.9rem);
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.tag::before { content: ''; width: 40px; height: 2px; background: var(--gold); }
+.tour h1, .tour h2 {
+  font-size: clamp(2.75rem,5vw,5rem);
+  color: inherit;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+  margin: 24px 0;
+}
+.tour h1 { font-size: clamp(3.6rem,8vw,8.5rem); margin-bottom: 42px; }
+.tour em { display: block; letter-spacing: -.025em; font-size: 1.09em; }
+.hero em, .end em, .stage:nth-child(5) em { color: #ffb279; }
+.stage { scroll-margin-top: 90px; padding: clamp(64px,8vw,140px) var(--edge); }
+.stage:nth-child(3), .stage:nth-child(6) { background: #fff; }
+.stage:nth-child(5) { color: white; background: radial-gradient(ellipse at right,#304878,var(--ink) 80%); }
+.row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9%; align-items: center; }
+.stage:nth-child(odd) .row { grid-template-columns: 1fr 1.2fr; }
+.stage:nth-child(odd) .frame { order: 1; }
+.frame { position: relative; perspective: 1100px; aspect-ratio: 1.26; }
+.frame picture {
+  position: absolute;
+  inset: 0;
+  border-radius: 42% 42% 24px 24px / 24% 24% 24px 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 48px -25px #16213966;
+}
+.stage:nth-child(odd) picture { border-radius: 24px; }
+.detail {
+  position: absolute;
+  right: -7%;
+  bottom: -7%;
+  width: 44%;
+  height: 54%;
+  border: 6px solid var(--paper);
+  border-radius: 18px;
+  transform: rotate(4deg);
+  box-shadow: 0 20px 40px -12px #19254166;
+}
+.stage:nth-child(odd) .detail { left: -7%; transform: rotate(-4deg); }
+.stage:nth-child(2) picture { box-shadow: none; }
+.stage:nth-child(2) img { object-fit: contain; }
+.stage:nth-child(2) .detail { width: 80%; height: 100%; border: none; box-shadow: none; left: -12%; }
+.story p, .end p { font-size: clamp(1rem,1.25vw,1.18rem); line-height: 1.8; max-width: 48ch; color: inherit; }
+.link { display: inline-flex; gap: 12px; align-items: center; margin-top: 24px; font-weight: 600; border-bottom: 2px solid var(--gold); }
+.range { margin-top: 4rem; }
+.end { padding: clamp(72px,10vw,160px) var(--edge); }
+.end > img { position: absolute; width: 56%; right: 0; height: 85%; top: 7%; object-fit: contain; z-index: -1; }
+.end > div { max-width: 49%; }
+.actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 850px) {
+  .stage .row, .stage:nth-child(odd) .row { grid-template-columns: 1fr; gap: 48px; }
+  .stage:nth-child(odd) .frame { order: 0; }
+  .frame { width: 94%; margin: auto; }
+  .end > img { position: static; width: 100%; height: auto; margin-bottom: 30px; }
+  .end > div { max-width: none; }
+  .tour h1 { font-size: clamp(2.8rem,12vw,5rem); }
+  .tour h2 { font-size: clamp(2.15rem,9vw,4rem); }
+  .hero { padding-bottom: 12svh; }
+  .tag { letter-spacing: .045em; }
+}
+@media (max-width: 700px) {
+  .hero img { object-position: left center; }
+  .stage:nth-child(3) .frame, .stage:nth-child(4) .frame, .stage:nth-child(7) .frame { aspect-ratio: 4/5; }
+}
+@keyframes approach { from { transform: scale(1.09); } to { transform: scale(1); } }
+@keyframes depth { from { transform: rotateY(-7deg) translateY(6%); } to { transform: none; } }
+@keyframes drift { from { translate: 0 6%; } to { translate: 0 -6%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero picture { animation: approach 5s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .frame picture { animation: depth linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .detail { animation: drift linear both; animation-timeline: view(); }
+  }
+}

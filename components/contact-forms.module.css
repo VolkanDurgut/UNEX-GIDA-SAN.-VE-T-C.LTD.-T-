@@ -1,0 +1,181 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .65rem;
+  padding: clamp(1.2rem, 2.8vw, 2rem);
+  border: 1px solid #dfd1bf;
+  border-radius: var(--ph-radius);
+  text-align: left;
+  background: #fffdf9;
+  color: var(--navy);
+  box-shadow: 0 1rem 2rem #1324420d;
+}
+
+.card:is(:hover, :focus-visible) { border-color: #a76a49; background: #fcf4e9; }
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #834726;
+  background: #f4e6d5;
+}
+.cardTitle { font-size: 1.08rem; font-weight: 650; }
+.cardDescription { color: var(--gray); font-size: .88rem; line-height: 1.55; }
+.cardArrow { position: absolute; top: 1.3rem; right: 1.3rem; color: #834726; }
+
+.dialog:global(.wizard-panel) {
+  max-width: 64rem;
+  max-height: min(88vh, 88dvh);
+  border-radius: var(--ph-radius);
+  overflow: hidden;
+  background: #fffdf9;
+}
+
+.dialog :global(.wizard-close) {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.showcase {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 34%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.75rem);
+  background: var(--ph-navy-deep);
+  color: white;
+  overflow-y: auto;
+}
+
+.facility { z-index: -2; object-fit: cover; object-position: 58% center; }
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #101f38de, #0c1a3350 35%, #0c1a33fa 77%);
+}
+
+.brand { display: flex; gap: .7rem; align-items: center; font-size: .85rem; font-weight: 650; letter-spacing: .1em; }
+.brand img { object-fit: contain; }
+.switches { display: grid; gap: .45rem; }
+.switches p { font-size: .8rem; color: #f9c6a8; }
+.switches button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem .6rem;
+  border: 1px solid #ffffff55;
+  border-radius: .75rem;
+  background: #09152eb3;
+  color: #fff;
+  text-align: left;
+  font-size: .8rem;
+}
+.switches button:is(:hover, :focus-visible) { border-color: #f9c6a8; background: #243b5d; }
+.switches button svg { color: #f9c6a8; }
+
+.dialog :global(.wizard-form-pane) {
+  padding: 2.5rem clamp(1.4rem, 4vw, 3.25rem);
+  overscroll-behavior: contain;
+}
+.dialog :global(.wizard-form-pane) > :global(.eyebrow) { padding-right: 2rem; color: #834726; }
+.dialog :global(.wizard-form-pane) > h3 {
+  margin: .4rem 2rem 1.4rem 0;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  min-width: 0;
+  padding: .65rem .45rem;
+  border-top: 2px solid #ded4c6;
+  color: var(--navy);
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+.steps li[aria-current] {
+  border-color: #9a512f;
+  border-radius: 0 0 .6rem .6rem;
+  background: #f6eadd;
+  font-weight: 650;
+}
+.steps li span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ph-navy-deep);
+  color: white;
+}
+
+.dialog :global(.wizard-form-pane) label { color: var(--navy); font-size: .8rem; font-weight: 600; }
+.dialog :global(.wizard-form-pane) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
+  min-height: 44px;
+  border: 1px solid #b6a99a;
+  border-radius: .65rem;
+  padding: .65rem .75rem;
+  background: #faf5ec;
+  font-size: 1rem;
+}
+.dialog :global(.wizard-form-pane) :is(input, select, textarea):focus-visible {
+  outline: 2px solid #9a512f;
+  outline-offset: 2px;
+}
+.dialog :global(.job-cv-box) { border-radius: .75rem; background: #faf5ec; border-color: #b6a99a; }
+.dialog :is(:global(.job-cv-button), :global(.wizard-nav-buttons) button) {
+  border-radius: 999px;
+  clip-path: none;
+  min-height: 44px;
+}
+.dialog :global(.wizard-nav-buttons) > :global(.button-gold) { background: #8b4227; }
+.dialog :global(.wizard-nav-buttons) > :global(.button-gold):hover:not(:disabled) { background: #71311a; }
+.dialog :global(.wizard-review-row) { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { padding-right: 3rem; }
+}
+
+@media (max-width: 760px) {
+  .dialog:global(.wizard-panel) { max-height: 92dvh; border-radius: 1rem 1rem 0 0; }
+  .showcase { flex: 0 0 auto; gap: .75rem; padding: .85rem 1rem; }
+  .facility { display: none; }
+  .switches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .switches p { grid-column: 1 / -1; }
+  .switches button { grid-template-columns: auto minmax(0, 1fr); }
+  .switches button svg:last-child { display: none; }
+  .dialog :global(.wizard-form-pane) { padding: 1.25rem 1rem; }
+  .dialog :global(.wizard-form-pane) > h3 { margin-right: 0; }
+}

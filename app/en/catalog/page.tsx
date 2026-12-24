@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { FlourDust } from '@/components/flour-dust';
-import { CatalogShowcase } from '@/components/catalog-showcase';
-import { translations } from '@/lib/translations';
+import { CatalogPageContent } from '@/components/catalog-page-content';
 
 export const metadata: Metadata = {
   title: 'Catalog',
@@ -29,25 +26,5 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishCatalogPage() {
-  const t = translations.en.catalog;
-  return (
-    <main className="page-main">
-      <PageHero
-        eyebrow={t.eyebrow}
-        title={
-          <>
-            {t.title}
-            <br />
-            <em>{t.titleEm}</em>
-          </>
-        }
-        text={t.text}
-        image="/team-photo.jpg"
-      />
-      <section className="section-padding catalog-section">
-        <FlourDust />
-        <CatalogShowcase lang="en" />
-      </section>
-    </main>
-  );
+  return <CatalogPageContent lang="en" />;
 }
