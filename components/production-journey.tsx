@@ -12,16 +12,15 @@ const mill = '/media/library/milling/';
 /**
  * image: sahne fotoğrafı, ratio: en/boy oranı.
  * top: fotoğrafın dikey hizası (0 üst, .5 orta); kapakta logo menünün altında kalmasın diye yukarıdan hizalı.
- * focus: kameranın içine girdiği nokta (fotoğrafın yüzdesi). Sonraki sahne buradan açılır.
  */
 const scenes = [
-  { id: 'journey', image: '/media/unex-karsilama-4k.webp', ratio: 4 / 3, focus: [51, 65], top: .1 },
-  { id: 'grain', image: '/premium/gv-02-bugday-taneleri.webp', ratio: 2, focus: [50, 50], light: true },
-  { id: 'mill', image: '/media/vals.webp', ratio: 16 / 9, focus: [72, 25] },
-  { id: 'sift', image: `${mill}gv14-sifter.webp`, ratio: 16 / 9, focus: [24, 50] },
-  { id: 'control', image: `${mill}gv15-control.webp`, ratio: 4 / 3, focus: [50, 46] },
-  { id: 'lab', image: '/media/library/laboratory/gv16-lab.webp', ratio: 2400 / 1160, focus: [68, 48] },
-  { id: 'packing', image: '/media/export-packing.webp', ratio: 16 / 9, focus: [62, 52] },
+  { id: 'journey', image: '/media/unex-karsilama-4k.webp', ratio: 4 / 3, top: .1 },
+  { id: 'grain', image: '/premium/gv-02-bugday-taneleri.webp', ratio: 2, light: true },
+  { id: 'mill', image: '/media/vals.webp', ratio: 16 / 9 },
+  { id: 'sift', image: `${mill}gv14-sifter.webp`, ratio: 16 / 9 },
+  { id: 'control', image: `${mill}gv15-control.webp`, ratio: 4 / 3 },
+  { id: 'lab', image: '/media/library/laboratory/gv16-lab.webp', ratio: 2400 / 1160 },
+  { id: 'packing', image: '/media/export-packing.webp', ratio: 16 / 9 },
 ];
 
 const copy = {
@@ -49,7 +48,7 @@ const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, v
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const last = scenes.length - 1;
 
-/** Kaydırdıkça kamera bir sahnenin içine girer, sıradaki sahne o noktadan açılır. */
+/** Aşağı kaydırdıkça sıradaki sahne sağdan ve soldan gelip ortada birleşir, yukarı çıktıkça yanlara açılır. */
 export function ProductionJourney({ lang }: { lang: Lang }) {
   const en = lang === 'en';
   const texts = copy[lang];
@@ -73,35 +72,30 @@ export function ProductionJourney({ lang }: { lang: Lang }) {
 
     const update = () => {
       frame = 0;
-      const { width, height } = stage.getBoundingClientRect();
+      const { height } = stage.getBoundingClientRect();
       const step = (section.offsetHeight - height) / last;
       const p = clamp(-section.getBoundingClientRect().top / step, 0, last);
-      // Kırpılan fotoğrafta odak noktasının ekrandaki yeri.
-      const points = scenes.map(({ ratio, focus: [x, y], light, top = .5 }) => {
-        if (light) return width > 760 ? [64, 38] : [50, 36];
-        const w = Math.max(width, height * ratio);
-        const h = w / ratio;
-        return [
-          clamp(((width - w) / 2 + (w * x) / 100) / width, .08, .92) * 100,
-          clamp(((height - h) * top + (h * y) / 100) / height, .12, .88) * 100,
-        ];
-      });
       layers.forEach((layer, i) => {
-        const enter = i ? smooth(clamp((p - i + .62) / .5)) : 1;
-        const leave = i < last ? smooth(clamp((p - i - .38) / .5)) : 0;
-        const [x, y] = points[Math.max(0, i - 1)];
+        // İnerken iki yarı yanlardan gelip ortada birleşir, çıkarken aynı yoldan açılır.
+        const enter = i ? smooth(clamp((p - i + .8) / .6)) : 1;
+        const leave = i < last ? clamp((p - i - .2) / .6) : 0;
+        const [left, right] = layer.children as unknown as HTMLElement[];
+        const joined = enter >= 1;
         layer.style.visibility = enter > 0 && leave < 1 ? 'visible' : 'hidden';
-        layer.style.clipPath = enter < 1 ? `circle(${enter * 125}vmax at ${x}% ${y}%)` : 'none';
-        const photo = layer.firstElementChild as HTMLElement;
-        photo.style.transformOrigin = `${points[i][0]}% ${points[i][1]}%`;
-        photo.style.transform = `scale(${1.18 - .18 * enter + leave * 1.1})`;
+        layer.style.scale = String(1 + leave * .06);
+        layer.style.setProperty('--seam', joined ? '0' : '1');
+        left.style.clipPath = joined ? 'none' : 'inset(0 50% 0 0)';
+        left.style.transform = joined ? 'none' : `translateX(${(enter - 1) * 50}%)`;
+        right.style.visibility = joined ? 'hidden' : 'inherit';
+        right.style.transform = `translateX(${(1 - enter) * 50}%)`;
       });
       panels.forEach((panel, i) => {
         const distance = p - i;
-        const shown = clamp(1 - (Math.abs(distance) - .2) / .16);
+        const shown = clamp(1 - (Math.abs(distance) - .12) / .16);
         panel.style.opacity = String(shown);
         panel.style.pointerEvents = shown > .6 ? 'auto' : 'none';
-        panel.style.transform = `translateY(${-distance * 110}px)`;
+        // Yazı da sol yarıyla birlikte soldan gelir.
+        panel.style.transform = `translateX(${Math.min(0, distance) * 24}vw)`;
       });
       progress?.style.setProperty('scale', `1 ${p / last}`);
       setCurrent(Math.round(p));
@@ -127,12 +121,16 @@ export function ProductionJourney({ lang }: { lang: Lang }) {
           return (
             <div key={id} className={s.scene}>
               <div data-layer className={`${s.layer} ${light ? s.light : ''}`} style={{ zIndex: i }}>
-                <div className={s.photo}>
-                  {i <= ready && (
-                    <Image src={image} alt={alt} fill priority={i === 0} style={top === undefined ? undefined : { objectPosition: `50% ${top * 100}%` }} loading={i ? 'eager' : undefined}
-                      sizes={light ? '(max-width: 760px) 100vw, 62vw' : `max(100vw, ${Math.round(ratio * 100)}vh)`} />
-                  )}
-                </div>
+                {['left', 'right'].map((side) => (
+                  <div key={side} className={`${s.half} ${s[side]}`} aria-hidden={side === 'right' || undefined}>
+                    <div className={s.photo}>
+                      {i <= ready && (i > 0 || side === 'left') && (
+                        <Image src={image} alt={side === 'left' ? alt : ''} fill priority={i === 0} style={top === undefined ? undefined : { objectPosition: `50% ${top * 100}%` }} loading={i ? 'eager' : undefined}
+                          sizes={light ? '(max-width: 760px) 100vw, 62vw' : `max(100vw, ${Math.round(ratio * 100)}vh)`} />
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
               <div data-panel className={`${s.panel} ${light ? s.dark : ''}`} onFocus={() => {
                 if (current !== i) document.getElementById(id)?.scrollIntoView();

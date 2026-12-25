@@ -78,10 +78,6 @@
 @media (max-width: 700px) {
   .grid li, .grid li:nth-child(4) { grid-column: span 3; }
   .grid li:last-child { grid-column: 2 / span 4; }
-  /* İki sütunda da kartlar iki yandan gelir. */
-  .grid li:nth-child(odd) { --slide-x: -16vw; --slide-y: 0; }
-  .grid li:nth-child(even) { --slide-x: 16vw; }
-  .grid li:last-child { --slide-x: 0; --slide-y: 60px; }
   .view { padding: 84px 12px 0; }
   .view img { max-height: calc(100dvh - 250px); }
   .caption { align-items: flex-start; justify-content: space-between; padding: 14px 16px 84px; }

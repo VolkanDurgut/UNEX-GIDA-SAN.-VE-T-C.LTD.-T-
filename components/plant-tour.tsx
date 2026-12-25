@@ -2,8 +2,8 @@ import Image from 'next/image';
 import type { Lang } from '@/lib/translations';
 import { qualityPolicy } from '@/lib/quality-policy';
 import { CertificateGallery } from './certificate-gallery';
+import { Reveal } from './motion-primitives';
 import { ProductionJourney } from './production-journey';
-import { SlideIn } from './slide-in';
 import s from './plant-tour.module.css';
 
 // Kaynak: UNEX kataloğu, "Üretim Tesisimiz" (25.12.2026'da güncel olduğu doğrulandı).
@@ -33,33 +33,31 @@ export function PlantTour({ lang }: { lang: Lang }) {
     <main className={s.tour} lang={lang}>
       <ProductionJourney lang={lang} />
       <section className={s.policy} id="kalite" aria-labelledby="policy-title">
-        <h2 id="policy-title">
-          <SlideIn as="span" from="left">{policy.title}</SlideIn>{' '}
-          <SlideIn as="span" from="right"><em>{policy.accent}</em></SlideIn>
-        </h2>
-        <SlideIn as="p" from="up">{policy.intro}</SlideIn>
+        <Reveal>
+          <h2 id="policy-title">{policy.title} <em>{policy.accent}</em></h2>
+        </Reveal>
+        <p>{policy.intro}</p>
         <ul>
-          {policy.items.map((item, i) => <SlideIn as="li" from={i % 2 ? 'right' : 'left'} key={item}>{item}</SlideIn>)}
+          {policy.items.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <SlideIn as="p" from="up">{policy.closing}</SlideIn>
+        <p>{policy.closing}</p>
       </section>
       <section className={s.capacity} aria-label={title}>
-        {cards.map(({ period, value, unit, label, image, alt }, i) => (
-          <SlideIn as="figure" from={i ? 'right' : 'left'} key={label}>
+        {cards.map(({ period, value, unit, label, image, alt }) => (
+          <figure key={label}>
             <Image src={image} alt={alt} fill sizes="(max-width: 700px) 92vw, 560px" />
             <figcaption>
               {period && <span>{period}</span>}
               <strong>{value} <small>{unit}</small></strong>
               <span>{label}</span>
             </figcaption>
-          </SlideIn>
+          </figure>
         ))}
       </section>
       <section className={s.certificates} id="belgeler" aria-labelledby="certificates-title">
-        <h2 id="certificates-title">
-          <SlideIn as="span" from="left">{lang === 'en' ? 'Quality' : 'Kalite'}</SlideIn>{' '}
-          <SlideIn as="span" from="right"><em>{lang === 'en' ? 'Certificates' : 'Belgeleri'}</em></SlideIn>
-        </h2>
+        <Reveal>
+          <h2 id="certificates-title">{lang === 'en' ? 'Quality' : 'Kalite'} <em>{lang === 'en' ? 'Certificates' : 'Belgeleri'}</em></h2>
+        </Reveal>
         <CertificateGallery lang={lang} />
       </section>
     </main>

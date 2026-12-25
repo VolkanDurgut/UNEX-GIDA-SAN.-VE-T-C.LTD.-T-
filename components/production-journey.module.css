@@ -11,20 +11,25 @@
 .layer { position: absolute; inset: 0; overflow: hidden; }
 .scene:not(:first-of-type) .layer { visibility: hidden; }
 .scene:not(:first-of-type) .panel { opacity: 0; pointer-events: none; }
-.photo { position: absolute; inset: 0; will-change: transform; }
+.half { position: absolute; inset: 0; will-change: transform; }
+.right { clip-path: inset(0 0 0 50%); visibility: hidden; }
+.photo { position: absolute; inset: 0; }
 .photo img { object-fit: cover; }
-.layer::after {
+/* Yarılar hareket ederken iç kenarlarındaki altın çizgi. */
+.half::before { content: ''; position: absolute; z-index: 1; inset-block: 0; right: 50%; width: 3px; background: var(--gold-light); opacity: var(--seam, 0); }
+.right::before { right: auto; left: 50%; }
+.half::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, #0b1f3bf2, #0b1f3b8c 34%, transparent 68%),
     linear-gradient(80deg, #0b1f3ba6, transparent 58%);
 }
-.scene:first-of-type .layer::after {
+.scene:first-of-type .half::after {
   background: linear-gradient(0deg, #0b1f3bcc, transparent 46%), linear-gradient(70deg, #0b1f3bb3, transparent 48%);
 }
-.light { background: radial-gradient(circle at 60% 40%, white, var(--ph-sand) 70%); }
-.light::after { display: none; }
+.light .half { background: radial-gradient(circle at 60% 40%, white, var(--ph-sand) 70%); }
+.light .half::after { display: none; }
 .light .photo { inset: 12vh 4vw 30vh 34vw; }
 .light .photo img { object-fit: contain; }
 .panel {

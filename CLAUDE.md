@@ -1205,8 +1205,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Hakkımızda:** tahıl ticaretinden üreticiliğe geçiş, ekip, üç rakam. Sertifika yok.
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   yolculuk + politika metni (`#kalite`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
-  Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok. Öğeler `slide-in.tsx` ile iki yandan
-  ortaya gelir; fotoğraf ve belge görselleri fareyle üzerine gelince yakınlaşır.
+  Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok; fotoğraf ve belge
+  görselleri fareyle üzerine gelince yakınlaşır. Yolculukta sıradaki sahne kaydırdıkça iki yandan gelip
+  ortada birleşir, yukarı çıktıkça açılır (`production-journey.tsx`); bu hareket metin bölümlerinde yok.
   Politika metni resmîdir (`lib/quality-policy.ts`), kısaltılmaz; "biz" dili yalnızca bu metinde kalır.
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.

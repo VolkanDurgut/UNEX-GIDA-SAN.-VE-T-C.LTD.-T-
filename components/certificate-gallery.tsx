@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 import { certificates } from '@/lib/data';
 import type { Lang } from '@/lib/translations';
-import { SlideIn } from './slide-in';
 import s from './certificate-gallery.module.css';
 
 const text = {
@@ -47,7 +46,7 @@ export function CertificateGallery({ lang }: { lang: Lang }) {
     <>
       <ul className={s.grid}>
         {certificates.map((certificate, i) => (
-          <SlideIn as="li" from={i === 2 ? 'up' : i < 2 ? 'left' : 'right'} key={certificate.file}>
+          <li key={certificate.file}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`${titleOf(certificate)}, ${t.open}`}>
               <span className={s.paper}>
                 <Image src={fileOf(certificate.file)} alt="" fill sizes="(max-width: 700px) 42vw, (max-width: 1000px) 28vw, 210px" />
@@ -55,7 +54,7 @@ export function CertificateGallery({ lang }: { lang: Lang }) {
               <strong>{titleOf(certificate)}</strong>
               <span>{certificate.label[lang]}</span>
             </button>
-          </SlideIn>
+          </li>
         ))}
       </ul>
       <dialog
