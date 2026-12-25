@@ -24,8 +24,8 @@ export const premiumContent = {
       videoLabel: 'Unex Gıda üretim tesisinin havadan görünümü',
     },
     strip: [
-      { key: 'products', title: 'Ürünlerimiz', text: 'Farklı kullanımlar için altı un', icon: '/premium/gv-06-uretim.svg' },
-      { key: 'quality', title: 'Kalitemiz', text: 'Laboratuvar ve kalite süreçleri', icon: '/premium/gv-07-kalite.svg' },
+      { key: 'products', title: 'Ürünlerimiz', text: 'Farklı kullanımlar için un', icon: '/premium/gv-06-uretim.svg' },
+      { key: 'quality', title: 'Üretim ve Kalite', text: 'Tesis, politika ve belgeler', icon: '/premium/gv-07-kalite.svg' },
       { key: 'export', title: 'İhracat', text: 'Uluslararası tedarik', icon: '/premium/gv-08-lojistik.svg' },
       { key: 'meeting', title: 'Görüşme Planla', text: 'Ticari görüşme talebi', icon: '/premium/gv-09-gorusme.svg' },
     ],
@@ -76,8 +76,8 @@ export const premiumContent = {
       videoLabel: 'Aerial view of the Unex Gıda production facility',
     },
     strip: [
-      { key: 'products', title: 'Our Products', text: 'Six flours for different uses', icon: '/premium/gv-06-uretim.svg' },
-      { key: 'quality', title: 'Quality', text: 'Laboratory and quality processes', icon: '/premium/gv-07-kalite.svg' },
+      { key: 'products', title: 'Our Products', text: 'Flour for different uses', icon: '/premium/gv-06-uretim.svg' },
+      { key: 'quality', title: 'Production and Quality', text: 'Mill, policy and certificates', icon: '/premium/gv-07-kalite.svg' },
       { key: 'export', title: 'Export', text: 'International supply', icon: '/premium/gv-08-lojistik.svg' },
       { key: 'meeting', title: 'Schedule a Meeting', text: 'Business meeting request', icon: '/premium/gv-09-gorusme.svg' },
     ],

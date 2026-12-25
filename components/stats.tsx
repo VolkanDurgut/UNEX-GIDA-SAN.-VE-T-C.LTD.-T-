@@ -58,7 +58,7 @@ export function Stats({ lang = 'tr' }: { lang?: Lang }) {
               ) : null}
               <div className="stat-value">
                 <Counter value={value} />
-                <span className="stat-suffix">{suffix}</span>
+                <span className="stat-suffix">{suffix[lang]}</span>
               </div>
               <span className="stat-label">{label}</span>
             </motion.div>

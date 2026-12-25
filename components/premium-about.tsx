@@ -1,14 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Handshake } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
+import { Reveal } from '@/components/motion-primitives';
 import { Stats } from '@/components/stats';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './premium-about.module.css';
 
 const links = {
-  tr: { story: 'Hikâyemizi keşfedin', contact: '/iletisim', quality: '/uretim#kalite', export: '/ihracat' },
-  en: { story: 'Explore our story', contact: '/en/contact', quality: '/en/production#kalite', export: '/en/export' },
+  tr: { story: 'Unex’i tanıyın', quality: '/uretim#kalite', export: '/ihracat' },
+  en: { story: 'Get to know Unex', quality: '/en/production#kalite', export: '/en/export' },
 };
 
 export function PremiumAbout({ lang }: { lang: Lang }) {
@@ -30,7 +31,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
 
       <section id="about-story" className={styles.story} aria-labelledby="about-story-title">
         <div className={`container ${styles.storyGrid}`}>
-          <div className={styles.storyCopy}>
+          <Reveal className={styles.storyCopy}>
             <p className="ph-label">{about.sectionEyebrow}</p>
             <h2 id="about-story-title" className="ph-h2">{about.sectionTitle} <em>{about.sectionTitleEm}</em></h2>
             <p>{about.p1}</p>
@@ -39,59 +40,26 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
               <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
               <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
             </div>
-          </div>
-          <figure className={styles.media}>
-            <div className={styles.feature}>
-              <Image src="/media/fabrika-degirmen-1600.webp" alt="" fill sizes="(max-width: 800px) 90vw, 47vw" />
-              <video
-                src="/hakkimizda-tanitim.mp4"
-                poster="/media/fabrika-degirmen-1600.webp"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-hidden="true"
-              />
-            </div>
-            <div className={styles.inset}>
-              <Image
-                src="/media/fabrika-laboratuvar-1600.webp"
-                fill
-                sizes="(max-width: 800px) 45vw, 25vw"
-                alt={lang === 'tr' ? 'Unex Gıda kalite kontrol laboratuvarı' : 'Unex Gıda quality control laboratory'}
-              />
-            </div>
-          </figure>
+          </Reveal>
+          <Reveal className={styles.photo}>
+            <Image src="/media/hakkimizda-tesis.webp" width={1150} height={920} sizes="(max-width: 800px) 92vw, 520px"
+              alt={lang === 'tr' ? 'Unex Gıda buğday siloları ve değirmeni' : 'Unex Gıda wheat silos and mill'} />
+          </Reveal>
         </div>
       </section>
 
-      <figure className={`container ${styles.team}`}>
-        <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1240px) 92vw, 1180px"
-          alt={lang === 'tr' ? 'Unex Gıda çalışanları tesisin girişinde' : 'Unex Gıda employees at the entrance of the mill'} />
-        <figcaption>{lang === 'tr' ? 'Unex ekibi, Tekirdağ' : 'The Unex team, Tekirdağ'}</figcaption>
-      </figure>
-
-      <div className={`container ${styles.proof}`}>
+      <div className={styles.figures}>
         <Stats lang={lang} />
       </div>
 
-      <section className={`container ph-cta ${styles.closing}`} aria-labelledby="about-contact-title">
-        <Image
-          src="/export-network-map-transparent.png"
-          alt=""
-          fill
-          sizes="(max-width: 800px) 100vw, 52vw"
-          className={styles.map}
-        />
-        <div className={styles.closingInner}>
-          <div>
-            <Handshake size={27} aria-hidden />
-            <h2 id="about-contact-title" className="ph-cta-title">{about.statementTitle} <em>{about.statementTitleEm}</em></h2>
+      <section className={styles.team} aria-labelledby="about-team-title">
+        <Reveal className="container">
+          <h2 id="about-team-title" className="ph-h2">{lang === 'tr' ? 'Unex' : 'The Unex'} <em>{lang === 'tr' ? 'ekibi' : 'team'}</em></h2>
+          <div className={styles.photo}>
+            <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1020px) 92vw, 960px"
+              alt={lang === 'tr' ? 'Unex Gıda çalışanları tesisin girişinde' : 'Unex Gıda employees at the entrance of the mill'} />
           </div>
-          <Link href={routes.contact} className="ph-btn ph-btn-gold">
-            {about.statementCta}<ArrowRight size={18} aria-hidden />
-          </Link>
-        </div>
+        </Reveal>
       </section>
     </main>
   );
