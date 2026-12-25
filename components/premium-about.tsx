@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
-import { Stats } from '@/components/stats';
+import { GrainToWorld } from '@/components/grain-to-world';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './premium-about.module.css';
 
@@ -29,11 +29,12 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         action={<a className="ph-btn ph-btn-gold" href="#about-story">{routes.story}<ArrowDown size={18} aria-hidden /></a>}
       />
 
-      <section id="about-story" className={styles.story} aria-labelledby="about-story-title">
+      <GrainToWorld lang={lang} />
+
+      <section className={styles.story} aria-labelledby="about-story-title">
         <Reveal className="container">
           <h2 id="about-story-title">{about.sectionTitle} <em>{about.sectionTitleEm}</em></h2>
-          <p>{about.p1}</p>
-          <p>{about.p2}</p>
+          {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className={styles.storyLinks}>
             <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
             <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
@@ -41,9 +42,18 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         </Reveal>
       </section>
 
-      <div className={styles.figures}>
-        <Stats lang={lang} />
-      </div>
+      <section className={styles.purpose} aria-label={`${about.missionTitle}, ${about.visionTitle}`}>
+        <Reveal className={`container ${styles.purposeGrid}`}>
+          <div>
+            <h2>{about.missionTitle}</h2>
+            <p>{about.mission}</p>
+          </div>
+          <div>
+            <h2>{about.visionTitle}</h2>
+            <p>{about.vision}</p>
+          </div>
+        </Reveal>
+      </section>
 
       <section className={styles.team} aria-labelledby="about-team-title">
         <Reveal className="container">

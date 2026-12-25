@@ -1202,8 +1202,9 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
 - **Ana sayfa:** özet ve yönlendirme. Rakam bandı yok.
-- **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği), tahıl ticaretinden değirmenciliğe
-  kısa metin, üç rakam, ekip. Zemin beyaz-krem; koyu kutu, teklif/iletişim çağrısı ve sertifika yok.
+- **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği), "Taneden dünyaya" sahnesi
+  (`grain-to-world.tsx`), ortalı dört paragraf (kurumsal "-mektedir" dili bu metinde kullanıcı isteğidir),
+  misyon ve vizyon (taslak, müşteri onayı bekliyor), ekip. Ayrı rakam şeridi ve koyu kutu yok.
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   yolculuk + politika metni (`#kalite`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
   Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok; fotoğraf ve belge
