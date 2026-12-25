@@ -23,8 +23,8 @@ export function BakingStory({ lang }: { lang: Lang }) {
         <div className={styles.copy}>
           <h2 id={id}>{en ? 'From Dough' : 'Hamurdan'} <span>{en ? 'to Flavour' : 'Lezzete'}</span></h2>
           <p>{en
-            ? 'From the crisp crust of a loaf to the delicate layers of a croissant, UNEX supplies flour for bread, pastries, biscuits, pizza and pasta.'
-            : 'Ekmeğin çıtır kabuğundan kruvasanın ince katlarına, her tarif farklı bir un ister. UNEX, ekmek, kruvasan, bisküvi, pizza ve makarna üreticilerine un sağlar.'}</p>
+            ? 'From the crisp crust of a loaf to the delicate layers of a croissant, Unex supplies flour for bread, pastries, biscuits, pizza and pasta.'
+            : 'Ekmeğin çıtır kabuğundan kruvasanın ince katlarına, her tarif farklı bir un ister. Unex, ekmek, kruvasan, bisküvi, pizza ve makarna üreticilerine un sağlar.'}</p>
         </div>
         <div className={styles.scene} aria-hidden="true">
           <motion.div className={styles.trail} style={still ? {} : { x: drift }} />

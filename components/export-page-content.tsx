@@ -42,7 +42,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
           </Reveal>
           <Reveal className={styles.map}>
             <Image src="/export-network-map-transparent.png" width={1600} height={873}
-              alt={tr ? 'Türkiye merkezli UNEX ihracat ağının dünya haritası' : 'World map of the UNEX export network from Türkiye'}
+              alt={tr ? 'Türkiye merkezli Unex ihracat ağının dünya haritası' : 'World map of the Unex export network from Türkiye'}
               sizes="(max-width: 860px) 100vw, (max-width: 1440px) 56vw, 820px" />
           </Reveal>
         </div>
@@ -53,9 +53,9 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
           <div className={styles.story}>
             <Reveal className={styles.photos}>
               <Image src="/media/export-packing.webp" width={1440} height={810} sizes="(max-width: 860px) 90vw, 600px"
-                alt={tr ? 'UNEX un paketleme hattı' : 'UNEX flour packing line'} />
+                alt={tr ? 'Unex un paketleme hattı' : 'Unex flour packing line'} />
               <Image src="/media/fabrika-degirmen-1600.webp" width={640} height={420} sizes="(max-width: 860px) 40vw, 280px"
-                alt={tr ? 'UNEX değirmeninde üretim' : 'Production at the UNEX flour mill'} />
+                alt={tr ? 'Unex değirmeninde üretim' : 'Production at the Unex flour mill'} />
             </Reveal>
             <Reveal className={styles.copy}>
               <p className="ph-label">{tr ? 'Uluslararası ticaret' : 'International trade'}</p>
@@ -68,7 +68,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
           </div>
           <div className={styles.range}>
             <h2 className="ph-h2">{tr ? 'İhracat ürünlerimiz' : 'Our export range'}</h2>
-            <Link className="ph-link" href={tr ? '/katalog' : '/en/catalog'}>{tr ? 'Kataloğu inceleyin' : 'View catalogue'} <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link className="ph-link" href={tr ? '/katalog' : '/en/catalog'}>{tr ? 'Kataloğu inceleyin' : 'View the catalog'} <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <QualityProductShowcase lang={lang} studio />
           <Reveal className={styles.certificates}>

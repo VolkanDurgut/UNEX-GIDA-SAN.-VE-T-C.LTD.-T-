@@ -1174,6 +1174,23 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   1100px: ilk dokunuş açar (hemen kapanmaz), ikinci kapatır; 600px fare: hover
   açmaz, tık açar; 16 sayfa × 5 genişlik regresyon temiz.
 
+## Tasarım standardı (25.12.2026, kullanıcı talimatı: "tutarsızlık istemiyorum")
+
+- Standart, ana sayfanın dilidir. Renkler yalnızca `app/globals.css` `:root` jetonlarından alınır:
+  `--navy`, `--navy-soft`, `--ph-navy-deep`, `--gold` (büyük vurgu, çizgi, simge), `--gold-ink`
+  (açık zeminde küçük yazı), `--gold-light` (koyu zeminde), `--gold-fill` (ana düğme, yazısı lacivert),
+  `--ph-sand`, `--sand-line`. Eski turuncu (#e87c48, #f9c6a8) kullanılmaz.
+- Yazı: başlık Poppins 600, metin Inter. Caveat (el yazısı) YALNIZCA kapak (h1) başlıklarında.
+  `em` vurgusu renkle yapılır, farklı yazı tipiyle değil. Yazı tipi adı elle yazılmaz: `var(--font-*)`.
+- Üst etiketler 13px / 700 / .2em. Düğmeler hap biçiminde (999px), kartlar `--ph-radius`.
+- Anlatım dili her sayfada aynıdır: ziyaretçiye "siz" denir; keşif bağlantıları cümle düzeninde ve
+  siz ekiyle yazılır ("Üretimi keşfedin", "Kataloğu inceleyin"). İşlem düğmesi adları sabittir:
+  "Fiyat Teklifi Al", "Görüşme Planla", "Bize Ulaşın". Cümle içinde marka "Unex" / "Unex Gıda" yazılır;
+  tamamı büyük yazım yalnızca büyük harfli etiketlerde ve logoda kullanılır. Terimler: e-posta, faks,
+  iş başvurusu, hikâye; İngilizcede catalog.
+- Üretim sayfası `production-journey.tsx` ile başlar (kaydırmalı yolculuk, ilk ekran karşılama salonu).
+- `/en` sayfalarının dili `app/en/layout.tsx` + `app/layout.tsx` içindeki kısa betikle verilir.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

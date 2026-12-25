@@ -22,7 +22,7 @@
   width: 52%;
   aspect-ratio: 16 / 10;
   border: 6px solid var(--ph-sand);
-  box-shadow: 0 12px 38px #18223f28;
+  box-shadow: 0 12px 38px #10294c28;
 }
 .proof {
   padding: clamp(1.3rem, 4vw, 3.5rem);
@@ -35,14 +35,15 @@
 .proof :global(.stats-grid) { width: 100%; gap: clamp(.65rem, 2vw, 2rem); }
 .proof :global(.stat) { padding-inline-start: clamp(.55rem, 2vw, 1.65rem); }
 .proof :global(.stat-value strong) { font-size: clamp(1.65rem, 4vw, 3.5rem); }
-.proof :global(.stat-suffix), .proof :global(.stat-icon) { color: #f9c6a8; }
+.proof :global(.stat-suffix), .proof :global(.stat-icon) { color: var(--gold-light); }
 .proof :global(.stat-label) { color: #ffffffe0; }
 .badges { display: block; width: 100%; min-height: 72px; position: relative; background: var(--ph-sand); border-radius: 1rem; }
 .badges img { object-fit: contain; padding: .65rem; }
 .closing { display: block; isolation: isolate; margin-top: clamp(1.5rem, 5vw, 4rem); }
 .map { object-fit: contain; object-position: right center; opacity: .12; z-index: -1; }
 .closingInner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.closingInner svg { color: #f9c6a8; }
+.closingInner :is(svg, h2 em) { color: var(--gold-light); }
+.closingInner a svg { color: inherit; }
 .closingInner h2 { margin-top: .65rem; }
 .page a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
@@ -61,11 +62,11 @@
 }
 
 .page :global(.inner-hero .page-hero-shade) {
-  background: radial-gradient(ellipse at 24% 72%, #09152eaa, transparent 60%),
-    linear-gradient(0deg, #09152eaf, transparent 58%);
+  background: radial-gradient(ellipse at 24% 72%, #0b1f3baa, transparent 60%),
+    linear-gradient(0deg, #0b1f3baf, transparent 58%);
 }
 @media (max-width: 900px) {
   .page :global(.inner-hero .page-hero-shade) {
-    background: linear-gradient(0deg, #09152ee8, #09152e59 61%, transparent 88%);
+    background: linear-gradient(0deg, #0b1f3be8, #0b1f3b59 61%, transparent 88%);
   }
 }

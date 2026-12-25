@@ -30,14 +30,14 @@
   height: 100%;
   gap: .6rem;
   padding: clamp(.65rem, 1.25vw, 1rem);
-  border: 1px solid #e3d6c5;
+  border: 1px solid var(--sand-line);
   border-radius: 1rem;
   background: #fffdf9;
   color: var(--navy);
   transition: border-color .2s;
 }
 
-.product:is(:hover, :focus-visible) { border-color: #9a512f; }
+.product:is(:hover, :focus-visible) { border-color: var(--gold-ink); }
 .productImage {
   position: relative;
   display: block;
@@ -48,15 +48,15 @@
 .productImage img {
   padding: 9%;
   object-fit: contain;
-  filter: drop-shadow(3px 8px 6px #1a223828);
+  filter: drop-shadow(3px 8px 6px #10294c28);
 }
 .productName { font-size: clamp(.8rem, 1.1vw, .95rem); font-weight: 650; line-height: 1.3; }
-.productMeta { display: flex; justify-content: space-between; align-items: center; gap: .4rem; margin-top: auto; color: #864729; font-size: .8rem; }
+.productMeta { display: flex; justify-content: space-between; align-items: center; gap: .4rem; margin-top: auto; color: var(--gold-ink); font-size: .8rem; }
 
 .standards {
   scroll-margin-top: 6rem;
   padding-block: clamp(3.75rem, 8vw, 7rem);
-  background: radial-gradient(ellipse at 0% 100%, #263f63, var(--ph-navy-deep) 72%);
+  background: radial-gradient(ellipse at 0% 100%, var(--navy-soft), var(--ph-navy-deep) 72%);
   color: white;
 }
 
@@ -74,16 +74,16 @@
 .badges img { width: 100%; height: auto; display: block; }
 .hygiene { margin-top: clamp(3rem, 7vw, 6rem); }
 .hygiene .copy { color: #f2e6da; }
-.hygiene h2 em { color: #f9c6a8; }
+.hygiene h2 em { color: var(--gold-light); }
 .checklist { display: grid; gap: 0; padding: 0; margin: 1.25rem 0 0; list-style: none; }
-.checklist li { display: flex; align-items: center; gap: .7rem; padding-block: .75rem; border-top: 1px solid #f9c6a84d; }
-.checklist svg { flex-shrink: 0; color: #f9c6a8; }
+.checklist li { display: flex; align-items: center; gap: .7rem; padding-block: .75rem; border-top: 1px solid #ffcb7c4d; }
+.checklist svg { flex-shrink: 0; color: var(--gold-light); }
 
 .facility {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid #f9c6a859;
+  border: 1px solid #ffcb7c59;
   border-radius: var(--ph-radius);
   background: var(--ph-navy-deep);
 }

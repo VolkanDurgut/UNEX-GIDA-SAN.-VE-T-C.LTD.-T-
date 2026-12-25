@@ -50,7 +50,7 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
               {t.address}
             </address>
             <a href={contactDirectionsHref} target="_blank" rel="noopener noreferrer" className="ph-btn ph-btn-ghost">
-              {lang === 'tr' ? 'Yol tarifi al' : 'Get directions'}
+              {lang === 'tr' ? 'Yol tarifi alın' : 'Get directions'}
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </Reveal>

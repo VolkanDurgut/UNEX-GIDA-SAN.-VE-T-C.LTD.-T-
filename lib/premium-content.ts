@@ -31,13 +31,13 @@ export const premiumContent = {
     ],
     products: { eyebrow: 'ÜRÜNLERİMİZ' },
     production: { eyebrow: 'ÜRETİM', photoAlt: 'Unex Gıda değirmen salonu — öğütme valsleri' },
-    quality: { eyebrow: 'KALİTE', cta: 'Kalitemizi İnceleyin', photoAlt: 'Unex Gıda kalite kontrol laboratuvarı' },
+    quality: { eyebrow: 'KALİTE', cta: 'Kalitemizi inceleyin', photoAlt: 'Unex Gıda kalite kontrol laboratuvarı' },
     export: { eyebrow: 'DÜNYA PAZARLARI', cta: 'İhracat', mapAlt: 'Unex Gıda ihracat haritası' },
     cta: { meeting: 'Görüşme Planla', contact: 'Bize Ulaşın' },
     meeting: {
       metaTitle: 'Görüşme Planla',
       metaDescription:
-          'UNEX GIDA görüşme planlama önizlemesini inceleyin. Gerçek rezervasyon oluşturulmaz.',
+          'Unex Gıda görüşme planlama önizlemesini inceleyin. Gerçek rezervasyon oluşturulmaz.',
       eyebrow: 'GÖRÜŞME PLANLA',
       title: 'Birlikte',
       titleEm: 'konuşalım.',
@@ -83,13 +83,13 @@ export const premiumContent = {
     ],
     products: { eyebrow: 'OUR PRODUCTS' },
     production: { eyebrow: 'PRODUCTION', photoAlt: 'Unex Gıda milling hall — roller mills' },
-    quality: { eyebrow: 'QUALITY', cta: 'Explore Our Quality', photoAlt: 'Unex Gıda quality control laboratory' },
+    quality: { eyebrow: 'QUALITY', cta: 'Explore our quality', photoAlt: 'Unex Gıda quality control laboratory' },
     export: { eyebrow: 'WORLD MARKETS', cta: 'Export', mapAlt: 'Unex Gıda export map' },
     cta: { meeting: 'Schedule a Meeting', contact: 'Contact Us' },
     meeting: {
       metaTitle: 'Schedule a Meeting',
       metaDescription:
-          'Explore the UNEX GIDA meeting planner preview. No booking is made.',
+          'Explore the Unex Gıda meeting planner preview. No booking is made.',
       eyebrow: 'SCHEDULE A MEETING',
       title: "Let's",
       titleEm: 'talk.',

@@ -9,9 +9,9 @@
 .directory :global(.legal-row) {
   overflow: hidden;
   border-radius: var(--ph-radius);
-  border-color: #dfd1bf;
+  border-color: var(--sand-line);
   margin-top: 0;
-  box-shadow: 0 1rem 2rem #1324420d;
+  box-shadow: 0 1rem 2rem #10294c0d;
 }
 
 .directory :global(.legal-row-item) {
@@ -24,7 +24,7 @@
 .directory :global(.department-icon),
 .directory :global(.forms-nav-icon) {
   background: #f4e6d5;
-  color: #834726;
+  color: var(--gold-ink);
 }
 
 .directory :global(.contact-tabs-bar) {
@@ -33,7 +33,7 @@
   padding: .35rem;
   margin-bottom: 2rem;
   border-radius: 1.1rem;
-  border-color: #dfd1bf;
+  border-color: var(--sand-line);
   background: #f9f3e9;
   box-shadow: none;
 }
@@ -60,11 +60,11 @@
 .directory :global(.department-card),
 .directory :global(.forms-nav) {
   height: 100%;
-  border: 1px solid #dfd1bf;
+  border: 1px solid var(--sand-line);
   border-radius: var(--ph-radius);
   background: #fffdf9;
   clip-path: none;
-  box-shadow: 0 1rem 2rem #1324420d;
+  box-shadow: 0 1rem 2rem #10294c0d;
 }
 
 .directory :global(.forms-nav) { overflow: hidden; }
@@ -76,7 +76,7 @@
   padding: clamp(3.5rem, 7vw, 6rem) 0;
   scroll-margin-top: 6rem;
   color: #fff;
-  background: radial-gradient(ellipse at 0% 100%, #233e64, var(--ph-navy-deep) 70%);
+  background: radial-gradient(ellipse at 0% 100%, var(--navy-soft), var(--ph-navy-deep) 70%);
 }
 
 .locationGrid {
@@ -96,8 +96,8 @@
   font-style: normal;
   line-height: 1.65;
 }
-.location address svg { flex-shrink: 0; color: #f9c6a8; margin-top: .15rem; }
-.location :global(.contact-map) { border: 1px solid #f9c6a865; }
+.location address svg { flex-shrink: 0; color: var(--gold-light); margin-top: .15rem; }
+.location :global(.contact-map) { border: 1px solid #ffcb7c65; }
 .location :global(.contact-map-canvas) { border-radius: inherit; }
 
 @media (max-width: 900px) {
@@ -107,5 +107,5 @@
 @media (max-width: 600px) {
   .directory :global(.legal-row) { display: grid; grid-template-columns: minmax(0, 1fr); }
   .directory :global(.legal-row-item) { min-width: 0; border-right: 0; }
-  .directory :global(.legal-row-item:not(:last-child)) { border-bottom: 1px solid #dfd1bf; }
+  .directory :global(.legal-row-item:not(:last-child)) { border-bottom: 1px solid var(--sand-line); }
 }

@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip visible;
-  color: #18223f;
+  color: var(--navy);
   padding: clamp(72px, 7vw, 122px) 0 clamp(46px, 5vw, 86px);
   background: radial-gradient(ellipse at 50% 45%, #fffdf8, transparent 72%);
 }
@@ -25,11 +25,11 @@
 .intro h2 {
   font: 600 clamp(48px, 5.7vw, 100px)/1.1 var(--font-poppins), sans-serif;
   letter-spacing: -.055em;
-  color: #18223f;
+  color: var(--navy);
 }
 .intro > div { max-width: 26em; text-align: right; }
 .intro p { font-size: clamp(16px, 1.28vw, 21px); line-height: 1.5; text-wrap: balance; }
-.intro a { display: inline-flex; gap: 10px; align-items: center; margin-top: 12px; font-weight: 600; color: #945514; }
+.intro a { display: inline-flex; gap: 10px; align-items: center; margin-top: 12px; font-weight: 600; color: var(--gold-ink); }
 .intro a:hover { text-decoration: underline; }
 .track {
   position: relative;
@@ -62,11 +62,11 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  color: #18223f;
+  color: var(--navy);
   font: 600 clamp(13px, 1.1vw, 21px)/1.35 var(--font-poppins), sans-serif;
   perspective: 960px;
 }
-.product:focus-visible { outline: 2px solid #945514; outline-offset: -2px; }
+.product:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -2px; }
 .pack {
   display: block;
   position: relative;
@@ -86,7 +86,7 @@
 /* PNG dosyalarındaki farklı şeffaf alt kenarları dengele. */
 .product:first-child .pack img { translate: 0 4.8%; }
 .product:is(:nth-child(2), :nth-child(5), :nth-child(6)) .pack img { translate: 0 2.5%; }
-.product:is(:hover,:focus-visible) { color: #945514; }
+.product:is(:hover,:focus-visible) { color: var(--gold-ink); }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .product:is(:hover,:focus-visible) .pack { transform: translateY(-9px) rotateY(-8deg) rotateX(3deg) scale(1.035); }
 }
@@ -111,11 +111,11 @@
   .track::before { left: 0; width: 29vw; bottom: 21%; }
   .track::after { left: 45vw; width: 64vw; bottom: 19%; }
   .controls { display: flex; align-items: center; gap: 10px; margin: 0 6%; }
-  .rail { height: 2px; background: #18223f24; flex: 1; margin-right: 18px; }
-  .rail span { display: block; width: 33.333%; height: 100%; background: #ac741f; }
+  .rail { height: 2px; background: #10294c24; flex: 1; margin-right: 18px; }
+  .rail span { display: block; width: 33.333%; height: 100%; background: var(--gold); }
   .controls button {
     display: grid; place-items: center; width: 46px; height: 46px;
-    color: white; background: #18223f; border-radius: 50%;
+    color: white; background: var(--navy); border-radius: 50%;
   }
   .controls button:disabled { opacity: .4; cursor: default; }
 }

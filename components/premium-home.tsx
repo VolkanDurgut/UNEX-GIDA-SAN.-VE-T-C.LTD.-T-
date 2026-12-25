@@ -23,6 +23,7 @@ import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { DURATION, EASE } from '@/lib/motion';
 import { MeetingInvite } from './meeting-invite';
+import { WhatsappFloat } from './whatsapp-float';
 import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
@@ -173,6 +174,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <ExportStory lang={lang} href={r.export} />
 
       <MeetingInvite lang={lang} contactHref={r.contact} />
+      <WhatsappFloat lang={lang} className="whatsapp-float-home" />
     </main>
   );
 }

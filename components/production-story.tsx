@@ -34,7 +34,7 @@ export function ProductionStory({ lang }: { lang: Lang }) {
           <h2 id="mill-title">{copy.title} <em>{copy.titleEm}</em></h2>
           <p>{copy.p1} {copy.p2}</p>
           <Link href={en ? '/en/production' : '/uretim'}>
-            {en ? 'Explore the mill' : 'Üretimi keşfet'}
+            {en ? 'Explore the mill' : 'Üretimi keşfedin'}
             <ArrowRight size={18} aria-hidden />
           </Link>
         </div>

@@ -6,8 +6,8 @@
 }
 
 .inner-hero .page-hero-shade {
-  background: linear-gradient(0deg, #09152ee8, transparent 70%),
-    linear-gradient(105deg, #09152ea3, transparent 75%);
+  background: linear-gradient(0deg, #0b1f3be8, transparent 70%),
+    linear-gradient(105deg, #0b1f3ba3, transparent 75%);
 }
 
 .inner-hero :is(.page-hero-content, .ph-actions) { pointer-events: auto; }
@@ -17,7 +17,7 @@
   font-size: clamp(3.5rem, 5.8vw, 6rem);
   text-wrap: balance;
 }
-.inner-hero .ph-hero-title em { color: #f9c6a8; }
+.inner-hero .ph-hero-title em { color: var(--gold-light); }
 .inner-hero .page-hero-content .ph-hero-copy {
   max-width: 55ch;
   font-size: clamp(1rem, 1.3vw, 1.125rem);
@@ -50,5 +50,5 @@
   .inner-hero.ph-hero.ph-hero-g2 { min-height: clamp(31rem, 78svh, 46rem); }
   .inner-hero .ph-hero-content { padding-bottom: 3.25rem; }
   .inner-hero .ph-hero-title { font-size: clamp(2.65rem, 10vw, 4.5rem); }
-  .inner-hero .page-hero-shade { background: linear-gradient(0deg, #09152ef5, #09152e74 55%, #09152e1a 90%); }
+  .inner-hero .page-hero-shade { background: linear-gradient(0deg, #0b1f3bf5, #0b1f3b74 55%, #0b1f3b1a 90%); }
 }

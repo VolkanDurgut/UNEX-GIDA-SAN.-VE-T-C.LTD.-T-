@@ -22,7 +22,7 @@ export function CatalogPageContent({ lang }: { lang: Lang }) {
         image="/team-photo.jpg"
         action={
           <a className="ph-btn ph-btn-gold" href="#catalog-reader">
-            {lang === 'tr' ? 'Kataloğu incele' : 'Browse the catalog'}
+            {lang === 'tr' ? 'Kataloğu inceleyin' : 'View the catalog'}
             <ArrowDown aria-hidden="true" size={18} />
           </a>
         }

@@ -81,8 +81,12 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" data-scroll-behavior="smooth" className={`${inter.variable} ${poppins.variable} ${caveat.variable}`}>
+    <html lang="tr" suppressHydrationWarning data-scroll-behavior="smooth" className={`${inter.variable} ${poppins.variable} ${caveat.variable}`}>
       <body className="site-shell">
+        {/* İngilizce sayfalarda dil, ilk çizimden önce düzelsin ("BİSCUIT" gibi Türkçe büyük harf olmasın). */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "if(/^\\/en(\\/|$)/.test(location.pathname))document.documentElement.lang='en'" }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

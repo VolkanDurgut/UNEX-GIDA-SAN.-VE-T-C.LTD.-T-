@@ -3,7 +3,7 @@
   scroll-margin-top: 76px;
   overflow: hidden;
   background: radial-gradient(ellipse closest-side at 74% 50%, #e9f0f8, transparent), #fff;
-  color: #10294c;
+  color: var(--navy);
 }
 .layout {
   max-width: 1770px;
@@ -49,18 +49,18 @@
   font-weight: 600;
   font-size: 13px;
   letter-spacing: .21em;
-  color: #8a5a1a;
+  color: var(--gold-ink);
 }
-.copy span::before { content: ''; width: 48px; height: 2px; background: #f49139; }
+.copy span::before { content: ''; width: 48px; height: 2px; background: var(--gold); }
 .copy h2 {
   margin: 28px 0;
   font-weight: 700;
   font-size: min(6.2vw, 110px);
   letter-spacing: -.058em;
   line-height: 1.06;
-  color: #10294c;
+  color: var(--navy);
 }
-.copy strong { display: block; color: #c4731c; font-weight: inherit; }
+.copy strong { display: block; color: var(--gold); font-weight: inherit; }
 .copy p { max-width: 40ch; width: 92%; font-size: clamp(16px, 1.24vw, 22px); line-height: 1.75; color: #3f5268; }
 .copy a {
   display: inline-flex;
@@ -70,11 +70,11 @@
   border-radius: 60px;
   margin-top: 30px;
   background: linear-gradient(105deg, #ffcf80, #ffa045);
-  color: #081b35;
+  color: var(--navy);
   font-weight: 600;
 }
-.copy a:hover { background: #ffcb7c; }
-.copy a:focus-visible { outline: 3px solid #10294c; outline-offset: 5px; }
+.copy a:hover { background: var(--gold-light); }
+.copy a:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; }
 .earth {
   position: relative;
   z-index: 1;

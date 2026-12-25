@@ -58,7 +58,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
                 src="/media/fabrika-laboratuvar-1600.webp"
                 fill
                 sizes="(max-width: 800px) 45vw, 25vw"
-                alt={lang === 'tr' ? 'UNEX GIDA kalite kontrol laboratuvarı' : 'UNEX GIDA quality control laboratory'}
+                alt={lang === 'tr' ? 'Unex Gıda kalite kontrol laboratuvarı' : 'Unex Gıda quality control laboratory'}
               />
             </div>
           </figure>
@@ -71,7 +71,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
           <Link href={routes.quality} className={styles.badges}>
             <Image
               src="/certifications-badges-transparent.png"
-              alt={lang === 'tr' ? 'UNEX GIDA kalite belgelerini inceleyin' : 'Explore UNEX GIDA quality certificates'}
+              alt={lang === 'tr' ? 'Unex Gıda kalite belgelerini inceleyin' : 'Explore Unex Gıda quality certificates'}
               fill
               sizes="(max-width: 800px) 72vw, 220px"
             />

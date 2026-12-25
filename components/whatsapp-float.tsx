@@ -12,7 +12,7 @@ const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-/** İletişim sayfasının sağ alt köşesinde duran WhatsApp Destek Hattı
+/** İletişim sayfasının ve ana sayfanın sağ alt köşesinde duran WhatsApp Destek Hattı
  *  balonu (Faz 63 revizyonu, 02.10.2026 — kullanıcı önceki "Firma
  *  Bilgileri şeridindeki statik satır" yerine bunu istedi).
  *
@@ -40,7 +40,7 @@ const getServerSnapshot = () => false;
  *    kaldırır çünkü artık o sarmalayıcının DIŞINDA, body'nin doğrudan
  *    çocuğu olarak render edilir. (Playwright ile butonun gerçekten
  *    sağ-alt köşede, ekran dışına taşmadan durduğu doğrulandı.) */
-export function WhatsappFloat({ lang, hidden = false }: { lang: Lang; hidden?: boolean }) {
+export function WhatsappFloat({ lang, hidden = false, className = '' }: { lang: Lang; hidden?: boolean; className?: string }) {
   const t = translations[lang].contact;
   const [open, setOpen] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
@@ -49,7 +49,7 @@ export function WhatsappFloat({ lang, hidden = false }: { lang: Lang; hidden?: b
 
   return createPortal(
     <div
-      className="whatsapp-float"
+      className={`whatsapp-float ${className}`.trim()}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}

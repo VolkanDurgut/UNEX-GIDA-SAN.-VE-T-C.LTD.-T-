@@ -52,7 +52,7 @@ export function MeetingInvite({ lang, contactHref }: { lang: Lang; contactHref: 
       <div className={s.stage}>
         <div className={s.window}>
           <Image src="/media/unex-karsilama-4k.webp" fill sizes="(max-aspect-ratio: 4/3) 134vh, 100vw"
-            alt={tr ? 'UNEX karşılama salonu, ışıklı logo ve buğday başakları' : 'UNEX reception hall with the illuminated logo and wheat ears'} />
+            alt={tr ? 'Unex karşılama salonu, ışıklı logo ve buğday başakları' : 'Unex reception hall with the illuminated logo and wheat ears'} />
         </div>
         <div className={s.copy}>
           <span className={s.kicker}>UNEX GIDA</span>

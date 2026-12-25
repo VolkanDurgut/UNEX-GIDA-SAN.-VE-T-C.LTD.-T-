@@ -19,6 +19,15 @@ const equipment = [
   },
 ];
 
+// Adlar ve sürümler güncel belgelerden alındı (ISO: 12.09.2027, Helal: 26.01.2028'e kadar geçerli).
+const certificates = [
+  { name: 'ISO 9001', edition: '2015', tr: 'Kalite Yönetimi', en: 'Quality Management' },
+  { name: 'ISO 22000', edition: '2018', tr: 'Gıda Güvenliği', en: 'Food Safety' },
+  { name: 'ISO 14001', edition: '2015', tr: 'Çevre Yönetimi', en: 'Environmental Management' },
+  { name: 'ISO 10002', edition: '2018', tr: 'Müşteri Memnuniyeti', en: 'Customer Satisfaction' },
+  { name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' },
+];
+
 export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
   const en = lang === 'en';
   const quality = premiumContent[lang].quality;
@@ -49,6 +58,15 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
           ))}
         </div>
       </div>
+      <ul className={styles.certificates} aria-label={en ? 'Certifications' : 'Sertifikalar'}>
+        {certificates.map(({ name, edition, tr, en: label }) => (
+          <li key={edition + tr}>
+            <strong>{typeof name === 'string' ? name : name[lang]}</strong>
+            <span>{en ? label : tr}</span>
+            <small>{edition}</small>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
