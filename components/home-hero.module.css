@@ -1,0 +1,25 @@
+/* Ana sayfa kapağı: gün batımında buğday tarlası. Hakkımızda kapağıyla aynı düzen, ters kamera yönü. */
+.hero.hero.hero { height: 100vh; height: 100svh; min-height: 560px; max-height: none; }
+.scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.scene img { object-fit: cover; object-position: 50% 40%; transform-origin: 50% 44%; }
+.hero.hero .shade {
+  /* Işığın üstünde sıcak ton: lacivert, sarıyı yeşile çevirir. */
+  background: radial-gradient(ellipse 46% 34% at 50% 30%, #2a170ca6, #2a170c66 55%, transparent),
+    linear-gradient(180deg, #0b1f3b94, transparent 34%), linear-gradient(0deg, #2a170c73, transparent 28%);
+}
+.hero.hero .copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: none; margin: 0; padding: max(17svh, 116px) 6vw 0; text-align: center; }
+.hero.hero .copy h1 { max-width: none; text-wrap: balance; }
+.hero.hero .copy p { max-width: 62ch; margin-top: 16px; text-wrap: balance; }
+.hero.hero .copy > div { justify-content: center; max-width: none; }
+/* Sonraki bölümün başağı kapağın altına taşar; düğme onun üstünde durur. */
+@media (min-width: 901px) { .hero.hero :global(.ph-down) { bottom: 78px; } }
+/* Kamera başakların arasından ufka doğru yavaşça ilerler. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene img { animation: approach 7s cubic-bezier(.2, .5, .2, 1) .2s both; }
+}
+@keyframes approach { from { scale: 1; } to { scale: 1.24; } }
+@media (max-width: 900px) {
+  .scene img { object-position: 24% 40%; }
+  .hero.hero .copy { padding-top: max(15svh, 108px); }
+  .hero.hero .shade { background: linear-gradient(180deg, #0b1f3b99, transparent 30%), linear-gradient(180deg, #2a170c80, #2a170c80 40%, transparent 62%), linear-gradient(0deg, #2a170c73, transparent 28%); }
+}

@@ -27,6 +27,7 @@ import { WhatsappFloat } from './whatsapp-float';
 import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
+import hero from './home-hero.module.css';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
@@ -80,20 +81,18 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
     <main className="premium-home">
       {/* ===== 1. Sinematik hero ===== */}
       <section
-        className="ph-hero ph-hero-g2"
+        className={`ph-hero ph-hero-g2 ${hero.hero}`}
         ref={heroRef}
       >
-        <div className="ph-hero-media">
-          <div className="ph-shot" aria-hidden="false">
-            <Image src="/media/fabrika.webp" alt="" fill priority unoptimized className="ph-hero-still" />
-          </div>
+        <div className={hero.scene}>
+          <Image src="/media/bugday-tarlasi.webp" alt="" fill priority sizes="(max-width: 900px) 210vw, 120vw" />
         </div>
-        <div className="ph-hero-shade" />
+        <div className={`ph-hero-shade ${hero.shade}`} />
         <button className="ph-down" aria-label={lang === 'en' ? 'Scroll down' : 'Aşağı kaydır'}
           onClick={() => heroRef.current?.nextElementSibling?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' })}>
           <ChevronsDown size={36} />
         </button>
-        <div className="container ph-hero-content">
+        <div className={`ph-hero-content ${hero.copy}`}>
           <motion.h1
             className="ph-hero-title"
             initial={reduce ? false : { opacity: 0, y: 20 }}
