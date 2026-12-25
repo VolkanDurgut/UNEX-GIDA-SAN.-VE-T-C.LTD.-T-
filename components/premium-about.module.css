@@ -1,16 +1,13 @@
 .heroPhoto.heroPhoto { object-position: center 54%; filter: none; }
 
 /* Zemin ana sayfadaki gibi beyaz ve krem arasında yumuşak geçer. */
-.story { padding-block: clamp(4rem, 8vw, 8rem) clamp(3rem, 6vw, 6rem); scroll-margin-top: 2rem; background: white; }
-.storyGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-}
-.storyCopy h2 em { display: block; }
-.storyCopy > p:not(:first-child) { max-width: 56ch; margin-top: 1.25rem; font-size: clamp(16px, 1.2vw, 18px); color: var(--gray); line-height: 1.8; }
-.storyLinks { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: .6rem; }
+.story { padding-block: clamp(80px, 9vw, 150px) clamp(48px, 5vw, 80px); scroll-margin-top: 40px; text-align: center; background: white; }
+/* Başlık ve metin ölçüleri Üretim ve Kalite sayfasıyla aynıdır. */
+.page :is(.story, .team) h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; color: var(--navy); text-wrap: balance; }
+.story h2 em { display: block; }
+.story p { max-width: 980px; margin: clamp(20px, 2vw, 28px) auto 0; font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.8; color: var(--navy); text-wrap: pretty; }
+.story h2 + p { margin-top: clamp(28px, 3vw, 44px); }
+.storyLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.75rem; margin-top: 1rem; }
 .page em { color: var(--gold); }
 .page :global(.inner-hero) em { color: var(--gold-light); }
 
@@ -35,7 +32,6 @@
 
 @media (max-width: 800px) {
   .heroPhoto.heroPhoto { object-position: 53% center; }
-  .storyGrid { grid-template-columns: minmax(0, 1fr); }
   .team img { aspect-ratio: 1.35; object-position: 60% center; }
 }
 @media (max-width: 560px) {
