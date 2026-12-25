@@ -7,8 +7,8 @@ import { translations, type Lang } from '@/lib/translations';
 import styles from './premium-about.module.css';
 
 const links = {
-  tr: { story: 'Hikâyemizi keşfedin', contact: '/iletisim', quality: '/kalitemiz', export: '/ihracat' },
-  en: { story: 'Explore our story', contact: '/en/contact', quality: '/en/quality', export: '/en/export' },
+  tr: { story: 'Hikâyemizi keşfedin', contact: '/iletisim', quality: '/uretim#kalite', export: '/ihracat' },
+  en: { story: 'Explore our story', contact: '/en/contact', quality: '/en/production#kalite', export: '/en/export' },
 };
 
 export function PremiumAbout({ lang }: { lang: Lang }) {

@@ -26,7 +26,7 @@ export function Footer() {
   const homeHref = isEnglish ? '/en' : '/';
   const aboutHref = isEnglish ? '/en/about' : '/hakkimizda';
   const productsHref = isEnglish ? '/en/products' : '/urunlerimiz';
-  const qualityHref = isEnglish ? '/en/quality' : '/kalitemiz';
+  const qualityHref = isEnglish ? '/en/production' : '/uretim';
   const catalogHref = isEnglish ? '/en/catalog' : '/katalog';
   const exportHref = isEnglish ? '/en/export' : '/ihracat';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';

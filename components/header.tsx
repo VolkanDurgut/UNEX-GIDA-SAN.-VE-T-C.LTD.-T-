@@ -30,10 +30,10 @@ const navItemsTr = [
   { href: '/katalog', key: 'catalog' as const },
 ];
 
-// "Kurumsal" açılır menüsü (Üretim + Kalitemiz + İhracat). Navbar sırası:
+// "Kurumsal" açılır menüsü (Üretim ve Kalite + İhracat). Navbar sırası:
 // Anasayfa · Kurumsal ▾ · Hakkımızda · Ürünlerimiz · Katalog.
 const corporateItemsTr = [
-  { href: '/kalitemiz', key: 'quality' as const },
+  { href: '/uretim', key: 'quality' as const },
   { href: '/ihracat', key: 'export' as const },
 ];
 
@@ -50,7 +50,7 @@ const navItemsEn = [
 ];
 
 const corporateItemsEn = [
-  { href: '/en/quality', key: 'quality' as const },
+  { href: '/en/production', key: 'quality' as const },
   { href: '/en/export', key: 'export' as const },
 ];
 
@@ -78,13 +78,10 @@ export function Header() {
     href: item.href,
     label: t[item.key],
   }));
-  const corporateItems = [
-    isEnglish ? { href: '/en/production', label: 'Production' } : { href: '/uretim', label: 'Üretim' },
-    ...(isEnglish ? corporateItemsEn : corporateItemsTr).map((item) => ({
-      href: item.href,
-      label: t[item.key],
-    })),
-  ];
+  const corporateItems = (isEnglish ? corporateItemsEn : corporateItemsTr).map((item) => ({
+    href: item.href,
+    label: t[item.key],
+  }));
   const corporateActive = corporateItems.some((item) => item.href === pathname);
   const homeHref = isEnglish ? '/en' : '/';
   const contactHref = isEnglish ? '/en/contact' : '/iletisim';
@@ -100,7 +97,6 @@ export function Header() {
     '/': '/en',
     '/hakkimizda': '/en/about',
     '/urunlerimiz': '/en/products',
-    '/kalitemiz': '/en/quality',
     '/uretim': '/en/production',
     '/katalog': '/en/catalog',
     '/ihracat': '/en/export',
@@ -111,7 +107,6 @@ export function Header() {
     '/en': '/',
     '/en/about': '/hakkimizda',
     '/en/products': '/urunlerimiz',
-    '/en/quality': '/kalitemiz',
     '/en/production': '/uretim',
     '/en/catalog': '/katalog',
     '/en/export': '/ihracat',

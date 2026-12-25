@@ -32,8 +32,8 @@ import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
 
 const routes = {
-  tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/kalitemiz', export: '/ihracat', about: '/hakkimizda', contact: '/iletisim' },
-  en: { products: '/en/products', product: '/en/products/', quality: '/en/quality', export: '/en/export', about: '/en/about', contact: '/en/contact' },
+  tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/uretim#kalite', export: '/ihracat', about: '/hakkimizda', contact: '/iletisim' },
+  en: { products: '/en/products', product: '/en/products/', quality: '/en/production#kalite', export: '/en/export', about: '/en/about', contact: '/en/contact' },
 } as const;
 
 

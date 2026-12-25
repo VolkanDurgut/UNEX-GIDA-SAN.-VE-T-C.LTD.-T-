@@ -30,7 +30,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
   const { exportPage: t, nav } = translations[lang];
   const tr = lang === 'tr';
   const network = tr ? 'İhracat ağımız' : 'Our export network';
-  const qualityHref = tr ? '/kalitemiz#quality-standards' : '/en/quality#quality-standards';
+  const qualityHref = tr ? '/uretim#belgeler' : '/en/production#belgeler';
   const contactHref = tr ? '/iletisim?form=message' : '/en/contact?form=message';
 
   return (

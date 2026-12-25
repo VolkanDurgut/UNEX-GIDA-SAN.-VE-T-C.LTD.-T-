@@ -26,22 +26,22 @@ const scenes = [
 
 const copy = {
   tr: [
-    { label: 'ÜRETİM', title: 'Buğdayın', accent: 'una yolculuğu', alt: 'Unex Gıda karşılama salonu, ışıklı logo ve buğday başakları' },
+    { label: 'ÜRETİM VE KALİTE', title: 'Buğdayın', accent: 'una yolculuğu', alt: 'Unex Gıda karşılama salonu, ışıklı logo ve buğday başakları' },
     { label: 'Depolama', title: 'Her tanenin', accent: 'bir karakteri var', text: 'Buğdayın sertliği ve nemi, öğütmedeki davranışını belirler. Unex’te buğday, değirmene girmeden önce temizlenir ve tavlanır.', alt: 'Buğday taneleri' },
     { label: 'Öğütme', title: 'Valslerin', accent: 'ritmi', text: 'Buğday, farklı hızlarda dönen valslerin arasından geçerken açılır. Her geçişte tanenin un veren iç kısmı kepekten biraz daha ayrılır.', alt: 'Değirmendeki vals makineleri' },
     { label: 'Eleme', title: 'İnceliğe göre', accent: 'ayrılan yollar', text: 'Elekler, öğütülen parçacıkları boyutlarına göre ayırır. İnce un elekten geçer. Daha iri parçalar yeniden öğütülmek üzere valslere döner.', alt: 'Kapalı eleklerin sıralandığı elek katı' },
     { label: 'Dijital kontrol', title: 'Üretim hattına', accent: 'tek bakış', text: 'Değirmenin farklı katlarında ilerleyen üretim, kontrol odasından izlenir. Ekranlar, birbirine bağlı makinelerin çalışma durumunu bir arada gösterir.', alt: 'Üretim hattını gösteren kontrol odası ekranları' },
     { label: 'Laboratuvar', title: 'Undan', accent: 'hamura', text: 'Un ne kadar su alır, hamur yoğrulurken nasıl davranır? Unex laboratuvarı bu soruların yanıtıyla unun hangi uygulamaya uygun olduğunu belirler.', alt: 'Kalite kontrol laboratuvarı' },
-    { label: 'Paketleme', title: 'Altı un,', accent: 'farklı tarifler', text: 'Ekmek, bisküvi veya makarna için üretilen un, otomatik hatlarda paketlenir ve sevkiyata hazırlanır.', alt: 'Un çuvallarının hazırlandığı paketleme hattı' },
+    { label: 'Paketleme', title: 'Otomatik', accent: 'paketleme', text: 'Ekmek, bisküvi veya makarna için üretilen un çuvallanır, paletlenir ve sevkiyata hazırlanır.', alt: 'Un çuvallarının hazırlandığı paketleme hattı' },
   ],
   en: [
-    { label: 'PRODUCTION', title: 'From wheat', accent: 'to flour', alt: 'Unex Gıda reception hall with the illuminated logo and wheat ears' },
+    { label: 'PRODUCTION AND QUALITY', title: 'From wheat', accent: 'to flour', alt: 'Unex Gıda reception hall with the illuminated logo and wheat ears' },
     { label: 'Storage', title: 'Every grain', accent: 'has its character', text: 'Hardness and moisture shape how wheat behaves during milling. At Unex, wheat is cleaned and tempered before it enters the mill.', alt: 'Wheat grains' },
     { label: 'Milling', title: 'The rhythm of', accent: 'the rollers', text: 'Rollers turning at different speeds open the grain. Each pass separates more of the flour-bearing endosperm from the bran.', alt: 'Roller mills in the milling hall' },
     { label: 'Sifting', title: 'A path for', accent: 'each particle', text: 'Sifters separate particles by size. Fine flour passes through the mesh while larger particles return to the rollers for another pass.', alt: 'Enclosed sifters on the sifting floor' },
     { label: 'Digital control', title: 'The mill', accent: 'at a glance', text: 'Production across the floors of the mill is followed from the control room. The displays bring the operating status of connected machines into one view.', alt: 'Control room displays showing the production line' },
     { label: 'Laboratory', title: 'From flour', accent: 'to dough', text: 'How much water does the flour absorb, and how does the dough respond to mixing? The Unex laboratory uses the answers to determine which applications suit each flour.', alt: 'Quality control laboratory' },
-    { label: 'Packing', title: 'Six flours,', accent: 'different recipes', text: 'Flour milled for bread, biscuits or pasta is packed on automated lines and prepared for shipment.', alt: 'Packing line preparing flour bags' },
+    { label: 'Packing', title: 'Automated', accent: 'packing', text: 'Flour milled for bread, biscuits or pasta is bagged, palletized and prepared for shipment.', alt: 'Packing line preparing flour bags' },
   ],
 };
 
@@ -147,7 +147,7 @@ export function ProductionJourney({ lang }: { lang: Lang }) {
                   </div>
                 )}
                 {id === 'lab' && (
-                  <Link className={s.link} href={en ? '/en/quality' : '/kalitemiz'}>{en ? 'Quality' : 'Kalitemiz'} <ArrowUpRight size={18} aria-hidden /></Link>
+                  <a className={s.link} href="#kalite">{en ? 'Our quality policy' : 'Kalite politikamız'} <ArrowDown size={18} aria-hidden /></a>
                 )}
                 {id === 'packing' && (
                   <Link className={s.link} href={en ? '/en/products' : '/urunlerimiz'}>{en ? 'Products' : 'Ürünlerimiz'} <ArrowUpRight size={18} aria-hidden /></Link>
