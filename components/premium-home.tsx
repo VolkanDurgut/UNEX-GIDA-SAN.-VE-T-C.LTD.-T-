@@ -86,7 +86,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
         ref={heroRef}
       >
         <div className={hero.scene}>
-          <Image src="/media/bugday-tarlasi.webp" alt="" fill priority sizes="(max-width: 900px) 210vw, 120vw" />
+          <Image src="/media/fabrika.webp" alt="" fill priority sizes="(max-aspect-ratio: 5/4) 125vh, 100vw" />
         </div>
         <div className={`ph-hero-shade ${hero.shade}`} />
         <button className="ph-down" aria-label={lang === 'en' ? 'Scroll down' : 'Aşağı kaydır'}
@@ -95,14 +95,6 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
         </button>
         <div className={`ph-hero-content ${hero.copy}`}>
           <Motto lines={t.home.hero.motto} />
-          <motion.p
-            className="ph-hero-copy ph-home-copy"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.slow, delay: 2.7, ease: EASE }}
-          >
-            {t.home.hero.text}
-          </motion.p>
         </div>
       </section>
 
