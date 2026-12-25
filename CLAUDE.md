@@ -1183,7 +1183,13 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 - Yazı: başlık Poppins 600, metin Inter. Caveat (el yazısı) YALNIZCA kapak (h1) başlıklarında.
   `em` vurgusu renkle yapılır, farklı yazı tipiyle değil. Yazı tipi adı elle yazılmaz: `var(--font-*)`.
 - Üst etiketler 13px / 700 / .2em. Düğmeler hap biçiminde (999px), kartlar `--ph-radius`.
-- Anlatım dili her sayfada aynıdır: ziyaretçiye "siz" denir; keşif bağlantıları cümle düzeninde ve
+- **Anlatım dili (25.12.2026):** sitenin amacı satış değil kurumsal imajdır. Metinler üçüncü tekil
+  kişiyle ve geniş zamanla yazılır: "Unex ... üretir, kontrol eder". "Biz ... yapıyoruz" ve
+  "-mektedir" kullanılmaz. Herkesin bildiği süreç ("buğday öğütülür, un olur") haber gibi anlatılmaz;
+  her cümle Unex hakkında bir şey söyler. Ana sayfa ve Üretim çevrildi; diğer sayfalar sırayla.
+  Ana motto: "Buğdayı bilen değirmen" / "The mill that knows wheat" (kaynağı tahıl ticareti geçmişi).
+  Altın ve lacivert palet kullanıcı onaylıdır (klasördeki eski turuncu palet dosyası esas alınmaz).
+- Düğmelerde ziyaretçiye "siz" denir; keşif bağlantıları cümle düzeninde ve
   siz ekiyle yazılır ("Üretimi keşfedin", "Kataloğu inceleyin"). İşlem düğmesi adları sabittir:
   "Fiyat Teklifi Al", "Görüşme Planla", "Bize Ulaşın". Cümle içinde marka "Unex" / "Unex Gıda" yazılır;
   tamamı büyük yazım yalnızca büyük harfli etiketlerde ve logoda kullanılır. Terimler: e-posta, faks,
@@ -1197,7 +1203,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 
 - **Ana sayfa:** özet ve yönlendirme. Rakam bandı yok.
 - **Hakkımızda:** tahıl ticaretinden üreticiliğe geçiş, ekip, üç rakam. Sertifika yok.
-- **Üretim:** yolculuk + kapasite. Ürün listesi yok, yalnızca bağlantı.
+- **Üretim:** yolculuk + kapasite + tesis ziyareti. Ürün listesi, ihracat haritası ve teklif düğmesi yok.
 - **Kalitemiz:** laboratuvar kontrolleri, belgeler (geçerlilik tarihiyle), hijyen. Ürün listesi yok.
 - **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
 - **İhracat:** ambalaj, belge, teslimat, çuvallar ve gramaj, ince belge şeridi.
@@ -1207,6 +1213,11 @@ Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üret
 "üretim" yılı değildir (şirket üreticilikten önce tahıl ticareti yapıyordu). Belgeler ve tarihleri
 `lib/data.ts` → `certificates`; yenilendiğinde yalnızca orası güncellenir. Teknik değerler İngilizcede
 `formatSpec` ile yazılır (9.5% min.). Katalogda olmayan iddia siteye eklenmez.
+
+## Bekleyen notlar
+
+- **Görüşme Planla** (kullanıcı 25.12.2026'da beklemeye aldı): sayfa talebi iletmiyor, yalnızca önizleme.
+  Öneri: Fiyat Teklifi Al gibi WhatsApp ihracat hattına hazır mesaj. Yayından önce çözülmeli.
 
 ## Genel çalışma prensibi
 

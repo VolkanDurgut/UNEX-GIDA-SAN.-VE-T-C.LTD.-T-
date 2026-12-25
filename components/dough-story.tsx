@@ -25,10 +25,10 @@ export function DoughStory({ lang }: { lang: Lang }) {
           <motion.div className={styles.flour} style={still ? {} : { x: drift }} />
         </div>
         <div className={styles.copy}>
-          <h2 id={id}>{en ? 'From Flour' : 'Undan'} <span>{en ? 'to Dough' : 'Hamura'}</span></h2>
+          <h2 id={id}>{en ? 'Developing' : 'Unu'} <span>{en ? 'Flour' : 'Geliştirmek'}</span></h2>
           <p>{en
-            ? 'We develop our flours for stable dough, high fermentation tolerance and consistent volume.'
-            : 'Unlarımızı dayanıklı hamur yapısı, yüksek fermantasyon toleransı ve tutarlı hacim için geliştiriyoruz.'}</p>
+            ? 'Unex develops its flours for stable dough, high fermentation tolerance and consistent volume.'
+            : 'Unex, unlarını dayanıklı hamur yapısı, yüksek fermantasyon toleransı ve tutarlı hacim için geliştirir.'}</p>
         </div>
       </div>
     </section>

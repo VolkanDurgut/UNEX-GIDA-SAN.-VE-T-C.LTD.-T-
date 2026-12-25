@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Lang } from '@/lib/translations';
-import { ExportQuote } from './export-quote';
 import { ProductionJourney } from './production-journey';
 import s from './plant-tour.module.css';
 
@@ -54,18 +53,12 @@ export function PlantTour({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
-      <section className={s.end}>
-        <Image src="/export-network-map-transparent.png" width={980} height={570} alt="" />
+      <section className={s.visit} aria-labelledby="visit-title">
+        <Image src="/media/library/factory/gv10-facade.webp" alt="" fill sizes="100vw" />
         <div>
-          <p className={s.tag}>{en ? 'Export' : 'İhracat'}</p>
-          <h2>{en ? 'From our mill' : 'Değirmenden'} <em>{en ? 'to the world' : 'dünyaya'}</em></h2>
-          <p>{en
-            ? 'Tell us the product, quantity and destination port so our export team can review your request.'
-            : 'Ürün, miktar ve teslimat limanını paylaşın. İhracat ekibimiz talebinizi değerlendirsin.'}</p>
-          <div className={s.actions}>
-            <ExportQuote lang={lang} />
-            <Link className="ph-btn ph-btn-ghost" href={en ? '/en/export' : '/ihracat'}>{en ? 'Export' : 'İhracat'} <ArrowUpRight size={18} aria-hidden /></Link>
-          </div>
+          <h2 id="visit-title">{en ? 'See the mill' : 'Tesisi yerinde'} <em>{en ? 'in person' : 'görün'}</em></h2>
+          <p>{en ? 'Unex welcomes its business partners to its mill in Tekirdağ.' : 'Unex, iş ortaklarını Tekirdağ’daki tesisinde ağırlar.'}</p>
+          <Link className="ph-btn ph-btn-gold" href={en ? '/en/contact?form=message' : '/iletisim?form=message'}>{en ? 'Contact Us' : 'Bize Ulaşın'} <ArrowUpRight size={18} aria-hidden /></Link>
         </div>
       </section>
     </main>

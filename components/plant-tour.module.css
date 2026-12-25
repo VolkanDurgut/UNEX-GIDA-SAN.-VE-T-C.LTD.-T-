@@ -10,7 +10,7 @@
   line-height: 1.06;
   letter-spacing: -.05em;
 }
-:is(.capacity, .end) em { display: block; }
+:is(.capacity, .visit) em { display: block; }
 .capacity em { color: var(--gold); }
 .capacity {
   display: grid;
@@ -36,31 +36,28 @@
 .systems { margin: 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--sand-line); display: grid; gap: 12px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; }
 .systems li { display: flex; align-items: center; gap: 14px; }
 .systems li::before { content: ''; flex: none; width: 24px; height: 2px; background: var(--gold); }
-.end {
+.visit {
   position: relative;
   isolation: isolate;
-  padding: clamp(72px, 10vw, 160px) var(--edge);
-  background: var(--ph-navy-deep);
-  color: white;
-}
-.tag {
+  overflow: hidden;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  align-items: flex-end;
+  min-height: min(86svh, 820px);
+  padding: 170px var(--edge) clamp(56px, 8vw, 110px);
+  color: white;
+  background: var(--ph-navy-deep);
 }
-.tag::before { content: ''; width: 40px; height: 2px; background: var(--gold); }
-.end h2 { margin: 24px 0; }
-.end em { color: var(--gold-light); }
-.end h2 + p { font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.8; max-width: 48ch; }
-.end > img { position: absolute; width: 56%; right: 0; height: 85%; top: 7%; object-fit: contain; z-index: -1; }
-.end > div { max-width: 49%; }
-.actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+.visit img { z-index: -2; object-fit: cover; object-position: center 22%; }
+.visit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #0b1f3bf2, #0b1f3b73 42%, transparent 76%), linear-gradient(80deg, #0b1f3b99, transparent 60%);
+}
+.visit em { color: var(--gold-light); }
+.visit p { margin: 22px 0 30px; max-width: 46ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.75; }
 @media (max-width: 850px) {
   .capacity { grid-template-columns: minmax(0, 1fr); }
-  .end > img { position: static; width: 100%; height: auto; margin-bottom: 30px; }
-  .end > div { max-width: none; }
+  .visit img { object-position: 14% center; }
 }

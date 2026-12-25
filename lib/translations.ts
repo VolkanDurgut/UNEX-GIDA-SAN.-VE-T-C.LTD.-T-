@@ -22,20 +22,16 @@ export const translations = {
     },
     home: {
       hero: {
-        // Faz 63 (02.10.2026) — eski metin ("Sizin lezzetiniz ne?")
-        // tüketiciye seslenen, ev mutfağı senaryoları öneren bir ifadeydi;
-        // B2B toptan alıcı/distribütör kitlesine uygun değildi. Kullanıcı
-        // (Burak Bey onayıyla) "Güven/Ortaklık" taslağını seçti — bkz.
-        // CLAUDE.md "Doğrulanmış dış bağlantılar" bölümü.
-        title: 'Her partide aynı un',
-        text: 'Tekirdağ\u2019daki değirmenimizden 50\u2019den fazla ülkeye.',
+        // Ana motto (25.12.2026): kaynağı katalogdaki tahıl ticareti geçmişi.
+        title: 'Buğdayı bilen değirmen',
+        text: 'Unex, tahıl ticaretindeki deneyimini Tekirdağ\u2019daki değirmeninde una dönüştürür.',
         cta: 'Ürünlerimizi keşfedin',
       },
       about: {
-        title: 'Lezzetin başladığı',
-        titleEm: 'yerde.',
-        p1: 'Üreticiliğe tahıl ticaretinden geldik.',
-        p2: 'Buğdayı ve piyasayı tanıyan bu deneyimi bugün kendi değirmenimizde kullanıyoruz.',
+        title: 'Tekirdağ\u2019da',
+        titleEm: 'modern üretim.',
+        p1: 'Unex\u2019in Tekirdağ\u2019daki tesisi, öğütmeden paketlemeye kadar otomatik hatlarla çalışır.',
+        p2: 'Üretimin her aşaması dijital olarak izlenir.',
         cta: 'Devamını Gör',
         prevAria: 'Önceki ürünler',
         nextAria: 'Sonraki ürünler',
@@ -87,7 +83,7 @@ export const translations = {
         products: {
       eyebrow: 'UNEX PALETİ',
       title: 'Ürünlerimiz',
-      text: 'Protein, gluten, kül ve nem değerleri belli altı un.',
+      text: 'Unex, farklı kullanım alanları için altı un üretir.',
       filterAria: 'Ürünleri kullanım alanına göre filtreleyin',
       filterAll: 'Tümü',
       resultLabelOne: 'ürün listeleniyor',
@@ -425,15 +421,15 @@ export const translations = {
     },
     home: {
       hero: {
-        title: 'The same flour, batch after batch',
-        text: 'From our mill in Tekirdağ to more than 50 countries.',
+        title: 'The mill that knows wheat',
+        text: 'Unex turns its experience in the grain trade into flour at its mill in Tekirdağ.',
         cta: 'Discover our products',
       },
       about: {
-        title: 'Where flavor',
-        titleEm: 'begins.',
-        p1: 'We came to milling from the grain trade.',
-        p2: 'Today we put that knowledge of wheat and markets to work in our own mill.',
+        title: 'Modern milling',
+        titleEm: 'in Tekirdağ.',
+        p1: 'The Unex mill in Tekirdağ runs on automated lines from milling to packing.',
+        p2: 'Every stage of production is monitored digitally.',
         cta: 'Learn More',
         prevAria: 'Previous products',
         nextAria: 'Next products',
@@ -485,7 +481,7 @@ export const translations = {
         products: {
       eyebrow: 'THE UNEX PALETTE',
       title: 'Our Products',
-      text: 'Six flours with defined protein, gluten, ash and moisture values.',
+      text: 'Unex produces six flours for different applications.',
       filterAria: 'Filter products by application',
       filterAll: 'All',
       resultLabelOne: 'product shown',

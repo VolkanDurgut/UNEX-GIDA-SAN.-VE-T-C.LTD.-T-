@@ -21,10 +21,10 @@ export function BakingStory({ lang }: { lang: Lang }) {
     <section className={styles.story} ref={section} aria-labelledby={id}>
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <h2 id={id}>{en ? 'From Dough' : 'Hamurdan'} <span>{en ? 'to Flavour' : 'Lezzete'}</span></h2>
+          <h2 id={id}>{en ? 'Growing' : 'Birlikte'} <span>{en ? 'Together' : 'Büyümek'}</span></h2>
           <p>{en
-            ? 'We supply bread, biscuit, pasta and noodle producers with flour suited to their application.'
-            : 'Ekmek, bisküvi, makarna ve noodle üreticilerine, uygulamalarına uygun un sağlıyoruz.'}</p>
+            ? 'Unex is a long-term partner to bread, biscuit, pasta and noodle producers.'
+            : 'Unex; ekmek, bisküvi, makarna ve noodle üreticilerinin uzun vadeli iş ortağıdır.'}</p>
         </div>
         <div className={styles.scene} aria-hidden="true">
           <motion.div className={styles.trail} style={still ? {} : { x: drift }} />

@@ -27,13 +27,13 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
     <section id="quality" aria-labelledby="quality-title" className={styles.section}>
       <div className={styles.layout}>
         <div className={styles.text}>
-          <span>{en ? 'Our laboratory' : 'Laboratuvarımız'}</span>
+          <span>{en ? 'Laboratory' : 'Laboratuvar'}</span>
           <h2 id="quality-title">{en ? 'Quality' : 'Kalite,'}
             <strong>{en ? 'At Every Stage.' : 'Her Aşamada.'}</strong>
           </h2>
           <p>{en
-            ? 'We do not look for quality only at the end of the process. Our laboratory checks both the raw material and the finished flour.'
-            : 'Kaliteyi yalnızca sürecin sonunda aramıyoruz. Laboratuvarımız hem ham maddeyi hem bitmiş unu kontrol ediyor.'}</p>
+            ? 'Unex does not leave quality to the end of the process. Its in-house laboratory checks both the raw material and the finished flour.'
+            : 'Unex, kaliteyi sürecin sonuna bırakmaz. Tesis içi laboratuvar hem ham maddeyi hem bitmiş unu kontrol eder.'}</p>
           <Link href={href}>{quality.cta}<ArrowRight aria-hidden size={19} /></Link>
         </div>
         <div className={styles.scene}>
