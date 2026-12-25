@@ -15,7 +15,7 @@ const facility = {
       { value: '65.000', unit: 'ton', label: 'Buğday ve ürün depolama' },
     ],
     systems: ['Tam otomatik öğütme hatları', 'Buğday temizleme ve tavlama sistemleri', 'Otomatik paketleme ve paletleme'],
-    alt: 'Unex Gıda değirmeninde un hatları ve dağıtım boruları',
+    alt: 'Unex Gıda değirmeni ve buğday siloları',
   },
   en: {
     title: 'The capacity', accent: 'of our mill',
@@ -24,7 +24,7 @@ const facility = {
       { value: '65,000', unit: 'tons', label: 'Wheat and product storage' },
     ],
     systems: ['Fully automated milling lines', 'Wheat cleaning and tempering systems', 'Automated packing and palletizing'],
-    alt: 'Flour lines and distribution pipes in the Unex Gıda mill',
+    alt: 'The Unex Gıda mill and its wheat silos',
   },
 };
 
@@ -37,7 +37,7 @@ export function PlantTour({ lang }: { lang: Lang }) {
       <ProductionJourney lang={lang} />
       <section className={s.capacity} aria-labelledby="capacity-title">
         <div className={s.photo}>
-          <Image src="/media/library/milling/gv14-hopper.webp" alt={f.alt} fill sizes="(max-width: 850px) 92vw, 48vw" />
+          <Image src="/media/fabrika.webp" alt={f.alt} fill sizes="(max-width: 850px) 92vw, 48vw" />
         </div>
         <div>
           <h2 id="capacity-title">{f.title} <em>{f.accent}</em></h2>
