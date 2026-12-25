@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
-import { GrainToWorld } from '@/components/grain-to-world';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './premium-about.module.css';
 
@@ -29,12 +28,16 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         action={<a className="ph-btn ph-btn-gold" href="#about-story">{routes.story}<ArrowDown size={18} aria-hidden /></a>}
       />
 
-      <GrainToWorld lang={lang} />
-
-      <section className={styles.story} aria-labelledby="about-story-title">
+      <section id="about-story" className={styles.story} aria-labelledby="about-story-title">
         <Reveal className="container">
           <h2 id="about-story-title">{about.sectionTitle} <em>{about.sectionTitleEm}</em></h2>
-          {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p>{about.intro}</p>
+          {about.topics.map(({ title, text }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
           <div className={styles.storyLinks}>
             <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
             <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
@@ -59,7 +62,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         <Reveal className="container">
           <h2 id="about-team-title">{lang === 'tr' ? 'Unex' : 'The Unex'} <em>{lang === 'tr' ? 'ekibi' : 'team'}</em></h2>
           <div className={styles.photo}>
-            <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1020px) 92vw, 960px"
+            <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1300px) 92vw, 1200px"
               alt={lang === 'tr' ? 'Unex Gıda çalışanları tesisin girişinde' : 'Unex Gıda employees at the entrance of the mill'} />
           </div>
         </Reveal>

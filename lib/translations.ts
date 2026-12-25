@@ -68,11 +68,20 @@ export const translations = {
       text: 'Unex, dünyanın dört bir yanındaki üreticilerin ve markaların iş ortağıdır.',
       sectionTitle: 'Deneyimden',
       sectionTitleEm: 'endüstriyel güce',
-      paragraphs: [
-        'Unex Gıda, uluslararası buğday unu ve emtia piyasalarında otuz yılı aşkın deneyime sahiptir. Üretici olmadan önce tahıl ticaretinde edindiği birikimi, bugün Tekirdağ\u2019daki modern tesisinde üretim gücüne dönüştürmektedir. Tam otomatik hatlarla çalışan tesis, günlük 700 ton üretim kapasitesine ve 65.000 ton buğday ve ürün depolama kapasitesine sahiptir. Şirket, bugüne kadar 1 milyon tonun üzerinde buğday unu üretmiştir.',
-        'Ürün grubunda Biscuit Flour, Multi-Purpose Flour, Baker Flour, Baker Plus Flour, Super Baker Flour ile Noodle and Pasta Flour yer almaktadır. Bu unlar ekmek, bisküvi, gofret, kek, makarna ve erişte üretiminde kullanılmaktadır. Unex Gıda, standart ürünlerinin yanında müşterinin üretim hattına ve son ürününe göre özel formülasyonlar da geliştirmektedir. Esnek ambalaj seçenekleri ve planlı teslimat, siparişlerin zamanında ulaşmasını desteklemektedir.',
-        'Kalite, üretimin her aşamasında yönetilmektedir. Tesis içi laboratuvarda ham madde ve bitmiş un; protein, nişasta, kül, nem ve reoloji analizleriyle, ayrıca pişirme denemeleriyle kontrol edilmektedir. Unex Gıda; ISO 9001, ISO 22000, ISO 14001 ve ISO 10002 yönetim sistemi belgeleri ile Helal Uygunluk Belgesi\u2019ne sahiptir.',
-        'Unex unu, 50\u2019den fazla ülkede üreticilere, fırınlara, markalara ve ticaret şirketlerine ulaşmaktadır. Emtia piyasalarında hem tedarikçi hem de alıcı tarafında yer alan şirket, tahıl pazarını yakından izlemektedir. İş ortaklarıyla ilişkilerini istikrarlı tedarik, şeffaf iletişim ve uzun vadeli iş birliği üzerine kurmaktadır.',
+      intro: 'Unex Gıda, uluslararası buğday unu ve emtia piyasalarında otuz yılı aşkın deneyime sahiptir. Üretici olmadan önce tahıl ticaretinde edindiği birikimi, bugün Tekirdağ\u2019daki modern tesisinde üretim gücüne dönüştürmektedir. Tam otomatik hatlarla çalışan tesis, günlük 700 ton üretim kapasitesine ve 65.000 ton buğday ve ürün depolama kapasitesine sahiptir. Şirket, bugüne kadar 1 milyon tonun üzerinde buğday unu üretmiştir.',
+      topics: [
+        {
+          title: 'Her üretim hattına uygun un',
+          text: 'Ürün grubunda Biscuit Flour, Multi-Purpose Flour, Baker Flour, Baker Plus Flour, Super Baker Flour ile Noodle and Pasta Flour yer almaktadır. Bu unlar ekmek, bisküvi, gofret, kek, makarna ve erişte üretiminde kullanılmaktadır. Unex Gıda, standart ürünlerinin yanında müşterinin üretim hattına ve son ürününe göre özel formülasyonlar da geliştirmektedir. Esnek ambalaj seçenekleri ve planlı teslimat, siparişlerin zamanında ulaşmasını desteklemektedir.',
+        },
+        {
+          title: 'Kalite ve gıda güvenliği bir arada',
+          text: 'Kalite ve gıda güvenliği, üretimin her aşamasında yönetilmektedir. Tesis içi laboratuvarda ham madde ve bitmiş un; protein, nişasta, kül, nem ve reoloji analizleriyle, ayrıca pişirme denemeleriyle kontrol edilmektedir. Kontrollü hijyen bölgeleri, personel hijyen protokolleri, düzenli sanitasyon ve önleyici bakım programları temiz üretimi desteklemektedir. Unex Gıda; ISO 9001, ISO 22000, ISO 14001 ve ISO 10002 yönetim sistemi belgeleri ile Helal Uygunluk Belgesi\u2019ne sahiptir.',
+        },
+        {
+          title: 'Güven üzerine kurulan ortaklıklar',
+          text: 'Unex unu, 50\u2019den fazla ülkede üreticilere, fırınlara, markalara ve ticaret şirketlerine ulaşmaktadır. Emtia piyasalarında hem tedarikçi hem de alıcı tarafında yer alan şirket, tahıl pazarını yakından izlemektedir. Unex Gıda, başarısını iş ortaklarının başarısıyla birlikte değerlendirmekte; istikrarlı tedarik, şeffaf iletişim ve uzun vadeli iş birliği ilkeleriyle hareket etmektedir.',
+        },
       ],
       missionTitle: 'Misyon',
       mission: 'Doğru buğdayı ileri değirmencilik teknolojisiyle işleyerek üreticilere, fırınlara ve markalara güvenilir performans, tutarlı kalite ve uzun vadeli değer sunmak.',
@@ -470,11 +479,20 @@ export const translations = {
       text: 'Unex is a business partner to producers and brands around the world.',
       sectionTitle: 'From experience',
       sectionTitleEm: 'to industrial strength',
-      paragraphs: [
-        'Unex Gıda has more than thirty years of experience in the international wheat flour and commodity markets. The knowledge it gained in the grain trade before becoming a producer is now turned into production strength at its modern mill in Tekirdağ. Running on fully automated lines, the mill has a daily production capacity of 700 tons and storage capacity for 65,000 tons of wheat and finished products. To date, the company has produced more than 1 million tons of wheat flour.',
-        'The product range consists of Biscuit Flour, Multi-Purpose Flour, Baker Flour, Baker Plus Flour, Super Baker Flour and Noodle and Pasta Flour. These flours are used in the production of bread, biscuits, wafers, cakes, pasta and noodles. Alongside its standard products, Unex Gıda develops custom formulations based on the customer\u2019s production line and end product. Flexible packaging options and planned deliveries help orders arrive on time.',
-        'Quality is managed at every stage of production. In the in-house laboratory, raw materials and finished flour are checked through protein, starch, ash, moisture and rheological analyses as well as baking trials. Unex Gıda holds ISO 9001, ISO 22000, ISO 14001 and ISO 10002 management system certificates and a Halal Certificate of Compliance.',
-        'Unex flour reaches producers, bakeries, brands and trading companies in more than 50 countries. Active on both the supply and purchasing sides of the commodity markets, the company follows the grain market closely. It builds its business relationships on reliable supply, transparent communication and long-term cooperation.',
+      intro: 'Unex Gıda has more than thirty years of experience in the international wheat flour and commodity markets. The knowledge it gained in the grain trade before becoming a producer is now turned into production strength at its modern mill in Tekirdağ. Running on fully automated lines, the mill has a daily production capacity of 700 tons and storage capacity for 65,000 tons of wheat and finished products. To date, the company has produced more than 1 million tons of wheat flour.',
+      topics: [
+        {
+          title: 'Flour for every production line',
+          text: 'The product range consists of Biscuit Flour, Multi-Purpose Flour, Baker Flour, Baker Plus Flour, Super Baker Flour and Noodle and Pasta Flour. These flours are used in the production of bread, biscuits, wafers, cakes, pasta and noodles. Alongside its standard products, Unex Gıda develops custom formulations based on the customer\u2019s production line and end product. Flexible packaging options and planned deliveries help orders arrive on time.',
+        },
+        {
+          title: 'Quality and food safety together',
+          text: 'Quality and food safety are managed at every stage of production. In the in-house laboratory, raw materials and finished flour are checked through protein, starch, ash, moisture and rheological analyses as well as baking trials. Controlled hygiene zones, personnel hygiene protocols, regular sanitation and preventive maintenance programs support clean production. Unex Gıda holds ISO 9001, ISO 22000, ISO 14001 and ISO 10002 management system certificates and a Halal Certificate of Compliance.',
+        },
+        {
+          title: 'Partnerships built on trust',
+          text: 'Unex flour reaches producers, bakeries, brands and trading companies in more than 50 countries. Active on both the supply and purchasing sides of the commodity markets, the company follows the grain market closely. Unex Gıda measures its success together with the success of its partners and acts on the principles of reliable supply, transparent communication and long-term cooperation.',
+        },
       ],
       missionTitle: 'Mission',
       mission: 'To process the right wheat with advanced milling technology and offer producers, bakeries and brands reliable performance, consistent quality and long-term value.',
