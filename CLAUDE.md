@@ -1187,7 +1187,8 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
   kişiyle ve geniş zamanla yazılır: "Unex ... üretir, kontrol eder". "Biz ... yapıyoruz" ve
   "-mektedir" kullanılmaz. Herkesin bildiği süreç ("buğday öğütülür, un olur") haber gibi anlatılmaz;
   her cümle Unex hakkında bir şey söyler. Ana sayfa ve Üretim çevrildi; diğer sayfalar sırayla.
-  Ana motto: "Buğdayı bilen değirmen" / "The mill that knows wheat" (kaynağı tahıl ticareti geçmişi).
+  Ana motto (kullanıcının metni): "Her Tanede Standart, Her Üretimde Mükemmellik." / "Consistency in Every Grain,
+  Excellence in Every Batch." Metinlerde "garanti eder" yazılmaz; teknik değerlerin toleransı vardır.
   Altın ve lacivert palet kullanıcı onaylıdır (klasördeki eski turuncu palet dosyası esas alınmaz).
 - Düğmelerde ziyaretçiye "siz" denir; keşif bağlantıları cümle düzeninde ve
   siz ekiyle yazılır ("Üretimi keşfedin", "Kataloğu inceleyin"). İşlem düğmesi adları sabittir:
@@ -1202,7 +1203,8 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
 - **Ana sayfa:** kapakta binasız buğday tarlası (`bugday-tarlasi.webp`, fabrika fotoğrafından üretildi; kamera
-  ileri gider). Fabrika görseli yalnızca Hakkımızda kapağında. Özet ve yönlendirme; rakam bandı yok.
+  ileri gider). Kapakta düğme yok;
+  motto harf harf netleşerek gelir (`motto.tsx`). Fabrika görseli yalnızca Hakkımızda kapağında. Özet ve yönlendirme; rakam bandı yok.
 - **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı
   tarlanın üzerinde ortalı, `hero-pullback.tsx` ile logodan geri çekilen açılış), ortalı giriş ve üç ara
   başlıklı metin (kurumsal "-mektedir" dili bu metinde kullanıcı isteğidir),

@@ -4,22 +4,32 @@
 .scene img { object-fit: cover; object-position: 50% 40%; transform-origin: 50% 44%; }
 .hero.hero .shade {
   /* Işığın üstünde sıcak ton: lacivert, sarıyı yeşile çevirir. */
-  background: radial-gradient(ellipse 46% 34% at 50% 30%, #2a170ca6, #2a170c66 55%, transparent),
+  background: radial-gradient(ellipse 48% 42% at 50% 33%, #2a170ca6, #2a170c66 55%, transparent),
     linear-gradient(180deg, #0b1f3b94, transparent 34%), linear-gradient(0deg, #2a170c73, transparent 28%);
 }
 .hero.hero .copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: none; margin: 0; padding: max(17svh, 116px) 6vw 0; text-align: center; }
-.hero.hero .copy h1 { max-width: none; text-wrap: balance; }
+.hero.hero .copy h1 { max-width: none; font-size: clamp(56px, 6.2vw, 112px); }
+.line, .word, .letter { display: inline-block; }
+.line { display: block; text-wrap: balance; }
+.line + .line { color: var(--gold-light); }
+.word { white-space: nowrap; }
 .hero.hero .copy p { max-width: 62ch; margin-top: 16px; text-wrap: balance; }
-.hero.hero .copy > div { justify-content: center; max-width: none; }
 /* Sonraki bölümün başağı kapağın altına taşar; düğme onun üstünde durur. */
 @media (min-width: 901px) { .hero.hero :global(.ph-down) { bottom: 78px; } }
 /* Kamera başakların arasından ufka doğru yavaşça ilerler. */
 @media (prefers-reduced-motion: no-preference) {
+  .letter { animation: settle 1.1s cubic-bezier(.16, .7, .2, 1) both; }
   .scene img { animation: approach 7s cubic-bezier(.2, .5, .2, 1) .2s both; }
+}
+/* Harf, savrulan un tanesi gibi sağdan gelip netleşir. */
+@keyframes settle {
+  from { opacity: 0; filter: blur(14px); transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.35); }
+  to { opacity: 1; filter: blur(0); transform: none; }
 }
 @keyframes approach { from { scale: 1; } to { scale: 1.24; } }
 @media (max-width: 900px) {
   .scene img { object-position: 24% 40%; }
   .hero.hero .copy { padding-top: max(15svh, 108px); }
+  .hero.hero .copy h1 { font-size: clamp(40px, 11.6vw, 84px); }
   .hero.hero .shade { background: linear-gradient(180deg, #0b1f3b99, transparent 30%), linear-gradient(180deg, #2a170c80, #2a170c80 40%, transparent 62%), linear-gradient(0deg, #2a170c73, transparent 28%); }
 }

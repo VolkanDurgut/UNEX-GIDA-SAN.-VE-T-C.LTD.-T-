@@ -22,9 +22,10 @@ export const translations = {
     },
     home: {
       hero: {
-        // Ana motto (25.12.2026): kaynağı katalogdaki tahıl ticareti geçmişi.
-        title: 'Buğdayı bilen değirmen',
-        text: 'Unex, tahıl ticaretindeki deneyimini Tekirdağ\u2019daki değirmeninde una dönüştürür.',
+        // Ana motto: kullanıcının metni (25.12.2026).
+        title: 'Her Tanede Standart, Her Üretimde Mükemmellik.',
+        motto: ['Her Tanede Standart,', 'Her Üretimde Mükemmellik.'],
+        text: 'Unex, yüksek teknolojiye sahip tesisinde iş ortaklarının beklentilerine özel, kesintisiz ve yüksek kaliteli un çözümleri üretir.',
         cta: 'Ürünlerimizi keşfedin',
       },
       about: {
@@ -433,8 +434,9 @@ export const translations = {
     },
     home: {
       hero: {
-        title: 'The mill that knows wheat',
-        text: 'Unex turns its experience in the grain trade into flour at its mill in Tekirdağ.',
+        title: 'Consistency in Every Grain, Excellence in Every Batch.',
+        motto: ['Consistency in Every Grain,', 'Excellence in Every Batch.'],
+        text: 'At its high-technology mill, Unex provides an uninterrupted supply of high-quality flour solutions tailored to its business partners.',
         cta: 'Discover our products',
       },
       about: {

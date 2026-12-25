@@ -28,6 +28,7 @@ import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
+import { Motto } from './motto';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
@@ -93,32 +94,15 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           <ChevronsDown size={36} />
         </button>
         <div className={`ph-hero-content ${hero.copy}`}>
-          <motion.h1
-            className="ph-hero-title"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-          >
-            {t.home.hero.title}
-          </motion.h1>
+          <Motto lines={t.home.hero.motto} />
           <motion.p
             className="ph-hero-copy ph-home-copy"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.base, delay: 0.35, ease: EASE }}
+            transition={{ duration: DURATION.slow, delay: 2.7, ease: EASE }}
           >
             {t.home.hero.text}
           </motion.p>
-          <motion.div
-            className="ph-actions"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.base, delay: 0.5, ease: EASE }}
-          >
-            <Link href={r.products} className="ph-btn ph-btn-gold">
-              {t.home.hero.cta} <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </motion.div>
         </div>
       </section>
 

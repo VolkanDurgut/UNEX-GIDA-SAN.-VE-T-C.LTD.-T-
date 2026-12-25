@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { translations, type Lang } from '@/lib/translations';
+import type { Lang } from '@/lib/translations';
 import { premiumContent } from '@/lib/premium-content';
 import styles from './production-story.module.css';
 
@@ -15,7 +15,6 @@ export function ProductionStory({ lang }: { lang: Lang }) {
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [22, -22]);
   const en = lang === 'en';
-  const copy = translations[lang].home.about;
   const production = premiumContent[lang].production;
   return (
     <section id="production" className={styles.studio} aria-labelledby="mill-title">
@@ -31,10 +30,10 @@ export function ProductionStory({ lang }: { lang: Lang }) {
         </div>
         <div className={styles.copy}>
           <p className={styles.label}>{production.eyebrow}</p>
-          <h2 id="mill-title">{copy.title} <em>{copy.titleEm}</em></h2>
-          <p>{copy.p1} {copy.p2}</p>
+          <h2 id="mill-title">{production.title} <em>{production.titleEm}</em></h2>
+          <p>{production.text}</p>
           <Link href={en ? '/en/production' : '/uretim'}>
-            {en ? 'Explore the mill' : 'Üretimi keşfedin'}
+            {production.cta}
             <ArrowRight size={18} aria-hidden />
           </Link>
         </div>

@@ -27,8 +27,8 @@ export function DoughStory({ lang }: { lang: Lang }) {
         <div className={styles.copy}>
           <h2 id={id}>{en ? 'Developing' : 'Unu'} <span>{en ? 'Flour' : 'Geliştirmek'}</span></h2>
           <p>{en
-            ? 'Unex develops its flours for stable dough, high fermentation tolerance and consistent volume.'
-            : 'Unex, unlarını dayanıklı hamur yapısı, yüksek fermantasyon toleransı ve tutarlı hacim için geliştirir.'}</p>
+            ? 'Unex produces flours for the needs of professional producers, with high fermentation tolerance, strong dough balance and consistent rising performance.'
+            : 'Unex, profesyonel üreticilerin ihtiyaçlarına göre; yüksek fermantasyon toleransı, güçlü hamur dengesi ve tutarlı kabarma performansı sunan unlar üretir.'}</p>
         </div>
       </div>
     </section>
