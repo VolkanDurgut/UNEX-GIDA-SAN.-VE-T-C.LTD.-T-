@@ -19,7 +19,7 @@ export function PageHero({
   imageClassName,
   unoptimizedImage = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   text: string;
   image?: string;
@@ -81,9 +81,7 @@ export function PageHero({
               <Image src={badgesImage} alt="ISO ve Helal sertifikaları" width={1151} height={180} />
             </div>
           ) : null}
-          <p className="ph-eyebrow">
-            {eyebrow}
-          </p>
+          {eyebrow ? <p className="ph-eyebrow">{eyebrow}</p> : null}
           <h1 className="ph-hero-title">{title}</h1>
           <p className="ph-hero-copy">{text}</p>
           {action && <div className="ph-actions">{action}</div>}

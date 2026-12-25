@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
+import { HeroPullback } from '@/components/hero-pullback';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
 import { translations, type Lang } from '@/lib/translations';
@@ -19,7 +20,6 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
   return (
     <main className={`page-main ${styles.page}`}>
       <PageHero
-        eyebrow={about.eyebrow}
         title={<>{about.title} <em>{about.titleEm}</em></>}
         text={about.text}
         image="/media/fabrika.webp"
@@ -27,6 +27,9 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         unoptimizedImage
         action={<a className="ph-btn ph-btn-gold" href="#about-story">{routes.story}<ArrowDown size={18} aria-hidden /></a>}
       />
+
+      {/* Odak: fotoğraftaki Unex logosu */}
+      <HeroPullback focus={[.485, .403]} />
 
       <section id="about-story" className={styles.story} aria-labelledby="about-story-title">
         <Reveal className="container">
