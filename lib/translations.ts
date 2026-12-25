@@ -83,7 +83,7 @@ export const translations = {
         products: {
       eyebrow: 'UNEX PALETİ',
       title: 'Ürünlerimiz',
-      text: 'Unex, farklı kullanım alanları için altı un üretir.',
+      text: 'Unex, farklı kullanım alanları için un üretir.',
       filterAria: 'Ürünleri kullanım alanına göre filtreleyin',
       filterAll: 'Tümü',
       resultLabelOne: 'ürün listeleniyor',
@@ -481,7 +481,7 @@ export const translations = {
         products: {
       eyebrow: 'THE UNEX PALETTE',
       title: 'Our Products',
-      text: 'Unex produces six flours for different applications.',
+      text: 'Unex produces flour for different applications.',
       filterAria: 'Filter products by application',
       filterAll: 'All',
       resultLabelOne: 'product shown',
