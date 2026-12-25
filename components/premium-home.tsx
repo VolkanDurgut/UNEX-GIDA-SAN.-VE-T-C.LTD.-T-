@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, ChevronsDown } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import shelf from './product-showcase.module.css';
 import { products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
@@ -28,6 +28,7 @@ import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
+import { HeroPullback } from './hero-pullback';
 import { Motto } from './motto';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
@@ -44,7 +45,6 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
   const p = premiumContent[lang];
   const r = routes[lang];
   const reduce = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(0);
   useEffect(() => {
@@ -83,20 +83,19 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       {/* ===== 1. Sinematik hero ===== */}
       <section
         className={`ph-hero ph-hero-g2 ${hero.hero}`}
-        ref={heroRef}
       >
         <div className={hero.scene}>
-          <Image src="/media/fabrika.webp" alt="" fill priority sizes="(max-aspect-ratio: 5/4) 125vh, 100vw" />
+          <Image src="/media/fabrika.webp" alt="" fill priority sizes="(max-aspect-ratio: 5/4) 220vh, 200vw" />
         </div>
         <div className={`ph-hero-shade ${hero.shade}`} />
-        <button className="ph-down" aria-label={lang === 'en' ? 'Scroll down' : 'Aşağı kaydır'}
-          onClick={() => heroRef.current?.nextElementSibling?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' })}>
-          <ChevronsDown size={36} />
-        </button>
         <div className={`ph-hero-content ${hero.copy}`}>
           <Motto lines={t.home.hero.motto} />
+          <Link href={`${r.about}#about-story`} className="ph-btn ph-btn-gold">
+            {t.home.hero.about} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
+      <HeroPullback focus={[.485, .403]} />
 
       <MillingStory lang={lang} />
       <DoughStory lang={lang} />

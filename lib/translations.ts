@@ -23,8 +23,9 @@ export const translations = {
     home: {
       hero: {
         // Ana motto: kullanıcının metni (25.12.2026).
-        title: 'Her Tanede Standart, Her Üretimde Mükemmellik.',
-        motto: ['Her Tanede Standart,', 'Her Üretimde Mükemmellik.'],
+        title: 'Her Tanede Standart Her Üretimde Mükemmellik',
+        motto: ['Her Tanede Standart', 'Her Üretimde Mükemmellik'],
+        about: 'Unex’i tanıyın',
         text: 'Unex, yüksek teknolojiye sahip tesisinde iş ortaklarının beklentilerine özel, kesintisiz ve yüksek kaliteli un çözümleri üretir.',
         cta: 'Ürünlerimizi keşfedin',
       },
@@ -434,8 +435,9 @@ export const translations = {
     },
     home: {
       hero: {
-        title: 'Consistency in Every Grain, Excellence in Every Batch.',
-        motto: ['Consistency in Every Grain,', 'Excellence in Every Batch.'],
+        title: 'Consistency in Every Grain Excellence in Every Batch',
+        motto: ['Consistency in Every Grain', 'Excellence in Every Batch'],
+        about: 'Get to know Unex',
         text: 'At its high-technology mill, Unex provides an uninterrupted supply of high-quality flour solutions tailored to its business partners.',
         cta: 'Discover our products',
       },
