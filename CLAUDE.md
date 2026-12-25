@@ -1203,7 +1203,8 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
-  kullanıcı isteği; iki sayfa birlikte değişir), ardından tarlanın üzerinde harf harf açılan motto (`motto.tsx`) ve
+  kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
+  seçilip kopyalanabilmeli; fotoğraf sıkıştırılmadan kullanılır; kullanıcı isteği) ve
   Hakkımızda metnine giden "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz; alt metin yok. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakam bandı yok.
 - **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı

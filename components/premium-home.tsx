@@ -29,7 +29,6 @@ import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
-import { Motto } from './motto';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
@@ -85,11 +84,13 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
         className={`ph-hero ph-hero-g2 ${hero.hero}`}
       >
         <div className={hero.scene}>
-          <Image src="/media/fabrika.webp" alt="" fill priority sizes="(max-aspect-ratio: 5/4) 220vh, 200vw" />
+          <Image src="/media/fabrika.webp" alt="" fill priority unoptimized />
         </div>
         <div className={`ph-hero-shade ${hero.shade}`} />
         <div className={`ph-hero-content ${hero.copy}`}>
-          <Motto lines={t.home.hero.motto} />
+          <h1 className="ph-hero-title">
+            <span>{t.home.hero.motto[0]}</span> <span>{t.home.hero.motto[1]}</span>
+          </h1>
           <Link href={`${r.about}#about-story`} className="ph-btn ph-btn-gold">
             {t.home.hero.about} <ArrowRight size={18} aria-hidden="true" />
           </Link>
