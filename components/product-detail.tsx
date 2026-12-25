@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, PackageOpen } from 'lucide-react';
-import { products, type Product } from '@/lib/data';
+import { formatSpec, products, type Product } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { ProductCard } from './product-card';
 import { RevealGroup, RevealItem } from './motion-primitives';
@@ -31,7 +31,7 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
                 {product.specs.map(([label, value]) => (
                   <div key={label}>
                     <dt>{specLabels?.[label] ?? label}</dt>
-                    <dd>{value}</dd>
+                    <dd>{formatSpec(value, lang)}</dd>
                   </div>
                 ))}
               </dl>

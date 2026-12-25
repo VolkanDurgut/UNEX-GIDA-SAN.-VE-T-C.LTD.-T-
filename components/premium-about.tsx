@@ -65,18 +65,14 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <figure className={`container ${styles.team}`}>
+        <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1240px) 92vw, 1180px"
+          alt={lang === 'tr' ? 'Unex Gıda çalışanları tesisin girişinde' : 'Unex Gıda employees at the entrance of the mill'} />
+        <figcaption>{lang === 'tr' ? 'Unex ekibi, Tekirdağ' : 'The Unex team, Tekirdağ'}</figcaption>
+      </figure>
+
       <div className={`container ${styles.proof}`}>
-        <div className={styles.proofInner}>
-          <Stats lang={lang} />
-          <Link href={routes.quality} className={styles.badges}>
-            <Image
-              src="/certifications-badges-transparent.png"
-              alt={lang === 'tr' ? 'Unex Gıda kalite belgelerini inceleyin' : 'Explore Unex Gıda quality certificates'}
-              fill
-              sizes="(max-width: 800px) 72vw, 220px"
-            />
-          </Link>
-        </div>
+        <Stats lang={lang} />
       </div>
 
       <section className={`container ph-cta ${styles.closing}`} aria-labelledby="about-contact-title">

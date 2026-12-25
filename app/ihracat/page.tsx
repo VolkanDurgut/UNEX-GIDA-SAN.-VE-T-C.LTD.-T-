@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ExportPageContent } from '@/components/export-page-content';
 
 const description =
-  "50'den fazla ülkeye ihracat, 1.000.000 tonun üzerinde işlenen buğday unu — Unex Gıda'nın istikrarlı ihracat tedariki.";
+  "50'den fazla ülkeye ihracat, 1 milyon tonun üzerinde buğday unu üretimi — Unex Gıda'nın istikrarlı ihracat tedariki.";
 
 export const metadata: Metadata = {
   title: 'İhracat',

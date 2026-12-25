@@ -1536,10 +1536,12 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   }
 }
 
+/* Açılış alt metni başakların üzerinde de okunsun. */
+.ph-home-copy.ph-hero-copy { margin-top: 18px; color: #fff; font-size: clamp(17px, 1.35vw, 22px); font-weight: 500; text-shadow: 0 1px 14px #0b1f3b, 0 1px 4px #0b1f3b99; }
 /* ----- Ortak premium tipografi ve düğmeler ----- */
 .premium-home, .meeting-page { background: var(--ph-sand); }
 .ph-eyebrow { color: var(--gold-light); font-size: 13px; font-weight: 700; letter-spacing: .2em; margin-bottom: 18px; }
-.ph-label { color: var(--gold-ink); font-size: 13px; font-weight: 700; letter-spacing: .2em; margin-bottom: 14px; }
+.ph-label { text-transform: uppercase; color: var(--gold-ink); font-size: 13px; font-weight: 700; letter-spacing: .2em; margin-bottom: 14px; }
 .ph-label-light { color: var(--gold-light); }
 .ph-h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.03em; color: var(--navy); font-weight: 600; }
 .ph-h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; letter-spacing: -.02em; color: var(--navy); font-weight: 600; }

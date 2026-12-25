@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react';
 import { PageHero } from './page-hero';
 import { ProductFilterGrid } from './product-filter-grid';
+import { ProductCompare } from './product-compare';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './product-catalog.module.css';
 
@@ -30,6 +31,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
           <ProductFilterGrid lang={lang} />
         </div>
       </section>
+      <ProductCompare lang={lang} />
     </main>
   );
 }

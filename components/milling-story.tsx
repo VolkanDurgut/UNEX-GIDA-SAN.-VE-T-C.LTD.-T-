@@ -22,7 +22,7 @@ export function MillingStory({ lang }: { lang: Lang }) {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h2 id={id}>{en ? 'From Wheat' : 'Başaktan'} <span>{en ? 'to Flour' : 'Una'}</span></h2>
-          <p>{en ? 'As the grains are milled, wheat takes on the fine texture of flour.' : 'Buğday tanesi, öğütüldükçe ince bir un dokusuna dönüşür.'}</p>
+          <p>{en ? 'We select, clean and temper the wheat, then mill it in stages.' : 'Buğdayı seçiyor, temizliyor, tavlıyor ve kademeli olarak öğütüyoruz.'}</p>
         </div>
         <div className={styles.scene} aria-hidden="true">
           <motion.div className={styles.rear} style={{ x: still ? 0 : rear }} />

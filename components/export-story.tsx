@@ -14,8 +14,8 @@ export function ExportStory({ lang, href }: { lang: Lang; href: string }) {
           <span>{premiumContent[lang].export.eyebrow}</span>
           <h2 id="world-title">{en ? 'From Wheat' : 'Buğdaydan'}<strong>{en ? 'to the World.' : 'Dünyaya.'}</strong></h2>
           <p>{en
-            ? 'From our mill in Türkiye, we supply flour to partners around the world, bringing the strength of our production to international markets.'
-            : 'Türkiye’deki üretim gücümüzü uluslararası pazarlara taşıyor, farklı coğrafyalardaki iş ortaklarımıza güvenilir un tedariki sağlıyoruz.'}</p>
+            ? 'We ship flour to more than 50 countries with flexible packaging, export-ready documents and planned deliveries.'
+            : 'Esnek ambalaj, ihracata hazır belgeler ve planlı teslimatla 50’den fazla ülkeye un gönderiyoruz.'}</p>
           <Link href={href}>{en ? 'Explore our exports' : 'İhracatımızı keşfedin'}<ArrowUpRight size={21} aria-hidden /></Link>
         </div>
         <ExportGlobe label={en ? 'Globe highlighting Türkiye' : 'Türkiye’nin vurgulandığı dünya küresi'} />

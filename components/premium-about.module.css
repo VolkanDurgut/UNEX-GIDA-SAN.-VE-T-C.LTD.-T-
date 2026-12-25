@@ -30,15 +30,25 @@
   background: linear-gradient(120deg, var(--navy), var(--ph-navy-deep));
   color: white;
 }
-.proofInner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem); gap: clamp(1rem, 3vw, 3rem); align-items: center; }
+.team { position: relative; margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+.team img { display: block; width: 100%; height: auto; border-radius: var(--ph-radius); }
+.team figcaption {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  padding: .5rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ph-navy-deep);
+  color: white;
+  font-size: .9rem;
+  font-weight: 600;
+}
 .proof :global(.stats) { padding: 0; background: none; }
 .proof :global(.stats-grid) { width: 100%; gap: clamp(.65rem, 2vw, 2rem); }
 .proof :global(.stat) { padding-inline-start: clamp(.55rem, 2vw, 1.65rem); }
 .proof :global(.stat-value strong) { font-size: clamp(1.65rem, 4vw, 3.5rem); }
 .proof :global(.stat-suffix), .proof :global(.stat-icon) { color: var(--gold-light); }
 .proof :global(.stat-label) { color: #ffffffe0; }
-.badges { display: block; width: 100%; min-height: 72px; position: relative; background: var(--ph-sand); border-radius: 1rem; }
-.badges img { object-fit: contain; padding: .65rem; }
 .closing { display: block; isolation: isolate; margin-top: clamp(1.5rem, 5vw, 4rem); }
 .map { object-fit: contain; object-position: right center; opacity: .12; z-index: -1; }
 .closingInner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
@@ -49,8 +59,9 @@
 
 @media (max-width: 800px) {
   .heroPhoto.heroPhoto { object-position: 53% center; }
-  .storyGrid, .proofInner { grid-template-columns: minmax(0, 1fr); }
-  .badges { width: min(100%, 230px); }
+  .storyGrid { grid-template-columns: minmax(0, 1fr); }
+  .team img { aspect-ratio: 1.35; object-fit: cover; object-position: 60% center; }
+  .team figcaption { padding: .4rem .9rem; font-size: .8rem; }
 }
 @media (max-width: 460px) {
   .proof :global(.stats-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

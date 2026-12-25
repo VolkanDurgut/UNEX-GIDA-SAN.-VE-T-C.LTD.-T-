@@ -4,13 +4,30 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PageHero } from './page-hero';
 import { Reveal } from './motion-primitives';
 import { ExportQuote } from './export-quote';
+import { CertificateList } from './certificate-list';
 import { QualityProductShowcase } from './quality-product-showcase';
 import { meetingHref, premiumContent } from '@/lib/premium-content';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './export-page.module.css';
 
+// Başlıklar UNEX kataloğundan ("Lojistik ve İhracat Kapasitesi").
+const logistics = {
+  tr: [
+    ['Esnek ambalaj', '25 kg ve 50 kg çuvalların yanında ihtiyaca göre ambalaj seçenekleri.'],
+    ['İhracata hazır belgeler', 'Sevkiyat belgeleri ihracat sürecine uygun hazırlanır.'],
+    ['Teslimat planlaması', 'Yükleme ve varış, siparişle birlikte planlanır.'],
+    ['Lojistik koordinasyonu', 'Taşıma, lojistik iş ortaklarımızla birlikte yürütülür.'],
+  ],
+  en: [
+    ['Flexible packaging', 'Packaging options on request alongside 25 kg and 50 kg bags.'],
+    ['Export-ready documents', 'Shipping documents are prepared for the export process.'],
+    ['Delivery planning', 'Loading and arrival are planned together with the order.'],
+    ['Logistics coordination', 'Transport is carried out with our logistics partners.'],
+  ],
+};
+
 export function ExportPageContent({ lang }: { lang: Lang }) {
-  const { exportPage: t, quality: q, nav } = translations[lang];
+  const { exportPage: t, nav } = translations[lang];
   const tr = lang === 'tr';
   const network = tr ? 'İhracat ağımız' : 'Our export network';
   const qualityHref = tr ? '/kalitemiz#quality-standards' : '/en/quality#quality-standards';
@@ -66,24 +83,21 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
               <Link href={contactHref} className="ph-link">{tr ? 'İhracat ekibine yazın' : 'Contact us about exports'} <ArrowRight size={17} aria-hidden="true" /></Link>
             </Reveal>
           </div>
+          <Reveal>
+            <dl className={styles.logistics}>
+              {logistics[lang].map(([name, note]) => <div key={name}><dt>{name}</dt><dd>{note}</dd></div>)}
+            </dl>
+          </Reveal>
           <div className={styles.range}>
             <h2 className="ph-h2">{tr ? 'İhracat ürünlerimiz' : 'Our export range'}</h2>
             <Link className="ph-link" href={tr ? '/katalog' : '/en/catalog'}>{tr ? 'Kataloğu inceleyin' : 'View the catalog'} <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <QualityProductShowcase lang={lang} />
-          <Reveal className={styles.certificates}>
-            <div>
-              <h2 className="ph-h2">{tr ? 'Sertifikalar' : 'Certifications'}</h2>
-              <p>{q.certsNote}</p>
-              <Link href={qualityHref} className="ph-link">{nav.quality} <ArrowRight size={17} aria-hidden="true" /></Link>
-            </div>
-            <div className={styles.badges}>
-              <Image src="/certifications-badges-white.png" alt={q.certsAlt} width={1151} height={180} />
-              <ul aria-hidden="true">
-                {['ISO 9001', 'ISO 10002', 'ISO 14001', 'ISO 22000', tr ? 'Helal Gıda' : 'Halal Food'].map(label => <li key={label}>{label}</li>)}
-              </ul>
-            </div>
-          </Reveal>
+          <div className={styles.range}>
+            <h2 className="ph-h2">{tr ? 'Sertifikalar' : 'Certifications'}</h2>
+            <Link href={qualityHref} className="ph-link">{nav.quality} <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+          <Reveal className={styles.strip}><CertificateList lang={lang} /></Reveal>
           <Reveal className={`ph-cta ${styles.contact}`}>
             <h2 className="ph-cta-title">{tr ? 'Buğday unu ihtiyacınızı ' : 'Let’s discuss '}<em>{tr ? 'konuşalım.' : 'your flour requirements.'}</em></h2>
             <div className={styles.actions}>

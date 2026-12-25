@@ -10,8 +10,32 @@
   line-height: 1.06;
   letter-spacing: -.05em;
 }
-.range { padding: clamp(64px, 8vw, 130px) var(--edge); }
-.rangeHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; }
+:is(.capacity, .end) em { display: block; }
+.capacity em { color: var(--gold); }
+.capacity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  padding: clamp(64px, 8vw, 130px) var(--edge);
+}
+.photo { position: relative; aspect-ratio: 1.12; border-radius: var(--ph-radius); overflow: hidden; }
+.photo img { object-fit: cover; object-position: 42% center; }
+.figures { display: grid; gap: 0; margin: clamp(24px, 3vw, 44px) 0 0; }
+.figures > div { padding: 18px 0 20px; border-top: 1px solid var(--sand-line); }
+.figures dt { font-size: 16px; color: var(--gray); }
+.figures dd {
+  margin: 4px 0 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(3.2rem, 6.4vw, 6.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.figures small { font-size: .3em; font-weight: 600; letter-spacing: -.02em; color: var(--gold-ink); }
+.systems { margin: 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--sand-line); display: grid; gap: 12px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; }
+.systems li { display: flex; align-items: center; gap: 14px; }
+.systems li::before { content: ''; flex: none; width: 24px; height: 2px; background: var(--gold); }
 .end {
   position: relative;
   isolation: isolate;
@@ -30,12 +54,14 @@
 }
 .tag::before { content: ''; width: 40px; height: 2px; background: var(--gold); }
 .end h2 { margin: 24px 0; }
-.end em { display: block; color: var(--gold-light); }
+.end em { color: var(--gold-light); }
 .end h2 + p { font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.8; max-width: 48ch; }
 .end > img { position: absolute; width: 56%; right: 0; height: 85%; top: 7%; object-fit: contain; z-index: -1; }
 .end > div { max-width: 49%; }
 .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
 @media (max-width: 850px) {
+  .capacity { grid-template-columns: minmax(0, 1fr); }
+  .photo { aspect-ratio: 1.3; }
   .end > img { position: static; width: 100%; height: auto; margin-bottom: 30px; }
   .end > div { max-width: none; }
 }

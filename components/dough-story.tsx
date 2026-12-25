@@ -27,8 +27,8 @@ export function DoughStory({ lang }: { lang: Lang }) {
         <div className={styles.copy}>
           <h2 id={id}>{en ? 'From Flour' : 'Undan'} <span>{en ? 'to Dough' : 'Hamura'}</span></h2>
           <p>{en
-            ? 'Bakers bring Unex flour and water together, kneading the dough to suit each recipe.'
-            : 'Fırıncılar Unex ununu suyla buluşturur, hamuru her tarifin istediği kıvama gelene kadar yoğurur.'}</p>
+            ? 'We develop our flours for stable dough, high fermentation tolerance and consistent volume.'
+            : 'Unlarımızı dayanıklı hamur yapısı, yüksek fermantasyon toleransı ve tutarlı hacim için geliştiriyoruz.'}</p>
         </div>
       </div>
     </section>

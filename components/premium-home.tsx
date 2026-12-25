@@ -102,6 +102,14 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           >
             {t.home.hero.title}
           </motion.h1>
+          <motion.p
+            className="ph-hero-copy ph-home-copy"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.base, delay: 0.35, ease: EASE }}
+          >
+            {t.home.hero.text}
+          </motion.p>
           <motion.div
             className="ph-actions"
             initial={reduce ? false : { opacity: 0, y: 16 }}

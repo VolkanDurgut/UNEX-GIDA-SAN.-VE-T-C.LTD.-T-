@@ -4,7 +4,7 @@ import { PremiumAbout } from '@/components/premium-about';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Over 30 years of experience, more than 1 million tons of wheat flour processed, and exports to 50+ countries — the story of Unex Gıda.',
+    'Over 30 years of experience, more than 1 million tons of wheat flour produced, and exports to 50+ countries — the story of Unex Gıda.',
   alternates: {
     canonical: '/en/about',
     languages: {
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     locale: 'en_US',
     title: 'About Us | Unex Gıda',
     description:
-      'Over 30 years of experience, more than 1 million tons of wheat flour processed, and exports to 50+ countries — the story of Unex Gıda.',
+      'Over 30 years of experience, more than 1 million tons of wheat flour produced, and exports to 50+ countries — the story of Unex Gıda.',
     url: '/en/about',
     images: [{ url: '/hakkimizda-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda About Us' }],
   },
   twitter: {
     title: 'About Us | Unex Gıda',
     description:
-      'Over 30 years of experience, more than 1 million tons of wheat flour processed, and exports to 50+ countries — the story of Unex Gıda.',
+      'Over 30 years of experience, more than 1 million tons of wheat flour produced, and exports to 50+ countries — the story of Unex Gıda.',
     images: ['/hakkimizda-og.jpg'],
   },
 };

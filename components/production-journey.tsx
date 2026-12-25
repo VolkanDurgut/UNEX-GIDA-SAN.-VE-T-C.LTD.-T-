@@ -149,6 +149,9 @@ export function ProductionJourney({ lang }: { lang: Lang }) {
                 {id === 'lab' && (
                   <Link className={s.link} href={en ? '/en/quality' : '/kalitemiz'}>{en ? 'Quality' : 'Kalitemiz'} <ArrowUpRight size={18} aria-hidden /></Link>
                 )}
+                {id === 'packing' && (
+                  <Link className={s.link} href={en ? '/en/products' : '/urunlerimiz'}>{en ? 'Products' : 'Ürünlerimiz'} <ArrowUpRight size={18} aria-hidden /></Link>
+                )}
               </div>
             </div>
           );

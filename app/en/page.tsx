@@ -4,7 +4,7 @@ import { PremiumHome } from '@/components/premium-home';
 export const metadata: Metadata = {
   title: 'Unex Gıda | Wheat Flour Production and Export',
   description:
-    'A wheat flour producer and exporter with over 30 years of experience, producing more than 1 million tons and exporting to 50+ countries.',
+    'A wheat flour producer and exporter with over 30 years of experience, with more than 1 million tons of flour produced and exports to 50+ countries.',
   alternates: {
     canonical: '/en',
     languages: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: '/en',
     title: 'Unex Gıda | Wheat Flour Production and Export',
     description:
-      'A wheat flour producer and exporter with over 30 years of experience, producing more than 1 million tons and exporting to 50+ countries.',
+      'A wheat flour producer and exporter with over 30 years of experience, with more than 1 million tons of flour produced and exports to 50+ countries.',
   },
 };
 

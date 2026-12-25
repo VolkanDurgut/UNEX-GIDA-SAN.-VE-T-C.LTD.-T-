@@ -1191,6 +1191,23 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 - Üretim sayfası `production-journey.tsx` ile başlar (kaydırmalı yolculuk, ilk ekran karşılama salonu).
 - `/en` sayfalarının dili `app/en/layout.tsx` + `app/layout.tsx` içindeki kısa betikle verilir.
 
+## Sayfa planı: neyin nerede duracağı (25.12.2026, kullanıcı onaylı)
+
+Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
+
+- **Ana sayfa:** özet ve yönlendirme. Rakam bandı yok.
+- **Hakkımızda:** tahıl ticaretinden üreticiliğe geçiş, ekip, üç rakam. Sertifika yok.
+- **Üretim:** yolculuk + kapasite. Ürün listesi yok, yalnızca bağlantı.
+- **Kalitemiz:** laboratuvar kontrolleri, belgeler (geçerlilik tarihiyle), hijyen. Ürün listesi yok.
+- **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
+- **İhracat:** ambalaj, belge, teslimat, çuvallar ve gramaj, ince belge şeridi.
+
+Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üretildi** ("işlendi" yazılmaz);
+700 ton/gün üretim, 65.000 ton buğday ve ürün depolama; 30+ yıl **deneyimdir**, "değirmencilik" veya
+"üretim" yılı değildir (şirket üreticilikten önce tahıl ticareti yapıyordu). Belgeler ve tarihleri
+`lib/data.ts` → `certificates`; yenilendiğinde yalnızca orası güncellenir. Teknik değerler İngilizcede
+`formatSpec` ile yazılır (9.5% min.). Katalogda olmayan iddia siteye eklenmez.
+
 ## Genel çalışma prensibi
 
 - Değişiklik küçük/netse direkt yapılır; geniş kapsamlı, geri alınamaz veya

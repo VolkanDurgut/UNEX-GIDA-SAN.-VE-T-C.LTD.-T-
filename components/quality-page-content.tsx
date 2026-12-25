@@ -4,13 +4,46 @@ import { ArrowDown, ArrowRight, ClipboardCheck, SprayCan, Users, Wrench } from '
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { PageHero } from './page-hero';
-import { QualityProductShowcase } from './quality-product-showcase';
+import { CertificateList } from './certificate-list';
 import styles from './quality-page.module.css';
 
 const hygieneIcons = [ClipboardCheck, Users, SprayCan, Wrench];
 
+// Kontrol başlıkları UNEX kataloğundan ("Kalite Kontrol ve Laboratuvar").
+const laboratory = {
+  tr: {
+    title: 'Laboratuvarda', accent: 'neyi kontrol ediyoruz?',
+    text: 'Ham maddeyi ve bitmiş unu, teknik değerlere ve müşteri gereksinimlerine uygunluk için kontrol ediyoruz.',
+    alt: 'Alveograf cihazında hamur testi yapan laboratuvar çalışanı',
+    checks: [
+      ['Protein analizi', 'Unun hangi uygulamaya uygun olduğunu gösterir.'],
+      ['Nişasta analizi', 'Hamurun su tutma ve pişme davranışını etkiler.'],
+      ['Kül oranı', 'Unun kepekten ne kadar ayrıldığını gösterir.'],
+      ['Nem kontrolü', 'Depolama ve taşıma dayanıklılığını etkiler.'],
+      ['Reolojik testler', 'Hamurun direncini ve esnekliğini ölçer.'],
+      ['Pişirme performansı', 'Hacmi ve dokuyu son üründe gösterir.'],
+      ['Demo üretim', 'Unu, kullanılacağı üründe dener.'],
+    ],
+  },
+  en: {
+    title: 'What we check', accent: 'in the laboratory',
+    text: 'We check raw materials and finished flour for compliance with technical values and customer requirements.',
+    alt: 'Laboratory employee testing dough on an alveograph',
+    checks: [
+      ['Protein analysis', 'Shows which application the flour suits.'],
+      ['Starch analysis', 'Affects how dough holds water and bakes.'],
+      ['Ash content', 'Shows how well the flour is separated from the bran.'],
+      ['Moisture control', 'Affects stability in storage and transport.'],
+      ['Rheological tests', 'Measure the strength and elasticity of the dough.'],
+      ['Baking performance', 'Shows volume and texture in the finished product.'],
+      ['Demo production', 'Tries the flour in the product it is meant for.'],
+    ],
+  },
+};
+
 export function QualityPageContent({ lang }: { lang: Lang }) {
   const t = translations[lang].quality;
+  const lab = laboratory[lang];
   const contactHref = lang === 'tr' ? '/iletisim?form=message' : '/en/contact?form=message';
 
   return (
@@ -44,22 +77,30 @@ export function QualityPageContent({ lang }: { lang: Lang }) {
               <p>{t.p3}</p>
             </Reveal>
           </div>
-          <QualityProductShowcase lang={lang} />
+          <div className={styles.lab}>
+            <Reveal className={styles.labPhoto}>
+              <Image src="/media/laboratuvar-analiz.webp" alt={lab.alt} fill sizes="(max-width: 820px) 92vw, 460px" />
+            </Reveal>
+            <Reveal>
+              <h2 className="ph-h2">{lab.title} <em>{lab.accent}</em></h2>
+              <p className={styles.copy}>{lab.text}</p>
+              <dl className={styles.checks}>
+                {lab.checks.map(([name, note]) => (
+                  <div key={name}><dt>{name}</dt><dd>{note}</dd></div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       <section className={styles.standards} id="quality-standards" aria-labelledby="quality-certificates-title">
         <div className="container">
           <Reveal className={styles.certificates}>
-            <div>
-              <h2 className="ph-h2" id="quality-certificates-title">
-                {lang === 'tr' ? 'Sertifikalar' : 'Certifications'}
-              </h2>
-              <p className={styles.copy}>{t.certsNote}</p>
-            </div>
-            <div className={styles.badges}>
-              <Image src="/certifications-badges-white.png" alt={t.certsAlt} width={1151} height={180} />
-            </div>
+            <h2 className="ph-h2 ph-h2-light" id="quality-certificates-title">
+              {lang === 'tr' ? 'Sertifikalar' : 'Certifications'}
+            </h2>
+            <CertificateList lang={lang} showValidity />
           </Reveal>
 
           <div className={`${styles.hygiene} ${styles.split}`}>

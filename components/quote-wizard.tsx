@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { products } from '@/lib/data';
+import { formatSpec, products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 
 const TOTAL_STEPS = 3;
@@ -205,7 +205,7 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
                                 {p.specs.map(([label, value]) => (
                                   <span className="quote-spec" key={label}>
                                     <em>{specLabels[label] ?? label}</em>
-                                    <b>{value}</b>
+                                    <b>{formatSpec(value, lang)}</b>
                                   </span>
                                 ))}
                               </span>

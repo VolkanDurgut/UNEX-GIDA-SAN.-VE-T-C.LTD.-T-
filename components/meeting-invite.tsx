@@ -60,7 +60,7 @@ export function MeetingInvite({ lang, contactHref }: { lang: Lang; contactHref: 
             <strong>{tr ? 'Fırsatlar Yaratalım.' : 'New Opportunities Together.'}</strong>
           </h2>
           <div className={s.rest}>
-            <p>{tr ? 'Ürünlerimizi, üretim kabiliyetlerimizi ve iş birliği fırsatlarımızı birlikte değerlendirelim.' : 'Let’s explore our products, production capabilities and ways to work together.'}</p>
+            <p>{tr ? 'Ürününüzü ve üretim hattınızı anlatın, size uygun unu birlikte belirleyelim.' : 'Tell us about your product and production line, and we will find the right flour together.'}</p>
             <div className={s.actions}>
               <Link href={meetingHref(lang)} className={s.primary}><CalendarDays size={19} aria-hidden />{cta.meeting}</Link>
               <Link href={contactHref}>{cta.contact} <ArrowRight size={17} aria-hidden /></Link>

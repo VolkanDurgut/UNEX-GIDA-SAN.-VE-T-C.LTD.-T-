@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { premiumContent } from '@/lib/premium-content';
 import type { Lang } from '@/lib/translations';
+import { CertificateList } from './certificate-list';
 import styles from './quality-story.module.css';
 
 // Outlines in the original 2400 × 1160 laboratory photograph.
@@ -19,15 +20,6 @@ const equipment = [
   },
 ];
 
-// Adlar ve sürümler güncel belgelerden alındı (ISO: 12.09.2027, Helal: 26.01.2028'e kadar geçerli).
-const certificates = [
-  { name: 'ISO 9001', edition: '2015', tr: 'Kalite Yönetimi', en: 'Quality Management' },
-  { name: 'ISO 22000', edition: '2018', tr: 'Gıda Güvenliği', en: 'Food Safety' },
-  { name: 'ISO 14001', edition: '2015', tr: 'Çevre Yönetimi', en: 'Environmental Management' },
-  { name: 'ISO 10002', edition: '2018', tr: 'Müşteri Memnuniyeti', en: 'Customer Satisfaction' },
-  { name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' },
-];
-
 export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
   const en = lang === 'en';
   const quality = premiumContent[lang].quality;
@@ -40,8 +32,8 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
             <strong>{en ? 'At Every Stage.' : 'Her Aşamada.'}</strong>
           </h2>
           <p>{en
-            ? 'From wheat to flour, our production and quality control standards help bakers achieve consistent results across batches.'
-            : 'Buğdaydan una uzanan süreçte, her partide aynı sonucu alabilmeniz için üretim ve kalite kontrol standartlarımızı birlikte uyguluyoruz.'}</p>
+            ? 'We do not look for quality only at the end of the process. Our laboratory checks both the raw material and the finished flour.'
+            : 'Kaliteyi yalnızca sürecin sonunda aramıyoruz. Laboratuvarımız hem ham maddeyi hem bitmiş unu kontrol ediyor.'}</p>
           <Link href={href}>{quality.cta}<ArrowRight aria-hidden size={19} /></Link>
         </div>
         <div className={styles.scene}>
@@ -58,15 +50,7 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
           ))}
         </div>
       </div>
-      <ul className={styles.certificates} aria-label={en ? 'Certifications' : 'Sertifikalar'}>
-        {certificates.map(({ name, edition, tr, en: label }) => (
-          <li key={edition + tr}>
-            <strong>{typeof name === 'string' ? name : name[lang]}</strong>
-            <span>{en ? label : tr}</span>
-            <small>{edition}</small>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.strip}><CertificateList lang={lang} /></div>
     </section>
   );
 }

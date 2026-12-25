@@ -14,12 +14,29 @@ export type Product = {
   image?: string;
   description: string;
   specs: [string, string][];
+  /** Çuval ağırlığı (kg), katalogdaki gibi. */
+  weight: number;
 };
+
+/** Teknik değerler Türkçe biçimde tutulur ('%9,5 min.'); İngilizcede '9.5% min.' yazılır. */
+export function formatSpec(value: string, lang: 'tr' | 'en') {
+  return lang === 'tr' ? value : value.replace(/^%([\d,]+)/, (_, n: string) => `${n.replace(',', '.')}%`);
+}
+
+/** Güncel belgeler. Yenilendiğinde `valid` tarihini belgeye göre güncelleyin. */
+export const certificates = [
+  { name: { tr: 'ISO 9001', en: 'ISO 9001' }, edition: '2015', label: { tr: 'Kalite Yönetimi', en: 'Quality Management' }, valid: '2027-09-12' },
+  { name: { tr: 'ISO 22000', en: 'ISO 22000' }, edition: '2018', label: { tr: 'Gıda Güvenliği', en: 'Food Safety' }, valid: '2027-09-12' },
+  { name: { tr: 'ISO 14001', en: 'ISO 14001' }, edition: '2015', label: { tr: 'Çevre Yönetimi', en: 'Environmental Management' }, valid: '2027-09-12' },
+  { name: { tr: 'ISO 10002', en: 'ISO 10002' }, edition: '2018', label: { tr: 'Müşteri Memnuniyeti', en: 'Customer Satisfaction' }, valid: '2027-09-12' },
+  { name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', label: { tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' }, valid: '2028-01-26' },
+];
 
 export const products: Product[] = [
   {
     name: 'Biscuit Flour',
     slug: 'biscuit-flour',
+    weight: 25,
     category: 'biscuit',
     use: 'Bisküvi ve kurabiye',
     image: '/biscuit-flour.png',
@@ -34,6 +51,7 @@ export const products: Product[] = [
   {
     name: 'Multi-Purpose Flour',
     slug: 'multi-purpose-flour',
+    weight: 25,
     category: 'general',
     use: 'Günlük tarifler',
     image: '/multi-purpose-flour.png',
@@ -48,6 +66,7 @@ export const products: Product[] = [
   {
     name: 'Baker Flour',
     slug: 'baker-flour',
+    weight: 50,
     category: 'bread',
     use: 'El yapımı ekmek',
     image: '/baker-flour.png',
@@ -63,6 +82,7 @@ export const products: Product[] = [
   {
     name: 'Baker Plus Flour',
     slug: 'baker-plus-flour',
+    weight: 50,
     category: 'bread',
     use: 'Özel ekmek çeşitleri',
     image: '/baker-plus-flour.png',
@@ -78,6 +98,7 @@ export const products: Product[] = [
   {
     name: 'Super Baker Flour',
     slug: 'super-baker-flour',
+    weight: 50,
     category: 'bread',
     use: 'Profesyonel fırıncılık',
     image: '/super-baker-flour.png',
@@ -93,6 +114,7 @@ export const products: Product[] = [
   {
     name: 'Noodle and Pasta Flour',
     slug: 'noodle-and-pasta-flour',
+    weight: 25,
     category: 'pasta',
     use: 'Makarna ve erişte',
     image: '/noodle-and-pasta-flour.png',
@@ -119,6 +141,6 @@ export const suppliers = ['ADM', 'Bunge', 'Cargill', 'Louis Dreyfus', 'Glencore'
 
 export const stats: { value: number; suffix: string; label: string }[] = [
   { value: 30, suffix: '+', label: 'Yıl deneyim' },
-  { value: 1, suffix: 'M+', label: 'Ton buğday' },
+  { value: 1, suffix: 'M+', label: 'Ton un üretimi' },
   { value: 50, suffix: '+', label: 'Ülkeye ihracat' },
 ];

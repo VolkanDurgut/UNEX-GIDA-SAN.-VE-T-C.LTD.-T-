@@ -4,7 +4,7 @@ import { PremiumAbout } from '@/components/premium-about';
 export const metadata: Metadata = {
   title: 'Hakkımızda',
   description:
-    '30 yılı aşkın tecrübe, 1 milyon tonun üzerinde işlenen buğday unu ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikayesi.',
+    '30 yılı aşkın deneyim, 1 milyon tonun üzerinde buğday unu üretimi ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikâyesi.',
   alternates: {
     canonical: '/hakkimizda',
     languages: {
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hakkımızda | Unex Gıda',
     description:
-      '30 yılı aşkın tecrübe, 1 milyon tonun üzerinde işlenen buğday unu ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikayesi.',
+      '30 yılı aşkın deneyim, 1 milyon tonun üzerinde buğday unu üretimi ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikâyesi.',
     url: '/hakkimizda',
     images: [{ url: '/hakkimizda-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda Hakkımızda' }],
   },
   twitter: {
     title: 'Hakkımızda | Unex Gıda',
     description:
-      '30 yılı aşkın tecrübe, 1 milyon tonun üzerinde işlenen buğday unu ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikayesi.',
+      '30 yılı aşkın deneyim, 1 milyon tonun üzerinde buğday unu üretimi ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikâyesi.',
     images: ['/hakkimizda-og.jpg'],
   },
 };

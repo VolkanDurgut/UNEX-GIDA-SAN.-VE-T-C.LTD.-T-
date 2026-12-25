@@ -1,0 +1,38 @@
+.section { padding-bottom: clamp(3.5rem, 8vw, 7rem); background: var(--ph-sand); }
+.section em { white-space: nowrap; }
+.scroll { margin-top: clamp(1.25rem, 3vw, 2.25rem); overflow-x: auto; border: 1px solid var(--sand-line); border-radius: var(--ph-radius); background: #fffdf9; }
+.scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.table { width: 100%; border-collapse: collapse; font-size: .95rem; white-space: nowrap; }
+.table :is(th, td) { padding: 1.05rem .9rem; text-align: start; color: var(--gray); font-variant-numeric: tabular-nums; }
+.table :is(th, td):first-child { padding-inline-start: clamp(1rem, 2.2vw, 1.75rem); }
+.table thead th { font-size: .85rem; font-weight: 600; color: var(--gold-ink); }
+.table tbody tr { border-top: 1px solid var(--sand-line); transition: background .2s; }
+.table tbody tr:hover { background: #fdf8ec; }
+.table tbody th { font-weight: 650; color: var(--navy); }
+.table a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 4.5vw, 4rem);
+  border-radius: var(--ph-radius);
+  background: radial-gradient(ellipse at 0% 100%, var(--navy-soft), var(--ph-navy-deep) 72%);
+  color: white;
+}
+.custom em { color: var(--gold-light); }
+.custom p { margin: 1.1rem 0 1.7rem; max-width: 44ch; line-height: 1.75; color: #ffffffe0; }
+.custom ul { margin: 0; padding: 0; list-style: none; }
+.custom li { padding-block: 1.05rem; border-top: 1px solid #ffcb7c4d; font-size: clamp(1rem, 1.35vw, 1.15rem); font-weight: 600; }
+.custom li:last-child { border-bottom: 1px solid #ffcb7c4d; }
+@media (max-width: 820px) {
+  .custom { grid-template-columns: minmax(0, 1fr); }
+  .table tbody th, .table thead th:first-child { position: sticky; left: 0; background: #fffdf9; max-width: 9.5rem; white-space: normal; box-shadow: 1px 0 0 var(--sand-line); }
+}
+/* Telefonda kullanım alanı ürün kartlarında yazıyor; teknik değerler ilk bakışta görünsün. */
+@media (max-width: 600px) {
+  .table :is(th, td):nth-child(2) { display: none; }
+  .table { font-size: .875rem; }
+  .table :is(th, td) { padding: .85rem .6rem; }
+}
