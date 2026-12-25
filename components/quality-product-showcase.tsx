@@ -16,7 +16,7 @@ const packages = [
   ['noodle-and-pasta-flour', 25],
 ] as const;
 
-export function QualityProductShowcase({ lang, studio = false }: { lang: Lang; studio?: boolean }) {
+export function QualityProductShowcase({ lang }: { lang: Lang }) {
   const productPath = lang === 'tr' ? '/urunlerimiz' : '/en/products';
 
   return (
@@ -28,9 +28,8 @@ export function QualityProductShowcase({ lang, studio = false }: { lang: Lang; s
           <RevealItem key={slug}>
             <Link className={styles.product} href={`${productPath}/${slug}`}>
               <span className={styles.productImage}>
-                <Image src={studio ? `/media/export-${slug}.webp` : product.image} alt="" fill
-                  style={studio ? { objectFit: 'cover', padding: 0, mixBlendMode: 'multiply', filter: 'none' } : undefined}
-                  sizes="(max-width: 460px) 40vw, (max-width: 820px) 27vw, 170px" />
+                <Image src={product.image} alt="" fill
+                  sizes="(max-width: 460px) 50vw, (max-width: 820px) 34vw, 260px" />
               </span>
               <span className={styles.productName}>{product.name}</span>
               <span className={styles.productMeta}>{weight} kg <ArrowUpRight size={16} aria-hidden="true" /></span>

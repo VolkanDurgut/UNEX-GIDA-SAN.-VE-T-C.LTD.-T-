@@ -46,7 +46,7 @@
   background: radial-gradient(ellipse at 50% 38%, #fffdf9, #f2e7d9 100%);
 }
 .productImage img {
-  padding: 9%;
+  scale: 1.13;
   object-fit: contain;
   filter: drop-shadow(3px 8px 6px #10294c28);
 }

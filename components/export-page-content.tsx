@@ -70,7 +70,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
             <h2 className="ph-h2">{tr ? 'İhracat ürünlerimiz' : 'Our export range'}</h2>
             <Link className="ph-link" href={tr ? '/katalog' : '/en/catalog'}>{tr ? 'Kataloğu inceleyin' : 'View the catalog'} <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-          <QualityProductShowcase lang={lang} studio />
+          <QualityProductShowcase lang={lang} />
           <Reveal className={styles.certificates}>
             <div>
               <h2 className="ph-h2">{tr ? 'Sertifikalar' : 'Certifications'}</h2>

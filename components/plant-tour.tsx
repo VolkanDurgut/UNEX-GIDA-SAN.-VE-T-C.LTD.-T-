@@ -19,7 +19,7 @@ export function PlantTour({ lang }: { lang: Lang }) {
           <h2 id="range-title">{t.products.title}</h2>
           <Link href={en ? '/en/products' : '/urunlerimiz'} className="ph-link">{t.home.products.cta} <ArrowUpRight size={18} aria-hidden /></Link>
         </div>
-        <QualityProductShowcase lang={lang} studio />
+        <QualityProductShowcase lang={lang} />
       </section>
       <section className={s.end}>
         <Image src="/export-network-map-transparent.png" width={980} height={570} alt="" />
