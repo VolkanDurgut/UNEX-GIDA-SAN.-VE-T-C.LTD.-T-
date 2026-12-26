@@ -86,7 +86,7 @@ export function ShipmentJourney({ steps, label, children }: { steps: readonly { 
         <div className={styles.scene}>{children}</div>
         <ol className={styles.steps}>
           {steps.map(({ title, text }, i) => (
-            <li key={title} data-active={i === active || undefined}><h3>{title}</h3><p>{text}</p></li>
+            <li key={title} data-active={i === active || undefined} data-past={i < active || undefined}><h3>{title}</h3><p>{text}</p></li>
           ))}
         </ol>
         <div className={styles.progress}>

@@ -10,6 +10,16 @@ import { formatSpec, products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './export-page.module.css';
 
+/** Her unun yanında gösterilen ürün; katalogdaki kullanım alanlarından seçildi. */
+const foods: Record<string, string> = {
+  'biscuit-flour': 'biskuvi',
+  'multi-purpose-flour': 'yufka',
+  'baker-flour': 'baget',
+  'baker-plus-flour': 'koy-ekmegi',
+  'super-baker-flour': 'tost-ekmegi',
+  'noodle-and-pasta-flour': 'makarna',
+};
+
 export function ExportPageContent({ lang }: { lang: Lang }) {
   const { exportPage: t, nav } = translations[lang];
   const tr = lang === 'tr';
@@ -29,13 +39,18 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
       </section>
 
       <section className={styles.shipping} id="shipping" aria-labelledby="shipping-title">
-        <Reveal className={`container ${styles.center}`}>
-          <h2 id="shipping-title">{t.shippingTitle} <em>{t.shippingTitleEm}</em></h2>
-          <p>{t.shippingText}</p>
-          <div className={styles.photo}>
-            <Image src="/media/sevkiyat-filo.webp" width={1024} height={768} unoptimized alt={t.photoAlt} />
-          </div>
-        </Reveal>
+        <RevealGroup className={styles.story}>
+          <RevealItem><h2 id="shipping-title">{t.shippingTitle} <em>{t.shippingTitleEm}</em></h2></RevealItem>
+          {t.shippingText.map((text) => (
+            <RevealItem key={text}>
+              <p>{text.split('**').map((part, i) => (i % 2 ? <strong key={part}>{part}</strong> : part))}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <div className={styles.routes}>
+          <Image src="/media/ihracat-hatlari.webp" width={2200} height={1474} unoptimized alt={t.photoAlt} />
+        </div>
+        <span className={styles.word} aria-hidden="true">{nav.export}</span>
       </section>
 
       <ShipmentJourney steps={t.steps} label={t.journey}><ShipmentScene /></ShipmentJourney>
@@ -47,8 +62,9 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
             {products.map(({ slug, name, image, specs }) => (
               <RevealItem key={slug}>
                 <Link className={styles.product} href={`${tr ? '/urunlerimiz' : '/en/products'}/${slug}`}>
-                  <span className={styles.bag}>
-                    <Image src={image!} alt="" fill sizes="(max-width: 700px) 38vw, 220px" />
+                  <span className={styles.visual}>
+                    <span className={styles.food}><Image src={`/media/urunler/${foods[slug]}.webp`} alt="" fill sizes="(max-width: 700px) 62vw, 400px" /></span>
+                    <span className={styles.bag}><Image src={image!} alt="" fill sizes="(max-width: 700px) 60vw, 360px" /></span>
                   </span>
                   <span className={styles.info}>
                     <strong>{name}</strong>

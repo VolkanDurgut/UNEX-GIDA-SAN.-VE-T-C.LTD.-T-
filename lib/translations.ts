@@ -139,8 +139,12 @@ export const translations = {
       cta: 'Sevkiyatı inceleyin',
       shippingTitle: 'Üretimden',
       shippingTitleEm: 'sevkiyata',
-      shippingText: 'Unex, hem alıcı hem tedarikçi olarak edindiği deneyimi ihracat ortaklarıyla paylaşır. Her sevkiyatta aynı formülasyonu ve ürün performansını korumayı hedefler.',
-      photoAlt: 'Unex tesisinin önünde sevkiyata hazır konteynerli tırlar',
+      shippingText: [
+        'Unex, **30 yılı aşan tahıl ticareti deneyimini** Tekirdağ’daki değirmeninde una, unu da dünyanın dört bir yanına ulaşan sevkiyatlara dönüştürür.',
+        'Hem alıcı hem tedarikçi olarak edindiği bilgiyi ihracat ortaklarıyla paylaşır. **Her sevkiyatta aynı formülasyonu ve ürün performansını** korumayı hedefler.',
+        '**Ekmek, bisküvi, makarna ve noodle üreticileri**, altı un çeşidi arasından kendi üretimine uygun olanı seçer.',
+      ],
+      photoAlt: 'Türkiye’den dünyaya uzanan ihracat hatlarını ve bir konteyner gemisini gösteren harita',
       journey: 'Unex unu değirmenden gemiye',
       steps: [
         { title: 'Ambalaj', text: 'Çuval ve ambalaj, alıcının isteğine göre uyarlanır.' },
@@ -574,8 +578,12 @@ export const translations = {
       cta: 'See how it ships',
       shippingTitle: 'From milling',
       shippingTitleEm: 'to shipment',
-      shippingText: 'Unex shares its experience as both a buyer and a supplier with its export partners. It aims to keep the same formulation and product performance in every shipment.',
-      photoAlt: 'Container trucks ready for shipment in front of the Unex mill',
+      shippingText: [
+        'At its mill in Tekirdağ, Unex turns **more than 30 years of grain trade experience** into flour, and that flour into shipments that travel the world.',
+        'It shares what it has learned as both a buyer and a supplier with its export partners. It aims to keep **the same formulation and product performance in every shipment**.',
+        '**Bread, biscuit, pasta and noodle producers** choose the flour that suits their production from a range of six.',
+      ],
+      photoAlt: 'Map with export routes reaching out from Türkiye and a container ship',
       journey: 'Unex flour from mill to ship',
       steps: [
         { title: 'Packaging', text: 'Bags and packaging are adapted to the buyer’s request.' },

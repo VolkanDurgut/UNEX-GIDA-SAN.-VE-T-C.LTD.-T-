@@ -1222,9 +1222,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.
 - **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
 - **İhracat** (26.12.2026): kapakta noktalı dünya haritası (`dunya-noktali.svg`; ışık Tekirdağ'dan yayılır, doğrulanmamış
-  ülke veya rota gösterilmez), tır fotoğrafı (plakalar bulanık, 1024 px; daha geniş gösterilmez), kaydırdıkça
+  ülke veya rota gösterilmez), solda metin sağda kenara taşan harita
+  görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
-  ürün kartları, belge şeridi, teklif. Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
+  ürün kartları, belge şeridi, teklif. Kart görselleri `public/media/urunler/`
+  (altı un, altı görsel; ayrı pastalık/kruvasan unu yok). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
   Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.
 
 Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üretildi** ("işlendi" yazılmaz);
