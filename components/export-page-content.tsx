@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Reveal, RevealGroup, RevealItem } from './motion-primitives';
+import { ExportCover } from './export-cover';
 import { ExportQuote } from './export-quote';
 import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
@@ -37,15 +38,11 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
 
   return (
     <main className={`page-main ${styles.page}`}>
-      {/* Harita vektördür, her ekranda nettir. Tekirdağ'dan yayılan ışık belirli bir ülke ya da rota göstermez. */}
-      <section className={`page-hero ph-hero ph-hero-g2 inner-hero ${styles.cover}`}>
-        <div className={styles.world} aria-hidden="true"><i /><b /></div>
-        <div className={styles.coverCopy}>
-          <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
-          <p>{t.text}</p>
-          <a className="ph-btn ph-btn-gold" href="#shipping">{t.cta}<ArrowDown size={18} aria-hidden="true" /></a>
-        </div>
-      </section>
+      <ExportCover>
+        <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
+        <p>{t.text}</p>
+        <a className="ph-btn ph-btn-gold" href="#shipping">{t.cta}<ArrowDown size={18} aria-hidden="true" /></a>
+      </ExportCover>
 
       <section className={styles.shipping} id="shipping" aria-labelledby="shipping-title">
         <RevealGroup className={styles.story}>

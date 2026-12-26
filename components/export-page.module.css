@@ -1,20 +1,4 @@
 .page { overflow-x: clip; }
-/* Kapak: Hakkımızda ile aynı düzen (görsel üstte, yazı altta ortada). */
-.cover.cover.cover { position: relative; max-height: none; padding: 0; margin-block-start: 0; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: white; background: radial-gradient(ellipse 60% 62% at 50% 34%, #1d467c, var(--navy-soft) 45%, var(--ph-navy-deep)); }
-/* 1 derece = genişlik / 360; Tekirdağ tam ortadadır. */
-.world { --w: max(100vw, 150svh); position: absolute; left: 50%; top: clamp(64px, 9svh, 96px); width: var(--w); aspect-ratio: 3600 / 1340; translate: -50% 0; }
-.world::before, .world i { content: ''; position: absolute; inset: 0; mask: url(/media/dunya-noktali.svg) center / 100% 100% no-repeat; }
-.world::before { background: #9fb9dc; opacity: .5; }
-.world i { background: radial-gradient(circle at 50% 27.6%, #fff 0, var(--gold-light) 3%, #ffcb7c80 13%, transparent 30%); }
-.world b { position: absolute; left: 50%; top: 27.6%; width: 13px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: white; box-shadow: 0 0 0 5px #ffcb7c66, 0 0 34px 12px #ffcb7c99; }
-.world b::after { content: ''; position: absolute; inset: 50%; width: calc(var(--w) * .52); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, transparent 60%, #ffcb7c2e 69%, #ffcb7c80 70%, transparent 70.4%); opacity: 0; }
-.cover.cover::after { content: ''; position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, var(--ph-navy-deep) 62%); }
-.world { z-index: -2; }
-.coverCopy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 6vw clamp(28px, 5svh, 56px); text-align: center; }
-.cover.cover .coverCopy h1 { max-width: none; font-size: clamp(36px, min(5vw, 9svh), 92px); letter-spacing: -.035em; line-height: 1; text-wrap: balance; color: white; }
-.coverCopy em { color: var(--gold-light); font-style: normal; }
-.coverCopy p { max-width: 62ch; margin: clamp(10px, 1.6svh, 18px) 0 clamp(14px, 2.4svh, 26px); font-size: clamp(16px, 1.25vw, 21px); line-height: 1.55; text-wrap: balance; }
-
 .center { text-align: center; }
 .page h2 { font-family: var(--font-poppins), sans-serif; font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.12; color: var(--navy); text-wrap: balance; }
 .page h2 em { font-style: normal; color: var(--gold); }
@@ -57,11 +41,8 @@ a.product:hover { box-shadow: 0 40px 70px -40px #10294c99, 0 0 0 1px var(--gold)
   }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes drift { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
-  .world b::after { animation: wave 7s cubic-bezier(.2, .5, .4, 1) infinite; }
-  @keyframes wave { from { opacity: 1; scale: .04; } to { opacity: 0; scale: 1; } }
 }
 @media (max-width: 900px) {
-  .world { --w: 175svh; top: 15svh; }
     .shipping { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
   .story { padding-inline: 6vw; animation: none; }
   .routes { border-radius: 0; }

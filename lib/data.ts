@@ -53,7 +53,7 @@ export const products: Product[] = [
     slug: 'multi-purpose-flour',
     weight: 25,
     category: 'general',
-    use: 'Günlük tarifler',
+    use: 'Kek, hamur işi, chapati ve roti',
     image: '/multi-purpose-flour.png',
     description: 'Çok yönlü kullanım alanına sahiptir. Kek, hamur işleri, chapati ve roti ekmeği üretiminde kullanılabilir.',
     specs: [

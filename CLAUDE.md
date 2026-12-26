@@ -1221,8 +1221,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.
 - **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
-- **İhracat** (26.12.2026): kapakta noktalı dünya haritası (`dunya-noktali.svg`; ışık Tekirdağ'dan yayılır, doğrulanmamış
-  ülke veya rota gösterilmez), solda metin sağda kenara taşan harita
+- **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
+  gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
+  hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita
   görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
   ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/export-range.ts` içindedir

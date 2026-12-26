@@ -126,7 +126,7 @@ export const translations = {
     },
     productUse: {
       'biscuit-flour': 'Bisküvi ve kurabiye',
-      'multi-purpose-flour': 'Günlük tarifler',
+      'multi-purpose-flour': 'Kek, hamur işi, chapati ve roti',
       'baker-flour': 'El yapımı ekmek',
       'baker-plus-flour': 'Özel ekmek çeşitleri',
       'super-baker-flour': 'Profesyonel fırıncılık',
@@ -577,7 +577,7 @@ export const translations = {
     },
     productUse: {
       'biscuit-flour': 'Biscuits and cookies',
-      'multi-purpose-flour': 'Everyday recipes',
+      'multi-purpose-flour': 'Cakes, pastries, chapati and roti',
       'baker-flour': 'Artisan bread',
       'baker-plus-flour': 'Specialty breads',
       'super-baker-flour': 'Professional baking',
