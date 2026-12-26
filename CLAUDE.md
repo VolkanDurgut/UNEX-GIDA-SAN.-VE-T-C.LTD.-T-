@@ -1221,7 +1221,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.
 - **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
-- **İhracat:** ambalaj, belge, teslimat, çuvallar ve gramaj, ince belge şeridi.
+- **İhracat** (26.12.2026): kapakta noktalı dünya haritası (`dunya-noktali.svg`; ışık Tekirdağ'dan yayılır, doğrulanmamış
+  ülke veya rota gösterilmez), tır fotoğrafı (plakalar bulanık, 1024 px; daha geniş gösterilmez), kaydırdıkça
+  ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
+  ürün kartları, belge şeridi, teklif. Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
+  Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.
 
 Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üretildi** ("işlendi" yazılmaz);
 700 ton/gün üretim, 65.000 ton buğday ve ürün depolama; 30+ yıl **deneyimdir**, "değirmencilik" veya
