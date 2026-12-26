@@ -140,7 +140,7 @@ export const translations = {
       shippingTitle: 'Üretimden',
       shippingTitleEm: 'sevkiyata',
       shippingText: [
-        'Unex’in ihracat gücü, **30 yılı aşan tahıl ticareti deneyimine** dayanır. Bugüne kadar **1 milyon tonun üzerinde un** üreten şirket, ürünlerini **50’den fazla ülkeye** ulaştırır.',
+        'Unex’in ihracat gücü, **30 yılı aşan tahıl ticareti deneyimine** dayanır. Bugüne kadar **1 milyon tonun üzerinde un** üreten şirket, ürünlerini **50’den fazla ülkeye** ihraç eder. Unex unu; **Afrika, Orta Doğu, Avrupa, Asya ve Amerika’daki** üreticilere ulaşır.',
         'Tekirdağ’daki entegre tesis, **günlük 700 ton üretim** ve **65.000 ton buğday ve ürün depolama** kapasitesine sahiptir. Bu kapasite, yüksek hacimli siparişlerin planlı biçimde karşılanmasını destekler.',
         'Tesisin **uluslararası limanlara yakın konumu**, sevkiyat planlamasında ihracat ortaklarına avantaj sağlar. Yükleme siparişle birlikte planlanır; belgeler ihracat sürecine uygun hazırlanır.',
         'Unex; ekmek, bisküvi, makarna ve noodle üreticileri için **altı un çeşidi** üretir. Her sevkiyatta **aynı formülasyonu ve ürün performansını** korumayı hedefler.',
@@ -581,7 +581,7 @@ export const translations = {
       shippingTitle: 'From milling',
       shippingTitleEm: 'to shipment',
       shippingText: [
-        'Unex builds its export strength on **more than 30 years of grain trade experience**. Having produced **over 1 million tons of flour** to date, the company delivers its products to **more than 50 countries**.',
+        'Unex builds its export strength on **more than 30 years of grain trade experience**. Having produced **over 1 million tons of flour** to date, the company exports its products to **more than 50 countries**. Unex flour reaches producers in **Africa, the Middle East, Europe, Asia and the Americas**.',
         'The integrated mill in Tekirdağ has a capacity of **700 tons of production per day** and **65,000 tons of wheat and product storage**. This capacity helps high-volume orders to be met as planned.',
         'The mill’s location **close to international ports** gives export partners an advantage in shipment planning. Loading is planned together with the order, and documents are prepared for the export process.',
         'Unex produces **six types of flour** for bread, biscuit, pasta and noodle producers. It aims to keep **the same formulation and product performance** in every shipment.',

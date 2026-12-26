@@ -1227,6 +1227,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
   ürün kartları, belge şeridi, teklif. Kart görselleri `public/media/urunler/`
   (altı un, altı görsel; ayrı pastalık/kruvasan unu yok). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
+  İhracat bölgeleri kullanıcı onaylı (26.12.2026): Afrika, Orta Doğu, Avrupa, Asya, Amerika.
   Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.
 
 Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üretildi** ("işlendi" yazılmaz);
