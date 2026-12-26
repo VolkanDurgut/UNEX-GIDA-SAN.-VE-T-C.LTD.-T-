@@ -6,25 +6,35 @@ import { ExportQuote } from './export-quote';
 import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
 import { CertificateList } from './certificate-list';
-import { formatSpec, products } from '@/lib/data';
+import { formatSpec } from '@/lib/data';
+import { exportRange, type ExportFlour } from '@/lib/export-range';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './export-page.module.css';
-
-/** Her unun yanında gösterilen ürün; katalogdaki kullanım alanlarından seçildi. */
-const foods: Record<string, string> = {
-  'biscuit-flour': 'biskuvi',
-  'multi-purpose-flour': 'yufka',
-  'baker-flour': 'baget',
-  'baker-plus-flour': 'koy-ekmegi',
-  'super-baker-flour': 'tost-ekmegi',
-  'noodle-and-pasta-flour': 'makarna',
-};
 
 export function ExportPageContent({ lang }: { lang: Lang }) {
   const { exportPage: t, nav } = translations[lang];
   const tr = lang === 'tr';
   const uses: Record<string, string> = translations[lang].productUse;
   const specLabels: Record<string, string> = tr ? {} : translations.en.specLabels;
+
+  const card = ({ slug, name, image, specs, food }: ExportFlour) => (
+    <>
+      <span className={styles.visual}>
+        <span className={styles.food}><Image src={`/media/urunler/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
+        <span className={styles.bag}><Image src={image} alt="" fill sizes="(max-width: 1100px) 48vw, 340px" /></span>
+      </span>
+      <span className={styles.info}>
+        <strong>{name}</strong>
+        <small>{uses[slug]}</small>
+      </span>
+      <span className={styles.specs}>
+        {specs.map(([label, value]) => (
+          <span key={label} className={styles.spec}><span>{specLabels[label] ?? label}</span><b>{formatSpec(value, lang)}</b></span>
+        ))}
+        <span className={styles.spec}><span>{t.bag}</span><b>{t.bagValue}</b></span>
+      </span>
+    </>
+  );
 
   return (
     <main className={`page-main ${styles.page}`}>
@@ -59,22 +69,13 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
         <div className={`container ${styles.center}`}>
           <h2 id="range-title">{t.rangeTitle} <em>{t.rangeTitleEm}</em></h2>
           <RevealGroup className={styles.products}>
-            {products.map(({ slug, name, image, specs }) => (
-              <RevealItem key={slug}>
-                <Link className={styles.product} href={`${tr ? '/urunlerimiz' : '/en/products'}/${slug}`}>
-                  <span className={styles.visual}>
-                    <span className={styles.food}><Image src={`/media/urunler/${foods[slug]}.webp`} alt="" fill sizes="(max-width: 700px) 62vw, 400px" /></span>
-                    <span className={styles.bag}><Image src={image!} alt="" fill sizes="(max-width: 700px) 60vw, 360px" /></span>
-                  </span>
-                  <span className={styles.info}>
-                    <strong>{name}</strong>
-                    <small>{uses[slug]}</small>
-                    {specs.map(([label, value]) => (
-                      <span key={label} className={styles.spec}><span>{specLabels[label] ?? label}</span><b>{formatSpec(value, lang)}</b></span>
-                    ))}
-                    <span className={styles.spec}><span>{t.bag}</span><b>{t.bagValue}</b></span>
-                  </span>
-                </Link>
+            {exportRange.map((flour) => (
+              <RevealItem key={flour.slug}>
+                {flour.hasPage ? (
+                  <Link className={styles.product} href={`${tr ? '/urunlerimiz' : '/en/products'}/${flour.slug}`}>{card(flour)}</Link>
+                ) : (
+                  <div className={styles.product}>{card(flour)}</div>
+                )}
               </RevealItem>
             ))}
           </RevealGroup>
