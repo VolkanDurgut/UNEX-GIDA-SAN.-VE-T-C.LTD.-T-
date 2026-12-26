@@ -1,0 +1,39 @@
+.stage { display: flex; flex-direction: column; }
+.show { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4.5rem); margin-top: clamp(1rem, 2.4vw, 2.5rem); }
+.scene { position: relative; aspect-ratio: 1.06; perspective: 1500px; }
+.mound, .front { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+/* Çuvalın dibi una gömülü görünsün: aynı un tepesinin alt kısmı çuvalın önünde. */
+.front { mask-image: linear-gradient(transparent 54%, #000 63%); }
+.bag { position: absolute; left: -3%; bottom: 8.5%; width: 85%; }
+.bag img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 22px #45321933); transition: scale .9s var(--ease-out); }
+.food { position: absolute; right: -5%; bottom: 1%; width: 44%; aspect-ratio: 1.1; }
+.food img { object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: scale .9s var(--ease-out); }
+.scene:hover :is(.bag, .food) img { scale: 1.05; }
+.use { font-size: 15px; font-weight: 600; color: var(--gold-ink); }
+.info h3 { margin-top: .35rem; font-family: var(--font-poppins), sans-serif; font-size: clamp(1.8rem, 3vw, 2.9rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: var(--navy); }
+.text { margin-block: 1rem 1.1rem; min-height: 5.1em; max-width: 34em; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.7; color: var(--gray); text-wrap: pretty; }
+.info dl { margin: 0; }
+.info dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .7rem; border-top: 1px solid #10294c1f; }
+.info dt { color: var(--gray); }
+.info dd { margin: 0; font-weight: 600; color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.5rem; }
+.picker { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); margin-top: clamp(1.75rem, 3.4vw, 3.25rem); }
+.picker button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 12px; border: 0; border-bottom: 3px solid #10294c1f; font: 600 14px/1.3 var(--font-inter), sans-serif; color: var(--gray); background: none; cursor: pointer; transition: border-color .3s, color .3s; }
+.picker button[aria-pressed="true"] { border-color: var(--gold); color: var(--navy); }
+.picker button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.picker span { position: relative; display: block; width: min(100%, 108px); aspect-ratio: 1.3; }
+.picker img { object-fit: contain; opacity: .78; transition: opacity .3s, scale .4s var(--ease-out); }
+.picker button:is([aria-pressed="true"], :hover) img { opacity: 1; scale: 1.1; }
+@media (prefers-reduced-motion: no-preference) {
+  .bag { animation: turn .85s cubic-bezier(.2, .7, .2, 1) both; }
+  .food { animation: land .7s cubic-bezier(.2, .7, .2, 1) .12s both; }
+}
+@keyframes turn { from { opacity: 0; transform: translateX(-14%) rotateY(58deg); } }
+@keyframes land { from { opacity: 0; transform: translateY(-9%); } }
+@media (max-width: 900px) {
+  .show { grid-template-columns: minmax(0, 1fr); }
+  .scene { width: min(100%, 520px); margin-inline: auto; }
+  .text { min-height: 0; }
+  .picker { grid-template-columns: repeat(4, minmax(0, 1fr)); order: -1; margin-block: 1.5rem .5rem; }
+}
+@media (max-width: 560px) { .picker button { font-size: 12.5px; padding: 8px 2px; } }

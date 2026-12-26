@@ -18,7 +18,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import shelf from './product-showcase.module.css';
-import { products } from '@/lib/data';
+import { mainProducts } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { DURATION, EASE } from '@/lib/motion';
@@ -127,10 +127,10 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           </div>
         </div>
         <div className={shelf.track} ref={trackRef} id="flour-track">
-          {products.map(product => (
+          {mainProducts.map(product => (
             <Link key={product.slug} href={r.product + product.slug} className={shelf.product}>
               <span className={shelf.pack}>
-                <Image src={product.image ?? '/logo.png'} fill unoptimized alt="" />
+                <Image src={product.image} fill unoptimized alt="" />
               </span>
               <span>{product.name}</span>
             </Link>

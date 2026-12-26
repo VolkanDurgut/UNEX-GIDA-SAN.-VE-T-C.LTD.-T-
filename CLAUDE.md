@@ -1220,15 +1220,18 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Politika metni resmîdir (`lib/quality-policy.ts`), kısaltılmaz; "biz" dili yalnızca bu metinde kalır.
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.
-- **Ürünlerimiz:** filtre, teknik değer tablosu, müşteriye özel formülasyon.
+- **Ürünlerimiz:** 16 un. Kapak `flour-cover.tsx`: gün doğarken çuvallar undan yükselir; zemin, maske ve konumlar
+  (`public/media/un`, `lib/flour-scenes.ts`) aynı sahneden üretildi, elle değiştirilmez. Sonra un seçici (`product-stage.tsx`),
+  teknik değer tablosu, özel formülasyon. Her unun kendi sayfası var (`product-detail.tsx`): teknik profil, ürün bilgileri, teklif.
+  Veri `lib/data.ts`, metin `lib/product-copy.ts`. Raf ömrü, saklama, elek ve renk bilgisi kullanıcı onaylıdır; elek ve renk
+  tam buğday ununda gösterilmez. Hamur özellikleri, besin değeri ve işletme kayıt numarası bekleniyor. Çuvallarda ağırlık yazmaz.
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita
   görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
-  ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/export-range.ts` içindedir
-  (altı unun değerleri `lib/data.ts`, on yeni unun değerleri burada; teklif formu da bu listeyi kullanır). Yeni on unun
-  ürün sayfası henüz yok (`hasPage: false`), teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
+  ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/data.ts` içindedir
+  (teklif formu da bu listeyi kullanır). Yeni on unun teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
   `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
   uygun olduğu ürünler toplu durur: chapati, kek, ekmek ve hamur işleri (kullanıcı isteği). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
   İhracat bölgeleri kullanıcı onaylı (26.12.2026): Afrika, Orta Doğu, Avrupa, Asya, Amerika.

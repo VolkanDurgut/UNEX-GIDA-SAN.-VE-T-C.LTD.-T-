@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { formatSpec } from '@/lib/data';
-import { exportRange } from '@/lib/export-range';
+import { formatSpec, products } from '@/lib/data';
+
 import { translations, type Lang } from '@/lib/translations';
 
 const TOTAL_STEPS = 3;
@@ -19,6 +19,8 @@ type StepError = 'product' | 'quantity' | 'destination' | null;
 type QuoteWizardProps = {
   lang: Lang;
   onClose: () => void;
+  /** Ürün sayfasından açılınca o un seçili gelir. */
+  product?: string;
 };
 
 /** "Fiyat Teklifi Al" sihirbazı (Faz 71): üç kısa soru (ürün → miktar → varış
@@ -28,7 +30,7 @@ type QuoteWizardProps = {
  *  tüm bilgi yalnızca `wa.me/<numara>?text=` bağlantısına kodlanır; böylece
  *  ek bir tablo/RLS/KVKK yüzeyi doğmaz. Fiyat, kapasite veya teslim süresi
  *  ile ilgili hiçbir iddia içermez. */
-export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
+export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: QuoteWizardProps) {
   const t = translations[lang].quoteWizard;
   const contact = translations[lang].contact;
   const productUse = translations[lang].productUse;
@@ -37,7 +39,7 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   const specLabels: Record<string, string> = lang === 'en' ? translations.en.specLabels : {};
 
   const [step, setStep] = useState(0);
-  const [product, setProduct] = useState('');
+  const [product, setProduct] = useState(initialProduct);
   const [quantity, setQuantity] = useState('');
   const [destination, setDestination] = useState('');
   const [note, setNote] = useState('');
@@ -64,7 +66,7 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
   const productLabel =
     product === ADVICE_VALUE
       ? t.messageAdvice
-      : (exportRange.find((p) => p.slug === product)?.name ?? '');
+      : (products.find((p) => p.slug === product)?.name ?? '');
   const quantityLabel = quantityValid ? `${quantityNumber} ${t.messageUnit}` : '';
 
   const message = [
@@ -186,7 +188,7 @@ export function QuoteWizard({ lang, onClose }: QuoteWizardProps) {
                     <fieldset className="checkbox-fieldset">
                       <legend>{t.productLabel}</legend>
                       <div className="quote-option-list">
-                        {exportRange.map((p) => (
+                        {products.map((p) => (
                           <label key={p.slug} className="checkbox-item quote-option">
                             <input
                               type="radio"

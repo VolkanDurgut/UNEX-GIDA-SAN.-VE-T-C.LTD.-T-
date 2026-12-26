@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ProductDetail } from '@/components/product-detail';
 import { products } from '@/lib/data';
+import { productCopy } from '@/lib/product-copy';
 import { translations } from '@/lib/translations';
 
 export function generateStaticParams() {
@@ -16,14 +17,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
-
-  const t = translations.en;
-  const description = t.productDescription[slug as keyof typeof t.productDescription] ?? product.description;
-  const use = t.productUse[slug as keyof typeof t.productUse] ?? product.use;
+  const copy = productCopy.en[slug];
 
   return {
     title: product.name,
-    description: `${description} Use: ${use}.`,
+    description: `${copy.text} ${translations.en.productDetail.rows.uses}: ${copy.uses}.`,
     alternates: {
       canonical: `/en/products/${product.slug}`,
       languages: {
@@ -35,7 +33,7 @@ export async function generateMetadata({
       ? {
           locale: 'en_US',
           url: `/en/products/${product.slug}`,
-          images: [{ url: product.image, width: 800, height: 800, alt: product.name }],
+          images: [{ url: product.image, width: 1200, height: 1200, alt: product.name }],
         }
       : undefined,
   };

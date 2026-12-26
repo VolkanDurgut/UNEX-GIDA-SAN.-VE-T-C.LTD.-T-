@@ -6,8 +6,7 @@ import { ExportCover } from './export-cover';
 import { ExportQuote } from './export-quote';
 import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
-import { formatSpec } from '@/lib/data';
-import { exportRange, type ExportFlour } from '@/lib/export-range';
+import { formatSpec, products, type Product } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import styles from './export-page.module.css';
 
@@ -17,7 +16,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
   const uses: Record<string, string> = translations[lang].productUse;
   const specLabels: Record<string, string> = tr ? {} : translations.en.specLabels;
 
-  const card = ({ slug, name, image, specs, food }: ExportFlour) => (
+  const card = ({ slug, name, image, specs, food }: Product) => (
     <>
       <span className={styles.visual}>
         <span className={styles.food}><Image src={`/media/urunler/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
@@ -65,13 +64,9 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
         <div className={`container ${styles.center}`}>
           <h2 id="range-title">{t.rangeTitle} <em>{t.rangeTitleEm}</em></h2>
           <RevealGroup className={styles.products}>
-            {exportRange.map((flour) => (
+            {products.map((flour) => (
               <RevealItem key={flour.slug}>
-                {flour.hasPage ? (
-                  <Link className={styles.product} href={`${tr ? '/urunlerimiz' : '/en/products'}/${flour.slug}`}>{card(flour)}</Link>
-                ) : (
-                  <div className={styles.product}>{card(flour)}</div>
-                )}
+                <Link className={styles.product} href={`${tr ? '/urunlerimiz' : '/en/products'}/${flour.slug}`}>{card(flour)}</Link>
               </RevealItem>
             ))}
           </RevealGroup>

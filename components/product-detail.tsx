@@ -1,69 +1,128 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, PackageOpen } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { formatSpec, products, type Product } from '@/lib/data';
+import { productCopy } from '@/lib/product-copy';
 import { translations, type Lang } from '@/lib/translations';
-import { ProductCard } from './product-card';
-import { RevealGroup, RevealItem } from './motion-primitives';
-import styles from './product-catalog.module.css';
+import { ExportQuote } from './export-quote';
+import { FlourCover } from './flour-cover';
+import { Reveal, RevealGroup, RevealItem } from './motion-primitives';
+import listing from './product-listing.module.css';
+import styles from './product-detail.module.css';
+
+const number = (value: string) => Number(value.replace(/[^\d,]/g, '').replace(',', '.'));
+/** Bir teknik değerin 16 un içindeki yeri (%). Kül değerleri çok dağınık olduğu için ölçek logaritmiktir. */
+const position = (value: number, all: number[]) => {
+  const [low, high] = [Math.log(Math.min(...all)), Math.log(Math.max(...all))];
+  return 3 + ((Math.log(value) - low) / (high - low || 1)) * 94;
+};
 
 export function ProductDetail({ product, lang }: { product: Product; lang: Lang }) {
   const t = translations[lang];
-  const english = lang === 'en';
-  const description = english
-    ? t.productDescription[product.slug as keyof typeof t.productDescription] ?? product.description
-    : product.description;
-  const specLabels: Readonly<Record<string, string>> | undefined = english ? translations.en.specLabels : undefined;
+  const d = t.productDetail;
+  const copy = productCopy[lang][product.slug];
+  const uses = t.productUse as Record<string, string>;
+  const specLabels: Record<string, string> = lang === 'en' ? translations.en.specLabels : {};
+  const base = lang === 'en' ? '/en/products' : '/urunlerimiz';
+  const index = products.indexOf(product);
+  const related = [1, 2, 3, 4].map((step) => products[(index + step) % products.length]);
+  const scene = [{ slug: product.slug, src: `/media/un/${product.slug}.webp` }, { slug: product.food, src: `/media/urunler/${product.food}.webp`, food: true }];
+
+  const whole = product.slug === 'whole-wheat-flour';
+  const rows: [string, string][] = [
+    [d.rows.uses, copy.uses],
+    [d.rows.type, whole ? d.typeWhole : d.type],
+    [d.rows.storage, d.storage],
+    [d.rows.shelf, d.shelf],
+    // Elek ve renk değeri beyaz un içindir; tam buğday ununun kendi değeri gelince eklenir.
+    ...(whole ? [] : [[d.rows.sieve, d.sieve], [d.rows.look, d.look]] as [string, string][]),
+    [d.rows.lab, d.lab],
+    [d.rows.allergen, d.allergen],
+    [d.rows.bag, t.exportPage.bagValue],
+    [d.rows.hs, '1101.00'],
+    [d.rows.maker, 'Unex Gıda San. ve Tic. Ltd. Şti.'],
+    [d.rows.origin, d.origin],
+  ];
 
   return (
-    <main className={`page-main ${styles.detail}`}>
-      <section className={styles.detailIntro} aria-labelledby="product-title">
+    <main className="page-main">
+      <FlourCover scene="urun" items={{ wide: scene, tall: scene }}>
+        <Link className={styles.back} href={base}><ArrowLeft size={16} aria-hidden="true" />{t.nav.products}</Link>
+        <h1 className="ph-hero-title">{product.name}</h1>
+        <p>{uses[product.slug]}</p>
+        <ExportQuote lang={lang} product={product.slug} />
+      </FlourCover>
+
+      <section className={styles.story} aria-labelledby="product-story">
+        <Reveal className="container">
+          <h2 id="product-story" className={listing.heading}>{copy.title[0]} <em>{copy.title[1]}</em></h2>
+          <p>{copy.text}</p>
+        </Reveal>
+      </section>
+
+      <section className={styles.profile} aria-labelledby="product-profile">
         <div className="container">
-          <Link className={styles.back} href={english ? '/en/products' : '/urunlerimiz'}>
-            <ArrowLeft size={17} aria-hidden="true" /> {t.nav.products}
-          </Link>
-          <div className={styles.detailLayout}>
-            <div className={styles.details}>
-              <p className="ph-label">{t.productDetail.eyebrow}</p>
-              <h1 id="product-title">{product.name}</h1>
-              <p className={styles.description}>{description}</p>
-              <dl className={styles.specs}>
-                {product.specs.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{specLabels?.[label] ?? label}</dt>
-                    <dd>{formatSpec(value, lang)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link className="ph-btn ph-btn-gold" href={english ? '/en/contact?form=message' : '/iletisim?form=message'}>
-                {t.productDetail.cta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className={styles.pack}>
-              {product.image ? (
-                <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 900px) 88vw, 560px" />
-              ) : (
-                <div className="placeholder">
-                  <PackageOpen size={32} aria-hidden="true" />
-                  {t.productDetail.placeholder.replace('\n', ' ')}
+          <h2 id="product-profile" className={listing.heading}>{d.profileTitle} <em>{d.profileTitleEm}</em></h2>
+          <dl className={styles.scales}>
+            {product.specs.map(([label, value]) => {
+              const all = products.flatMap(({ specs }) => specs.filter(([name]) => name === label).map(([, v]) => number(v)));
+              const at = position(number(value), all);
+              return (
+                <div key={label}>
+                  <dt>{specLabels[label] ?? label}</dt>
+                  <dd>
+                    <span className={styles.scale} aria-hidden="true">
+                      {[...new Set(all)].map((v) => <i key={v} style={{ left: `${position(v, all)}%` }} />)}
+                      <u style={{ width: `${at}%` }} />
+                      <b style={{ left: `${at}%` }} />
+                    </span>
+                    <strong>{formatSpec(value, lang)}</strong>
+                  </dd>
                 </div>
-              )}
-            </div>
-          </div>
+              );
+            })}
+          </dl>
+          <p className={styles.note}>{d.profileNote}</p>
         </div>
+      </section>
+
+      <section className={styles.info} aria-labelledby="product-info">
+        <Reveal className="container">
+          <h2 id="product-info" className={listing.heading}>{d.infoTitle} <em>{d.infoTitleEm}</em></h2>
+          <dl className={styles.rows}>
+            {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            <div>
+              <dt>{d.rows.certificates}</dt>
+              <dd><Link href={lang === 'en' ? '/en/production#belgeler' : '/uretim#belgeler'}>ISO 9001, ISO 22000, {lang === 'en' ? 'Halal' : 'Helal'}<ArrowRight size={15} aria-hidden="true" /></Link></dd>
+            </div>
+          </dl>
+        </Reveal>
       </section>
 
       <section className={styles.related} aria-labelledby="related-products">
         <div className="container">
-          <p className="ph-label">{t.productDetail.relatedEyebrow}</p>
-          <h2 id="related-products" className="ph-h2">{t.productDetail.relatedTitle}</h2>
+          <h2 id="related-products" className={listing.heading}>{d.relatedTitle} <em>{d.relatedTitleEm}</em></h2>
           <RevealGroup className={styles.relatedGrid}>
-            {products.filter((item) => item.slug !== product.slug).map((item) => (
-              <RevealItem key={item.slug}>
-                <ProductCard product={item} lang={lang} />
+            {related.map(({ slug, name, food, image }) => (
+              <RevealItem key={slug}>
+                <Link href={`${base}/${slug}`}>
+                  <span className={styles.pair}>
+                    <span><Image src={image} alt="" fill sizes="(max-width: 700px) 40vw, 260px" /></span>
+                    <span><Image src={`/media/urunler/${food}.webp`} alt="" fill sizes="(max-width: 700px) 32vw, 190px" /></span>
+                  </span>
+                  <strong>{name}</strong>
+                  <small>{uses[slug]}</small>
+                </Link>
               </RevealItem>
             ))}
           </RevealGroup>
+          <Reveal className={styles.closing}>
+            <h2 className={listing.heading}>{d.closingTitle} <em>{d.closingTitleEm}</em></h2>
+            <div>
+              <ExportQuote lang={lang} product={product.slug} />
+              <Link className="ph-link" href={base}>{d.all}<ArrowRight size={17} aria-hidden="true" /></Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>

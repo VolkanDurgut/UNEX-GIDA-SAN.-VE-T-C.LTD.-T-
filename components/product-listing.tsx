@@ -1,34 +1,33 @@
 import { ArrowDown } from 'lucide-react';
-import { PageHero } from './page-hero';
-import { ProductFilterGrid } from './product-filter-grid';
+import { FlourCover, type SceneItem } from './flour-cover';
 import { ProductCompare } from './product-compare';
+import { ProductStage } from './product-stage';
+import { products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
-import styles from './product-catalog.module.css';
+import styles from './product-listing.module.css';
+
+/** Kapaktaki diziliş: arkadan öne, soldan sağa (önde en çok kullanılan unlar). */
+const order = ['cake', 'croissant', 'whole-wheat', 'paratha', 'kadayif', 'baklava', 'tortilla', 'noodle-and-pasta', 'chapati', 'biscuit', 'super-baker', 'pizza', 'arabic-bread', 'baker', 'multi-purpose', 'baker-plus'];
 
 export function ProductListing({ lang }: { lang: Lang }) {
   const t = translations[lang];
+  const path = lang === 'tr' ? '/urunlerimiz/' : '/en/products/';
+  const items: SceneItem[] = order.map((key) => {
+    const { slug } = products.find((product) => product.slug === `${key}-flour`)!;
+    return { slug, src: `/media/un/${slug}.webp`, href: path + slug };
+  });
 
   return (
-    <main className={`page-main ${styles.listing}`}>
-      <PageHero
-        eyebrow={t.products.eyebrow}
-        title={t.products.title}
-        text={t.products.text}
-        video="/urunlerimiz-hero.mp4"
-        action={
-          <a className="ph-btn ph-btn-gold" href="#product-range">
-            {t.home.hero.cta} <ArrowDown size={18} aria-hidden="true" />
-          </a>
-        }
-      />
-      <section
-        id="product-range"
-        className={`section-padding product-list-section ${styles.range}`}
-        aria-labelledby="product-range-title"
-      >
+    <main className="page-main">
+      <FlourCover scene="liste" items={{ wide: items, tall: items }}>
+        <h1 className="ph-hero-title">{t.products.title}</h1>
+        <p>{t.products.text}</p>
+        <a className="ph-btn ph-btn-gold" href="#product-range">{t.home.hero.cta} <ArrowDown size={18} aria-hidden="true" /></a>
+      </FlourCover>
+      <section id="product-range" className={styles.range} aria-labelledby="product-range-title">
         <div className="container">
-          <h2 id="product-range-title" className="ph-h2">{t.products.filterAria}</h2>
-          <ProductFilterGrid lang={lang} />
+          <h2 id="product-range-title" className={styles.heading}>{lang === 'tr' ? 'Her üretime' : 'A flour for'} <em>{lang === 'tr' ? 'uygun un' : 'every production'}</em></h2>
+          <ProductStage lang={lang} />
         </div>
       </section>
       <ProductCompare lang={lang} />

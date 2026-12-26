@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Instagram, Facebook, Linkedin } from 'lucide-react';
-import { products } from '@/lib/data';
+import { mainProducts } from '@/lib/data';
 import { translations } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import closing from './home-closing.module.css';
@@ -75,7 +75,7 @@ export function Footer() {
             <h2 id="home-footer-products">{t.productGroups}</h2>
             <ul>
               <li><Link href={productsHref}>{nav.products}</Link></li>
-              {products.map(({ slug, name }) => <li key={slug}><Link href={productHref(slug)}>{name}</Link></li>)}
+              {mainProducts.map(({ slug, name }) => <li key={slug}><Link href={productHref(slug)}>{name}</Link></li>)}
             </ul>
           </nav>
           <div>

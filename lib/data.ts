@@ -1,21 +1,11 @@
-/** Ürünlerimiz sayfasındaki filtre kategorileri (Faz 69). Yalnızca ürün
- *  açıklamalarında zaten yazan kullanım alanlarından türetildi — yeni bir
- *  ürün/iddia eklenmedi. Yeni bir kategori eklerken `translations.ts`
- *  içindeki `products.categories` (TR+EN) de güncellenmeli. */
-export type ProductCategory = 'biscuit' | 'bread' | 'pasta' | 'general';
-
-export const productCategories: ProductCategory[] = ['biscuit', 'bread', 'pasta', 'general'];
-
 export type Product = {
   name: string;
   slug: string;
-  category: ProductCategory;
-  use: string;
-  image?: string;
-  description: string;
+  /** Yanında gösterilen, bu unla yapılan ürün: `public/media/urunler/<food>.webp`. */
+  food: string;
+  /** Çuval görseli: `public/media/cuvallar/<slug>.webp`. Üzerinde ağırlık yazmaz (ambalaj isteğe göre). */
+  image: string;
   specs: [string, string][];
-  /** Çuval ağırlığı (kg), katalogdaki gibi. */
-  weight: number;
 };
 
 /** Teknik değerler Türkçe biçimde tutulur ('%9,5 min.'); İngilizcede '9.5% min.' yazılır. */
@@ -32,101 +22,45 @@ export const certificates = [
   { file: 'helal', name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', label: { tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' }, valid: '2028-01-26' },
 ];
 
+function flour(name: string, food: string, protein: string, gluten: string | null, ash: string, moisture = '14,5'): Product {
+  const slug = name.toLowerCase().replaceAll(' ', '-');
+  return {
+    name,
+    slug,
+    food,
+    image: `/media/cuvallar/${slug}.webp`,
+    specs: [
+      ['Protein', `%${protein} min.`],
+      ...(gluten ? [['Gluten', `%${gluten} min.`] as [string, string]] : []),
+      ['Kül', `%${ash} max.`],
+      ['Nem', `%${moisture} max.`],
+    ],
+  };
+}
+
+/** Ürün gamı. Metinler `lib/product-copy.ts`, kısa kullanım alanları `translations.ts` → `productUse` (TR + EN). */
 export const products: Product[] = [
-  {
-    name: 'Biscuit Flour',
-    slug: 'biscuit-flour',
-    weight: 25,
-    category: 'biscuit',
-    use: 'Bisküvi ve kurabiye',
-    image: '/biscuit-flour.png',
-    description: 'Lezzetin unu. Bisküvi, gofret, kek, samosa ve anjera ekmeği üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%9,5 min.'],
-      ['Gluten', '%22 min.'],
-      ['Kül', '%0,65 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
-  {
-    name: 'Multi-Purpose Flour',
-    slug: 'multi-purpose-flour',
-    weight: 25,
-    category: 'general',
-    use: 'Kek, hamur işi, chapati ve roti',
-    image: '/multi-purpose-flour.png',
-    description: 'Çok yönlü kullanım alanına sahiptir. Kek, hamur işleri, chapati ve roti ekmeği üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%10,5 min.'],
-      ['Gluten', '%25 min.'],
-      ['Kül', '%0,65 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
-  {
-    name: 'Baker Flour',
-    slug: 'baker-flour',
-    weight: 50,
-    category: 'bread',
-    use: 'El yapımı ekmek',
-    image: '/baker-flour.png',
-    description:
-      'Kalite ve maliyet dengesini en iyi şekilde sağlayan bir fırıncılık unudur. En çok tercih edilen buğday unumuzdur. Baget, batard ve francala ekmeği üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%11,5 min.'],
-      ['Gluten', '%27 min.'],
-      ['Kül', '%0,65 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
-  {
-    name: 'Baker Plus Flour',
-    slug: 'baker-plus-flour',
-    weight: 50,
-    category: 'bread',
-    use: 'Özel ekmek çeşitleri',
-    image: '/baker-plus-flour.png',
-    description:
-      'Fırınlar için yüksek kalite ve yüksek performanslı bir buğday unudur. Baget, batard ve francala ekmeği üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%12,5 min.'],
-      ['Gluten', '%29 min.'],
-      ['Kül', '%0,60 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
-  {
-    name: 'Super Baker Flour',
-    slug: 'super-baker-flour',
-    weight: 50,
-    category: 'bread',
-    use: 'Profesyonel fırıncılık',
-    image: '/super-baker-flour.png',
-    description:
-      'Daha yüksek verim için özel olarak tasarlanmış sert buğday unudur. Hamburger ekmeği, tost ekmeği ve beyaz somun üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%13,0 min.'],
-      ['Gluten', '%32 min.'],
-      ['Kül', '%0,55 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
-  {
-    name: 'Noodle and Pasta Flour',
-    slug: 'noodle-and-pasta-flour',
-    weight: 25,
-    category: 'pasta',
-    use: 'Makarna ve erişte',
-    image: '/noodle-and-pasta-flour.png',
-    description: 'Sofranızdaki lezzet. Son ürüne mükemmel bir renk kazandırır. Noodle ve makarna üretiminde kullanılabilir.',
-    specs: [
-      ['Protein', '%13,5 min.'],
-      ['Gluten', '%32 min.'],
-      ['Kül', '%0,55 max.'],
-      ['Nem', '%14 max.'],
-    ],
-  },
+  flour('Multi-Purpose Flour', 'cok-amacli', '10,5', '25', '0,65', '14'),
+  flour('Baker Flour', 'baget', '11,5', '27', '0,65', '14'),
+  flour('Baker Plus Flour', 'koy-ekmegi', '12,5', '29', '0,60', '14'),
+  flour('Super Baker Flour', 'tost-ekmegi', '13,0', '32', '0,55', '14'),
+  flour('Pizza Flour', 'pizza', '12', '30', '0,50'),
+  flour('Arabic Bread Flour', 'pide-ekmegi', '11', '27,5', '0,65'),
+  flour('Chapati Flour', 'yufka', '11', '26', '0,65'),
+  flour('Tortilla Flour', 'tortilla', '12', '29', '0,75'),
+  flour('Paratha Flour', 'paratha', '10,5', '26', '0,65'),
+  flour('Whole Wheat Flour', 'tam-bugday', '10,5', null, '2,5'),
+  flour('Croissant Flour', 'kruvasan', '13', '32', '0,50'),
+  flour('Cake Flour', 'kek', '9,5', '25,5', '0,85'),
+  flour('Biscuit Flour', 'biskuvi', '9,5', '22', '0,65', '14'),
+  flour('Baklava Flour', 'baklava', '12', '30', '0,50'),
+  flour('Kadayif Flour', 'kadayif', '7', '21', '0,55'),
+  flour('Noodle and Pasta Flour', 'makarna', '13,5', '32', '0,55', '14'),
 ];
+
+/** Ana sayfada ve altbilgide gösterilen unlar. */
+export const mainProducts = ['biscuit', 'multi-purpose', 'baker', 'baker-plus', 'super-baker', 'noodle-and-pasta']
+  .map((key) => products.find(({ slug }) => slug === `${key}-flour`)!);
 
 export const values = [
   'Yüksek Kaliteli Hammadde',
