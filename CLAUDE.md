@@ -1202,7 +1202,9 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
-- **Yemek görselleri** (`public/media/urunler`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi.
+- **Yemek görselleri** (`public/media/yemek`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi. Bir görselin içeriği değişince dosya
+  adı/klasörü de değişir; aynı adla değiştirilen görsel Next önbelleğinden eski hâliyle gelir (27.12'de yaşandı).
+- **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
   kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
@@ -1235,7 +1237,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   (bilgilendirme metinleri ve ihracat evrakı ifadeleri 26.12'de kullanıcı isteğiyle kaldırıldı), teknik değerli
   ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/data.ts` içindedir
   (teklif formu da bu listeyi kullanır). Yeni on unun teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
-  `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
+  `public/media/yemek/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
   uygun olduğu ürünler toplu durur: chapati, kek, ekmek ve hamur işleri (kullanıcı isteği). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
   İhracat bölgeleri kullanıcı onaylı (26.12.2026): Afrika, Orta Doğu, Avrupa, Asya, Amerika.
   Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.

@@ -1,7 +1,7 @@
 export type Product = {
   name: string;
   slug: string;
-  /** Yanında gösterilen, bu unla yapılan ürün: `public/media/urunler/<food>.webp`. */
+  /** Yanında gösterilen, bu unla yapılan ürün: `public/media/yemek/<food>.webp`. */
   food: string;
   /** Çuval görseli: `public/media/cuvallar/<slug>.webp`. Üzerinde ağırlık yazmaz (ambalaj isteğe göre). */
   image: string;

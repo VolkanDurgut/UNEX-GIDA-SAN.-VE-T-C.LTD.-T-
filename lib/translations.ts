@@ -97,7 +97,7 @@ export const translations = {
         products: {
       eyebrow: 'UNEX PALETİ',
       title: 'Ürünlerimiz',
-      text: 'Ekmekten baklavaya, makarnadan bisküviye 16 çeşit un.',
+      text: 'Ekmekten baklavaya, makarnadan bisküviye Unex kalitesi.',
       detail: 'Ürün sayfası',
     },
     productDetail: {
@@ -152,7 +152,7 @@ export const translations = {
         'Unex’in ihracat gücü, **30 yılı aşan tahıl ticareti deneyimine** dayanır. Bugüne kadar **1 milyon tonun üzerinde un** üreten şirket, ürünlerini **50’den fazla ülkeye** ihraç eder. Unex unu; **Afrika, Orta Doğu, Avrupa, Asya ve Amerika’daki** üreticilere ulaşır.',
         'Tekirdağ’daki entegre tesis, **günlük 700 ton üretim** ve **65.000 ton buğday ve ürün depolama** kapasitesine sahiptir. Bu kapasite, yüksek hacimli siparişlerin planlı biçimde karşılanmasını destekler.',
         'Tesisin **uluslararası limanlara yakın konumu**, sevkiyat planlamasında ihracat ortaklarına avantaj sağlar. Yükleme, siparişle birlikte planlanır.',
-        'Unex, ekmekten makarnaya **16 çeşit un** üretir ve her sevkiyatta **aynı ürün performansını** hedefler.',
+        'Unex ununda **kalite her sevkiyatta aynıdır**. Bu istikrar, **sürdürülebilir üretim anlayışından** gelir.',
         'Üretim, **ISO 9001 kalite yönetimi**, **ISO 22000 gıda güvenliği** ve **Helal uygunluk** belgeleriyle yürütülür.',
       ],
       photoAlt: 'Türkiye’den dünyaya uzanan ihracat hatlarını ve bir konteyner gemisini gösteren harita',
@@ -535,7 +535,7 @@ export const translations = {
         products: {
       eyebrow: 'THE UNEX PALETTE',
       title: 'Our Products',
-      text: 'From bread to baklava, from pasta to biscuits: 16 types of flour.',
+      text: 'From bread to baklava, from pasta to biscuits: Unex quality.',
       detail: 'Product page',
     },
     productDetail: {
@@ -596,7 +596,7 @@ export const translations = {
         'Unex builds its export strength on **more than 30 years of grain trade experience**. Having produced **over 1 million tons of flour** to date, the company exports its products to **more than 50 countries**. Unex flour reaches producers in **Africa, the Middle East, Europe, Asia and the Americas**.',
         'The integrated mill in Tekirdağ has a capacity of **700 tons of production per day** and **65,000 tons of wheat and product storage**. This capacity helps high-volume orders to be met as planned.',
         'The mill’s location **close to international ports** gives export partners an advantage in shipment planning. Loading is planned together with the order.',
-        'Unex produces **16 types of flour**, from bread to pasta, and aims for **the same product performance** in every shipment.',
+        'Unex flour offers **the same quality in every shipment**. That consistency comes from a **sustainable approach to production**.',
         'Production is certified to **ISO 9001 for quality management** and **ISO 22000 for food safety**, and holds a **Halal certificate of compliance**.',
       ],
       photoAlt: 'Map with export routes reaching out from Türkiye and a container ship',

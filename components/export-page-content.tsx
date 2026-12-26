@@ -19,7 +19,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
   const card = ({ slug, name, image, specs, food }: Product) => (
     <>
       <span className={styles.visual}>
-        <span className={styles.food}><Image src={`/media/urunler/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
+        <span className={styles.food}><Image src={`/media/yemek/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
         <span className={styles.bag}><Image src={image} alt="" fill sizes="(max-width: 1100px) 48vw, 340px" /></span>
       </span>
       <span className={styles.info}>
