@@ -6,22 +6,21 @@ import geography from '@/lib/globe-land.json';
 import styles from './export-story.module.css';
 
 /*
- * Uydu görüntülü 3B dünya. Bölüm ekrana girince kamera Tekirdağ'a yakın başlar,
- * geri çekilip bütün dünyayı gösterir. Ek kütüphane kullanmaz (WebGL2).
+ * Uydu görüntülü 3B dünya. Bölüm ekrana girince ufuktan yükselir; seçili bölgeye döner ve o bölge aydınlanır.
+ * Dönüş bitince çizim durur, bu yüzden beklerken ekran kartını kullanmaz. Ek kütüphane yoktur (WebGL2).
  * Görüntüler: NASA Blue Marble / Black Marble, Natural Earth kara maskesi.
- * Rota veya ülke iddiası içermez; yalnızca Türkiye vurgulanır.
+ * Rota veya ülke iddiası içermez; bölge ışığı yumuşaktır, yalnızca Türkiye sınırıyla vurgulanır.
  */
 const RAD = Math.PI / 180;
 const [MILL_LAT, MILL_LON] = contactCoordinates; // Tekirdağ
-const START = { lon: 33.5, lat: 38.6 };
-const END = { lon: 36, lat: 27 };
-const INTRO_SECONDS = 4.2;
+/** Kürenin yalnızca üst kısmı görünür; bölge, görünen alanın ortasına bu kadar derece yukarıda gelir. */
+const LIFT = 31;
+const INTRO_SECONDS = 2.6;
 const DISTANCE = 3.4;
 const FOCAL = Math.sqrt(DISTANCE * DISTANCE - 1);
 const MAX_PIXELS = 1_800_000;
-const CALM_FRAME = 1000 / 32; // Açılıştan sonra ekran kartını yormamak için saniyede ~30 kare
-const TEXTURES = ['/media/earth-day.webp', '/media/earth-night.webp', '/media/earth-terrain.webp'];
-const UNIFORMS = ['mid', 'rad', 'lon', 'lat', 'time', 'day', 'nite', 'terrain', 'turkey'] as const;
+const TEXTURES = ['/media/earth-day-4k.webp', '/media/earth-night.webp', '/media/earth-terrain.webp'];
+const UNIFORMS = ['mid', 'rad', 'lon', 'lat', 'focus', 'reach', 'day', 'nite', 'terrain', 'turkey'] as const;
 
 const VERTEX = `#version 300 es
 in vec2 p;
@@ -31,7 +30,8 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 out vec4 color;
 uniform vec2 mid;
-uniform float rad, lon, lat, time;
+uniform float rad, lon, lat, reach;
+uniform vec3 focus;
 uniform sampler2D day, nite, terrain, turkey;
 const float PI = 3.14159265, DIST = ${DISTANCE.toFixed(4)}, FOCAL = ${FOCAL.toFixed(6)};
 
@@ -83,20 +83,24 @@ void main() {
     float tone = dot(satellite, vec3(.3, .5, .2));
     vec3 land = mix(vec3(.034, .092, .172), vec3(.20, .25, .305), smoothstep(.03, .70, tone));
     vec3 sea = vec3(.011, .047, .104) + satellite * vec3(.13, .26, .39);
-    vec3 col = mix(land, sea, water) * (.42 + 1.15 * light) + shine * vec3(1., .72, .42) * .32;
+    vec3 col = mix(land, sea, water) * (.42 + 1.15 * light) + shine * vec3(1., .82, .62) * .12;
     float fine = textureGrad(nite, uv, dx * .7, dy * .7).r - textureLod(nite, uv, 5.).r;
     float wide = textureLod(nite, uv, 2.6).r - textureLod(nite, uv, 6.).r;
     float city = smoothstep(.02, .26, fine) * (1. - water * .9);
     float glow = smoothstep(0., .10, wide) * (1. - water * .8);
     col += (city * vec3(1., .70, .32) * 1.65 + glow * vec3(1., .50, .16) * .30) * (1.1 - .35 * light);
 
+    // Seçili bölgenin ışığı
+    float lit = smoothstep(cos(reach), cos(reach * .45), dot(e, focus)) * (1. - water * .82);
+    col += lit * (land * .85 + vec3(.135, .098, .048)) * (.5 + .7 * light);
+
     // Türkiye: 24–47 D, 34–44 K
     vec2 t = vec2(((uv.x - .5) * 360. - 24.) / 23., (44. - (.5 - uv.y) * 180.) / 10.);
     if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) {
-      vec3 m = texture(turkey, t).rgb;
+      vec3 m = texture(turkey, t).rgb * smoothstep(.06, .34, dot(n, view));
       vec3 amber = mix(vec3(1., .50, .14), vec3(1., .66, .28), smoothstep(0., 1., tone * 1.6));
       col = mix(col, amber * (.72 + .55 * light), m.r * .79);
-      col += vec3(1., .48, .12) * (m.g * (1. - m.r) * .75 * (.85 + .15 * sin(time * 1.6)) + m.b * .75);
+      col += vec3(1., .48, .12) * (m.g * (1. - m.r) * .75 + m.b * .75);
     }
     col += vec3(.46, .67, .98) * rim * (.18 + 1.05 * smoothstep(-.35, .8, dot(n, sun)));
     col /= 1. + max(max(col.r, max(col.g, col.b)) - 1., 0.) * .7;
@@ -149,6 +153,9 @@ function turkeyMask() {
   return mask;
 }
 
+/** Bölge merkezi ve ışığın yarıçapı (derece). */
+export type Focus = { lon: number; lat: number; reach: number };
+
 function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
   const program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -186,13 +193,15 @@ function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
   ['day', 'nite', 'terrain', 'turkey'].forEach((name, unit) => gl.uniform1i(at[name], unit));
 
   return {
-    draw(x: number, y: number, radius: number, lon: number, lat: number, time: number) {
+    draw(x: number, y: number, radius: number, lon: number, lat: number, focus: Focus) {
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.uniform2f(at.mid, x, gl.drawingBufferHeight - y);
       gl.uniform1f(at.rad, radius);
       gl.uniform1f(at.lon, lon);
       gl.uniform1f(at.lat, lat);
-      gl.uniform1f(at.time, time);
+      const a = focus.lon * RAD, b = focus.lat * RAD;
+      gl.uniform3f(at.focus, Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b));
+      gl.uniform1f(at.reach, focus.reach * RAD);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {
@@ -204,38 +213,43 @@ function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
 }
 
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
-const ease = (x: number) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const ease = (x: number) => 1 - (1 - x) ** 3;
 
-export function ExportGlobe({ label }: { label: string }) {
+export function ExportGlobe({ label, focus }: { label: string; focus: Focus }) {
+  const focusRef = useRef(focus);
+  const wakeRef = useRef<() => void>(() => {});
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    focusRef.current = focus;
+    wakeRef.current();
+  }, [focus]);
 
   useEffect(() => {
     const canvas = canvasRef.current, stage = stageRef.current, marker = markerRef.current;
     const section = canvas?.closest('section');
     if (!canvas || !stage || !marker || !section) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const phone = matchMedia('(max-width: 850px)');
     let renderer: ReturnType<typeof createRenderer> | null = null;
     let closed = false, loading = false, near = false, started = false;
-    let frame = 0, last = 0, drawn = 0, time = 0, intro = 0, quality = 1, slow = 0, counted = 0;
+    let frame = 0, last = 0, intro = 0, quality = 1, slow = 0, counted = 0;
     let width = 0, height = 0, scale = 1, endX = 0, endY = 0, endRadius = 1, radius = 1;
     let turnX = 0, turnY = 0, spin = 0, grab: { x: number; y: number } | null = null;
+    const view = { ...focusRef.current };
 
     // Küre açılamazsa hazır görsel gösterilir.
     const fail = () => { cancelAnimationFrame(frame); renderer = null; section.dataset.globe = 'image'; };
 
     function render() {
       if (!renderer || !width) return;
-      const step = ease(intro), small = phone.matches;
-      radius = mix(width * (small ? .72 : .36), endRadius, step);
-      const x = mix(width * (small ? .5 : .82), endX, step);
-      const y = mix(small ? endY + width * .16 : height * .5, endY, step);
-      const sway = 9 * Math.sin(time / 9) * step;
-      const lon = (mix(START.lon, END.lon, step) + sway + turnX) * RAD;
-      const lat = (mix(START.lat, END.lat, step) + turnY) * RAD;
-      renderer.draw(x * scale, y * scale, radius * scale, lon, lat, time);
+      const step = ease(intro);
+      radius = endRadius;
+      const x = endX, y = endY + (1 - step) * endRadius * .34;
+      const lon = (view.lon - (1 - step) * 46 + turnX) * RAD;
+      const lat = (view.lat - LIFT + turnY) * RAD;
+      renderer.draw(x * scale, y * scale, radius * scale, lon, lat, view);
 
       const delta = MILL_LON * RAD - lon, up = MILL_LAT * RAD;
       const front = Math.cos(up) * Math.cos(delta);
@@ -261,7 +275,6 @@ export function ExportGlobe({ label }: { label: string }) {
     function tick(now: number) {
       const elapsed = (now - last) / 1000, step = Math.min(.06, elapsed);
       last = now;
-      time += step;
       if (started) intro = Math.min(1, intro + step / INTRO_SECONDS);
       if (!grab) {
         turnX += spin;
@@ -269,8 +282,14 @@ export function ExportGlobe({ label }: { label: string }) {
         turnX *= 1 - step * .55;
         turnY *= 1 - step * .55;
       }
-      const calm = intro === 1 && !grab && Math.abs(spin) < .02;
-      if (!calm || now - drawn >= CALM_FRAME) { drawn = now; render(); }
+      const goal = focusRef.current, follow = 1 - Math.exp(-step * 2.6);
+      const turn = ((goal.lon - view.lon + 540) % 360) - 180;
+      view.lon += turn * follow;
+      view.lat += (goal.lat - view.lat) * follow;
+      view.reach += (goal.reach - view.reach) * follow;
+      render();
+      const moving = Math.abs(turn) + Math.abs(goal.lat - view.lat) + Math.abs(spin) + Math.abs(turnX) + Math.abs(turnY);
+      if (!grab && moving < .04 && (intro === 1 || !started)) { frame = 0; return; }
       // Yavaş ekran kartlarında çözünürlüğü kademeli düşür.
       counted += 1;
       if (elapsed > .03) slow += 1;
@@ -283,12 +302,15 @@ export function ExportGlobe({ label }: { label: string }) {
 
     function sync() {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (!renderer || !near || document.hidden) return;
-      if (still.matches) { intro = 1; time = turnX = turnY = spin = 0; render(); return; }
+      if (still.matches) { intro = 1; turnX = turnY = spin = 0; Object.assign(view, focusRef.current); render(); return; }
       last = performance.now();
       counted = slow = 0;
       frame = requestAnimationFrame(tick);
     }
+
+    wakeRef.current = () => { if (!frame || still.matches) sync(); };
 
     async function load() {
       loading = true;
@@ -313,7 +335,7 @@ export function ExportGlobe({ label }: { label: string }) {
       sync();
     }, { rootMargin: '700px 0px' });
     const arrival = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) started = true;
+      if (entry.isIntersecting && !started) { started = true; wakeRef.current(); }
     }, { threshold: .35 });
     const sizes = new ResizeObserver(resize);
 
@@ -324,6 +346,7 @@ export function ExportGlobe({ label }: { label: string }) {
       grab = { x: e.clientX, y: e.clientY };
       spin = 0;
       stage!.setPointerCapture(e.pointerId);
+      wakeRef.current();
     }
     function move(e: PointerEvent) {
       if (!grab) return;
@@ -348,6 +371,7 @@ export function ExportGlobe({ label }: { label: string }) {
     document.addEventListener('visibilitychange', sync);
     return () => {
       closed = true;
+      wakeRef.current = () => {};
       cancelAnimationFrame(frame);
       approach.disconnect();
       arrival.disconnect();
