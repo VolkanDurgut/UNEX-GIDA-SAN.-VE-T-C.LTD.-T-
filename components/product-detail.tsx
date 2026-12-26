@@ -82,7 +82,6 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
               );
             })}
           </dl>
-          <p className={styles.note}>{d.profileNote}</p>
         </div>
       </section>
 

@@ -26,7 +26,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
       </FlourCover>
       <section id="product-range" className={styles.range} aria-labelledby="product-range-title">
         <div className="container">
-          <h2 id="product-range-title" className={styles.heading}>{lang === 'tr' ? 'Her üretime' : 'A flour for'} <em>{lang === 'tr' ? 'uygun un' : 'every production'}</em></h2>
+          <h2 id="product-range-title" className={styles.heading}>{lang === 'tr' ? 'Çok amaçlı' : 'Flour for'} <em>{lang === 'tr' ? 'un çeşitleri' : 'every purpose'}</em></h2>
           <ProductStage lang={lang} />
         </div>
       </section>

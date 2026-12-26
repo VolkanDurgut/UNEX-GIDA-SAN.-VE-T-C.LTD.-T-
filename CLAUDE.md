@@ -1204,6 +1204,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 
 - **Yemek görselleri** (`public/media/yemek`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi. Bir görselin içeriği değişince dosya
   adı/klasörü de değişir; aynı adla değiştirilen görsel Next önbelleğinden eski hâliyle gelir (27.12'de yaşandı).
+- **Dönen logo** (`spinning-logo.tsx`): kaydırma yalnızca hedef açıyı ilerletir, logo onu yumuşak izler; arka yüzde de düz okunur,
+  durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,

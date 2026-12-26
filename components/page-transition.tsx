@@ -62,7 +62,8 @@ export function PageTransition() {
       const navCy = navRect.top + navRect.height / 2;
       const startX = navCx - viewportCx;
       const startY = navCy - viewportCy;
-      const startScale = navRect.width / OVERLAY_LOGO_SIZE;
+      // Logo o an dönüyorsa görünen eni daralır; gerçek eni kullanılır.
+      const startScale = navLogo.offsetWidth / OVERLAY_LOGO_SIZE;
 
       // Klonu, gerçek logonun tam konum/boyutunda, ANİMASYONSUZ olarak
       // konumlandır — böylece geçiş başladığında hiçbir sıçrama olmaz.

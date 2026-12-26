@@ -15,7 +15,6 @@
 .scale u { background: linear-gradient(90deg, #ffcb7c00, var(--gold)); transform-origin: 0 50%; }
 .scale i { position: absolute; top: 8px; width: 1px; height: 14px; background: #10294c59; }
 .scale b { position: absolute; top: 6px; width: 18px; height: 18px; translate: -50% 0; border: 4px solid white; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 6px 14px #b5761b66; }
-.note { margin-top: 1rem; font-size: 14px; text-align: center; color: var(--gray); }
 .info { padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 8vw, 8rem); background: linear-gradient(white, var(--ph-sand)); }
 .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); margin: clamp(1.5rem, 3vw, 3rem) 0 0; }
 .rows > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.15rem; border-top: 1px solid #10294c1f; line-height: 1.6; }

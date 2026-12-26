@@ -1,0 +1,4 @@
+.logo { perspective: 700px; }
+.faces { position: relative; transform-style: preserve-3d; }
+.faces img { display: block; backface-visibility: hidden; }
+.faces .back { position: absolute; inset: 0; transform: rotateY(180deg); }

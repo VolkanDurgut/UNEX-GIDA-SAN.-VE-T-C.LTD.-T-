@@ -6,11 +6,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {
   motion,
-  animate,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
 } from 'framer-motion';
 import { ArrowUpRight, CalendarDays, ChevronDown, ExternalLink, FileText, Menu, X } from 'lucide-react';
 import { EASE } from '@/lib/motion';
@@ -18,6 +13,7 @@ import { useTransition } from './transition-context';
 import { translations } from '@/lib/translations';
 import { WizardModal } from './wizard-modal';
 import { QuoteWizard } from './quote-wizard';
+import { SpinningLogo } from './spinning-logo';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 
 // Türkçe sayfaların EN karşılığı henüz yayınlanmadığı sürece nav linki
@@ -69,7 +65,6 @@ export function Header() {
   const openedByHover = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { isTransitioning, skipNextTransitionRef } = useTransition();
-  const reduceMotion = useReducedMotion();
 
   const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
   const lang = isEnglish ? 'en' : 'tr';
@@ -232,44 +227,6 @@ export function Header() {
     window.setTimeout(openQuote, 60);
   };
 
-  // ===== Scroll ile dönen logo (UnexLidas projesinden uyarlanmıştır) =====
-  // Kaydırma miktarına ORANTILI olarak logoyu 3D Y-ekseninde döndürür.
-  // Kaydırma durduğunda (150ms hareketsizlik), açıyı en yakın tam tura
-  // (360°'nin katı) bir "spring" ile yumuşakça yerleştirip sıfırlar —
-  // böylece açı sonsuza kadar büyümez, ve durma anı her zaman görsel
-  // olarak "düz" (0°) bir logo ile biter.
-  const { scrollY } = useScroll();
-  const logoRotateY = useMotionValue(0);
-  const lastScrollY = useRef(0);
-  const snapTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    lastScrollY.current = window.scrollY;
-  }, []);
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (reduceMotion) return;
-
-    const delta = latest - lastScrollY.current;
-    lastScrollY.current = latest;
-
-    // Anchor linkine atlama gibi büyük/anlık sıçramalarda çılgınca
-    // dönmesin diye üst sınır.
-    if (Math.abs(delta) > 150) return;
-
-    logoRotateY.set(logoRotateY.get() + delta * 0.8);
-
-    if (snapTimeout.current) clearTimeout(snapTimeout.current);
-    snapTimeout.current = setTimeout(() => {
-      const currentAngle = logoRotateY.get();
-      const targetAngle = Math.round(currentAngle / 360) * 360;
-      animate(logoRotateY, targetAngle, { type: 'spring', stiffness: 200, damping: 20 }).then(() => {
-        logoRotateY.set(0);
-      });
-    }, 150);
-  });
-  // ==========================================================
-
   return (
     <motion.header
       className={`header header-dark home-float ${transparent ? 'header-transparent' : ''}`}
@@ -278,18 +235,8 @@ export function Header() {
       transition={{ duration: 0.6, ease: EASE }}
     >
       <div className="container header-inner">
-        <Link href={homeHref} className="brand" aria-label={isEnglish ? 'Unex homepage' : 'Unex ana sayfa'} style={{ perspective: 1000 }}>
-          <motion.div style={{ rotateY: logoRotateY }}>
-            <Image
-              src="/logo.png"
-              alt="Unex Gıda"
-              width={64}
-              height={64}
-              priority
-              className="brand-logo"
-              style={{ opacity: isTransitioning ? 0 : 1, transition: 'opacity .15s' }}
-            />
-          </motion.div>
+        <Link href={homeHref} className="brand" aria-label={isEnglish ? 'Unex homepage' : 'Unex ana sayfa'}>
+          <SpinningLogo hidden={isTransitioning} />
           <span className="brand-word">
             <b>UNEX</b>
             <small>GIDA</small>
