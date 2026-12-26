@@ -1228,7 +1228,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/export-range.ts` içindedir
   (altı unun değerleri `lib/data.ts`, on yeni unun değerleri burada; teklif formu da bu listeyi kullanır). Yeni on unun
   ürün sayfası henüz yok (`hasPage: false`), teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
-  `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
+  `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
+  uygun olduğu ürünler toplu durur: chapati, kek, ekmek ve hamur işleri (kullanıcı isteği). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
   İhracat bölgeleri kullanıcı onaylı (26.12.2026): Afrika, Orta Doğu, Avrupa, Asya, Amerika.
   Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.
 

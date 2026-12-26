@@ -7,7 +7,7 @@ export type ExportFlour = Pick<Product, 'name' | 'slug' | 'specs'> & { image: st
 /** Her unun yanında gösterilen ürün (`public/media/urunler`). */
 const foods: Record<string, string> = {
   'biscuit-flour': 'biskuvi',
-  'multi-purpose-flour': 'karisik-ekmek',
+  'multi-purpose-flour': 'cok-amacli',
   'baker-flour': 'baget',
   'baker-plus-flour': 'koy-ekmegi',
   'super-baker-flour': 'tost-ekmegi',
