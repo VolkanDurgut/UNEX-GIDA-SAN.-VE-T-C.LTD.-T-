@@ -16,7 +16,6 @@
 .coverCopy p { max-width: 62ch; margin: clamp(10px, 1.6svh, 18px) 0 clamp(14px, 2.4svh, 26px); font-size: clamp(16px, 1.25vw, 21px); line-height: 1.55; text-wrap: balance; }
 
 .center { text-align: center; }
-.closing dl, .closing ul { text-align: left; }
 .page h2 { font-family: var(--font-poppins), sans-serif; font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.12; color: var(--navy); text-wrap: balance; }
 .page h2 em { font-style: normal; color: var(--gold); }
 .center > p { max-width: 980px; margin: 1.2rem auto 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.8; color: var(--gray); text-wrap: pretty; }
@@ -50,7 +49,6 @@ a.product:hover { box-shadow: 0 40px 70px -40px #10294c99, 0 0 0 1px var(--gold)
 .spec { display: flex; justify-content: space-between; gap: 8px; padding-block: 6px; border-top: 1px solid #10294c1a; font-size: 14px; color: var(--gray); }
 .spec b { font-weight: 600; color: var(--navy); white-space: nowrap; }
 .closing { padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 8vw, 8rem); background: white; }
-.closing h2 { margin-top: clamp(4rem, 8vw, 7.5rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; margin-top: clamp(1.5rem, 2.6vw, 2.25rem); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

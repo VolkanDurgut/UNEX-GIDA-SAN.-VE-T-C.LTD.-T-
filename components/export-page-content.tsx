@@ -5,7 +5,6 @@ import { Reveal, RevealGroup, RevealItem } from './motion-primitives';
 import { ExportQuote } from './export-quote';
 import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
-import { CertificateList } from './certificate-list';
 import { formatSpec } from '@/lib/data';
 import { exportRange, type ExportFlour } from '@/lib/export-range';
 import { translations, type Lang } from '@/lib/translations';
@@ -85,8 +84,6 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
 
       <section className={styles.closing} aria-labelledby="closing-title">
         <Reveal className={`container ${styles.center}`}>
-          <CertificateList lang={lang} />
-          <Link href={tr ? '/uretim#belgeler' : '/en/production#belgeler'} className="ph-link">{nav.quality}<ArrowRight size={17} aria-hidden="true" /></Link>
           <h2 id="closing-title">{t.contactTitle} <em>{t.contactTitleEm}</em></h2>
           <div className={styles.actions}>
             <ExportQuote lang={lang} />

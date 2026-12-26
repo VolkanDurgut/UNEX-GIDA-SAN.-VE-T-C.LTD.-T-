@@ -1225,7 +1225,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   ülke veya rota gösterilmez), solda metin sağda kenara taşan harita
   görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
-  ürün kartları, belge şeridi, teklif. 16 un `lib/export-range.ts` içindedir
+  ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/export-range.ts` içindedir
   (altı unun değerleri `lib/data.ts`, on yeni unun değerleri burada; teklif formu da bu listeyi kullanır). Yeni on unun
   ürün sayfası henüz yok (`hasPage: false`), teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
   `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
