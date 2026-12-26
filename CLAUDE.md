@@ -1202,6 +1202,8 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
+- **Yemek görselleri** (`public/media/urunler`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi.
+- **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
   kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
   seçilip kopyalanabilmeli; fotoğraf sıkıştırılmadan kullanılır; kullanıcı isteği) ve
@@ -1229,7 +1231,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita
   görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
-  ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket), teknik değerli
+  ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket) — üzerinde yazı yoktur
+  (bilgilendirme metinleri ve ihracat evrakı ifadeleri 26.12'de kullanıcı isteğiyle kaldırıldı), teknik değerli
   ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/data.ts` içindedir
   (teklif formu da bu listeyi kullanır). Yeni on unun teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
   `public/media/urunler/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)

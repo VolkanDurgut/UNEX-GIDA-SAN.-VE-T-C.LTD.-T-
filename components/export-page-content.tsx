@@ -58,7 +58,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
         <span className={styles.word} aria-hidden="true">{nav.export}</span>
       </section>
 
-      <ShipmentJourney steps={t.steps} label={t.journey}><ShipmentScene /></ShipmentJourney>
+      <ShipmentJourney label={t.journey}><ShipmentScene /></ShipmentJourney>
 
       <section className={styles.range} aria-labelledby="range-title">
         <div className={`container ${styles.center}`}>

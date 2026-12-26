@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import styles from './shipment-journey.module.css';
 
 const UNIT = 20;
@@ -10,12 +10,10 @@ const ramp = (p: number, a: number, b: number) => {
   const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-const starts = [0, 0.2, 0.4, 0.7];
 
-/** Kaydırdıkça ilerleyen sevkiyat sahnesi. Yazılar düz metindir; azaltılmış harekette alt alta listelenir. */
-export function ShipmentJourney({ steps, label, children }: { steps: readonly { title: string; text: string }[]; label: string; children: ReactNode }) {
+/** Kaydırdıkça ilerleyen sevkiyat sahnesi. Azaltılmış harekette tek kare gösterilir. */
+export function ShipmentJourney({ label, children }: { label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const section = root.current!;
@@ -53,8 +51,7 @@ export function ShipmentJourney({ steps, label, children }: { steps: readonly { 
       const eye = [12.5 + toTruck * 5.5 + (truck - 12) * 0.985, -3 + toTruck * 2 - toPort * 7, 4.5 - toTruck * 1.5 + toPort * 6];
       const zoom = (1.35 + toTruck * 0.1 - ramp(p, 0.38, 0.5) * 0.15 - toPort * 0.52) * fit;
       const [cx, cy] = move(eye[0] + sail * 24, eye[1] - sail * 3, eye[2]);
-      part.camera.setAttribute('transform', `scale(${zoom.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy + 22).toFixed(1)})`);
-      setActive(starts.filter((s) => p >= s - 0.001).length - 1);
+      part.camera.setAttribute('transform', `scale(${zoom.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy - 50 + toTruck * 72).toFixed(1)})`);
     };
     const target = () => {
       const { top, height } = section.getBoundingClientRect();
@@ -75,23 +72,10 @@ export function ShipmentJourney({ steps, label, children }: { steps: readonly { 
     return () => { cancelAnimationFrame(frame); removeEventListener('scroll', wake); removeEventListener('resize', resize); };
   }, []);
 
-  const go = (i: number) => {
-    const { top, height } = root.current!.getBoundingClientRect();
-    scrollTo({ top: scrollY + top + (height - innerHeight) * (starts[i] + (i ? 0.06 : 0)), behavior: 'smooth' });
-  };
-
   return (
     <section ref={root} className={styles.journey} aria-label={label}>
       <div className={styles.stage}>
         <div className={styles.scene}>{children}</div>
-        <ol className={styles.steps}>
-          {steps.map(({ title, text }, i) => (
-            <li key={title} data-active={i === active || undefined} data-past={i < active || undefined}><h3>{title}</h3><p>{text}</p></li>
-          ))}
-        </ol>
-        <div className={styles.progress}>
-          {steps.map(({ title }, i) => <button key={title} type="button" aria-label={title} aria-current={i === active ? 'step' : undefined} onClick={() => go(i)} />)}
-        </div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { premiumContent } from '@/lib/premium-content';
 import type { Lang } from '@/lib/translations';
-import { CertificateList } from './certificate-list';
+import { CertificateGallery } from './certificate-gallery';
 import styles from './quality-story.module.css';
 
 // Outlines in the original 2400 × 1160 laboratory photograph.
@@ -50,7 +50,7 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
           ))}
         </div>
       </div>
-      <div className={styles.strip}><CertificateList lang={lang} /></div>
+      <div className={styles.strip}><CertificateGallery lang={lang} /></div>
     </section>
   );
 }
