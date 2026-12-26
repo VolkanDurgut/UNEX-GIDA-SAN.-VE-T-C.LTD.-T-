@@ -1208,6 +1208,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
 - **Ana sayfa dünya bölümü** (`export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; onay 27.12): küre ufuk gibi alttan yükselir, onaylı beş bölgeye
   sırayla döner. Küre yalnızca dönerken çizilir. Rota, ülke adı ve hat çizgisi yok (kullanıcı isteği).
+- **Ana sayfa döner kapı** (`meeting-invite.tsx`, `revolving-door.ts`, `public/media/kapi`; onay 27.12): kaydırdıkça kapı döner, salona girilir, yazı
+  salona varınca belirir. Geçiş kısadır (yaklaşık bir ekran kaydırma, en az bir saniye; kullanıcı isteği). Son kare `unex-karsilama-4k.webp` ile birebir aynıdır;
+  fotoğrafın kadrajı (`object-position: 50% 30%`) değişirse `revolving-door.ts` de değişmelidir.
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,

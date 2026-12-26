@@ -2,8 +2,8 @@
   --open: 1;
   --rest: 1;
   position: relative;
-  height: 210vh;
-  height: 210svh;
+  height: 215vh;
+  height: 215svh;
   background: var(--ph-navy-deep);
   color: #fffdf6;
 }
@@ -18,26 +18,15 @@
   min-height: 600px;
   overflow: hidden;
 }
-.window {
-  --shut: calc(1 - var(--open));
-  position: absolute;
-  inset: 0;
-  clip-path: inset(calc(var(--shut) * 12%) calc(var(--shut) * 34%) calc(var(--shut) * 49%) round calc(var(--shut) * 44px));
-}
-.window img {
-  object-fit: cover;
-  object-position: 50% 30%;
-  transform: scale(calc(1 + var(--shut) * .14));
-  transform-origin: 50% 30%;
-}
-.window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: var(--open);
-  background: linear-gradient(0deg, #0b1f3bf0 3%, #0b1f3bad 25%, #0b1f3b6b 44%, transparent 64%);
-}
-.copy { position: relative; display: grid; justify-items: center; text-align: center; padding: 0 5vw clamp(28px, 6svh, 64px); }
+.window, .door, .shade { position: absolute; inset: 0; }
+.window img { object-fit: cover; object-position: 50% 30%; }
+.door { display: none; width: 100%; height: 100%; }
+.invite[data-door] .window { visibility: hidden; }
+.invite[data-door='ready'] .door { display: block; }
+.invite[data-inside='true'] .window { visibility: visible; }
+.invite[data-inside='true'] .door { visibility: hidden; }
+.shade { opacity: var(--open); background: linear-gradient(0deg, #0b1f3bf0 3%, #0b1f3bad 25%, #0b1f3b6b 44%, transparent 64%); }
+.copy { position: relative; opacity: var(--open); display: grid; justify-items: center; text-align: center; padding: 0 5vw clamp(28px, 6svh, 64px); }
 .kicker { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--gold-light); }
 .kicker::before, .kicker::after { content: ''; width: 34px; height: 2px; background: var(--gold); }
 .copy h2 {
@@ -49,11 +38,11 @@
   line-height: 1.06;
   text-shadow: 0 2px 30px #0b1f3b80;
 }
-.copy h2 > * { display: block; transform: translateX(calc((1 - var(--open)) * var(--from))); }
-.copy h2 > span { --from: -9vw; }
-.copy h2 > strong { --from: 9vw; color: var(--gold-light); font-weight: 700; }
+.copy h2 > * { display: block; }
+.copy h2 > strong { color: var(--gold-light); font-weight: 700; }
 .rest { display: grid; justify-items: center; opacity: var(--rest); transform: translateY(calc((1 - var(--rest)) * 26px)); }
-.rest:focus-within { opacity: 1; transform: none; }
+.copy:focus-within, .rest:focus-within { opacity: 1; transform: none; }
+.invite[data-inside='false'] .copy { pointer-events: none; }
 .rest p { max-width: 58ch; margin: clamp(10px, 1.8svh, 20px) 0 clamp(14px, 2.4svh, 26px); font-size: clamp(16px, 1.2vw, 21px); line-height: 1.6; color: #e6edf5; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-weight: 600; }
@@ -61,11 +50,8 @@
 .actions .primary:hover { background: var(--gold-light); }
 .actions a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 @media (max-width: 850px) {
-  .invite { height: 180svh; }
+  .invite { height: 205svh; }
   .copy { padding-bottom: 84px; } /* WhatsApp düğmesine yer */
-  .copy h2 > span { --from: -3vw; }
-  .copy h2 > strong { --from: 2vw; }
-  .window { clip-path: inset(calc(var(--shut) * 15%) calc(var(--shut) * 12%) calc(var(--shut) * 52%) round calc(var(--shut) * 32px)); }
 }
 /* Kısa ekranda logo ile başlık arasında yer kalmaz. */
 @media (max-height: 800px) and (min-aspect-ratio: 4/3) { .kicker { display: none; } }
