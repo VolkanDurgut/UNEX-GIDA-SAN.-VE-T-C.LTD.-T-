@@ -74,7 +74,8 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
 
   const stripHref: Record<string, string> = {
     products: r.products,
-    quality: r.quality,
+    // Şerit, üretim sayfasının başına gider; kalite politikasına yalnızca kalite bölümü bağlanır.
+    quality: r.quality.split('#')[0],
     export: r.export,
     meeting: meetingHref(lang),
   };

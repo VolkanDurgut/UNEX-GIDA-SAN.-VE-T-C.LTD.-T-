@@ -1595,7 +1595,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .ph-strip-item:hover { background: #fbf6ef; }
 .ph-strip-item img { flex: none; width: 44px; height: 44px; }
 .ph-strip-item strong { display: block; font-family: var(--font-poppins), sans-serif; font-size: 16px; color: var(--navy); font-weight: 600; }
-.ph-strip-item small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); }
+.ph-strip-item small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); text-wrap: balance; }
 
 /* ----- 3. Ürünler ----- */
 .ph-products { position: relative; padding: 96px 0 70px; overflow: hidden; }
