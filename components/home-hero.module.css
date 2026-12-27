@@ -1,21 +1,33 @@
-/* Ana sayfa kapağı: Hakkımızda ile aynı kadraj, karartma ve logodan geri çekilen açılış; yazı hareketsiz düz metindir. */
+/* Ana sayfa kapağı: Hakkımızda ile aynı kadraj, karartma ve logodan geri çekilen açılış; slogan hareketsiz düz metindir, altındaki açıklama yumuşakça belirir. */
 .hero.hero.hero { margin-bottom: 0; height: 100vh; height: 100svh; min-height: 560px; max-height: none; }
 .scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .scene img { object-fit: cover; object-position: 50% 76%; }
 .hero.hero .shade { background: linear-gradient(0deg, #0b1f3bd9, #0b1f3b94 26%, #0b1f3b3d 42%, transparent 56%),
     linear-gradient(180deg, #0b1f3b66, transparent 18%); }
-.hero.hero .copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; max-width: none; margin: 0; padding: 0 6vw 80px; text-align: center; pointer-events: auto; } /* Yazı fareyle seçilebilir. Alttaki boşluk: sonraki bölümün başağı düğmeye değmesin. */
+.hero.hero .copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; max-width: none; margin: 0; padding: 0 6vw clamp(28px, 5svh, 48px); text-align: center; pointer-events: auto; } /* Yazı fareyle seçilebilir. */
 .hero.hero .copy h1 { max-width: none; font-size: clamp(40px, min(4.1vw, 7.4svh), 88px); letter-spacing: -.035em; }
 .hero.hero .copy a { margin-top: clamp(14px, 2.4svh, 26px); }
 .hero.hero .copy h1 span { display: block; }
 .hero.hero .copy h1 span + span { color: var(--gold-light); }
+.intro {
+  max-width: 60em;
+  margin-top: clamp(8px, 1.5svh, 16px);
+  font: 500 clamp(16px, min(1.12vw, 2.2svh), 23px)/1.55 var(--font-poppins), sans-serif;
+  letter-spacing: -.005em;
+  color: white;
+  text-shadow: 0 1px 14px #0b1f3b, 0 1px 4px #0b1f3b99;
+  text-wrap: balance;
+}
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .scene img { transform-origin: var(--focus-x, 48.5%) var(--focus-y, 22%); animation: pullback 2.9s cubic-bezier(.45, .05, .15, 1) .25s both paused; }
-  .hero.hero[data-ready] .scene img { animation-play-state: running; }
+  .intro { animation: appear 1s var(--ease-out) .9s both paused; }
+  .hero.hero[data-ready] :is(.scene img, .intro) { animation-play-state: running; }
 }
+@keyframes appear { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pullback { from { scale: 2.5; } to { scale: 1; } }
 @media (max-width: 900px) {
   .scene img { object-position: 53% center; }
-  .hero.hero .copy { padding-bottom: clamp(28px, 5svh, 56px); }
+  .hero.hero .copy { padding: 0 5vw clamp(18px, 3.4svh, 44px); }
+  .intro { font-size: clamp(14px, 3.85vw, 19px); }
   .hero.hero .copy h1 { font-size: clamp(32px, min(9.9vw, 6svh), 76px); }
 }

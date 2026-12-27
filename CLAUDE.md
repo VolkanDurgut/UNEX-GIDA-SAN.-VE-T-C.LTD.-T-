@@ -1217,7 +1217,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
   kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
   seçilip kopyalanabilmeli; fotoğraf sıkıştırılmadan kullanılır; kullanıcı isteği) ve
-  alttaki Hakkımızda metnine inen "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz; alt metin yok. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
+  alttaki Hakkımızda metnine inen "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz. Sloganın altında kullanıcının verdiği tek cümlelik
+  açıklama (`home.hero.intro`, Poppins; 27.12.2026) yumuşakça belirir; birinci çoğul şahıs
+  ("üretiyoruz, ihraç ediyoruz") kullanıcı kararıdır, üçüncü tekile çevrilmez; bitince seçilebilir düz metindir. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakam bandı yok.
 - **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı
   tarlanın üzerinde ortalı, `hero-pullback.tsx` ile logodan geri çekilen açılış), ortalı giriş ve üç ara

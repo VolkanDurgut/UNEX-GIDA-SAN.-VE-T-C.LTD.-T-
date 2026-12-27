@@ -91,6 +91,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           <h1 className="ph-hero-title">
             <span>{t.home.hero.motto[0]}</span> <span>{t.home.hero.motto[1]}</span>
           </h1>
+          <p className={hero.intro}>{t.home.hero.intro}</p>
           <a href="#about-story" className="ph-btn ph-btn-gold">
             {t.home.hero.about} <ArrowDown size={18} aria-hidden="true" />
           </a>

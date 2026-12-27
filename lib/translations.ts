@@ -25,6 +25,8 @@ export const translations = {
         // Ana motto: kullanıcının metni (25.12.2026).
         title: 'Her Tanede Standart Her Üretimde Mükemmellik',
         motto: ['Her Tanede Standart', 'Her Üretimde Mükemmellik'],
+        // Kullanıcının metni (27.12.2026); aynen kullanılır.
+        intro: 'Tekirdağ’daki tesisimizde ürettiğimiz buğday unlarını 50’den fazla ülkeye ihraç ediyoruz.',
         about: 'Unex’i tanıyın',
         text: 'Unex, yüksek teknolojiye sahip tesisinde iş ortaklarının beklentilerine özel, kesintisiz ve yüksek kaliteli un çözümleri üretir.',
         cta: 'Ürünlerimizi keşfedin',
@@ -464,6 +466,7 @@ export const translations = {
       hero: {
         title: 'Consistency in Every Grain Excellence in Every Batch',
         motto: ['Consistency in Every Grain', 'Excellence in Every Batch'],
+        intro: 'We produce wheat flour at our mill in Tekirdağ, Türkiye, and export to more than 50 countries.',
         about: 'Get to know Unex',
         text: 'At its high-technology mill, Unex provides an uninterrupted supply of high-quality flour solutions tailored to its business partners.',
         cta: 'Discover our products',
