@@ -1,0 +1,62 @@
+.tour { position: relative; height: calc((var(--length) + 1) * 100vh); height: calc((var(--length) + 1) * 100svh); background: var(--ph-navy-deep); }
+.anchor { position: absolute; top: calc(var(--at) * 100vh); top: calc(var(--at) * 100svh); scroll-margin: 0; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #14305a, #0b1f3b 55%, #071730); }
+.plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Kartlar plan üzerinde betikle yerleşir; ilk salon betiksiz de görünür. */
+.card { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; visibility: hidden; border-radius: 14px; background: #0f2747; box-shadow: 0 0 0 2px #ffcb7c80, 0 40px 90px -20px #020a18cc; }
+.card :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.station:first-of-type .hall { visibility: visible; width: 100%; height: 100%; }
+/* Yazı arkasındaki koyulaşma ayrı katmandır; böylece kaydırırken fotoğraf yeniden çizilmez. */
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  will-change: opacity;
+  background: linear-gradient(0deg, #0b1f3be6, #0b1f3b73 32%, transparent 60%), linear-gradient(75deg, #0b1f3bb3, transparent 50%);
+}
+.station:first-of-type .shade { background: linear-gradient(0deg, #0b1f3bcc, transparent 46%), linear-gradient(70deg, #0b1f3bb3, transparent 48%); }
+.tag { position: absolute; bottom: calc(100% + 1.1vw); left: 0; font: 600 clamp(26px, 2.5vw, 44px)/1 var(--font-poppins), sans-serif; letter-spacing: -.03em; white-space: nowrap; color: white; }
+.tag b { margin-right: .3em; font-weight: 600; color: var(--gold-light); }
+
+.panel { position: absolute; z-index: 20; will-change: transform, opacity; left: 5vw; bottom: max(9vh, 56px); width: min(740px, 80vw); color: white; }
+.station:not(:first-of-type) .panel { visibility: hidden; opacity: 0; }
+.panel h2 { margin-top: 18px; font-size: clamp(34px, 5.2vw, 88px); line-height: 1.05; letter-spacing: -.05em; }
+.panel em { display: block; color: var(--gold-light); }
+.label { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.label::before { content: ''; width: 40px; height: 2px; background: var(--gold); }
+.text { margin-top: 20px; max-width: 52ch; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.75; }
+.link { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 8px 0; font-weight: 600; border-bottom: 2px solid var(--gold-light); }
+
+/* Sekmeler menünün altında, turun her yerinde erişilebilir. */
+.tabs { position: absolute; z-index: 22; top: clamp(92px, 7.4vw, 112px); left: 50%; width: max-content; translate: -50% 0; }
+.rail { position: absolute; z-index: 21; right: max(3.4vw, 18px); top: 20%; bottom: 20%; width: 2px; border-radius: 2px; background: #8296ae99; }
+.rail i { position: absolute; inset: 0; background: var(--gold-light); transform-origin: top; scale: 1 0; will-change: scale; }
+.rail a { position: absolute; right: -21px; width: 44px; height: 36px; translate: 0 -50%; display: grid; place-items: center; }
+.rail a::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: white; border: 3px solid var(--navy); transition: scale .3s, background .3s; }
+.rail span { position: absolute; right: 46px; padding: 4px 13px; border-radius: 20px; background: #0b1f3bd9; color: white; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.rail [aria-current]::before { background: var(--gold-light); scale: 1.5; }
+.rail :is([aria-current], a:hover, a:focus-visible) span { opacity: 1; }
+.stage:not([data-inside]) .rail [aria-current]:not(:hover, :focus-visible) span { opacity: 0; }
+.tour a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .panel { left: 6vw; right: 52px; width: auto; bottom: max(8vh, 44px); }
+  .tabs { top: 86px; }
+  .rail { top: 21%; bottom: 46%; transition: opacity .3s; }
+  .stage:not([data-inside]) .rail { opacity: 0; }
+  .rail a { height: 26px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .panel h2 { font-size: clamp(34px, 4vw, 56px); }
+  .panel { bottom: 40px; }
+}
+/* Azaltılmış hareket: salonlar alt alta, durağan bölümler. */
+@media (prefers-reduced-motion: reduce) {
+  .tour, .stage { height: auto; }
+  .stage { position: relative; }
+  .plan, .rail, .anchor, .tag { display: none; }
+  .station { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding-bottom: 16px; }
+  .card { position: relative; visibility: visible; width: min(92vw, 560px); aspect-ratio: 16 / 9; }
+  .station.station .hall { width: 100%; height: 100svh; min-height: 520px; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .station:not(:first-of-type) .panel, .panel { visibility: visible; opacity: 1; bottom: auto; top: 100svh; translate: 0 calc(-100% - 60px); }
+}
