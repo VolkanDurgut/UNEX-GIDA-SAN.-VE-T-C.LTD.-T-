@@ -1208,6 +1208,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
 - **Ana sayfa dünya bölümü** (`export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; onay 27.12): küre ufuk gibi alttan yükselir, onaylı beş bölgeye
   sırayla döner. Küre yalnızca dönerken çizilir. Rota, ülke adı ve hat çizgisi yok (kullanıcı isteği).
+- **Altı çuvallı ürün vitrini** ana sayfadan çıkarıldı (kullanıcı isteği, 27.12); `product-showcase.tsx` ve görselleri silinmez, kullanılmadan durur.
+  Hızlı bağlantılardan sonra doğrudan üretim bölümü gelir; zemin beyazdan kreme, sonra yeniden beyaza yumuşak geçer.
 - **Ana sayfa kapanışı:** dünya bölümü altta beyaza karışır ve doğrudan footer gelir. Döner kapı girişi ve karşılama salonu bölümü
   kullanıcı isteğiyle 27.12'de kaldırıldı; yeniden önerilmez.
 - **Ana sayfa "Unex’i tanıyın" bölümü** (`home-story.tsx`, `home.story`; kullanıcı isteği, 27.12): kısa iki paragraf ("biz" diliyle, kullanıcının metni),
