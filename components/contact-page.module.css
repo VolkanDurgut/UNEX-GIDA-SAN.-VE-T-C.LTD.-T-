@@ -18,9 +18,6 @@
   .directory li:hover h3 { color: var(--gold); translate: 1.6vw 0; }
 }
 
-.forms { padding: clamp(60px, 10svh, 120px) 6vw clamp(90px, 15svh, 180px); background: linear-gradient(white, var(--ph-sand)); }
-.forms h2 { margin-bottom: clamp(40px, 5vw, 84px); }
-
 .location { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); min-height: 88vh; min-height: 88svh; scroll-margin-top: 0; background: white; }
 .address { display: grid; align-content: center; padding: clamp(70px, 9svh, 110px) 5vw clamp(70px, 9svh, 110px) 6vw; }
 .address address { max-width: 24em; margin: clamp(22px, 2.4vw, 42px) 0 0; font-style: normal; font-size: clamp(18px, 1.35vw, 23px); line-height: 1.6; text-wrap: pretty; }

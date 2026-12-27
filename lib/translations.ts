@@ -290,7 +290,7 @@ export const translations = {
       formsTitleEm: 'formlarımız.',
       navMessage: 'Mesaj Gönder',
       navFeedback: 'Geri Bildirim Formu',
-      navApplication: 'İş Başvuru Formu',
+      navApplication: 'Unex\u2019te Kariyer',
     },
     contactForm: {
       eyebrow: 'MESAJ GÖNDERİN',
@@ -409,8 +409,10 @@ export const translations = {
     },
     jobForm: {
       eyebrow: 'İŞ BAŞVURUSU',
-      title: 'İş Başvuru',
-      titleEm: 'Formu',
+      title: 'Unex\u2019te',
+      titleEm: 'Kariyer',
+      applyCta: 'Başvuru yapın',
+      badgeName: 'Adınız Soyadınız',
       firstNameLabel: 'Adınız',
       lastNameLabel: 'Soyadınız',
       phoneLabel: 'Telefon',
@@ -746,7 +748,7 @@ export const translations = {
       formsTitleEm: 'for you.',
       navMessage: 'Send a Message',
       navFeedback: 'Feedback Form',
-      navApplication: 'Job Application Form',
+      navApplication: 'Careers at Unex',
     },
     contactForm: {
       eyebrow: 'SEND A MESSAGE',
@@ -864,8 +866,10 @@ export const translations = {
     },
     jobForm: {
       eyebrow: 'JOB APPLICATION',
-      title: 'Job Application',
-      titleEm: 'Form',
+      title: 'Careers',
+      titleEm: 'at Unex',
+      applyCta: 'Apply now',
+      badgeName: 'Your name here',
       firstNameLabel: 'First Name',
       lastNameLabel: 'Last Name',
       phoneLabel: 'Phone',

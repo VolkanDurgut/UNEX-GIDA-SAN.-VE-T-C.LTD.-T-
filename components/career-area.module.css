@@ -1,0 +1,35 @@
+/* Unex'te Kariyer: kenardan kenara fotoğraf, tavandan sarkan isimlik, sağda başvuru. */
+.career { position: relative; display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); min-height: clamp(600px, 88vh, 980px); min-height: clamp(600px, 88svh, 980px); overflow: hidden; background: linear-gradient(120deg, #fdfaf4, #f6ead6); scroll-margin-top: 0; }
+.photo { position: relative; overflow: hidden; }
+.photo img { object-fit: cover; object-position: 8% 50%; }
+
+.hanger { --badge: clamp(210px, 17.5vw, 330px); position: absolute; z-index: 2; left: 54%; top: -30px; width: var(--badge); margin-left: calc(var(--badge) / -2); transform-origin: 50% 0; pointer-events: none; }
+/* Boyun ipi: lacivert bant, ortasında altın çizgi. */
+.hanger i { display: block; width: 26px; height: clamp(130px, 21svh, 230px); margin: 0 auto -12px; background: linear-gradient(90deg, #0b1f3b, var(--navy) 24%, var(--gold) 24% 30%, #17396a 30% 70%, var(--gold) 70% 76%, var(--navy) 76%, #0b1f3b); box-shadow: 4px 0 14px -4px #0b1f3b66; }
+.badge { position: relative; display: grid; justify-items: center; padding: 15% 10% 11%; border-radius: 20px; background: linear-gradient(160deg, white 40%, #f3ede2); box-shadow: 0 0 1px #0b1f3b66, inset 0 0 0 1px white, 0 40px 60px -22px #0b1f3b80, 0 12px 22px -10px #0b1f3b40; }
+.badge::before { content: ''; position: absolute; top: 14px; width: 62px; height: 13px; border-radius: 20px; background: #0b1f3b; box-shadow: inset 0 2px 3px #000a, 0 1px 0 white; }
+.badge::after { content: ''; position: absolute; top: -9px; width: 34px; height: 30px; border-radius: 7px; background: linear-gradient(90deg, #8d959f, #f4f6f8 38%, #aab1ba 70%, #7d858f); box-shadow: 0 3px 6px #0b1f3b55; }
+.badge img { width: 40%; height: auto; margin-top: 7%; }
+.badge svg { width: 62%; margin: 8% 0 9%; border-radius: 14px; background: linear-gradient(#e6ebf2, #d3dce8); fill: #10294c; fill-opacity: .82; }
+.badge b { font: 600 clamp(17px, 1.42vw, 27px)/1.15 var(--font-poppins), sans-serif; letter-spacing: -.035em; white-space: nowrap; color: var(--navy); }
+
+.text { display: grid; align-content: center; padding: 100px 5vw 100px calc(clamp(210px, 17.5vw, 330px) / 2 + 3.4vw); }
+.text h2 { font-kerning: none; font-size: clamp(40px, 5.2vw, 100px); }
+.text h2 em { font-kerning: auto; }
+.text p { max-width: 22em; margin: clamp(16px, 1.7vw, 30px) 0 clamp(24px, 2.4vw, 42px); font-size: clamp(17px, 1.3vw, 22px); line-height: 1.55; color: var(--gray); text-wrap: pretty; }
+.text button { display: inline-flex; align-items: center; gap: 20px; padding: 6px 6px 6px 28px; border: 0; border-radius: 60px; font: 600 18px/1 var(--font-inter), sans-serif; color: white; background: var(--navy); cursor: pointer; box-shadow: 0 14px 30px -10px #0b1f3b80; transition: background-color .3s; }
+.text button svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; color: var(--navy); background: white; transition: rotate .4s var(--ease-out); }
+.text button:hover { background: var(--gold-ink); }
+.text button:hover svg { rotate: 45deg; }
+.text button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .career { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .photo { height: 108vw; max-height: 640px; }
+  .photo img { object-position: 27% 50%; }
+  .hanger { --badge: clamp(170px, 46vw, 260px); left: 50%; }
+  .hanger i { height: clamp(150px, 46vw, 260px); }
+  .text { justify-items: center; padding: clamp(100px, 29vw, 190px) 6vw 90px; text-align: center; }
+  .text h2 { font-size: clamp(44px, 12vw, 84px); }
+  .text p { margin-inline: auto; }
+}

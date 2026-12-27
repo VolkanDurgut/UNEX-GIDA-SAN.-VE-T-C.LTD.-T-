@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { contactDirectionsHref } from '@/lib/contact-location';
@@ -47,11 +46,7 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
         </ul>
       </section>
 
-      <section className={s.forms} aria-labelledby="contact-forms-title">
-        <Reveal><h2 id="contact-forms-title">{t.detailsTitle} <em>{t.detailsTitleEm}</em></h2></Reveal>
-        <Suspense fallback={null}><ContactForms lang={lang} /></Suspense>
-      </section>
-
+      <ContactForms lang={lang}>
       <section className={s.location} id="contact-location" aria-labelledby="contact-location-title">
         <div className={s.address}>
           <Reveal>
@@ -70,6 +65,7 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
         <Reveal><h2 id="contact-company-title">{t.legalTitle} <em>{t.legalTitleEm}</em></h2></Reveal>
         <dl>{company.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
       </section>
+      </ContactForms>
     </main>
   );
 }

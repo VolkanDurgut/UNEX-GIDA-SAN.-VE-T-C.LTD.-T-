@@ -1272,7 +1272,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
 - **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): `contact-cover.tsx` mühürlü zarf açılır, mektup çıkar (tamamı CSS/SVG).
   Sonra departman rehberi, form kâğıtları (`contact-forms.tsx`, `?form=message|feedback|application`), konum, kurumsal bilgiler;
-  sekme yok. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
+  sekme yok. İş başvurusu sayfanın sonunda **Unex’te Kariyer** alanıdır (`career-area.tsx`, 28.12.2026, kullanıcı isteği ve onayı;
+  "İş Başvuru Formu" adı kullanılmaz): paketleme ekibi fotoğrafı, fareye tepki veren yaka kartı, mevcut form penceresi. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita
