@@ -1206,8 +1206,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   adı/klasörü de değişir; aynı adla değiştirilen görsel Next önbelleğinden eski hâliyle gelir (27.12'de yaşandı).
 - **Dönen logo** (`spinning-logo.tsx`): kaydırma yalnızca hedef açıyı ilerletir, logo onu yumuşak izler; arka yüzde de düz okunur,
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
-- **Ana sayfa dünya bölümü** (`export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; onay 27.12): küre ufuk gibi alttan yükselir, onaylı beş bölgeye
-  sırayla döner. Küre yalnızca dönerken çizilir. Rota, ülke adı ve hat çizgisi yok (kullanıcı isteği).
+- **Ana sayfa dünya bölümü** ("Tekirdağ’dan Dünyaya", `export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; kullanıcının metni ve onayı, 27.12):
+  derin lacivert kapanış sahnesi; laboratuvardan kısa ve koyu geçişle iner, footer’ın lacivertine bağlanır. Türkiye boyanmaz; Tekirdağ altın nokta ve etiketle
+  gösterilir. Türkiye’den seçili bölgeye tek ince rota çizilir, ışık üzerinden bir kez geçer. Otomatik geçiş beş bölgeyi bir kez gezer; bölge seçilince durur.
+  Bölüm ekranda değilken ve küre dururken çizim yapılmaz. Ülke adı (Türkiye dışında), liman ve sevkiyat sayısı yazılmaz. WhatsApp bağlantısı ihracat hattıdır.
+  Küre açılamazsa `earth-still-night.webp` gösterilir. Kullanıcı bu bölüme başka özellik eklenmesini istemiyor.
 - **Altı çuvallı ürün vitrini** ana sayfadan çıkarıldı (kullanıcı isteği, 27.12); `product-showcase.tsx` ve görselleri silinmez, kullanılmadan durur.
   Hızlı bağlantılardan sonra doğrudan üretim bölümü gelir; zemin beyazdan kreme, sonra yeniden beyaza yumuşak geçer.
 - **Ana sayfa üretim bölümü** ("Üretim Gücümüz", `production-story.tsx`; kullanıcının metni, 27.12): vals salonu fotoğrafı ve üzerinde kontrol odası.

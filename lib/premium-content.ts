@@ -98,7 +98,7 @@ export const premiumContent = {
       photoAlt: 'Unex Gıda milling hall — roller mills',
     },
     quality: { eyebrow: 'QUALITY', cta: 'Explore our quality policy', photoAlt: 'Unex Gıda quality control laboratory' },
-    export: { eyebrow: 'WORLD MARKETS', cta: 'Export', mapAlt: 'Unex Gıda export map' },
+    export: { eyebrow: 'GLOBAL MARKETS', cta: 'Export', mapAlt: 'Unex Gıda export map' },
     meeting: {
       metaTitle: 'Schedule a Meeting',
       metaDescription:
