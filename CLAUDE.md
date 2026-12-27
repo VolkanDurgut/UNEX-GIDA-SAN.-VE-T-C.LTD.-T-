@@ -1206,6 +1206,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   adı/klasörü de değişir; aynı adla değiştirilen görsel Next önbelleğinden eski hâliyle gelir (27.12'de yaşandı).
 - **Dönen logo** (`spinning-logo.tsx`): kaydırma yalnızca hedef açıyı ilerletir, logo onu yumuşak izler; arka yüzde de düz okunur,
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
+- **Footer** (`footer.tsx`, `footer.module.css`; kullanıcının metni ve kararı, 27.12): bütün sayfalarda ortak. İmza: "Birlikte" Poppins, "Büyüyoruz." Hero’daki
+  el yazısı (Caveat). Yanında Tekirdağ yerel saati (Europe/Istanbul, cihazda hesaplanır). Ana sayfada altın çizgi yoktur, küre footer’a karışır; diğer sayfalarda durur.
+  Dört sütun, telif satırı, sayfa ilerlemesini gösteren altın halkalı yukarı dön düğmesi (WhatsApp düğmesine yer bırakır). Sosyal medya sırası LinkedIn, Instagram,
+  Facebook. Telefonda Kurumsal ve Ürünlerimiz açılır kapanır, iletişim hep açıktır. Sabit buğday başağı `footer-basak-altin.svg` metin arkasında solar. KVKK, gizlilik ve
+  çerez sayfaları yok; yayımlanmadan bağlantı eklenmez, metinleri uydurulmaz.
 - **Ana sayfa dünya bölümü** ("Tekirdağ’dan Dünyaya", `export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; kullanıcının metni ve onayı, 27.12):
   derin lacivert kapanış sahnesi; laboratuvardan kısa ve koyu geçişle iner, footer’ın lacivertine bağlanır. Türkiye boyanmaz; Tekirdağ altın nokta ve etiketle
   gösterilir. Türkiye’den seçili bölgeye tek ince rota çizilir, ışık üzerinden bir kez geçer. Otomatik geçiş beş bölgeyi bir kez gezer; bölge seçilince durur.
@@ -1273,6 +1278,8 @@ Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üret
 
 - **Görüşme Planla** (kullanıcı 25.12.2026'da beklemeye aldı): sayfa talebi iletmiyor, yalnızca önizleme.
   Öneri: Fiyat Teklifi Al gibi WhatsApp ihracat hattına hazır mesaj. Yayından önce çözülmeli.
+- **Yasal sayfalar (yayın öncesi yapılacak, 27.12.2026):** KVKK aydınlatma metni, Gizlilik Politikası ve Çerez Politikası sayfaları yok (TR + EN).
+  Metinler şirketin hukuk danışmanından onaylı gelir, uydurulmaz. Gelince sayfalar açılır, footer’ın alt satırına ve kişisel veri toplayan formlara bağlanır.
 
 ## Genel çalışma prensibi
 

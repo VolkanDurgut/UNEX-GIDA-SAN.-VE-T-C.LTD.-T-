@@ -1,0 +1,206 @@
+/* Bütün sayfaların ortak kapanışı: marka imzası, kurumsal bilgiler, telif satırı. */
+.footer {
+  --side: clamp(20px, 5vw, 80px);
+  --champagne: #f3d9a4;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(34px, 3.1vw, 50px) var(--side) 20px;
+  border-top: 1px solid var(--gold);
+  background: var(--ph-navy-deep);
+  color: #e3e9f1;
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* Ana sayfada dünya küresi çizgisiz, doğrudan bu lacivert zemine karışır. 1px bindirme, kesirli
+   ekran ölçeklerinde aradan zemin renginin sızmasını önler. */
+.footer[data-home] { margin-top: -1px; border-top: 0; padding-top: clamp(20px, 1.9vw, 30px); }
+/* Unex imzası: sağ alttan yükselip marka imzasının yanına uzanan şampanya altını başak (sabit). */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: max(0px, (100vw - 1320px) / 2 - 300px);
+  width: min(45vw, 860px);
+  aspect-ratio: 700 / 1600;
+  background: url(/media/footer-basak-altin.svg) right top/contain no-repeat;
+  /* Yazıların arkasında kademeli solar; sağ kenardaki sap görünür kalır. */
+  mask-image: linear-gradient(#000 7.6%, #0008 12%, #0004 16.8%), linear-gradient(90deg, transparent 87%, #000 93%);
+  pointer-events: none;
+}
+.inner { position: relative; max-width: 1320px; margin: auto; }
+.closing { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #ffffff1f; }
+.signature {
+  margin: 0;
+  padding: 0 0 clamp(14px, 1.5vw, 24px);
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(36px, 5.2vw, 82px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  color: white;
+}
+/* Hero’daki el yazısı; küçük harfleri kısa olduğu için Poppins’e göre büyütülür. */
+.signature em {
+  margin-left: -.04em;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.36em;
+  font-style: normal;
+  line-height: .8;
+  letter-spacing: 0;
+  font-kerning: none;
+  color: var(--gold-light);
+}
+.clock { margin: 0; color: #c6d0de; }
+.clock span { display: block; margin-bottom: 3px; font-size: 12.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; color: var(--gold-light); }
+.clock strong { font-family: var(--font-poppins), sans-serif; font-size: 25px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: white; }
+.clock strong:not([data-ready]) { visibility: hidden; }
+.clock small { font-size: 14px; }
+.clockTop { flex: none; padding-bottom: clamp(10px, 1.2vw, 20px); text-align: right; }
+.clockInline { display: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .82fr) minmax(0, .98fr) minmax(0, 1.2fr);
+  gap: 34px clamp(26px, 4.2vw, 72px);
+  padding: clamp(24px, 2.3vw, 36px) 0 clamp(20px, 1.9vw, 30px);
+}
+.heading, .toggle {
+  margin: 0 0 9px;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.toggle { display: none; }
+.footer a { color: inherit; transition: color .25s; }
+.footer a:hover { color: var(--gold-light); }
+.footer :is(a, button):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 4px; }
+
+/* Logo dosyasının kendi boşluğu kırpılır; görünen logo boyutu aynıdır. */
+.brand > a { display: block; width: 120px; height: 92px; margin: -2px 0 0 -7px; }
+.brand > a img { width: 120px; height: 120px; margin-top: -14px; }
+.brand p { max-width: 35ch; margin: 24px 0 20px; line-height: 1.65; }
+.social { display: flex; gap: 10px; }
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  color: white;
+  transition: color .25s, border-color .25s, translate .25s var(--ease-out);
+}
+.social a:hover { translate: 0 -3px; border-color: var(--gold-light); }
+.social a:focus-visible, .top:focus-visible { border-radius: 50% !important; }
+
+.links ul { margin: 0; padding: 0; list-style: none; }
+.links li a { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; }
+.links li svg, .map svg { flex: none; color: var(--gold-light); }
+.all { font-weight: 600; color: white; }
+.all svg { transition: translate .25s var(--ease-out); }
+.all a:hover svg { translate: 4px 0; }
+
+.contact address { display: grid; justify-items: start; font-style: normal; }
+.contact address > :is(a, p):not(.map) { display: flex; gap: 14px; margin: 0; padding: 5px 0; }
+.contact address svg:not(.map svg), .hours > svg { flex: none; width: 20px; height: 20px; margin-top: 2px; stroke-width: 1.5; color: var(--gold-light); }
+.map { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; margin-left: 34px; font-weight: 600; color: white; }
+.hours { display: flex; gap: 14px; margin-top: 8px; }
+.hours h3 { margin: 0; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.55; color: white; }
+.hours div p { margin: 0; line-height: 1.45; }
+
+/* Sağ alt köşedeki WhatsApp düğmesine her genişlikte yer bırakılır. */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px max(0px, 104px - max(var(--side), (100vw - 1320px) / 2)) 0 0;
+  border-top: 1px solid #ffffff1f;
+  font-size: 14px;
+  color: #bdc8d8;
+}
+.bottom p { margin: 0; }
+.top {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--gold-light);
+  cursor: pointer;
+}
+.top > svg:last-child { transition: translate .25s var(--ease-out); }
+.top:hover > svg:last-child { translate: 0 -2px; }
+/* Altın halka sayfadaki ilerlemeyle dolar; tarayıcı desteklemiyorsa dolu görünür. */
+.progress { position: absolute; inset: 0; fill: none; stroke: var(--gold-light); stroke-width: 1.5; rotate: -90deg; }
+.progress circle:first-child { opacity: .25; }
+.progress circle:last-child { stroke-dasharray: 1; }
+@supports (animation-timeline: scroll()) {
+  .progress circle:last-child { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer::before { width: 52vw; }
+}
+@media (max-width: 760px) {
+  .footer { padding: 30px var(--side) 16px; }
+  .footer[data-home] { padding-top: 14px; }
+  /* Başak yalnızca logonun yanındaki boşlukta durur, iletişim metninin arkasına gelmez. */
+  .footer::before { top: 76px; right: -18px; width: 268px; mask-image: linear-gradient(#000 18.4%, transparent 24%); }
+  .signature { padding-bottom: 14px; font-size: clamp(33px, 9.1vw, 42px); }
+  .clockTop { display: none; }
+  .clockInline { display: block; margin-left: auto; text-align: right; }
+  .clockInline span { margin-bottom: 2px; font-size: 11px; letter-spacing: .06em; line-height: 1.9; }
+  .clockInline strong { font-size: 21px; }
+  .clockInline small { font-size: 13px; }
+  .grid { display: flex; flex-direction: column; gap: 0; padding: 22px 0 0; }
+  .contact { order: 1; margin: 24px 0 20px; }
+  .links { order: 2; border-top: 1px solid #ffffff1f; }
+  .links .heading { display: none; }
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .toggle svg { transition: rotate .3s var(--ease-out); }
+  .links[data-open] .toggle svg { rotate: 180deg; }
+  .panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s var(--ease-out), visibility .35s; }
+  .panel ul { min-height: 0; overflow: hidden; }
+  .links[data-open] .panel { grid-template-rows: 1fr; visibility: visible; }
+  .panel li:last-child { padding-bottom: 14px; }
+  .links li a, .map { min-height: 44px; }
+  .contact address > :is(a, p):not(.map) { padding: 9px 0; }
+  .contact address { font-size: 15px; }
+  .map { margin-top: -6px; }
+  .hours { margin-top: 4px; }
+  .brand p { max-width: 46ch; margin: 18px 0 16px; }
+  .bottom { flex-direction: row-reverse; justify-content: flex-end; padding-right: 72px; line-height: 1.5; font-size: 13.5px; }
+}
+/* Betik çalışmazsa telefonda da bütün bağlantılar görünür. */
+@media (max-width: 760px) and (scripting: none) {
+  .panel { grid-template-rows: 1fr; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer * { transition: none !important; }
+  .social a:hover, .all a:hover svg, .top:hover > svg:last-child { translate: none; }
+}
