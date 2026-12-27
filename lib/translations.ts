@@ -31,6 +31,20 @@ export const translations = {
         text: 'Unex, yüksek teknolojiye sahip tesisinde iş ortaklarının beklentilerine özel, kesintisiz ve yüksek kaliteli un çözümleri üretir.',
         cta: 'Ürünlerimizi keşfedin',
       },
+      story: {
+        // Kullanıcının metni ve rakamları (27.12.2026); birinci çoğul şahıs onun kararıdır.
+        paragraphs: [
+          'Otuz yılı aşkın süredir uluslararası buğday ve un ticaretinin içindeyiz. Farklı pazarların beklentilerini, doğru zamanda tedarikin önemini ve tutarlı kalitenin üretimdeki karşılığını yakından biliyoruz.',
+          'Bugün bu birikimi Tekirdağ’daki modern üretim tesisimize taşıyoruz. Tam otomatik üretim hatlarımız ve laboratuvarımızla farklı kullanım alanlarına ve müşterilerimizin ihtiyaçlarına uygun buğday unları üretiyoruz.',
+        ],
+        photoAlt: 'Unex’in Tekirdağ’daki üretim tesisi ve sahadaki tırlar',
+        figures: [
+          { value: 30, plus: true, unit: 'yıl', label: 'sektör deneyimi' },
+          { value: 700, plus: false, unit: 'ton', label: 'günlük üretim kapasitesi' },
+          { value: 65000, plus: false, unit: 'ton', label: 'depolama kapasitesi' },
+          { value: 1000000, plus: true, unit: 'ton', label: 'toplam un üretimi' },
+        ],
+      },
       about: {
         title: 'Tekirdağ\u2019da',
         titleEm: 'modern üretim.',
@@ -470,6 +484,19 @@ export const translations = {
         about: 'Get to know Unex',
         text: 'At its high-technology mill, Unex provides an uninterrupted supply of high-quality flour solutions tailored to its business partners.',
         cta: 'Discover our products',
+      },
+      story: {
+        paragraphs: [
+          'For more than thirty years, we have worked at the heart of the international wheat and flour trade. We know what different markets expect, how much timely supply matters, and what consistent quality means on the production line.',
+          'Today, we bring that experience to our modern mill in Tekirdağ, Türkiye. With fully automated production lines and an in-house laboratory, we produce wheat flour for a wide range of applications and for the specific needs of our customers.',
+        ],
+        photoAlt: 'The Unex mill in Tekirdağ, with trucks in the yard',
+        figures: [
+          { value: 30, plus: true, unit: 'years', label: 'industry experience' },
+          { value: 700, plus: false, unit: 'tons', label: 'daily production capacity' },
+          { value: 65000, plus: false, unit: 'tons', label: 'storage capacity' },
+          { value: 1000000, plus: true, unit: 'tons', label: 'flour produced to date' },
+        ],
       },
       about: {
         title: 'Modern milling',

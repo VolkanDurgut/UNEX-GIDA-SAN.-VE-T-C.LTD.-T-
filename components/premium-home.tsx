@@ -28,7 +28,8 @@ import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
-import { AboutStory } from './about-story';
+import { AboutPurpose } from './about-story';
+import { HomeStory } from './home-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
@@ -99,7 +100,8 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       </section>
       <HeroPullback focus={[.485, .403]} />
 
-      <AboutStory lang={lang} />
+      <HomeStory lang={lang} />
+      <AboutPurpose lang={lang} />
       <MillingStory lang={lang} />
       <DoughStory lang={lang} />
       <BakingStory lang={lang} />

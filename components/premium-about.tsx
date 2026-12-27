@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { AboutStory } from '@/components/about-story';
+import { AboutPurpose, AboutStory } from '@/components/about-story';
 import { HeroPullback } from '@/components/hero-pullback';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
@@ -36,6 +36,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
         <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
       </AboutStory>
+      <AboutPurpose lang={lang} reveal />
 
       <section className={styles.team} aria-labelledby="about-team-title">
         <Reveal className="container">
