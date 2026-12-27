@@ -26,7 +26,7 @@ export function DoughStory({ lang }: { lang: Lang }) {
         </div>
         <div className={styles.copy}>
           {/* Kullanıcının metni (27.12.2026); aynen kullanılır. */}
-          <h2 id={id}>{en ? 'The Same Performance' : 'Her Partide'} <span>{en ? 'in Every Batch' : 'Aynı Performans'}</span></h2>
+          <h2 id={id}>{en ? 'Consistent Performance' : 'Her Partide'} <span>{en ? 'in Every Batch' : 'Aynı Performans'}</span></h2>
           <p>{en
             ? 'We develop flour around the needs of your production line. From water absorption and dough elasticity to fermentation tolerance and baking performance, we take into account the properties that matter for your product.'
             : 'Üretim hattınızın ihtiyaçlarına göre un geliştiriyoruz. Su kaldırma kapasitesinden hamur elastikiyetine, fermantasyon toleransından pişirme performansına kadar ürününüz için önemli olan özellikleri dikkate alıyoruz.'}</p>
