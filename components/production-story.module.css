@@ -2,11 +2,11 @@
   --ink: var(--navy);
   color: var(--ink);
   /* Hızlı bağlantıların beyazından kreme, oradan yeniden beyaza yumuşak geçiş. */
-  background: linear-gradient(white, var(--ph-sand) 26%, white 60%);
+  background: linear-gradient(white, var(--ph-sand) 45%, white);
   padding: clamp(76px, 7.6vw, 140px) 0 clamp(68px, 7vw, 130px);
   scroll-margin-top: 60px;
 }
-.layout, .inside {
+.layout {
   max-width: 1840px;
   margin: auto;
   display: grid;
@@ -14,7 +14,8 @@
   align-items: center;
   gap: 6%;
 }
-.scene { position: relative; padding-bottom: 11%; }
+/* 1840 pikselden geniş ekranda da fotoğraf sol kenara yaslanır. */
+.scene { position: relative; margin-left: min(0px, calc(920px - 50vw)); padding-bottom: 11%; }
 .panorama, .detail { position: relative; overflow: hidden; }
 .panorama { aspect-ratio: 1.65; border-radius: 0 5vw 5vw 0; }
 .scene img { object-fit: cover; }
@@ -28,6 +29,8 @@
   border-radius: 2vw;
   box-shadow: 0 22px 38px -20px #10294c55;
 }
+/* Kadraj, camlı kontrol odasına ve ekranlara yaklaşır. */
+.detail img { scale: 1.32; transform-origin: 84% 46%; }
 .copy { padding-right: 12%; }
 .studio .label {
   display: flex;
@@ -39,7 +42,7 @@
   font-weight: 700;
 }
 .label::before { content: ''; width: 52px; height: 2px; background: var(--gold); }
-.copy h2, .inside h3 {
+.copy h2 {
   margin: 22px 0;
   font-size: clamp(46px, 4.65vw, 86px);
   line-height: 1.05;
@@ -63,15 +66,11 @@
 }
 .copy a svg { color: var(--gold-light); }
 .copy a:hover { background: var(--navy-soft); }
-.inside { padding: 5vw 6vw 0; grid-template-columns: 1fr 55%; }
-.inside img { width: 100%; height: auto; border-radius: 2vw; }
-.inside h3 { font-size: clamp(30px, 3vw, 50px); }
 @media (max-width: 900px) {
-  .layout, .inside { grid-template-columns: 100%; gap: 30px; }
+  .layout { grid-template-columns: 100%; gap: 30px; }
   .scene { width: 94%; padding-bottom: 14%; }
   .panorama { aspect-ratio: 1.35; border-radius: 0 36px 36px 0; }
   .detail { width: 49%; border-radius: 20px; }
   .copy { padding: 0 6%; }
   .copy h2 { font-size: clamp(40px, 10vw, 62px); margin: 14px 0; }
-  .inside img { border-radius: 18px; }
 }

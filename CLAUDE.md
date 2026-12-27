@@ -1210,11 +1210,13 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   sırayla döner. Küre yalnızca dönerken çizilir. Rota, ülke adı ve hat çizgisi yok (kullanıcı isteği).
 - **Altı çuvallı ürün vitrini** ana sayfadan çıkarıldı (kullanıcı isteği, 27.12); `product-showcase.tsx` ve görselleri silinmez, kullanılmadan durur.
   Hızlı bağlantılardan sonra doğrudan üretim bölümü gelir; zemin beyazdan kreme, sonra yeniden beyaza yumuşak geçer.
+- **Ana sayfa üretim bölümü** ("Üretim Gücümüz", `production-story.tsx`; kullanıcının metni, 27.12): vals salonu fotoğrafı ve üzerinde kontrol odası.
+  "Vals salonunun içinde" bloğu ana sayfadan çıkarıldı (ayrıntı üretim sayfasındadır); `hat.webp` silinmez.
 - **Ana sayfa kapanışı:** dünya bölümü altta beyaza karışır ve doğrudan footer gelir. Döner kapı girişi ve karşılama salonu bölümü
   kullanıcı isteğiyle 27.12'de kaldırıldı; yeniden önerilmez.
 - **Ana sayfa "Unex’i tanıyın" bölümü** (`home-story.tsx`, `home.story`; kullanıcı isteği, 27.12): kısa iki paragraf ("biz" diliyle, kullanıcının metni),
   beyaza eriyen gerçek tesis fotoğrafı (`tesis-gunduz.webp`: gökyüzü beyazlatıldı, bina değiştirilmedi), sayan dört rakam ve Hakkımızda bağlantısı.
-  Ortalı; kart ve kutu yok. Bu dört rakam ana sayfanın başka yerinde tekrar edilmez. Uzun metin yalnızca Hakkımızda'dadır (`about-story.tsx`);
+  Ortalı; kart ve kutu yok. Bu rakamlar ana sayfada tekrar edilmez; tek istisna, üretim bölümündeki 700 tondur (kullanıcının metni). Uzun metin yalnızca Hakkımızda'dadır (`about-story.tsx`);
   misyon, vizyon ve değerler iki sayfada ortaktır (`about-purpose.tsx`; metin kullanıcının, 27.12).
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).

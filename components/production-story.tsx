@@ -24,8 +24,8 @@ export function ProductionStory({ lang }: { lang: Lang }) {
             <Image fill src="/media/vals.webp" sizes="(max-width: 900px) 96vw, 58vw" alt={production.photoAlt} />
           </div>
           <motion.div className={styles.detail} style={{ y: reduced ? 0 : y }}>
-            <Image fill src="/media/hat.webp" sizes="(max-width: 900px) 44vw, 24vw"
-              alt={en ? 'Conveying lines in the mill' : 'Değirmendeki taşıma hatları'} />
+            <Image fill src="/media/kontrol.webp" sizes="(max-width: 900px) 44vw, 24vw"
+              alt={en ? 'Control room overlooking the roller mills' : 'Vals salonuna bakan kontrol odası'} />
           </motion.div>
         </div>
         <div className={styles.copy}>
@@ -37,14 +37,6 @@ export function ProductionStory({ lang }: { lang: Lang }) {
             <ArrowRight size={18} aria-hidden />
           </Link>
         </div>
-      </div>
-      <div className={styles.inside}>
-        <div>
-          <h3>{en ? 'Inside the milling hall' : 'Vals salonunun içinde'}</h3>
-          <p>{en ? 'The rollers break down the wheat kernels. The pipes above the machines carry the milled material between stages. From the glass control room, operators can follow the line on screen.'
-            : 'Valslerde buğday taneleri silindirler arasında öğütülür. Makinelerin üzerindeki borular öğütülen ürünü aşamalar arasında taşır. Camlı kontrol odasından üretim hattı ekranlar üzerinden izlenebilir.'}</p>
-        </div>
-        <Image src="/media/kontrol.webp" width={1400} height={788} sizes="(max-width: 900px) 90vw, 50vw" alt={en ? 'Control room overlooking the roller mills' : 'Vals salonuna bakan kontrol odası'} />
       </div>
     </section>
   );
