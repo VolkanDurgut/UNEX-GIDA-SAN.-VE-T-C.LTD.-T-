@@ -88,6 +88,8 @@ export const translations = {
       mission: 'Doğru buğdayı ileri değirmencilik teknolojisiyle işleyerek üreticilere, fırınlara ve markalara güvenilir performans, tutarlı kalite ve uzun vadeli değer sunmak.',
       visionTitle: 'Vizyon',
       vision: 'Yenilikçi ve sürdürülebilir üretim anlayışıyla sektörüne öncülük eden, dünya pazarlarında güvenle tercih edilen bir un markası olmak.',
+      valuesTitle: 'Değerlerimiz',
+      values: 'İstikrarlı kalite, gıda güvenliği, şeffaf iletişim ve sürdürülebilir üretimle uzun vadeli iş birlikleri kurmak.',
     },
     stats: [
       { label: 'Yıl deneyim' },
@@ -525,6 +527,8 @@ export const translations = {
       mission: 'To process the right wheat with advanced milling technology and offer producers, bakeries and brands reliable performance, consistent quality and long-term value.',
       visionTitle: 'Vision',
       vision: 'To be a flour brand that leads its sector with an innovative and sustainable approach to production and is chosen with confidence in world markets.',
+      valuesTitle: 'Our Values',
+      values: 'To build long-term partnerships through consistent quality, food safety, transparent communication and sustainable production.',
     },
     stats: [
       { label: 'Years of experience' },

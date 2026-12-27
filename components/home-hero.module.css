@@ -1,5 +1,5 @@
 /* Ana sayfa kapağı: Hakkımızda ile aynı kadraj, karartma ve logodan geri çekilen açılış; yazı hareketsiz düz metindir. */
-.hero.hero.hero { height: 100vh; height: 100svh; min-height: 560px; max-height: none; }
+.hero.hero.hero { margin-bottom: 0; height: 100vh; height: 100svh; min-height: 560px; max-height: none; }
 .scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .scene img { object-fit: cover; object-position: 50% 76%; }
 .hero.hero .shade { background: linear-gradient(0deg, #0b1f3bd9, #0b1f3b94 26%, #0b1f3b3d 42%, transparent 56%),

@@ -1,7 +1,6 @@
 .story {
   position: relative;
   isolation: isolate;
-  margin-top: -56px;
   background: linear-gradient(white 78%, var(--ph-sand));
   overflow: clip visible;
   scroll-margin-top: 0;
@@ -59,7 +58,6 @@
   filter: drop-shadow(0 12px 14px #77614135);
 }
 @media (max-width: 760px) {
-  .story { margin-top: -40px; }
   .inner { display: block; padding: 106px 0 40px; }
   .copy { position: relative; padding-bottom: 0; }
   .copy h2 { font-size: clamp(36px, 10.4vw, 64px); }

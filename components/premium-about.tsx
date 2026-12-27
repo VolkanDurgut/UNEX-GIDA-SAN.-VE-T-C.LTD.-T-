@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
+import { AboutStory } from '@/components/about-story';
 import { HeroPullback } from '@/components/hero-pullback';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/motion-primitives';
@@ -31,35 +32,10 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
       {/* Odak: fotoğraftaki Unex logosu */}
       <HeroPullback focus={[.485, .403]} />
 
-      <section id="about-story" className={styles.story} aria-labelledby="about-story-title">
-        <Reveal className="container">
-          <h2 id="about-story-title">{about.sectionTitle} <em>{about.sectionTitleEm}</em></h2>
-          <p>{about.intro}</p>
-          {about.topics.map(({ title, text }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-          <div className={styles.storyLinks}>
-            <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
-            <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className={styles.purpose} aria-label={`${about.missionTitle}, ${about.visionTitle}`}>
-        <Reveal className={`container ${styles.purposeGrid}`}>
-          <div>
-            <h2>{about.missionTitle}</h2>
-            <p>{about.mission}</p>
-          </div>
-          <div>
-            <h2>{about.visionTitle}</h2>
-            <p>{about.vision}</p>
-          </div>
-        </Reveal>
-      </section>
+      <AboutStory lang={lang}>
+        <Link href={routes.quality} className="ph-link">{t.nav.quality}<ArrowRight size={17} aria-hidden /></Link>
+        <Link href={routes.export} className="ph-link">{t.nav.export}<ArrowRight size={17} aria-hidden /></Link>
+      </AboutStory>
 
       <section className={styles.team} aria-labelledby="about-team-title">
         <Reveal className="container">

@@ -1208,20 +1208,21 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
 - **Ana sayfa dünya bölümü** (`export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; onay 27.12): küre ufuk gibi alttan yükselir, onaylı beş bölgeye
   sırayla döner. Küre yalnızca dönerken çizilir. Rota, ülke adı ve hat çizgisi yok (kullanıcı isteği).
-- **Ana sayfa döner kapı** (`meeting-invite.tsx`, `revolving-door.ts`, `public/media/kapi`; onay 27.12): kaydırdıkça kapı döner, salona girilir, yazı
-  salona varınca belirir. Geçiş kısadır (yaklaşık bir ekran kaydırma, en az bir saniye; kullanıcı isteği). Son kare `unex-karsilama-4k.webp` ile birebir aynıdır;
-  fotoğrafın kadrajı (`object-position: 50% 30%`) değişirse `revolving-door.ts` de değişmelidir.
+- **Ana sayfa kapanışı:** dünya bölümü altta beyaza karışır ve doğrudan footer gelir. Döner kapı girişi ve karşılama salonu bölümü
+  kullanıcı isteğiyle 27.12'de kaldırıldı; yeniden önerilmez.
+- **Hakkımızda metni** (`about-story.tsx`): ana sayfada kapağın hemen altında ve Hakkımızda sayfasında aynı ortalı düzende yer alır; ardından
+  misyon, vizyon ve değerler gelir. Metin yalnızca `translations.*.about` kaydında değişir. "Unex’i tanıyın" düğmesi bu bölüme iner.
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
   kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
   seçilip kopyalanabilmeli; fotoğraf sıkıştırılmadan kullanılır; kullanıcı isteği) ve
-  Hakkımızda metnine giden "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz; alt metin yok. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
+  alttaki Hakkımızda metnine inen "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz; alt metin yok. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakam bandı yok.
 - **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı
   tarlanın üzerinde ortalı, `hero-pullback.tsx` ile logodan geri çekilen açılış), ortalı giriş ve üç ara
   başlıklı metin (kurumsal "-mektedir" dili bu metinde kullanıcı isteğidir),
-  misyon ve vizyon (taslak, müşteri onayı bekliyor), ekip. Ayrı rakam şeridi, koyu kutu ve
+  misyon, vizyon ve değerler (taslak, müşteri onayı bekliyor), ekip. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   yolculuk + politika metni (`#kalite`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).

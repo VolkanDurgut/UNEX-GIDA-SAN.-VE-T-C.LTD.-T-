@@ -14,16 +14,7 @@
 @keyframes pullback { from { scale: 2.5; } to { scale: 1; } }
 @keyframes appear { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
 
-/* Zemin ana sayfadaki gibi beyaz ve krem arasında yumuşak geçer. */
-.story { padding-block: clamp(80px, 9vw, 150px) clamp(48px, 5vw, 80px); scroll-margin-top: 40px; text-align: center; background: white; }
-/* Başlık ve metin ölçüleri Üretim ve Kalite sayfasıyla aynıdır. */
-.page :is(.story, .team) h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; color: var(--navy); text-wrap: balance; }
-.story h2 em { display: block; }
-.story p { max-width: 980px; margin: clamp(20px, 2vw, 28px) auto 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.8; color: var(--gray); text-wrap: pretty; }
-.story h3 { margin-top: clamp(36px, 3.4vw, 54px); font-size: clamp(1.3rem, 1.9vw, 1.8rem); font-weight: 600; line-height: 1.25; letter-spacing: -.03em; color: var(--navy); text-wrap: balance; }
-.story h3 + p { margin-top: 14px; }
-.story h2 + p { margin-top: clamp(28px, 3vw, 44px); font-weight: 500; color: var(--navy); }
-.storyLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.75rem; margin-top: 1.75rem; }
+.team h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; color: var(--navy); text-wrap: balance; }
 .page em { color: var(--gold); }
 .page :global(.inner-hero) em { color: var(--gold-light); }
 
@@ -31,35 +22,11 @@
 .photo img { display: block; width: 100%; height: auto; object-fit: cover; transition: scale .9s var(--ease-out); }
 .photo:hover img { scale: 1.08; }
 
-.purpose { position: relative; isolation: isolate; padding-block: clamp(3rem, 6vw, 6rem) clamp(9rem, 17vw, 17rem); background: linear-gradient(white, var(--ph-sand) 38% 62%, white); overflow: hidden; }
-/* Un dokusu: kartların altında, zemine karışan un tepeleri. */
-.purpose::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: clamp(190px, 27vw, 430px);
-  background: url(/premium/gv-05-un-dokusu.webp) center top / cover no-repeat;
-  mask-image: linear-gradient(transparent 4%, #000 45%, transparent 94%);
-}
-.purposeGrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 36px); }
-.purposeGrid > div {
-  padding: clamp(30px, 4vw, 60px) clamp(24px, 3.4vw, 54px);
-  border-radius: var(--ph-radius);
-  text-align: center;
-  background: white;
-  box-shadow: 0 40px 70px -50px #10294c80, 0 0 0 1px #10294c14;
-}
-.purposeGrid > div::before { content: ''; display: block; width: 9px; height: 9px; margin: 0 auto 20px; rotate: 45deg; background: var(--gold); }
-.purposeGrid h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 600; letter-spacing: -.04em; color: var(--navy); }
-.purposeGrid p { max-width: 44ch; margin: 18px auto 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.75; color: var(--gray); text-wrap: pretty; }
-
 .team { padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem); text-align: center; background: white; }
 .team .photo { max-width: 1200px; margin: clamp(1.75rem, 3vw, 3rem) auto 0; }
 .page a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
 @media (max-width: 800px) {
-  .purposeGrid { grid-template-columns: minmax(0, 1fr); }
   .heroPhoto.heroPhoto { object-position: 53% center; }
   .team img { aspect-ratio: 1.35; object-position: 60% center; }
 }

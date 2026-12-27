@@ -40,7 +40,6 @@ export const premiumContent = {
     },
     quality: { eyebrow: 'KALİTE', cta: 'Kalitemizi inceleyin', photoAlt: 'Unex Gıda kalite kontrol laboratuvarı' },
     export: { eyebrow: 'DÜNYA PAZARLARI', cta: 'İhracat', mapAlt: 'Unex Gıda ihracat haritası' },
-    cta: { meeting: 'Görüşme Planla', contact: 'Bize Ulaşın' },
     meeting: {
       metaTitle: 'Görüşme Planla',
       metaDescription:
@@ -99,7 +98,6 @@ export const premiumContent = {
     },
     quality: { eyebrow: 'QUALITY', cta: 'Explore our quality', photoAlt: 'Unex Gıda quality control laboratory' },
     export: { eyebrow: 'WORLD MARKETS', cta: 'Export', mapAlt: 'Unex Gıda export map' },
-    cta: { meeting: 'Schedule a Meeting', contact: 'Contact Us' },
     meeting: {
       metaTitle: 'Schedule a Meeting',
       metaDescription:

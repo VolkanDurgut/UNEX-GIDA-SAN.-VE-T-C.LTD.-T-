@@ -16,26 +16,26 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import shelf from './product-showcase.module.css';
 import { mainProducts } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { DURATION, EASE } from '@/lib/motion';
-import { MeetingInvite } from './meeting-invite';
 import { WhatsappFloat } from './whatsapp-float';
 import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
+import { AboutStory } from './about-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
 
 const routes = {
-  tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/uretim#kalite', export: '/ihracat', about: '/hakkimizda', contact: '/iletisim' },
-  en: { products: '/en/products', product: '/en/products/', quality: '/en/production#kalite', export: '/en/export', about: '/en/about', contact: '/en/contact' },
+  tr: { products: '/urunlerimiz', product: '/urunlerimiz/', quality: '/uretim#kalite', export: '/ihracat' },
+  en: { products: '/en/products', product: '/en/products/', quality: '/en/production#kalite', export: '/en/export' },
 } as const;
 
 
@@ -91,13 +91,14 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
           <h1 className="ph-hero-title">
             <span>{t.home.hero.motto[0]}</span> <span>{t.home.hero.motto[1]}</span>
           </h1>
-          <Link href={`${r.about}#about-story`} className="ph-btn ph-btn-gold">
-            {t.home.hero.about} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          <a href="#about-story" className="ph-btn ph-btn-gold">
+            {t.home.hero.about} <ArrowDown size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
       <HeroPullback focus={[.485, .403]} />
 
+      <AboutStory lang={lang} />
       <MillingStory lang={lang} />
       <DoughStory lang={lang} />
       <BakingStory lang={lang} />
@@ -156,7 +157,6 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <QualityStory lang={lang} href={r.quality} />
       <ExportStory lang={lang} href={r.export} />
 
-      <MeetingInvite lang={lang} contactHref={r.contact} />
       <WhatsappFloat lang={lang} className="whatsapp-float-home" />
     </main>
   );
