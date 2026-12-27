@@ -1212,6 +1212,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Hızlı bağlantılardan sonra doğrudan üretim bölümü gelir; zemin beyazdan kreme, sonra yeniden beyaza yumuşak geçer.
 - **Ana sayfa üretim bölümü** ("Üretim Gücümüz", `production-story.tsx`; kullanıcının metni, 27.12): vals salonu fotoğrafı ve üzerinde kontrol odası.
   "Vals salonunun içinde" bloğu ana sayfadan çıkarıldı (ayrıntı üretim sayfasındadır); `hat.webp` silinmez.
+- **Ana sayfa laboratuvar bölümü** ("Kalite ve Gıda Güvenliği", `quality-story.tsx`; kullanıcının metni, 27.12): yalnızca laboratuvar
+  fotoğrafı, önünde cihaz görseli yok. Beş belge kalır; sıra ana sayfa ve üretim sayfasında aynı: ISO 22000, 9001, Helal, 14001, 10002 (`lib/data.ts`).
 - **Ana sayfa kapanışı:** dünya bölümü altta beyaza karışır ve doğrudan footer gelir. Döner kapı girişi ve karşılama salonu bölümü
   kullanıcı isteğiyle 27.12'de kaldırıldı; yeniden önerilmez.
 - **Ana sayfa "Unex’i tanıyın" bölümü** (`home-story.tsx`, `home.story`; kullanıcı isteği, 27.12): kısa iki paragraf ("biz" diliyle, kullanıcının metni),

@@ -13,13 +13,13 @@ export function formatSpec(value: string, lang: 'tr' | 'en') {
   return lang === 'tr' ? value : value.replace(/^%([\d,]+)/, (_, n: string) => `${n.replace(',', '.')}%`);
 }
 
-/** Güncel belgeler. Yenilendiğinde `valid` tarihini belgeye göre güncelleyin. */
+/** Güncel belgeler. Yenilendiğinde `valid` tarihini belgeye göre güncelleyin. Sıra kullanıcı kararıdır (ana sayfa ve üretim). */
 export const certificates = [
-  { file: 'iso-9001', name: { tr: 'ISO 9001', en: 'ISO 9001' }, edition: '2015', label: { tr: 'Kalite Yönetimi', en: 'Quality Management' }, valid: '2027-09-12' },
   { file: 'iso-22000', name: { tr: 'ISO 22000', en: 'ISO 22000' }, edition: '2018', label: { tr: 'Gıda Güvenliği', en: 'Food Safety' }, valid: '2027-09-12' },
+  { file: 'iso-9001', name: { tr: 'ISO 9001', en: 'ISO 9001' }, edition: '2015', label: { tr: 'Kalite Yönetimi', en: 'Quality Management' }, valid: '2027-09-12' },
+  { file: 'helal', name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', label: { tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' }, valid: '2028-01-26' },
   { file: 'iso-14001', name: { tr: 'ISO 14001', en: 'ISO 14001' }, edition: '2015', label: { tr: 'Çevre Yönetimi', en: 'Environmental Management' }, valid: '2027-09-12' },
   { file: 'iso-10002', name: { tr: 'ISO 10002', en: 'ISO 10002' }, edition: '2018', label: { tr: 'Müşteri Memnuniyeti', en: 'Customer Satisfaction' }, valid: '2027-09-12' },
-  { file: 'helal', name: { tr: 'Helal', en: 'Halal' }, edition: 'OIC/SMIIC 1', label: { tr: 'Uygunluk Belgesi', en: 'Certificate of Compliance' }, valid: '2028-01-26' },
 ];
 
 function flour(name: string, food: string, protein: string, gluten: string | null, ash: string, moisture = '14,5'): Product {

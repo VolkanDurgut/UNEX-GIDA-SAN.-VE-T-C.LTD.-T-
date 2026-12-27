@@ -39,7 +39,7 @@ export const premiumContent = {
       cta: 'Üretimimizi keşfedin',
       photoAlt: 'Unex Gıda değirmen salonu — öğütme valsleri',
     },
-    quality: { eyebrow: 'KALİTE', cta: 'Kalitemizi inceleyin', photoAlt: 'Unex Gıda kalite kontrol laboratuvarı' },
+    quality: { eyebrow: 'KALİTE', cta: 'Kalite politikamızı inceleyin', photoAlt: 'Unex Gıda kalite kontrol laboratuvarı' },
     export: { eyebrow: 'DÜNYA PAZARLARI', cta: 'İhracat', mapAlt: 'Unex Gıda ihracat haritası' },
     meeting: {
       metaTitle: 'Görüşme Planla',
@@ -97,7 +97,7 @@ export const premiumContent = {
       cta: 'Explore our production',
       photoAlt: 'Unex Gıda milling hall — roller mills',
     },
-    quality: { eyebrow: 'QUALITY', cta: 'Explore our quality', photoAlt: 'Unex Gıda quality control laboratory' },
+    quality: { eyebrow: 'QUALITY', cta: 'Explore our quality policy', photoAlt: 'Unex Gıda quality control laboratory' },
     export: { eyebrow: 'WORLD MARKETS', cta: 'Export', mapAlt: 'Unex Gıda export map' },
     meeting: {
       metaTitle: 'Schedule a Meeting',

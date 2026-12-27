@@ -77,7 +77,8 @@
 }
 @media (max-width: 700px) {
   .grid li, .grid li:nth-child(4) { grid-column: span 3; }
-  .grid li:last-child { grid-column: 2 / span 4; }
+  /* Beşinci kart ötekilerle aynı genişlikte (yarım satır, 14px boşluk) ve ortada. */
+  .grid li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
   .view { padding: 84px 12px 0; }
   .view img { max-height: calc(100dvh - 250px); }
   .caption { align-items: flex-start; justify-content: space-between; padding: 14px 16px 84px; }
