@@ -233,7 +233,7 @@ h1 em, h2 em { font: inherit; color: var(--gold); font-style: normal; }
 .eyebrow::before { content: ""; width: 40px; height: 2px; background: var(--gold); display: inline-block; vertical-align: middle; margin-right: 12px; }
 /* Ortalanmış eyebrow'lar: çizgi iki yanda (simetrik). Yeni ortalı eyebrow
    için `.center` sınıfı yeter; bağlam kuralları mevcut ortalı bölümler içindir. */
-.eyebrow.center::after, .about-heading-centered .eyebrow::after, .intro-heading:not(.intro-heading-left) .eyebrow::after, .statement-certs .eyebrow::after, .contact-departments > .eyebrow::after, .contact-map-section > .eyebrow::after, .status-page-content .eyebrow::after { content: ""; width: 40px; height: 2px; background: var(--gold); display: inline-block; vertical-align: middle; margin-left: 12px; }
+.eyebrow.center::after, .about-heading-centered .eyebrow::after, .intro-heading:not(.intro-heading-left) .eyebrow::after, .statement-certs .eyebrow::after, .status-page-content .eyebrow::after { content: ""; width: 40px; height: 2px; background: var(--gold); display: inline-block; vertical-align: middle; margin-left: 12px; }
 /* Koyu zeminli bölümlerde tek renk (eyebrow.light ile aynı). Sihirbaz
    (modal) etiketlerinde çizgi yok. */
 .about-navy-block .eyebrow, .quality-navy-block .eyebrow { color: var(--gold-light); }
@@ -839,109 +839,10 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 }
 
 /* ===== İLETİŞİM FORMLARI — İKON-BUTON ALT NAVİGASYONU (Kumport ilhamlı) ===== */
-.forms-nav {
-  display: flex;
-  background: #fff;
-  border: 1px solid rgba(16,41,76,.08);
-  box-shadow: 0 14px 34px rgba(16,41,76,.07);
-  margin: 40px 0 44px;
-}
-.forms-nav-item {
-  flex: 1;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 26px 18px;
-  background: transparent; border: 0; border-right: 1px solid rgba(16,41,76,.08);
-  cursor: pointer; font-family: inherit;
-  transition: background .2s ease;
-}
-.forms-nav-item:last-child { border-right: 0; }
-.forms-nav-item:hover:not(.disabled) { background: var(--cream); }
-.forms-nav-icon {
-  display: flex; align-items: center; justify-content: center;
-  width: 48px; height: 48px; border-radius: 50%;
-  background: rgba(16,41,76,.08); color: var(--navy);
-  transition: background .2s ease, color .2s ease;
-}
-.forms-nav-item.active .forms-nav-icon { background: var(--navy); color: #fff; }
-.forms-nav-label { font-family: var(--font-poppins), sans-serif; font-size: 13px; color: var(--navy); text-align: center; }
-.forms-nav-item.disabled { cursor: not-allowed; opacity: .55; }
-.forms-nav-badge { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); background: var(--cream); padding: 3px 9px; border-radius: 20px; }
-
-/* ===== İLETİŞİM — DEPARTMAN KARTLARI ===== */
-.contact-departments { margin-top: 0; }
-.contact-departments > .eyebrow { text-align: center; }
-.contact-departments h3 { text-align: center; font-size: clamp(28px, 3.4vw, 42px); color: var(--navy); letter-spacing: -.04em; margin: 12px auto 44px; }
-.department-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-.department-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  background: #fff; padding: 26px 24px 28px; text-decoration: none;
-  box-shadow: 0 14px 34px rgba(16,41,76,.07);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-.department-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(16,41,76,.13); }
-.department-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: #fff; }
-.department-card strong { font-family: var(--font-poppins), sans-serif; font-size: 14px; color: var(--navy); }
-.department-email, .department-phone { font-size: 12.5px; color: var(--soft); text-decoration: none; transition: color .2s ease; }
-.department-email { word-break: break-all; }
-.department-email:hover, .department-phone:hover { color: var(--gold-ink); }
-
-/* ===== İLETİŞİM — SEKME SİSTEMİ (İletişim Bilgileri / Ticari Bilgiler / İletişim Formları) =====
-   Kumport'un tek parça, eşit genişlikli sekme çubuğuyla birebir aynı yerleşim:
-   tüm sekmeler tek bir çerçeve içinde, eşit genişlikte, aralarında ince
-   ayraç çizgileriyle. Aktif sekme kendi navy→gold degrade imzamızla belli
-   oluyor. */
-.contact-tabs-bar {
-  display: flex;
-  border: 1px solid var(--line);
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(16,41,76,.07);
-  margin-bottom: 54px;
-}
-.contact-tab {
-  flex: 1;
-  padding: 18px 20px;
-  font-family: var(--font-poppins), sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .01em;
-  text-align: center;
-  color: var(--navy);
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--line);
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease;
-}
-.contact-tab:last-child { border-right: 0; }
-.contact-tab:hover:not(.active) { background: var(--cream); }
-.contact-tab.active {
-  background: var(--navy);
-  color: #fff;
-}
-.contact-tab-panel[hidden] { display: none; }
 
 /* Ticari Bilgiler — Kumport'un ikonlu, ince ayraçlı tek satır formatıyla
    birebir aynı: kutu/gölge kart değil, düz bir satırda ayraçlarla
    bölünmüş ikon + etiket + değer üçlüsü. */
-.legal-row {
-  display: flex; flex-wrap: wrap;
-  border: 1px solid var(--line);
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(16,41,76,.07);
-  margin-top: 40px;
-}
-.legal-row-item {
-  flex: 1 1 0; min-width: 190px;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 32px 20px;
-  border-right: 1px solid var(--line);
-  text-align: center;
-}
-.legal-row-item:last-child { border-right: 0; }
-.legal-row-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; }
-.legal-row-label { font-family: var(--font-poppins), sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0; }
-.legal-row-value { font-size: 15px; color: var(--gray); word-break: break-word; }
 /* ===== WhatsApp Destek Hattı — sağ alt köşe popup butonu (Faz 63 revizyonu)
    bkz. components/whatsapp-float.tsx. z-index 120: header'ın (20) üzerinde
    ama wizard modal overlay'inin (500) altında — bir form açıldığında
@@ -1010,32 +911,10 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .whatsapp-float-label:hover .whatsapp-float-label-value,
 .whatsapp-float-label:focus-visible .whatsapp-float-label-value { color: var(--gold-ink); }
 
-/* Firma Bilgileri şeridi — .legal-row'un aynısı ama sayfanın en üstünde,
-   sekme çubuğunun hemen üzerinde oturduğu için üstte boşluk istemiyor,
-   sadece altında sekmelere geçiş için boşluk bırakıyor. */
-.company-bar { margin-top: 0; margin-bottom: 30px; }
-
-/* Departman e-postaları başlığı — aktif sekme butonuyla birebir aynı
-   navy→gold gradyanı, tam genişlik bir başlık çubuğu olarak. */
-.gradient-title-bar {
-  background: var(--navy);
-  color: #fff;
-  text-align: center;
-  font-family: var(--font-poppins), sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  padding: 17px 20px;
-  margin-bottom: 40px;
-}
-
 .forms-grid { max-width: 620px; margin-top: 44px; }
 .forms-coming-soon { margin-top: 32px; font-size: 14px; line-height: 1.65; color: var(--gray); max-width: 480px; }
 
 /* ===== İLETİŞİM — TEMAYA UYGUN HARİTA (Leaflet + CARTO, API anahtarı gerektirmez) ===== */
-.contact-map-section { margin-top: 90px; }
-.contact-map-section > .eyebrow { text-align: center; }
-.contact-map-section h3 { text-align: center; font-size: clamp(24px, 3vw, 34px); color: var(--navy); letter-spacing: -.03em; margin: 12px auto 34px; }
 .contact-map, .contact-map-canvas {
   width: 100%; height: 440px; border-radius: var(--radius-lg);
   box-shadow: 0 26px 60px rgba(11,31,59,.16);
@@ -1127,9 +1006,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 /* ===== MOBİL ===== */
 @media (max-width: 900px) {
   .container { width: min(100% - 40px, 680px); }
-  .legal-row { flex-direction: column; }
-  .legal-row-item { border-right: 0; border-bottom: 1px solid var(--line); }
-  .legal-row-item:last-child { border-bottom: 0; }
   .whatsapp-float { right: 16px; bottom: 16px; }
   .whatsapp-float-button { width: 50px; height: 50px; }
   .whatsapp-float-label { padding: 8px 14px; max-width: calc(100vw - 110px); }
@@ -1303,18 +1179,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .detail-grid { gap: 45px; }
   .detail-visual { height: 470px; }
   .related-strip { overflow-x: auto; grid-template-columns: none; grid-auto-columns: 220px; }
-  .contact-departments { margin-top: 0; }
-  .department-grid { grid-template-columns: repeat(2, 1fr); }
-  .contact-map-section { margin-top: 60px; }
   .contact-map, .contact-map-canvas { height: 340px; }
-  .forms-nav { flex-direction: column; }
-  .forms-nav-item { flex-direction: row; justify-content: flex-start; border-right: 0; border-bottom: 1px solid rgba(16,41,76,.08); padding: 16px 20px; }
-  .forms-nav-item:last-child { border-bottom: 0; }
-  .forms-nav-label { text-align: left; }
-  .forms-nav-badge { margin-left: auto; }
-  .contact-tabs-bar { flex-direction: column; }
-  .contact-tab { border-right: 0; border-bottom: 1px solid var(--line); text-align: left; padding: 15px 20px; }
-  .contact-tab:last-child { border-bottom: 0; }
 }
 
 @media (max-width: 560px) {
@@ -1344,7 +1209,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   
   .page-hero h1 { font-size: 52px; }
   .quality-product-grid { grid-template-columns: repeat(3, 1fr); gap: 20px 12px; }
-  .department-grid { grid-template-columns: 1fr; }
   .contact-map, .contact-map-canvas { height: 280px; }
 }
 

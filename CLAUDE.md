@@ -1249,6 +1249,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Solda fotoğraf sabit kalır ve ortadan açılarak değişir; sağda o ilkenin maddeleri ve belgesi durur. Sonra taahhüt cümlesi ve tam genişlikte iki kapasite sahnesi.
   Maddeler konuya göre gruplanır (sıra değişir), metin aynen kalır. Ayrı belge bölümü yok; belgeye tıklanınca büyük açılır.
 - **Fabrika Turu** (`/fabrika-turu`, `/en/factory-tour`): Kurumsal menüsünde ayrı sayfa; Üretim ve Kalite'ye geri konmaz. Tur / galeri sekmeleri (`#galeri`).
+  Aydınlık tema (kullanıcı kararı 28.12): krem zemin, çelik borular, salon fotoğraflarında krem geçiş üzerinde lacivert yazı; yalnızca kapakta beyaz yazı kalır.
   Kapak görseli ana sayfanınkiyle aynıdır (`fabrika.webp`, aynı kadraj). Ana sayfadaki "Üretimimizi keşfedin" buraya gider.
   Fabrika turu (`factory-tour.tsx`, kullanıcı onayı 27.12): salonlar plan üzerinde borularla bağlıdır; kaydırdıkça altın ışığı izleyen kamera salonlara girip çıkar.
   Duraklar, metinler, plan konumları ve galeri bölümleri `lib/factory-tour.ts` içindedir; yeni salon buraya eklenir. Dosyalar `public/media/tur/` (videolar sessiz,
@@ -1269,6 +1270,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `public/katalog-sayfalar/` kullanılmıyor.
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
+- **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): `contact-cover.tsx` mühürlü zarf açılır, mektup çıkar (tamamı CSS/SVG).
+  Sonra departman rehberi, form kâğıtları (`contact-forms.tsx`, `?form=message|feedback|application`), konum, kurumsal bilgiler;
+  sekme yok. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita

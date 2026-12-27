@@ -1,111 +1,66 @@
-.directory {
-  scroll-margin-top: 6rem;
-  padding: clamp(3.5rem, 8vw, 7rem) 0;
-  background: var(--ph-sand);
+.page { color: var(--navy); background: white; overflow: clip; }
+.page h2 { margin: 0; font-size: clamp(38px, 5vw, 92px); font-weight: 600; line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
+.page h2 em { display: block; font-style: normal; color: var(--gold); }
+
+/* Departmanlar: iri adlar, yanında telefon ve e-posta. Üzerine gelinen satır öne çıkar, ötekiler geri çekilir. */
+.directory { padding: clamp(80px, 15svh, 180px) 6vw clamp(60px, 9svh, 110px); background: linear-gradient(#f3eadb, white 260px); }
+.directory ul { margin: clamp(40px, 6vw, 100px) 0 0; padding: 0; list-style: none; border-bottom: 1px solid #10294c2e; }
+.directory li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 40px; padding: clamp(18px, 1.9vw, 36px) 0; border-top: 1px solid #10294c2e; transition: opacity .35s; }
+.directory h3 { margin: 0; overflow: hidden; font: 600 clamp(40px, 6.6vw, 126px)/1.12 var(--font-poppins), sans-serif; padding-bottom: .14em; margin-bottom: -.14em; letter-spacing: -.06em; transition: color .35s, translate .6s var(--ease-out); }
+.directory h3 span { display: inline-block; }
+.directory li p { display: grid; justify-items: end; gap: 4px; margin: 0; }
+.directory a { font: 600 clamp(18px, 1.75vw, 32px)/1.3 var(--font-poppins), sans-serif; letter-spacing: -.03em; color: var(--navy); }
+.directory a + a { font: 500 clamp(16px, 1.25vw, 22px)/1.4 var(--font-inter), sans-serif; letter-spacing: 0; color: var(--gray); }
+.page :is(.directory, .company) a { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat; transition: background-size .35s; }
+.page :is(.directory, .company) a:is(:hover, :focus-visible) { background-size: 100% 2px; }
+@media (hover: hover) {
+  .directory ul:has(li:hover) li:not(:hover) { opacity: .32; }
+  .directory li:hover h3 { color: var(--gold); translate: 1.6vw 0; }
 }
 
-.directoryIntro { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.forms { padding: clamp(60px, 10svh, 120px) 6vw clamp(90px, 15svh, 180px); background: linear-gradient(white, var(--ph-sand)); }
+.forms h2 { margin-bottom: clamp(40px, 5vw, 84px); }
 
-.directory :global(.legal-row) {
-  overflow: hidden;
-  border-radius: var(--ph-radius);
-  border-color: var(--sand-line);
-  margin-top: 0;
-  box-shadow: 0 1rem 2rem #10294c0d;
-}
+.location { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); min-height: 88vh; min-height: 88svh; scroll-margin-top: 0; background: white; }
+.address { display: grid; align-content: center; padding: clamp(70px, 9svh, 110px) 5vw clamp(70px, 9svh, 110px) 6vw; }
+.address address { max-width: 24em; margin: clamp(22px, 2.4vw, 42px) 0 0; font-style: normal; font-size: clamp(18px, 1.35vw, 23px); line-height: 1.6; text-wrap: pretty; }
+.address p { display: grid; margin: clamp(18px, 1.8vw, 30px) 0 clamp(26px, 2.6vw, 44px); font-size: clamp(16px, 1.15vw, 19px); line-height: 1.7; color: var(--gray); }
+.address b { color: var(--navy); }
+.directions { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border-radius: 60px; font-weight: 600; font-size: 17px; color: white; background: var(--navy); transition: background-color .3s; }
+.directions:hover { background: var(--gold-ink); }
+.page a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.location :global(.contact-map), .location :global(.contact-map-canvas) { height: 100%; min-height: 420px; border: 0; border-radius: 0; background: #eef0ee; box-shadow: none; }
+.location :global(.contact-map-canvas) :global(.leaflet-tile-pane) { filter: saturate(.45) sepia(.12) brightness(1.03); }
 
-.directory :global(.legal-row-item) {
-  align-items: flex-start;
-  text-align: left;
-  padding: clamp(1rem, 2vw, 2rem);
-}
+.location :global(.leaflet-top) { top: auto; bottom: 18px; }
+.location :global(.leaflet-control-attribution), .location :global(.leaflet-control-attribution) a { color: var(--gray); }
+.location :global(.leaflet-control-attribution) { background: #fffffff2; }
 
-.directory :global(.legal-row-icon),
-.directory :global(.department-icon),
-.directory :global(.forms-nav-icon) {
-  background: #f4e6d5;
-  color: var(--gold-ink);
-}
+.company { padding: clamp(80px, 14svh, 170px) 6vw; background: linear-gradient(white, var(--ph-sand)); }
+.company dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 54px) clamp(24px, 3vw, 60px); margin: clamp(36px, 4.4vw, 76px) 0 0; }
+.company dl div { padding-top: 18px; border-top: 2px solid var(--gold); }
+.company dt { font-size: 15px; color: var(--gray); }
+.company dd { margin: 6px 0 0; font: 600 clamp(19px, 1.6vw, 28px)/1.35 var(--font-poppins), sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
 
-.directory :global(.contact-tabs-bar) {
-  flex-wrap: wrap;
-  gap: .35rem;
-  padding: .35rem;
-  margin-bottom: 2rem;
-  border-radius: 1.1rem;
-  border-color: var(--sand-line);
-  background: #f9f3e9;
-  box-shadow: none;
-}
-
-.directory :global(.contact-tab) {
-  min-width: min(100%, 9rem);
-  padding: .8rem;
-  min-height: 44px;
-  border: 0;
-  border-radius: .8rem;
-}
-
-.directory :global(.contact-tab.active) { background: var(--ph-navy-deep); }
-
-.directory :global(.gradient-title-bar) {
-  background: none;
-  color: var(--navy);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  text-align: left;
-  padding: 0;
-  margin: 0 0 1rem;
-}
-
-.directory :global(.department-card),
-.directory :global(.forms-nav) {
-  height: 100%;
-  border: 1px solid var(--sand-line);
-  border-radius: var(--ph-radius);
-  background: #fffdf9;
-  clip-path: none;
-  box-shadow: 0 1rem 2rem #10294c0d;
-}
-
-.directory :global(.forms-nav) { overflow: hidden; }
-.directory :global(.department-email) { word-break: normal; overflow-wrap: anywhere; }
-.directory :global(.department-card:hover) { transform: none; }
-.directory :global(.legal-row-value a:hover) { text-decoration: underline; }
-
-.location {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
-  scroll-margin-top: 6rem;
-  color: #fff;
-  background: radial-gradient(ellipse at 0% 100%, var(--navy-soft), var(--ph-navy-deep) 70%);
-}
-
-.locationGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-}
-
-.location h2 { font-size: clamp(1.85rem, 3vw, 3rem); }
-.location address {
-  display: flex;
-  align-items: flex-start;
-  gap: .75rem;
-  margin: 1.25rem 0 1.5rem;
-  color: #f2e6d8;
-  font-style: normal;
-  line-height: 1.65;
-}
-.location address svg { flex-shrink: 0; color: var(--gold-light); margin-top: .15rem; }
-.location :global(.contact-map) { border: 1px solid #ffcb7c65; }
-.location :global(.contact-map-canvas) { border-radius: inherit; }
+/* Sağdaki WhatsApp düğmesi numaraların üstüne binmesin. */
+@media (min-width: 901px) { .directory { padding-right: max(6vw, 104px); } }
 
 @media (max-width: 900px) {
-  .locationGrid { grid-template-columns: minmax(0, 1fr); }
+  .directory li { grid-template-columns: minmax(0, 1fr); }
+  .directory h3 { font-size: clamp(42px, 13vw, 96px); }
+  .directory li p { justify-items: start; }
+  .directory a { display: inline-block; padding: 5px 0; font-size: 21px; }
+  .directory a + a { font-size: 17px; }
+  .location { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .location :global(.contact-map), .location :global(.contact-map-canvas) { height: 62svh; }
+  .company dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 560px) { .company dl { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
-@media (max-width: 600px) {
-  .directory :global(.legal-row) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .directory :global(.legal-row-item) { min-width: 0; border-right: 0; }
-  .directory :global(.legal-row-item:not(:last-child)) { border-bottom: 1px solid var(--sand-line); }
+/* Adlar ekrana girerken satırından yukarı çıkar. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .directory h3 span { animation: name linear both; animation-timeline: view(); animation-range: entry 10% cover 26%; }
+  }
 }
+@keyframes name { from { translate: 0 100%; } to { translate: 0 0; } }
