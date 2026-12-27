@@ -1245,15 +1245,18 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   kapak (`#kalite`) `quality-cover.tsx`, kullanıcı onayı 27.12: kamera buğday tanesine yaklaşır, tane kendi çizgisinden perde gibi
   aralanır, arkasından gerçek laboratuvar fotoğrafı görünür; H1 politika başlığıdır. Tane `public/media/bugday-*.webp` (`-yakin`: kenarda kalan bulanık hâli).
-  Ardından politika metni (`#politika`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
-  Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok; fotoğraf ve belge
-  görselleri fareyle üzerine gelince yakınlaşır.
+  Ardından politika girişi (`#politika`) ve dört ilke (`quality-principles.tsx`, `#belgeler`; kullanıcı onayı 27.12): Kalite, Gıda Güvenliği, Çevre, Helal.
+  Solda fotoğraf sabit kalır ve ortadan açılarak değişir; sağda o ilkenin maddeleri ve belgesi durur. Sonra taahhüt cümlesi ve tam genişlikte iki kapasite sahnesi.
+  Maddeler konuya göre gruplanır (sıra değişir), metin aynen kalır. Ayrı belge bölümü yok; belgeye tıklanınca büyük açılır.
 - **Fabrika Turu** (`/fabrika-turu`, `/en/factory-tour`): Kurumsal menüsünde ayrı sayfa; Üretim ve Kalite'ye geri konmaz. Tur / galeri sekmeleri (`#galeri`).
   Kapak görseli ana sayfanınkiyle aynıdır (`fabrika.webp`, aynı kadraj). Ana sayfadaki "Üretimimizi keşfedin" buraya gider.
   Fabrika turu (`factory-tour.tsx`, kullanıcı onayı 27.12): salonlar plan üzerinde borularla bağlıdır; kaydırdıkça altın ışığı izleyen kamera salonlara girip çıkar.
   Duraklar, metinler, plan konumları ve galeri bölümleri `lib/factory-tour.ts` içindedir; yeni salon buraya eklenir. Dosyalar `public/media/tur/` (videolar sessiz,
   sarsıntısı giderilmiş, ilk kare `<ad>-ilk.webp`). Yalnızca kaydırırken çizilir, videolar yalnızca ekrandayken oynar. Galeri `#galeri` ile açılır (`factory-gallery.tsx`).
   Pnömatik taşıma, irmik temizleme ve taşıma hatları metinleri üretim ekibince henüz teyit edilmedi (yayın öncesi).
+  **Görsel kalitesi (kullanıcı kuralı, 27.12): fotoğraf ve videolar 4K olmalı.** Tesis fotoğrafları asıllarından 3840 piksel üretilir (`public/media/tur/`, `laboratuvar-4k.webp`),
+  `quality={88}` ve gerçek gösterim genişliğine uygun `sizes` ile verilir (`object-fit: cover` kırpması hesaba katılır). 4K asılı bekleyenler: tur videoları (1024x576),
+  `iletisim-hero.mp4` (1280x720), `laboratuvar-analiz`, `depolama-silolar`, `tesis-gunduz`, `team-photo`. Yapay büyütme 4K sayılmaz.
   Politika metni resmîdir (`lib/quality-policy.ts`), kısaltılmaz; "biz" dili yalnızca bu metinde kalır.
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.

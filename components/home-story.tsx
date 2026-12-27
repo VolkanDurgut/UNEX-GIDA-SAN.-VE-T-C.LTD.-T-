@@ -46,7 +46,7 @@ export function HomeStory({ lang }: { lang: Lang }) {
         {paragraphs.map((text) => <p key={text}>{text}</p>)}
       </div>
       <div className={s.photo}>
-        <Image src="/media/tesis-gunduz.webp" width={1920} height={1220} sizes="(max-width: 700px) 150vw, 1240px" alt={photoAlt} />
+        <Image src="/media/tesis-gunduz.webp" width={1920} height={1220} quality={88} sizes="(max-width: 700px) 150vw, 1440px" alt={photoAlt} />
       </div>
       <dl className={s.figures}>
         {figures.map(({ value, plus, unit, label }) => (

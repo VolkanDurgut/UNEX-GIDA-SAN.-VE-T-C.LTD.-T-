@@ -81,7 +81,7 @@ export function FactoryGallery({ lang, tabs }: { lang: Lang; tabs: ReactNode }) 
             <div className={s.view}>
               {active.video
                 ? <video key={active.file} src={`/media/tur/${active.file}.mp4`} poster={fileOf(active)} muted loop autoPlay playsInline controls aria-label={active.alt[lang]} />
-                : <Image key={active.file} src={fileOf(active)} alt={active.alt[lang]} width={2560} height={Math.round(2560 / active.ratio)} sizes="100vw" />}
+                : <Image key={active.file} src={fileOf(active)} alt={active.alt[lang]} width={3840} height={Math.round(3840 / active.ratio)} quality={88} sizes="100vw" />}
             </div>
             <p className={s.caption}>{active.alt[lang]} <small>{(index ?? 0) + 1} / {shots.length}</small></p>
             <button type="button" className={`${s.control} ${s.previous}`} onClick={() => move(-1)} aria-label={t.previous}><ChevronLeft aria-hidden /></button>

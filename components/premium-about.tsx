@@ -43,7 +43,7 @@ export function PremiumAbout({ lang }: { lang: Lang }) {
         <Reveal className="container">
           <h2 id="about-team-title">{lang === 'tr' ? 'Unex' : 'The Unex'} <em>{lang === 'tr' ? 'ekibi' : 'team'}</em></h2>
           <div className={styles.photo}>
-            <Image src="/team-photo.jpg" width={2400} height={1183} sizes="(max-width: 1300px) 92vw, 1200px"
+            <Image src="/team-photo.jpg" width={2400} height={1183} quality={88} sizes="(max-width: 1300px) 94vw, 1240px"
               alt={lang === 'tr' ? 'Unex Gıda çalışanları tesisin girişinde' : 'Unex Gıda employees at the entrance of the mill'} />
           </div>
         </Reveal>

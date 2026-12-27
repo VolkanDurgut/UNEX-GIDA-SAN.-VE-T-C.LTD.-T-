@@ -53,7 +53,7 @@ function Media({ shot, lang, ready, sizes, priority }: { shot: Shot & { src?: st
   const file = `/media/tur/${shot.file}`;
   if (shot.video) return <video src={`${file}.mp4`} poster={`${file}-ilk.webp`} muted loop playsInline preload="metadata" aria-label={shot.alt[lang]} />;
   return (
-    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} unoptimized={priority} loading={priority ? undefined : 'eager'} sizes={sizes} />
+    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} unoptimized={priority} loading={priority ? undefined : 'eager'} quality={88} sizes={sizes} />
   );
 }
 
@@ -257,7 +257,7 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
         {stations.map(({ id, label, title, accent, text, main, at, detail }, i) => (
           <div key={id} className={s.station}>
             <div className={`${s.card} ${s.hall}`} data-main data-card={`${at[0]} ${at[1]} 1 ${HALL}`}>
-              <Media shot={main} lang={lang} ready={i <= ready} priority={i === 0} sizes="max(100vw, 178vh)" />
+              <Media shot={main} lang={lang} ready={i <= ready} priority={i === 0} sizes="max(106vw, 189vh)" />
               <i className={s.shade} data-shade />
               {i > 0 && <span className={s.tag} aria-hidden="true"><b>{String(i).padStart(2, '0')}</b> {label[lang]}</span>}
             </div>

@@ -1,74 +1,16 @@
-.tour {
-  --edge: max(6vw, (100vw - 1320px) / 2);
-  color: var(--navy);
-  background: white;
-  overflow: clip;
-}
-.certificates h2 {
-  margin: 0;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
-  line-height: 1.12;
-  letter-spacing: -.04em;
-  text-align: center;
-  text-wrap: balance;
-}
-.certificates em { color: var(--gold); }
-.certificates { scroll-margin-top: 40px; }
-/* Zemin ana sayfadaki gibi beyaz ve krem arasında yumuşak geçer. */
-.policy {
-  /* Kapaktaki düğme buraya iner; menünün altında yer bırakır. */
-  padding: clamp(136px, 12vw, 200px) var(--edge) clamp(56px, 6vw, 96px);
-  text-align: center;
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.8;
-  color: var(--gray);
-  background: linear-gradient(white 70%, var(--ph-sand));
-}
-.policy > :is(p, ul) { max-width: 980px; margin-inline: auto; text-wrap: pretty; }
-.policy > p { margin-block: clamp(28px, 3vw, 44px) 0; color: var(--navy); font-weight: 500; }
-.policy ul { margin-block: clamp(24px, 2.6vw, 38px) 0; padding: 0; list-style: none; display: grid; gap: 22px; }
-.policy li::before {
-  content: '';
-  display: block;
-  width: 7px;
-  height: 7px;
-  margin: 0 auto 12px;
-  rotate: 45deg;
-  background: var(--gold);
-}
-.capacity {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 504px));
-  justify-content: center;
-  gap: clamp(18px, 2vw, 32px);
-  padding: 0 var(--edge) clamp(64px, 7vw, 110px);
-  background: linear-gradient(var(--ph-sand), white);
-}
-.capacity figure {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 1.5;
-  margin: 0;
-  border-radius: var(--ph-radius);
-  overflow: hidden;
-  color: white;
-}
-.capacity img { z-index: -2; object-fit: cover; transition: scale .9s var(--ease-out); }
-.capacity figure:hover img { scale: 1.1; }
-.capacity figure::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b1f3bf0 0%, #0b1f3bb8 34%, #0b1f3b24 66%, transparent 85%); }
-.capacity figcaption { display: grid; padding: clamp(18px, 2vw, 30px); font-size: clamp(15px, 1.1vw, 17px); font-weight: 600; }
-.capacity strong { font-family: var(--font-poppins), sans-serif; font-size: clamp(2.6rem, 4vw, 4rem); font-weight: 600; line-height: 1.1; letter-spacing: -.05em; }
-.capacity small { font-size: .42em; letter-spacing: -.02em; color: var(--gold-light); }
-.certificates {
-  padding: clamp(56px, 6vw, 96px) var(--edge) clamp(72px, 8vw, 130px);
-  background: linear-gradient(white, var(--ph-sand) 45%);
-}
-.certificates h2 { padding-bottom: clamp(34px, 3.4vw, 54px); }
-@media (max-width: 700px) {
-  .capacity { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .capacity img { transition: none; }
+.tour { color: var(--navy); background: white; overflow: clip; }
+.policy { padding: clamp(110px, 17svh, 190px) 7vw clamp(80px, 12svh, 140px); }
+.policy p, .pledge { max-width: 34em; margin: 0 auto; font: 500 clamp(19px, 2vw, 34px)/1.5 var(--font-poppins), sans-serif; letter-spacing: -.02em; text-align: center; text-wrap: pretty; }
+.pledge { box-sizing: content-box; padding: clamp(90px, 15svh, 180px) 7vw; }
+.capacity { display: grid; grid-template-columns: 1fr 1fr; }
+.capacity figure { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 86vh; height: 86svh; min-height: 460px; margin: 0; overflow: hidden; color: white; }
+.capacity img { z-index: -2; object-fit: cover; }
+.capacity figure::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b1f3bf0, #0b1f3b99 38%, #0b1f3b1f 72%); }
+.capacity figcaption { display: grid; padding: clamp(28px, 5vw, 92px); font-size: clamp(17px, 1.4vw, 24px); font-weight: 600; }
+.capacity strong { font-family: var(--font-poppins), sans-serif; font-size: clamp(76px, 9.6vw, 184px); font-weight: 600; line-height: 1.02; letter-spacing: -.06em; }
+.capacity small { font-size: .3em; letter-spacing: -.02em; color: var(--gold-light); }
+@media (max-width: 900px) {
+  .policy p, .pledge { font-size: 19px; }
+  .capacity { grid-template-columns: 1fr; }
+  .capacity figure { height: 62svh; min-height: 400px; }
 }

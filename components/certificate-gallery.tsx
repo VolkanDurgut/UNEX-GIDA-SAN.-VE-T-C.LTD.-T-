@@ -14,8 +14,9 @@ const text = {
 
 const fileOf = (file: string) => `/media/belgeler/${file}.webp`;
 
-/** Belge kartları; tıklanınca belge büyük açılır (Esc, ok tuşları ve dışarı tıklama çalışır). */
-export function CertificateGallery({ lang }: { lang: Lang }) {
+/** Belge kartları; tıklanınca belge büyük açılır (Esc, ok tuşları ve dışarı tıklama çalışır).
+ *  `files` verilirse yalnızca o belgeler, yatay satırlar hâlinde listelenir; büyük görünümde hepsi gezilir. */
+export function CertificateGallery({ lang, files }: { lang: Lang; files?: string[] }) {
   const t = text[lang];
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
@@ -44,8 +45,8 @@ export function CertificateGallery({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <ul className={s.grid}>
-        {certificates.map((certificate, i) => (
+      <ul className={files ? s.rows : s.grid}>
+        {certificates.map((certificate, i) => (!files || files.includes(certificate.file)) && (
           <li key={certificate.file}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`${titleOf(certificate)}, ${t.open}`}>
               <span className={s.paper}>
