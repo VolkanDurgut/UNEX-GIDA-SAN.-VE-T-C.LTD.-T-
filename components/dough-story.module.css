@@ -47,6 +47,8 @@
 }
 .copy span { display: block; color: var(--gold); }
 .copy p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.55; max-width: 23em; margin-top: 28px; text-wrap: balance; }
+/* Altın satır bölünmez; geniş ekranda sağdaki boşluğa birkaç piksel taşabilir. */
+@media (min-width: 860px) { .copy span { white-space: nowrap; } }
 @media (max-width: 760px) {
   .inner { display: block; padding-top: 23vw; }
   .trail { width: 79%; left: 17%; top: -62%; rotate: -35deg; }
