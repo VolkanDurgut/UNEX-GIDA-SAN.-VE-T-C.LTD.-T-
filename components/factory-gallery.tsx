@@ -8,8 +8,8 @@ import type { Lang } from '@/lib/translations';
 import s from './factory-gallery.module.css';
 
 const text = {
-  tr: { eyebrow: 'ÜRETİM VE KALİTE', title: 'Fabrikanın', accent: 'içinden', all: 'Tümü', filter: 'Bölümler', open: 'büyüt', close: 'Kapat', previous: 'Önceki', next: 'Sonraki' },
-  en: { eyebrow: 'PRODUCTION AND QUALITY', title: 'Inside', accent: 'the mill', all: 'All', filter: 'Areas', open: 'enlarge', close: 'Close', previous: 'Previous', next: 'Next' },
+  tr: { eyebrow: 'FABRİKA TURU', title: 'Fabrikanın', accent: 'içinden', all: 'Tümü', filter: 'Bölümler', open: 'büyüt', close: 'Kapat', previous: 'Önceki', next: 'Sonraki' },
+  en: { eyebrow: 'FACTORY TOUR', title: 'Inside', accent: 'the mill', all: 'All', filter: 'Areas', open: 'enlarge', close: 'Close', previous: 'Previous', next: 'Next' },
 };
 const fileOf = ({ file, video }: Shot) => `/media/tur/${file}${video ? '-ilk' : ''}.webp`;
 const all = galleryGroups.flatMap(({ shots }) => shots);

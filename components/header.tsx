@@ -26,10 +26,11 @@ const navItemsTr = [
   { href: '/katalog', key: 'catalog' as const },
 ];
 
-// "Kurumsal" açılır menüsü (Üretim ve Kalite + İhracat). Navbar sırası:
+// "Kurumsal" açılır menüsü (Üretim ve Kalite + Fabrika Turu + İhracat). Navbar sırası:
 // Anasayfa · Kurumsal ▾ · Hakkımızda · Ürünlerimiz · Katalog.
 const corporateItemsTr = [
   { href: '/uretim', key: 'quality' as const },
+  { href: '/fabrika-turu', key: 'tour' as const },
   { href: '/ihracat', key: 'export' as const },
 ];
 
@@ -47,6 +48,7 @@ const navItemsEn = [
 
 const corporateItemsEn = [
   { href: '/en/production', key: 'quality' as const },
+  { href: '/en/factory-tour', key: 'tour' as const },
   { href: '/en/export', key: 'export' as const },
 ];
 
@@ -93,6 +95,7 @@ export function Header() {
     '/hakkimizda': '/en/about',
     '/urunlerimiz': '/en/products',
     '/uretim': '/en/production',
+    '/fabrika-turu': '/en/factory-tour',
     '/katalog': '/en/catalog',
     '/ihracat': '/en/export',
     '/iletisim': '/en/contact',
@@ -103,6 +106,7 @@ export function Header() {
     '/en/about': '/hakkimizda',
     '/en/products': '/urunlerimiz',
     '/en/production': '/uretim',
+    '/en/factory-tour': '/fabrika-turu',
     '/en/catalog': '/katalog',
     '/en/export': '/ihracat',
     '/en/contact': '/iletisim',

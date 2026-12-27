@@ -12,7 +12,7 @@ const listen = (update: () => void) => {
   return () => removeEventListener('hashchange', update);
 };
 
-/** Üretim ve Kalite sayfasının girişi: fabrika turu ve galeri sekmeleri. Galeri `#galeri` adresiyle doğrudan açılır. */
+/** Fabrika Turu sayfası: tur ve galeri sekmeleri. Galeri `#galeri` adresiyle doğrudan açılır. */
 export function PlantTabs({ lang }: { lang: Lang }) {
   const gallery = useSyncExternalStore(listen, () => location.hash === GALLERY, () => false);
   const open = (next: boolean) => {

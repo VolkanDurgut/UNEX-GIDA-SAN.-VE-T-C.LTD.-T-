@@ -16,7 +16,7 @@ export type Station = {
   accent: Text;
   text?: Text;
   /** Salonun büyük fotoğrafı; `src` verilirse `tur/` dışındaki dosya kullanılır. */
-  main: Shot & { src?: string; top?: number };
+  main: Shot & { src?: string };
   /** Salonun plandaki yeri (birim: bir salon genişliği). */
   at: [number, number];
   /** Salondan sonra uğranan ayrıntılar ve plandaki merkezi. */
@@ -62,8 +62,9 @@ export const shots = {
 export const stations: Station[] = [
   {
     id: 'journey', at: [0, 0],
-    label: { tr: 'ÜRETİM VE KALİTE', en: 'PRODUCTION AND QUALITY' }, title: { tr: 'Buğdayın', en: 'From wheat' }, accent: { tr: 'una yolculuğu', en: 'to flour' },
-    main: { ...shot('', 4 / 3, 'Unex Gıda karşılama salonu, ışıklı logo ve buğday başakları', 'Unex Gıda reception hall with the illuminated logo and wheat ears'), src: '/media/unex-karsilama-4k.webp', top: 0 },
+    label: { tr: 'FABRİKA TURU', en: 'FACTORY TOUR' }, title: { tr: 'Buğdayın', en: 'From wheat' }, accent: { tr: 'una yolculuğu', en: 'to flour' },
+    // Ana sayfanın kapak görseli (kullanıcı kararı, 27.12.2026).
+    main: { ...shot('', 4608 / 3712, 'Gün batımında Unex Gıda fabrikası ve buğday siloları', 'The Unex Gıda mill and wheat silos at sunset'), src: '/media/fabrika.webp' },
   },
   {
     id: 'grain', at: [1.55, 0],

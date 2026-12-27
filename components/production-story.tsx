@@ -32,7 +32,7 @@ export function ProductionStory({ lang }: { lang: Lang }) {
           <p className={styles.label}>{production.eyebrow}</p>
           <h2 id="mill-title">{production.title} <em>{production.titleEm}</em></h2>
           <p>{production.text}</p>
-          <Link href={en ? '/en/production' : '/uretim'}>
+          <Link href={en ? '/en/factory-tour' : '/fabrika-turu'}>
             {production.cta}
             <ArrowRight size={18} aria-hidden />
           </Link>

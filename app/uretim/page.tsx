@@ -3,7 +3,7 @@ import { PlantTour } from '@/components/plant-tour';
 
 export const metadata: Metadata = {
   title: 'Üretim ve Kalite',
-  description: 'Unex Gıda tesisinde buğdayın una yolculuğu, üretim ve depolama kapasitesi, kalite politikası ve belgeler.',
+  description: 'Unex Gıda’nın kalite, gıda güvenliği, çevre ve helal politikası, üretim ve depolama kapasitesi, belgeleri.',
   alternates: {
     canonical: '/uretim',
     languages: { 'tr-TR': '/uretim', en: '/en/production' },

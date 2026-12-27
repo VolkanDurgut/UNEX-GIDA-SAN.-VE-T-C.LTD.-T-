@@ -1243,9 +1243,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   misyon, vizyon ve değerler, ekip. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
-  fabrika turu / galeri sekmeleri + politika metni (`#kalite`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
+  doğrudan politika metniyle açılır (`#kalite`, sayfanın H1'i; kullanıcı kararı 27.12) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
   Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok; fotoğraf ve belge
   görselleri fareyle üzerine gelince yakınlaşır.
+- **Fabrika Turu** (`/fabrika-turu`, `/en/factory-tour`): Kurumsal menüsünde ayrı sayfa; Üretim ve Kalite'ye geri konmaz. Tur / galeri sekmeleri (`#galeri`).
+  Kapak görseli ana sayfanınkiyle aynıdır (`fabrika.webp`, aynı kadraj). Ana sayfadaki "Üretimimizi keşfedin" buraya gider.
   Fabrika turu (`factory-tour.tsx`, kullanıcı onayı 27.12): salonlar plan üzerinde borularla bağlıdır; kaydırdıkça altın ışığı izleyen kamera salonlara girip çıkar.
   Duraklar, metinler, plan konumları ve galeri bölümleri `lib/factory-tour.ts` içindedir; yeni salon buraya eklenir. Dosyalar `public/media/tur/` (videolar sessiz,
   sarsıntısı giderilmiş, ilk kare `<ad>-ilk.webp`). Yalnızca kaydırırken çizilir, videolar yalnızca ekrandayken oynar. Galeri `#galeri` ile açılır (`factory-gallery.tsx`).

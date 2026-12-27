@@ -3,7 +3,6 @@ import type { Lang } from '@/lib/translations';
 import { qualityPolicy } from '@/lib/quality-policy';
 import { CertificateGallery } from './certificate-gallery';
 import { Reveal } from './motion-primitives';
-import { PlantTabs } from './plant-tabs';
 import s from './plant-tour.module.css';
 
 // Kaynak: UNEX kataloğu, "Üretim Tesisimiz" (25.12.2026'da güncel olduğu doğrulandı).
@@ -24,17 +23,16 @@ const capacity = {
   },
 };
 
-/** Üretim ve Kalite: tesis yolculuğu, politika metni, kapasite ve belgeler. */
+/** Üretim ve Kalite: politika metniyle açılır; kapasite ve belgelerle sürer. Fabrika turu ayrı sayfadadır (`/fabrika-turu`). */
 export function PlantTour({ lang }: { lang: Lang }) {
   const policy = qualityPolicy[lang];
   const { title, cards } = capacity[lang];
 
   return (
     <main className={s.tour} lang={lang}>
-      <PlantTabs lang={lang} />
       <section className={s.policy} id="kalite" aria-labelledby="policy-title">
         <Reveal>
-          <h2 id="policy-title">{policy.title} <em>{policy.accent}</em></h2>
+          <h1 id="policy-title">{policy.title} <em>{policy.accent}</em></h1>
         </Reveal>
         <p>{policy.intro}</p>
         <ul>

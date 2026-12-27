@@ -48,13 +48,12 @@ const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, v
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-function Media({ shot, lang, ready, sizes, priority, top }: { shot: Shot & { src?: string }; lang: Lang; ready: boolean; sizes: string; priority?: boolean; top?: number }) {
+function Media({ shot, lang, ready, sizes, priority }: { shot: Shot & { src?: string }; lang: Lang; ready: boolean; sizes: string; priority?: boolean }) {
   if (!ready) return null;
   const file = `/media/tur/${shot.file}`;
   if (shot.video) return <video src={`${file}.mp4`} poster={`${file}-ilk.webp`} muted loop playsInline preload="metadata" aria-label={shot.alt[lang]} />;
   return (
-    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} loading={priority ? undefined : 'eager'} sizes={sizes}
-      style={top === undefined ? undefined : { objectPosition: `50% ${top * 100}%` }} />
+    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} unoptimized={priority} loading={priority ? undefined : 'eager'} sizes={sizes} />
   );
 }
 
@@ -258,7 +257,7 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
         {stations.map(({ id, label, title, accent, text, main, at, detail }, i) => (
           <div key={id} className={s.station}>
             <div className={`${s.card} ${s.hall}`} data-main data-card={`${at[0]} ${at[1]} 1 ${HALL}`}>
-              <Media shot={main} lang={lang} ready={i <= ready} priority={i === 0} top={main.top} sizes="max(100vw, 178vh)" />
+              <Media shot={main} lang={lang} ready={i <= ready} priority={i === 0} sizes="max(100vw, 178vh)" />
               <i className={s.shade} data-shade />
               {i > 0 && <span className={s.tag} aria-hidden="true"><b>{String(i).padStart(2, '0')}</b> {label[lang]}</span>}
             </div>
@@ -271,8 +270,8 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
               <p className={i ? s.label : 'ph-eyebrow'}>{label[lang]}</p>
               {i ? <h2>{title[lang]} <em>{accent[lang]}</em></h2> : <h1 className="ph-hero-title">{title[lang]} <em>{accent[lang]}</em></h1>}
               {text && <p className={s.text}>{text[lang]}</p>}
-              {i === 0 && <div className="ph-actions"><a className="ph-btn" href="#grain">{en ? 'Start the factory tour' : 'Fabrika turuna başlayın'} <ArrowDown aria-hidden /></a></div>}
-              {id === 'lab' && <a className={s.link} href="#kalite">{en ? 'Our quality policy' : 'Kalite politikamız'} <ArrowDown size={18} aria-hidden /></a>}
+              {i === 0 && <div className="ph-actions"><a className="ph-btn" href="#grain">{en ? 'Start the tour' : 'Tura başlayın'} <ArrowDown aria-hidden /></a></div>}
+              {id === 'lab' && <Link className={s.link} href={en ? '/en/production' : '/uretim'}>{en ? 'Our quality policy' : 'Kalite politikamız'} <ArrowUpRight size={18} aria-hidden /></Link>}
               {id === 'packing' && <Link className={s.link} href={en ? '/en/products' : '/urunlerimiz'}>{en ? 'Products' : 'Ürünlerimiz'} <ArrowUpRight size={18} aria-hidden /></Link>}
             </div>
           </div>
@@ -282,7 +281,7 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
           <i data-progress />
           {stations.map(({ id, label }, i) => (
             <a key={id} href={`#${id}`} aria-current={current === i ? 'step' : undefined} style={{ top: `${(i / (stations.length - 1)) * 100}%` }}>
-              <span>{i ? label[lang] : (en ? 'Production' : 'Üretim')}</span>
+              <span>{i ? label[lang] : (en ? 'Entrance' : 'Giriş')}</span>
             </a>
           ))}
         </nav>

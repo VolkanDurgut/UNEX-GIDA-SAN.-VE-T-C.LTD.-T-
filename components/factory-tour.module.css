@@ -14,6 +14,8 @@
   will-change: opacity;
   background: linear-gradient(0deg, #0b1f3be6, #0b1f3b73 32%, transparent 60%), linear-gradient(75deg, #0b1f3bb3, transparent 50%);
 }
+/* Kapak, ana sayfanın açılış görseliyle aynı kadrajdadır. */
+.station:first-of-type .hall img { object-position: 50% 76%; }
 .station:first-of-type .shade { background: linear-gradient(0deg, #0b1f3bcc, transparent 46%), linear-gradient(70deg, #0b1f3bb3, transparent 48%); }
 .tag { position: absolute; bottom: calc(100% + 1.1vw); left: 0; font: 600 clamp(26px, 2.5vw, 44px)/1 var(--font-poppins), sans-serif; letter-spacing: -.03em; white-space: nowrap; color: white; }
 .tag b { margin-right: .3em; font-weight: 600; color: var(--gold-light); }
@@ -27,8 +29,8 @@
 .text { margin-top: 20px; max-width: 52ch; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.75; }
 .link { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 8px 0; font-weight: 600; border-bottom: 2px solid var(--gold-light); }
 
-/* Sekmeler menünün altında, turun her yerinde erişilebilir. */
-.tabs { position: absolute; z-index: 22; top: clamp(92px, 7.4vw, 112px); left: 50%; width: max-content; translate: -50% 0; }
+/* Sekmeler menünün altında, yazıyla aynı hizada; kapaktaki fabrika logosunu örtmez. */
+.tabs { position: absolute; z-index: 22; top: clamp(112px, 8.4vw, 150px); left: 5vw; width: max-content; }
 .rail { position: absolute; z-index: 21; right: max(3.4vw, 18px); top: 20%; bottom: 20%; width: 2px; border-radius: 2px; background: #8296ae99; }
 .rail i { position: absolute; inset: 0; background: var(--gold-light); transform-origin: top; scale: 1 0; will-change: scale; }
 .rail a { position: absolute; right: -21px; width: 44px; height: 36px; translate: 0 -50%; display: grid; place-items: center; }
@@ -40,8 +42,9 @@
 .tour a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 @media (max-width: 760px) {
+  .station:first-of-type .hall img { object-position: 53% center; }
   .panel { left: 6vw; right: 52px; width: auto; bottom: max(8vh, 44px); }
-  .tabs { top: 86px; }
+  .tabs { top: 86px; left: 50%; translate: -50% 0; }
   .rail { top: 21%; bottom: 46%; transition: opacity .3s; }
   .stage:not([data-inside]) .rail { opacity: 0; }
   .rail a { height: 26px; }
