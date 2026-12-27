@@ -494,9 +494,9 @@ export const translations = {
         photoAlt: 'The Unex mill in Tekirdağ, with trucks in the yard',
         figures: [
           { value: 30, plus: true, unit: 'years', label: 'industry experience' },
-          { value: 700, plus: false, unit: 'tons', label: 'daily production capacity' },
-          { value: 65000, plus: false, unit: 'tons', label: 'storage capacity' },
-          { value: 1000000, plus: true, unit: 'tons', label: 'flour produced to date' },
+          { value: 700, plus: false, unit: 'metric tons', label: 'daily production capacity' },
+          { value: 65000, plus: false, unit: 'metric tons', label: 'storage capacity' },
+          { value: 1000000, plus: true, unit: 'metric tons', label: 'flour produced to date' },
         ],
       },
       about: {
@@ -539,7 +539,7 @@ export const translations = {
       text: 'The Unex story, from grain trading to flour milling.',
       sectionTitle: 'From experience',
       sectionTitleEm: 'to industrial strength',
-      intro: 'Unex Gıda has more than thirty years of experience in the international wheat flour and commodity markets. The knowledge it gained in the grain trade before becoming a producer is now turned into production strength at its modern mill in Tekirdağ. Running on fully automated lines, the mill has a daily production capacity of 700 tons and storage capacity for 65,000 tons of wheat and finished products. To date, the company has produced more than 1 million tons of wheat flour.',
+      intro: 'Unex Gıda has more than thirty years of experience in the international wheat flour and commodity markets. The knowledge it gained in the grain trade before becoming a producer is now turned into production strength at its modern mill in Tekirdağ. Running on fully automated lines, the mill has a daily production capacity of 700 metric tons and storage capacity for 65,000 metric tons of wheat and finished products. To date, the company has produced more than 1 million metric tons of wheat flour.',
       topics: [
         {
           title: 'Flour for every production line',
@@ -563,7 +563,7 @@ export const translations = {
     },
     stats: [
       { label: 'Years of experience' },
-      { label: 'Tons of flour produced' },
+      { label: 'Metric tons of flour produced' },
       { label: 'Countries exported to' },
     ],
         products: {
@@ -626,8 +626,8 @@ export const translations = {
       shippingTitle: 'From milling',
       shippingTitleEm: 'to shipment',
       shippingText: [
-        'Unex builds its export strength on **more than 30 years of grain trade experience**. Having produced **over 1 million tons of flour** to date, the company exports its products to **more than 50 countries**. Unex flour reaches producers in **Africa, the Middle East, Europe, Asia and the Americas**.',
-        'The integrated mill in Tekirdağ has a capacity of **700 tons of production per day** and **65,000 tons of wheat and product storage**. This capacity helps high-volume orders to be met as planned.',
+        'Unex builds its export strength on **more than 30 years of grain trade experience**. Having produced **over 1 million metric tons of flour** to date, the company exports its products to **more than 50 countries**. Unex flour reaches producers in **Africa, the Middle East, Europe, Asia and the Americas**.',
+        'The integrated mill in Tekirdağ has a capacity of **700 metric tons of production per day** and **65,000 metric tons of wheat and product storage**. This capacity helps high-volume orders to be met as planned.',
         'The mill’s location **close to international ports** gives export partners an advantage in shipment planning. Loading is planned together with the order.',
         'Unex flour offers **the same quality in every shipment**. That consistency comes from a **sustainable approach to production**.',
         'Production is certified to **ISO 9001 for quality management** and **ISO 22000 for food safety**, and holds a **Halal certificate of compliance**.',

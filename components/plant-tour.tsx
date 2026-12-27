@@ -18,8 +18,8 @@ const capacity = {
   en: {
     title: 'Capacity',
     cards: [
-      { period: 'Daily', value: '700', unit: 'tons', label: 'Production capacity', image: '/media/fabrika-degirmen-1600.webp', alt: 'Rows of roller mills in the Unex Gıda milling hall' },
-      { value: '65,000', unit: 'tons', label: 'Wheat and product storage', image: '/media/depolama-silolar.webp', alt: 'Unex Gıda wheat silos' },
+      { period: 'Daily', value: '700', unit: 'metric tons', label: 'Production capacity', image: '/media/fabrika-degirmen-1600.webp', alt: 'Rows of roller mills in the Unex Gıda milling hall' },
+      { value: '65,000', unit: 'metric tons', label: 'Wheat and product storage', image: '/media/depolama-silolar.webp', alt: 'Unex Gıda wheat silos' },
     ],
   },
 };

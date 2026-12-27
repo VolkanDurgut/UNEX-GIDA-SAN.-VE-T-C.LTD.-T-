@@ -15,7 +15,7 @@
   mask-composite: intersect;
 }
 
-.figures { display: flex; justify-content: space-between; gap: 24px clamp(20px, 3vw, 56px); width: min(88%, 1180px); margin: clamp(4px, .6vw, 12px) 0 0; }
+.figures { display: flex; justify-content: space-between; gap: 24px clamp(20px, 3vw, 56px); min-width: min(88%, 1180px); max-width: 96%; margin: clamp(4px, .6vw, 12px) 0 0; }
 .figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .figures dd { margin: 0; font: 600 clamp(30px, 3.5vw, 54px)/1.1 var(--font-poppins), sans-serif; letter-spacing: -.045em; white-space: nowrap; color: var(--navy); }
 .figures small { font-size: .42em; font-weight: 600; letter-spacing: -.01em; color: var(--gold-ink); }
@@ -30,8 +30,8 @@
 @media (max-width: 760px) {
   .photo { width: 138%; }
   .photo img { mask-image: linear-gradient(#000 70%, #000a 85%, transparent 99%); }
-  .figures { display: grid; gap: 0; }
-  .figures > div { flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 15px; }
+  .figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 88%; }
+  .figures > div { flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 8px; padding-block: 15px; }
   .figures > div + div { border-top: 1px solid #10294c1f; }
   .figures dd { font-size: clamp(27px, 8.2vw, 36px); }
   .figures dt { margin: 0; text-align: right; text-wrap: balance; }

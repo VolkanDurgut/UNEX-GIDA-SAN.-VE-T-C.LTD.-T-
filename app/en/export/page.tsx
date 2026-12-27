@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ExportPageContent } from '@/components/export-page-content';
 
 const description =
-  "Exports to more than 50 countries and more than 1 million tons of wheat flour produced — Unex Gıda's consistent export supply.";
+  "Exports to more than 50 countries and more than 1 million metric tons of wheat flour produced — Unex Gıda's consistent export supply.";
 
 export const metadata: Metadata = {
   title: 'Export',
