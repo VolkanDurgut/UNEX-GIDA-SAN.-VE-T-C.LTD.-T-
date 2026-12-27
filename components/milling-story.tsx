@@ -21,8 +21,10 @@ export function MillingStory({ lang }: { lang: Lang }) {
     <section ref={section} className={styles.story} aria-labelledby={id}>
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <h2 id={id}>{en ? 'The Right Wheat,' : 'Doğru Ham\u00a0Madde,'} <span>{en ? 'a Flawless Process' : 'Kusursuz Süreç'}</span></h2>
-          <p>{en ? 'Unex draws its production strength from a deep knowledge of the grain trade. It selects the right wheat and processes it with advanced milling technology to deliver the same high quality in every batch.' : 'Unex, üretim gücünü tahıl ticaretindeki derin bilgisinden alır. En doğru buğdayı seçer, ileri değirmencilik teknolojisiyle işleyerek her partide aynı yüksek kaliteyi sağlar.'}</p>
+          {/* Kullanıcının metni (27.12.2026); aynen kullanılır. */}
+          <h2 id={id}>{en ? 'The Right Wheat,' : 'Doğru Buğday,'} <span>{en ? 'Consistent Quality' : 'Tutarlı Kalite'}</span></h2>
+          <p>{en ? 'Drawing on our experience in the grain trade, we select the right wheat for each type of flour. We then use modern milling technology to process wheat blends prepared for our customers’ production needs.'
+            : 'Tahıl ticaretindeki deneyimimizle, her un çeşidi için uygun buğdayı seçiyoruz. Müşterilerimizin üretim ihtiyaçlarına göre hazırladığımız buğday harmanlarını, modern değirmencilik teknolojisiyle işliyoruz.'}</p>
         </div>
         <div className={styles.scene} aria-hidden="true">
           <motion.div className={styles.rear} style={{ x: still ? 0 : rear }} />
