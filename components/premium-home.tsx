@@ -28,7 +28,7 @@ import { QualityStory } from './quality-story';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
-import { AboutPurpose } from './about-story';
+import { AboutPurpose } from './about-purpose';
 import { HomeStory } from './home-story';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';

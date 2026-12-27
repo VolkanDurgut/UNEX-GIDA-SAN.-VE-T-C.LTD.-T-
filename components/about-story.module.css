@@ -8,28 +8,3 @@
 .story h3 + p { margin-top: 14px; }
 .story h2 + p { margin-top: clamp(28px, 3vw, 44px); font-weight: 500; color: var(--navy); }
 .storyLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.75rem; margin-top: 1.75rem; }
-
-.purpose { position: relative; isolation: isolate; padding-block: clamp(3rem, 6vw, 6rem) clamp(9rem, 17vw, 17rem); background: linear-gradient(white, var(--ph-sand) 38% 62%, white); overflow: hidden; }
-/* Un dokusu: kartların altında, zemine karışan un tepeleri. */
-.purpose::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: clamp(190px, 27vw, 430px);
-  background: url(/premium/gv-05-un-dokusu.webp) center top / cover no-repeat;
-  mask-image: linear-gradient(transparent 4%, #000 45%, transparent 94%);
-}
-.purposeGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px); }
-.purposeGrid > div {
-  padding: clamp(30px, 3.2vw, 48px) clamp(24px, 2.6vw, 38px);
-  border-radius: var(--ph-radius);
-  text-align: center;
-  background: white;
-  box-shadow: 0 40px 70px -50px #10294c80, 0 0 0 1px #10294c14;
-}
-.purposeGrid svg { display: block; width: 46px; height: 46px; margin: 0 auto 18px; color: var(--gold); }
-.purposeGrid h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); font-weight: 600; letter-spacing: -.04em; color: var(--navy); }
-.purposeGrid p { max-width: 44ch; margin: 14px auto 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.75; color: var(--gray); text-wrap: pretty; }
-
-@media (max-width: 960px) { .purposeGrid { grid-template-columns: minmax(0, 1fr); } }

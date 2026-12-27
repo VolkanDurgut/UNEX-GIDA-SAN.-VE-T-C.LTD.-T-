@@ -1213,7 +1213,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Ana sayfa "Unex’i tanıyın" bölümü** (`home-story.tsx`, `home.story`; kullanıcı isteği, 27.12): kısa iki paragraf ("biz" diliyle, kullanıcının metni),
   beyaza eriyen gerçek tesis fotoğrafı (`tesis-gunduz.webp`: gökyüzü beyazlatıldı, bina değiştirilmedi), sayan dört rakam ve Hakkımızda bağlantısı.
   Ortalı; kart ve kutu yok. Bu dört rakam ana sayfanın başka yerinde tekrar edilmez. Uzun metin yalnızca Hakkımızda'dadır (`about-story.tsx`);
-  misyon, vizyon ve değerler iki sayfada ortaktır (`AboutPurpose`).
+  misyon, vizyon ve değerler iki sayfada ortaktır (`about-purpose.tsx`; metin kullanıcının, 27.12).
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
 - **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
@@ -1226,7 +1226,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı
   tarlanın üzerinde ortalı, `hero-pullback.tsx` ile logodan geri çekilen açılış), ortalı giriş ve üç ara
   başlıklı metin (kurumsal "-mektedir" dili bu metinde kullanıcı isteğidir),
-  misyon, vizyon ve değerler (taslak, müşteri onayı bekliyor), ekip. Ayrı rakam şeridi, koyu kutu ve
+  misyon, vizyon ve değerler, ekip. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   yolculuk + politika metni (`#kalite`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
