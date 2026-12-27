@@ -1265,6 +1265,10 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   teknik değer tablosu, özel formülasyon. Her unun kendi sayfası var (`product-detail.tsx`): teknik profil, ürün bilgileri, teklif.
   Veri `lib/data.ts`, metin `lib/product-copy.ts`. Raf ömrü, saklama, elek ve renk bilgisi kullanıcı onaylıdır; elek ve renk
   tam buğday ununda gösterilmez. Hamur özellikleri, besin değeri ve işletme kayıt numarası bekleniyor. Çuvallarda ağırlık yazmaz.
+- **Katalog** (28.12.2026, kullanıcı onayı): `catalog-leporello.tsx`. Aydınlık zemin (koyu tema istenmedi). Açılışta PDF yaprakları havada durur,
+  kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
+  Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `public/katalog-sayfalar/` kullanılmıyor.
+  Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita

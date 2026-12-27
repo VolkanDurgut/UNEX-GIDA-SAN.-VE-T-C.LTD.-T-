@@ -354,7 +354,7 @@ h1 em, h2 em { font: inherit; color: var(--gold); font-style: normal; }
 /* ===== ÜRÜNLER (anasayfa önizleme) ===== */
 .products-section { background: #fff; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 42px; }
-.section-heading h2, .catalog-section h2, .related h2 { font-size: var(--h2-section); color: var(--navy); }
+.section-heading h2, .related h2 { font-size: var(--h2-section); color: var(--navy); }
 .related-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(235px, 1fr); grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
 .product-card { min-width: 0; transition: transform .3s; cursor: pointer; display: block; }
@@ -554,7 +554,7 @@ h1 em, h2 em { font: inherit; color: var(--gold); font-style: normal; }
   background: radial-gradient(ellipse at center, rgba(11,31,59,.22) 0%, rgba(11,31,59,0) 72%);
 }
 
-.contact-section, .catalog-section, .related { background: var(--cream); }
+.contact-section, .related { background: var(--cream); }
 .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; }
 .contact-details { max-width: 640px; }
 .contact-details h2 { font-size: var(--h2-section); color: var(--navy); margin-bottom: 46px; }
@@ -1081,108 +1081,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   0% { transform: scale(.4); opacity: .9; }
   100% { transform: scale(2.1); opacity: 0; }
 }
-
-.catalog-section { position: relative; overflow: hidden; }
-
-/* Faz 68 (03.10.2026, 2. düzeltme) — kullanıcı dijital katalog okuyucunun
-   ekranın GERÇEK yarısı kadar yer kaplamasını istedi (önceden `.container`
-   içinde, max 1180px'lik dar bir sütuna sıkışıyordu). Bu yüzden
-   `.catalog-showcase`, sayfasında artık `.container` İÇİNDE değil, doğrudan
-   tam genişlikte render ediliyor (bkz. catalog-showcase.tsx) ve kendi iki
-   eşit yarısını (1fr 1fr) kendi iç padding'leriyle oluşturuyor — sol yarı
-   (okuyucu) ekran kenarına yakın, sağ yarı (bilgi paneli) okunabilir bir
-   max-width ile. */
-.catalog-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; width: 100%; position: relative; z-index: 2; }
-/* `min-width: 0`: CSS Grid'de çıplak `1fr` sütunların varsayılan
-   `min-width: auto` davranışı, hücreyi İÇERİĞİNİN (burada: page-flip'in
-   JS ile piksel genişliği atadığı okuyucu) doğal/min-content boyutuna göre
-   büyütür — gerçek %50/%50 bölünmeyi bozar. Bu klasik grid/flex tuzağını
-   kapatmak için sıfırlıyoruz. */
-.catalog-showcase > .catalog-reader { min-width: 0; padding: 0 28px 0 min(48px, 4vw); }
-.catalog-showcase > .catalog-showcase-info { min-width: 0; padding: 0 min(64px, 5vw) 0 40px; max-width: 640px; }
-/* Dijital katalog sayfaları geniş (≈2.8:1) yayılma görselleri olduğundan okuyucunun
-   boyu genişliğine bağlıdır; geniş masaüstünde okuyucu sütununa daha fazla pay
-   verilir (bilgi paneli metni kısa). ≤900px tek sütun. */
-@media (min-width: 901px) { .catalog-showcase { grid-template-columns: 1.4fr 1fr; } }
-@media (min-width: 901px) and (max-width: 1100px) { .catalog-showcase > .catalog-showcase-info { padding: 0 28px 0 28px; } }
-
-/* Faz 68 (03.10.2026, düzeltme) — gerçek sayfa-çevirme (flipbook) okuyucu.
-   Kullanıcı ilk uygulamayı ("kart yığını" önizlemesi) yeterli bulmadı ve
-   net olarak "kataloğun 11 gerçek sayfasının tamamını sitede çevirerek
-   okutan bir e-katalog" istediğini belirtti (bkz. CLAUDE.md). `react-pageflip`
-   (StPageFlip) kütüphanesi ile kataloğun PDF'ten üretilmiş 11 gerçek sayfa
-   görseli (public/katalog-sayfalar/, bkz. catalog-flipbook.tsx) baştan sona
-   çevrilerek okunabiliyor. İçerik (metinler, indirme linki) değişmedi. */
-.catalog-reader { display: flex; flex-direction: column; align-items: center; }
-.catalog-reader-frame {
-  position: relative; width: 100%; padding: 18px; overflow: hidden;
-  border-radius: 20px; background: linear-gradient(165deg, rgba(255,255,255,.92), rgba(255,255,255,.5));
-  border: 1px solid rgba(16,41,76,.1); box-shadow: 0 30px 60px rgba(16,41,76,.1);
-  display: flex; justify-content: center;
-}
-/* Modal içindeki okuyucu için de aynı taşma güvenliği — bkz. catalog-flipbook.tsx
-   useFlipbookResize notu: react-pageflip kendi genişliğini yalnızca bir kez
-   ölçtüğü için, olası bir geçici yanlış ölçümde komşu öğelerin üzerine
-   taşmasını bu `overflow:hidden` engeller. */
-.catalog-modal-frame { position: relative; width: 100%; overflow: hidden; display: flex; justify-content: center; }
-.catalog-flipbook { margin: 0 auto; }
-.catalog-flip-page { position: relative; width: 100%; height: 100%; background: #fff; overflow: hidden; }
-
-/* page-flip (StPageFlip) kütüphanesinin iç konumlandırma/gölge mekaniği
-   için gereken minimal yapı CSS'i — node_modules/page-flip/src/Style/
-   stPageFlip.css kaynağından, proje build sürecine bağımlı kalmaması için
-   buraya alındı. */
-.stf__parent { position: relative; display: block; box-sizing: border-box; transform: translateZ(0); touch-action: pan-y; }
-.stf__parent canvas { position: absolute; width: 100%; height: 100%; left: 0; top: 0; }
-.stf__block { position: absolute; width: 100%; height: 100%; box-sizing: border-box; perspective: 2000px; }
-.stf__item { display: none; position: absolute; transform-style: preserve-3d; }
-.stf__outerShadow, .stf__innerShadow, .stf__hardShadow, .stf__hardInnerShadow { position: absolute; left: 0; top: 0; }
-
-.catalog-reader-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
-.catalog-page-counter { font-size: 13px; font-weight: 600; color: var(--soft); min-width: 86px; text-align: center; }
-.catalog-reader-arrow {
-  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-  border: 1px solid rgba(16,41,76,.18); color: var(--navy); background: transparent;
-  display: grid; place-items: center; transition: border-color .2s, color .2s;
-}
-.catalog-reader-arrow:hover { border-color: var(--gold); color: var(--gold-ink); }
-
-/* "Büyüt" butonu — okuyucu çerçevesinin sağ üst köşesinde, okuma alanını
-   tam ekrana yakın bir modalda büyütmek için. */
-.catalog-reader-expand {
-  position: absolute; top: 14px; right: 14px; z-index: 5;
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid rgba(16,41,76,.14); color: var(--navy); background: rgba(255,255,255,.85);
-  display: grid; place-items: center; transition: border-color .2s, color .2s;
-}
-.catalog-reader-expand:hover { border-color: var(--gold); color: var(--gold-ink); }
-
-/* Büyütme modalı — gerçek e-katalog okuyucularında standart olan, kataloğu
-   tam ekrana yakın, rahat okunabilir boyutta açan görünüm. */
-.catalog-modal-backdrop {
-  position: fixed; inset: 0; z-index: 200; background: rgba(11,31,59,.78);
-  display: flex; align-items: center; justify-content: center; padding: 28px;
-}
-.catalog-modal {
-  position: relative; width: 100%; max-width: 1100px;
-  background: #fff; border-radius: 20px; padding: 36px 32px 28px;
-  display: flex; flex-direction: column; align-items: center;
-  box-shadow: 0 40px 90px rgba(0,0,0,.4);
-}
-.catalog-modal-close {
-  position: absolute; top: 16px; right: 16px; z-index: 5;
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgba(16,41,76,.18); color: var(--navy); background: transparent;
-  display: grid; place-items: center; transition: border-color .2s, color .2s;
-}
-.catalog-modal-close:hover { border-color: var(--gold); color: var(--gold-light); }
-.catalog-modal-controls { margin-top: 22px; }
-
-.catalog-info h2 { font-size: var(--h2-compact); color: var(--navy); margin-bottom: 16px; }
-.catalog-meta { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0 30px; }
-.catalog-meta span { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--soft); }
-.catalog-meta svg { color: var(--gold); }
-
 .product-detail { background: var(--cream); }
 .detail-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 95px; align-items: center; }
 .detail-visual { height: 580px; background: var(--cream); display: flex; align-items: center; justify-content: center; position: relative; }
@@ -1198,7 +1096,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .spec span { font-size: 10px; color: var(--soft); text-transform: uppercase; }
 .spec strong { font-size: 11px; color: var(--navy); }
 
-/* .related arka planı artık yukarıdaki .contact-section, .catalog-section, .related
+/* .related arka planı artık yukarıdaki .contact-section, .related
    ortak kuralından geliyor (var(--cream) / beyaz). Önceden burada çelişen ikinci
    bir tanım (#f7f5f0) vardı; kaldırıldı. */
 .related h2 { margin-bottom: 34px; }
@@ -1381,12 +1279,10 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .hero-content { padding-top: 110px; }
   .hero-scroll { display: none; }
 
-  .about-grid, .quality-layout, .together-grid, .contact-grid, .detail-grid, .catalog-showcase { grid-template-columns: 1fr; gap: 42px; }
+  .about-grid, .quality-layout, .together-grid, .contact-grid, .detail-grid { grid-template-columns: 1fr; gap: 42px; }
   /* Tam genişlik yarı-bölme sadece masaüstünde anlamlı; mobilde tek sütuna
      döndüğünde, `.container`'ın bıraktığı standart kenar boşluğunu (32px)
      burada elle veriyoruz çünkü bu bölüm artık `.container` içinde değil. */
-  .catalog-showcase { padding: 0 32px; }
-  .catalog-showcase > .catalog-reader, .catalog-showcase > .catalog-showcase-info { padding: 0; max-width: none; }
   .intro-heading { margin-bottom: 40px; }
   .section-padding { padding: 74px 0; }
   .intro-copy { padding-top: 0; }
@@ -1407,7 +1303,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .detail-grid { gap: 45px; }
   .detail-visual { height: 470px; }
   .related-strip { overflow-x: auto; grid-template-columns: none; grid-auto-columns: 220px; }
-  .catalog-reader-frame { padding: 22px; }
   .contact-departments { margin-top: 0; }
   .department-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-map-section { margin-top: 60px; }
@@ -1424,7 +1319,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 
 @media (max-width: 560px) {
   .container { width: calc(100% - 32px); }
-  .catalog-showcase { padding: 0 16px; }
   .hero-script { font-size: 34px; }
   .hero-copy { font-size: 14px; }
   .section-heading { align-items: flex-start; gap: 20px; flex-direction: column; }
@@ -1444,9 +1338,6 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
   .checkbox-grid { grid-template-columns: 1fr; }
   .detail-visual { height: 390px; }
   .detail-copy h1 { font-size: 46px; }
-  .catalog-reader-frame { padding: 14px; }
-  .catalog-modal-backdrop { padding: 14px; }
-  .catalog-modal { padding: 44px 14px 18px; border-radius: 14px; }
   .specs { grid-template-columns: repeat(2, 1fr); }
   .spec:nth-child(2) { border-right: 0; }
   .spec:nth-child(-n+2) { border-bottom: 1px solid #cbc6bd; }

@@ -215,11 +215,9 @@ export const translations = {
       statementCta: 'Birlikte Çalışalım',
     },
     catalog: {
-      eyebrow: 'KAYNAKLAR',
       title: 'Unex\u2019i',
       titleEm: 'yakından tanıyın.',
       text: 'Ürünlerimiz ve uzmanlığımız hakkında daha fazlası.',
-      downloadEyebrow: 'İNDİRME MERKEZİ',
       downloadTitle: 'Unex Gıda',
       downloadTitleEm: 'Kurumsal Kataloğu',
       downloadText:
@@ -228,13 +226,9 @@ export const translations = {
       size: '4.1 MB',
       languages: 'TR / ENG',
       cta: 'Kataloğu indirin',
-      // Faz 68 (03.10.2026) — e-katalog görünümüne geçişle birlikte eklenen
-      // interaktif sayfa gezinme kontrollerinin erişilebilirlik etiketleri.
-      // Görünür metin/pazarlama içeriği DEĞİL — ekran okuyucular için.
       prevAria: 'Önceki sayfa',
       nextAria: 'Sonraki sayfa',
       pageAria: 'Sayfa',
-      expandAria: 'Kataloğu büyüt',
       closeAria: 'Kapat',
     },
     contact: {
@@ -678,11 +672,9 @@ export const translations = {
       statementCta: "Let's Work Together",
     },
     catalog: {
-      eyebrow: 'RESOURCES',
       title: 'Get to know',
       titleEm: 'Unex up close.',
       text: 'More about our products and expertise.',
-      downloadEyebrow: 'DOWNLOAD CENTER',
       downloadTitle: 'Unex Gıda',
       downloadTitleEm: 'Corporate Catalog',
       downloadText:
@@ -694,7 +686,6 @@ export const translations = {
       prevAria: 'Previous page',
       nextAria: 'Next page',
       pageAria: 'Page',
-      expandAria: 'Expand catalog',
       closeAria: 'Close',
     },
     contact: {
