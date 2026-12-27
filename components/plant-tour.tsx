@@ -1,8 +1,10 @@
 import Image from 'next/image';
+import { ArrowDown } from 'lucide-react';
 import type { Lang } from '@/lib/translations';
 import { qualityPolicy } from '@/lib/quality-policy';
 import { CertificateGallery } from './certificate-gallery';
 import { Reveal } from './motion-primitives';
+import { QualityCover } from './quality-cover';
 import s from './plant-tour.module.css';
 
 // Kaynak: UNEX kataloğu, "Üretim Tesisimiz" (25.12.2026'da güncel olduğu doğrulandı).
@@ -23,17 +25,20 @@ const capacity = {
   },
 };
 
-/** Üretim ve Kalite: politika metniyle açılır; kapasite ve belgelerle sürer. Fabrika turu ayrı sayfadadır (`/fabrika-turu`). */
+/** Üretim ve Kalite: tane perdesi ve laboratuvar kapağıyla açılır, politika metniyle sürer; kapasite ve belgelerle sürer. Fabrika turu ayrı sayfadadır (`/fabrika-turu`). */
 export function PlantTour({ lang }: { lang: Lang }) {
   const policy = qualityPolicy[lang];
   const { title, cards } = capacity[lang];
 
   return (
     <main className={s.tour} lang={lang}>
-      <section className={s.policy} id="kalite" aria-labelledby="policy-title">
-        <Reveal>
-          <h1 id="policy-title">{policy.title} <em>{policy.accent}</em></h1>
-        </Reveal>
+      <QualityCover>
+        <h1 className="ph-hero-title">{policy.title} <em>{policy.accent}</em></h1>
+        <a href="#politika" className="ph-btn ph-btn-gold">
+          {lang === 'en' ? 'Read our policy' : 'Politikamızı okuyun'} <ArrowDown size={18} aria-hidden="true" />
+        </a>
+      </QualityCover>
+      <section className={s.policy} id="politika" aria-label={`${policy.title} ${policy.accent}`}>
         <p>{policy.intro}</p>
         <ul>
           {policy.items.map((item) => <li key={item}>{item}</li>)}

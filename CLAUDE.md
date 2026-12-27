@@ -1243,7 +1243,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   misyon, vizyon ve değerler, ekip. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
-  doğrudan politika metniyle açılır (`#kalite`, sayfanın H1'i; kullanıcı kararı 27.12) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
+  kapak (`#kalite`) `quality-cover.tsx`, kullanıcı onayı 27.12: kamera buğday tanesine yaklaşır, tane kendi çizgisinden perde gibi
+  aralanır, arkasından gerçek laboratuvar fotoğrafı görünür; H1 politika başlığıdır. Tane `public/media/bugday-*.webp` (`-yakin`: kenarda kalan bulanık hâli).
+  Ardından politika metni (`#politika`) + görselli kapasite + tıklanınca açılan belgeler (`#belgeler`).
   Zemin ana sayfadaki gibi beyaz-krem yumuşak geçer, koyu bölüm yok; fotoğraf ve belge
   görselleri fareyle üzerine gelince yakınlaşır.
 - **Fabrika Turu** (`/fabrika-turu`, `/en/factory-tour`): Kurumsal menüsünde ayrı sayfa; Üretim ve Kalite'ye geri konmaz. Tur / galeri sekmeleri (`#galeri`).
