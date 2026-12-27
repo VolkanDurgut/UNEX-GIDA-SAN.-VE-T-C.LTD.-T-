@@ -1230,17 +1230,17 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   misyon, vizyon ve değerler iki sayfada ortaktır (`about-purpose.tsx`; metin kullanıcının, 27.12).
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
 - **Ana sayfa belgeleri** metin değil, belge görselidir (`certificate-gallery.tsx`, Üretim ve Kalite ile aynı).
-- **Ana sayfa:** kapakta fabrika görseli, Hakkımızda ile aynı kadraj ve logodan geri çekilen açılış (`hero-pullback.tsx`,
-  kullanıcı isteği; iki sayfa birlikte değişir), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
+- **Ana sayfa:** kapakta fabrika görseli (değişmez, kullanıcı isteği), logodan geri çekilen açılış (`hero-pullback.tsx`), tarlanın üzerinde hareketsiz, düz metin motto (yazı animasyonu yok:
   seçilip kopyalanabilmeli; fotoğraf sıkıştırılmadan kullanılır; kullanıcı isteği) ve
   alttaki Hakkımızda metnine inen "Unex’i tanıyın" düğmesi. Yazı ölçüsü Hakkımızda gibidir, binanın üzerine taşmaz. Sloganın altında kullanıcının verdiği tek cümlelik
   açıklama (`home.hero.intro`, Poppins; 27.12.2026) yumuşakça belirir; birinci çoğul şahıs
   ("üretiyoruz, ihraç ediyoruz") kullanıcı kararıdır, üçüncü tekile çevrilmez; bitince seçilebilir düz metindir. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakamlar yalnızca "Unex’i tanıyın" bölümündedir.
-- **Hakkımızda:** kapak (fabrika görseli değişmez, kullanıcı isteği; tam ekran, yazı
-  tarlanın üzerinde ortalı, `hero-pullback.tsx` ile logodan geri çekilen açılış), ortalı giriş ve üç ara
+- **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
+  dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
+  Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara
   başlıklı metin (kurumsal "-mektedir" dili bu metinde kullanıcı isteğidir),
-  misyon, vizyon ve değerler, ekip. Ayrı rakam şeridi, koyu kutu ve
+  misyon, vizyon ve değerler. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
   kapak (`#kalite`) `quality-cover.tsx`, kullanıcı onayı 27.12: kamera buğday tanesine yaklaşır, tane kendi çizgisinden perde gibi
