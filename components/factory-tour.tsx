@@ -134,7 +134,7 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
       for (let x = Math.ceil(left / 0.14) * 0.14; x < right; x += 0.14) { ctx.moveTo(x, top); ctx.lineTo(x, bottom); }
       for (let y = Math.ceil(top / 0.14) * 0.14; y < bottom; y += 0.14) { ctx.moveTo(left, y); ctx.lineTo(right, y); }
       ctx.lineWidth = 1 / k * dpr;
-      ctx.strokeStyle = '#8fb0dc14';
+      ctx.strokeStyle = '#10294c0f';
       ctx.stroke();
       ctx.lineCap = 'round';
 
@@ -151,11 +151,11 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
         trace(points, shift);
         tones.forEach((tone, i) => { ctx.lineWidth = size * [1.16, 1, 0.62, 0.2][i]; ctx.strokeStyle = tone; ctx.stroke(); });
       };
-      for (const branch of branches) tube(branch, PIPE * 0.72, ['#08162c', '#22395a', '#2d486d', '#3a587f']);
+      for (const branch of branches) tube(branch, PIPE * 0.72, ['#d5dde6', '#e6ebf0', '#f0f3f6', '#fafbfc']);
       const route = stops.map(({ pipe }) => pipe);
-      tube(route, PIPE * 0.62, ['#08162c', '#3c5170', '#566c8c', '#7188a6'], 0.048);
-      tube(route, PIPE * 0.62, ['#08162c', '#3c5170', '#566c8c', '#7188a6'], -0.048);
-      tube(route, PIPE, ['#08162c', '#74859a', '#a9b6c5', '#eef2f6']);
+      tube(route, PIPE * 0.62, ['#b9c5d2', '#ced7e0', '#e0e6ec', '#f4f6f8'], 0.048);
+      tube(route, PIPE * 0.62, ['#b9c5d2', '#ced7e0', '#e0e6ec', '#f4f6f8'], -0.048);
+      tube(route, PIPE, ['#8496ab', '#aebbc9', '#d5dde5', '#ffffff']);
       // Boru bilezikleri
       ctx.lineCap = 'butt';
       ctx.beginPath();
@@ -169,10 +169,10 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
         }
       }
       ctx.lineWidth = PIPE * 0.3;
-      ctx.strokeStyle = '#5d6e84';
+      ctx.strokeStyle = '#7c8ea4';
       ctx.stroke();
       ctx.lineWidth = PIPE * 0.09;
-      ctx.strokeStyle = '#dfe6ee';
+      ctx.strokeStyle = '#f3f6f9';
       ctx.stroke();
       // Altın akış
       const whole = Math.floor(head), rest = head - whole, a = route[whole], b = route[Math.min(whole + 1, route.length - 1)];
@@ -180,9 +180,9 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
       ctx.lineCap = 'round';
       ctx.beginPath();
       [...route.slice(0, whole + 1), tip].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      for (const [size, tone] of [[1.9, '#ffb54a26'], [0.62, '#ffb347'], [0.26, '#ffe7b8']] as const) { ctx.lineWidth = PIPE * size; ctx.strokeStyle = tone; ctx.stroke(); }
+      for (const [size, tone] of [[2.1, '#ffb54a38'], [0.7, '#e8971a'], [0.28, '#ffdf9c']] as const) { ctx.lineWidth = PIPE * size; ctx.strokeStyle = tone; ctx.stroke(); }
       const glow = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], PIPE * 4.4);
-      glow.addColorStop(0, '#fff3d6'); glow.addColorStop(0.14, '#ffd18ae6'); glow.addColorStop(0.42, '#ffae3d4d'); glow.addColorStop(1, '#ffae3d00');
+      glow.addColorStop(0, '#fffaf0'); glow.addColorStop(0.12, '#ffc45ff2'); glow.addColorStop(0.36, '#ffac2e73'); glow.addColorStop(1, '#ffac2e00');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(tip[0], tip[1], PIPE * 4.4, 0, Math.PI * 2);
