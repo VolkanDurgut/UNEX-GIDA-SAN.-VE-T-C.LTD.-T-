@@ -1,5 +1,4 @@
-/* --s: tane görselinin yüksekliği. --dive: perdenin son yakınlığı. --gap: her yarının ortadan uzaklığı. */
-.cover.cover.cover { --s: 100svh; --dive: 4.6; --gap: 45vw; position: relative; display: block; max-height: none; padding: 0; margin-block-start: 0; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: white; background: var(--ph-navy-deep); }
+.cover.cover.cover { position: relative; display: block; max-height: none; padding: 0; margin-block-start: 0; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: white; background: var(--ph-navy-deep); }
 .lab { position: absolute; inset: 0; transform-origin: 50% 46%; }
 .lab img { object-fit: cover; object-position: 62% 50%; }
 .shade { position: absolute; inset: 0; background: linear-gradient(transparent 46%, #0b1f3ba6 70%, #071529ed 92%), linear-gradient(#0b1f3b80, transparent 20%); }
@@ -7,40 +6,16 @@
 .cover.cover .copy h1 { max-width: none; margin: 0 0 clamp(14px, 2.4svh, 26px); font-size: clamp(34px, min(4.5vw, 8.4svh), 88px); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; color: white; }
 .copy em { display: block; color: var(--gold-light); font-style: normal; }
 
-.grain { position: absolute; inset: 0; pointer-events: none; }
-.night { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 52%, #101f38 calc(var(--s) * .2), #0d1a30 calc(var(--s) * .45), #060c1e calc(var(--s) * .95)); }
-/* Görsel 2700 birimdir; tanenin çizgisi 1318'dedir ve ekranın ortasına gelir. */
-.half { --u: calc(var(--s) / 2700); position: absolute; top: calc(50% - var(--s) / 2); height: var(--s); scale: var(--dive); }
-.left { left: calc(50% - var(--u) * 1318); width: calc(var(--u) * 1440); transform-origin: 91.53% 52%; translate: calc(var(--gap) * -1) 0; }
-.right { left: calc(50% - var(--u) * 118); width: calc(var(--u) * 1500); transform-origin: 7.87% 52%; translate: var(--gap) 0; }
-/* Yakınlaşınca yarıların dış yanını doldurur; laboratuvar yalnızca aralıktan görünür. */
-.half::before { content: ''; position: absolute; top: 0; bottom: 0; width: 100vw; background: #0d1a30; }
-.left::before { right: 64%; }
-.right::before { left: 66%; }
-.sharp { opacity: 0; }
-
-@media (min-aspect-ratio: 21/10) { .cover.cover.cover { --dive: 5.6; } }
 @media (max-width: 900px) {
-  .cover.cover.cover { --dive: 3.4; --gap: 47vw; }
   .lab img { object-position: 57% 50%; }
   .copy { padding-inline: 11vw; }
   .cover.cover .copy h1 { font-size: clamp(32px, min(8.8vw, 6svh), 72px); }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .half { animation: dive 3.4s linear .45s both paused, part 1.9s cubic-bezier(.6, .02, .14, 1) 1.75s both paused; }
-  .left { --to: calc(var(--gap) * -1); }
-  .right { --to: var(--gap); }
-  .half::before { animation: near .3s linear 1.35s both paused; }
-  .night { animation: night 1ms linear 1.7s both paused; }
-  .sharp { animation: soften .5s ease-in 2.55s both paused; }
-  .near { animation: near .75s ease-in-out 1.85s both paused; }
-  .lab { animation: approach 3s cubic-bezier(.2, .2, .1, 1) 1.45s both paused; }
-  .cover[data-open] .half::before { animation-play-state: running; }
-  .cover[data-open] :is(.half, .night, .sharp, .near, .lab) { animation-play-state: running; }
+  .lab { animation: approach 3.6s cubic-bezier(.16, .7, .1, 1) both paused; }
+  .copy > * { animation: rise 1.1s cubic-bezier(.16, .7, .1, 1) .5s both paused; }
+  .copy > :nth-child(n + 2) { animation-delay: .7s; }
+  .cover[data-open] :is(.lab, .copy > *) { animation-play-state: running; }
 }
-@keyframes dive { 0% { scale: 1; animation-timing-function: cubic-bezier(.6, 0, .7, .55); } 42% { scale: calc(var(--dive) * .72); animation-timing-function: cubic-bezier(.2, .45, .2, 1); } 100% { scale: var(--dive); } }
-@keyframes part { from { translate: 0 0; } to { translate: var(--to) 0; } }
-@keyframes night { from { opacity: 1; } to { opacity: 0; } }
-@keyframes soften { from { opacity: 1; } to { opacity: 0; } }
-@keyframes near { from { opacity: 0; } to { opacity: 1; } }
-@keyframes approach { from { scale: 1.22; } to { scale: 1; } }
+@keyframes approach { from { scale: 1.14; opacity: 0; } 30% { opacity: 1; } to { scale: 1; opacity: 1; } }
+@keyframes rise { from { opacity: 0; translate: 0 30px; } }

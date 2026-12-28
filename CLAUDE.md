@@ -1243,8 +1243,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   misyon, vizyon ve değerler. Ayrı rakam şeridi, koyu kutu ve
   kaydırmalı tane-un-dünya sahnesi yok (kullanıcı 25.12.2026'da kaldırttı).
 - **Üretim ve Kalite** (`/uretim`, `/en/production`; 25.12.2026'da tek sayfa oldu, `/kalitemiz` buraya yönlenir):
-  kapak (`#kalite`) `quality-cover.tsx`, kullanıcı onayı 27.12: kamera buğday tanesine yaklaşır, tane kendi çizgisinden perde gibi
-  aralanır, arkasından gerçek laboratuvar fotoğrafı görünür; H1 politika başlığıdır. Tane `public/media/bugday-*.webp` (`-yakin`: kenarda kalan bulanık hâli).
+  kapak (`#kalite`) `quality-cover.tsx`: gerçek laboratuvar fotoğrafı tam ekran, kamera yavaşça geri çekilir; H1 politika başlığıdır.
+  Buğday tanesi açılışı "çok yapay" bulunduğu için kaldırıldı (kullanıcı isteği, 28.12.2026); yeniden önerilmez.
   Ardından politika girişi (`#politika`) ve dört ilke (`quality-principles.tsx`, `#belgeler`; kullanıcı onayı 27.12): Kalite, Gıda Güvenliği, Çevre, Helal.
   Solda fotoğraf sabit kalır ve ortadan açılarak değişir; sağda o ilkenin maddeleri ve belgesi durur. Sonra taahhüt cümlesi ve tam genişlikte iki kapasite sahnesi.
   Maddeler konuya göre gruplanır (sıra değişir), metin aynen kalır. Ayrı belge bölümü yok; belgeye tıklanınca büyük açılır.
