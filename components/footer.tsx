@@ -9,6 +9,7 @@ import { contactMapHref } from '@/lib/contact-location';
 import { mainProducts } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
+import { privacy, privacyHref } from '@/lib/privacy';
 import s from './footer.module.css';
 
 // Grup şirketimiz Unex Lidas (lisanslı depoculuk, Tekirdağ) — header.tsx'teki
@@ -139,7 +140,7 @@ export function Footer() {
           </div>
         </div>
         <div className={s.bottom}>
-          <p>© {new Date().getFullYear()} {t.copyright} {t.rights}</p>
+          <p>© {new Date().getFullYear()} {t.copyright} {t.rights} <Link href={privacyHref(lang)}>{privacy[lang].metaTitle}</Link></p>
           <button type="button" className={s.top} onClick={toTop} aria-label={t.toTop} title={t.toTop}>
             <svg className={s.progress} viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" /><circle cx="24" cy="24" r="23" pathLength="1" /></svg>
             <ArrowUp size={19} strokeWidth={1.7} aria-hidden="true" />

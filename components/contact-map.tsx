@@ -34,7 +34,7 @@ export function ContactMap() {
         subdomains="abc"
         maxZoom={19}
       />
-      <Marker position={contactCoordinates} icon={unexIcon} />
+      <Marker position={contactCoordinates} icon={unexIcon} title="Unex Gıda" alt="Unex Gıda" />
     </MapContainer>
   );
 }

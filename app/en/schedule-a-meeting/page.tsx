@@ -11,7 +11,13 @@ export const metadata: Metadata = {
     canonical: '/en/schedule-a-meeting',
     languages: { 'tr-TR': '/gorusme-planla', en: '/en/schedule-a-meeting' },
   },
-  openGraph: { locale: 'en_US', url: '/en/schedule-a-meeting', title: m.metaTitle, description: m.metaDescription },
+  openGraph: {
+    locale: 'en_US', url: '/en/schedule-a-meeting',
+    title: `${m.metaTitle} | Unex Gıda`,
+    description: m.metaDescription,
+    images: [{ url: '/media/paylasim/genel.jpg', width: 1200, height: 630, alt: 'Unex Gıda' }],
+  },
+  twitter: { title: `${m.metaTitle} | Unex Gıda`, description: m.metaDescription, images: ['/media/paylasim/genel.jpg'] },
 };
 
 export default function EnglishMeetingPage() {

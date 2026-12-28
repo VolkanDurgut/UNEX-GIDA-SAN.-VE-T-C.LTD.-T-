@@ -44,7 +44,7 @@ export const premiumContent = {
     meeting: {
       metaTitle: 'Görüşme Planla',
       metaDescription:
-          'Unex Gıda görüşme planlama önizlemesini inceleyin. Gerçek rezervasyon oluşturulmaz.',
+          'Unex Gıda ile çevrim içi, telefonla ya da fabrikada görüşme talep edin: konuyu, yöntemi ve size uygun zamanı seçin.',
       eyebrow: 'GÖRÜŞME PLANLA',
       title: 'Birlikte',
       titleEm: 'konuşalım.',
@@ -102,7 +102,7 @@ export const premiumContent = {
     meeting: {
       metaTitle: 'Schedule a Meeting',
       metaDescription:
-          'Explore the Unex Gıda meeting planner preview. No booking is made.',
+          'Request an online, phone or on-site meeting with Unex Gıda: choose the topic, the format and a time that suits you.',
       eyebrow: 'SCHEDULE A MEETING',
       title: "Let's",
       titleEm: 'talk.',

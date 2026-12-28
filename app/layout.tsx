@@ -74,7 +74,6 @@ const organizationJsonLd = {
     telephone: '+90-282-440-08-70',
     contactType: 'customer service',
     email: 'info@unex.com.tr',
-    areaServed: 'TR',
     availableLanguage: ['Turkish', 'English'],
   },
 };

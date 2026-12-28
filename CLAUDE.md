@@ -1288,7 +1288,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   çuval, toplantı odası ve konuşma balonu denendi, kullanıcı beğenmedi. Sonra solda departmanlar, sağda etiketli mesaj formu (`contact-message.tsx`, `#mesaj`,
   `mesaj_formu` tablosu), tam ekran harita ve üstünde adres kartı, kurumsal bilgiler, ekip fotoğraflı **Unex’te Kariyer** (`career-area.tsx`; "İş Başvuru
   Formu" adı kullanılmaz). **Una yazılan başlık, cümle biçimindeki form ve sallanan yaka kartları kullanıcı beğenmediği için kaldırıldı, yeniden önerilmez.**
-  `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
+  `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var.
 - **Form pencereleri** (28.12.2026): kullanıcı alanları ve adımları beğeniyor, yapıları değiştirilmez. Yalnızca soldaki görsel forma göredir: kariyerde ekip,
   geri bildirimde laboratuvar (`wizard-showcase.tsx`), teklifte paketleme hattı, un seçilince o unun çuvalı (`quote-visual.tsx`).
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
@@ -1310,12 +1310,24 @@ Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üret
 `lib/data.ts` → `certificates`; yenilendiğinde yalnızca orası güncellenir. Teknik değerler İngilizcede
 `formatSpec` ile yazılır (9.5% min.). Katalogda olmayan iddia siteye eklenmez.
 
+## Formlar, bildirim ve KVKK (28.12.2026)
+
+- Bütün formlar (mesaj, geri bildirim, kariyer, görüşme talebi) `lib/send-form.ts` üzerinden **`app/api/form/route.ts`** adresine gider; tarayıcı Supabase'e
+  doğrudan yazmaz. Sunucu bilgiyi doğrular, aynı anda **e-posta** gönderir ve **veritabanına** yazar; biri yeterlidir (ücretsiz planda veritabanı uykuya
+  geçebilir). Görüşme talepleri `mesaj_formu` tablosuna "Görüşme talebi: ..." konusuyla yazılır.
+- E-posta ayarları yalnızca Netlify ortam değişkenlerindedir: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `FORM_TO` (forma özel: `FORM_TO_MESSAGE`,
+  `_FEEDBACK`, `_APPLICATION`, `_MEETING`). Ayar yoksa formlar yalnızca veritabanına yazar. Şifre koda, sohbete ve depoya yazılmaz.
+- CV en fazla 4 MB (Netlify istek sınırı); dosyanın içeriği de PDF/Word mü diye bakılır.
+- Aydınlatma metni `/kvkk` ve `/en/privacy`: metin `lib/privacy.ts`. **Hukuk danışmanı onayı bekliyor.** Forma alan eklenir ya da hizmet sağlayıcı değişirse metin
+  de değişir. KVKK 2026/347 sayılı İlke Kararı: aydınlatma için onay kutusu konmaz, açık rızayla birleştirilmez, başka şirketin metni kopyalanmaz.
+- KEP adresi kullanıcı tarafından onaylandı. Eski unex.com.tr adresleri (`/urun/...`, `/7/...`, `/referanslar`) `next.config.mjs` içinde yönlendirilir.
+
 ## Bekleyen notlar
 
-- **Görüşme Planla** (kullanıcı 25.12.2026'da beklemeye aldı): sayfa talebi iletmiyor, yalnızca önizleme.
-  Öneri: Fiyat Teklifi Al gibi WhatsApp ihracat hattına hazır mesaj. Yayından önce çözülmeli.
-- **Yasal sayfalar (yayın öncesi yapılacak, 27.12.2026):** KVKK aydınlatma metni, Gizlilik Politikası ve Çerez Politikası sayfaları yok (TR + EN).
-  Metinler şirketin hukuk danışmanından onaylı gelir, uydurulmaz. Gelince sayfalar açılır, footer’ın alt satırına ve kişisel veri toplayan formlara bağlanır.
+- **E-posta ayarları**: kullanıcı Netlify'a SMTP bilgilerini girecek; girilene kadar bildirim gitmez.
+- **Aydınlatma metni**: hukuk danışmanı onayı, yurt dışı aktarım (Supabase Güney Kore, Netlify ABD) için standart sözleşme ve saklama süreleri.
+- **Yayın**: site `feat/008-premium-anasayfa` dalında; `main` ve unexgida.netlify.app hâlâ eski sürüm. Depo herkese açık, kullanıcı gizli yapacak.
+- Supabase ücretsiz planda kalıyor, yeni katalog şimdilik yok (kullanıcı kararı, 28.12.2026).
 
 ## Genel çalışma prensibi
 

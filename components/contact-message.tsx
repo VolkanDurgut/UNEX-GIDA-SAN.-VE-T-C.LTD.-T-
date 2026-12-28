@@ -3,8 +3,9 @@
 import { useId, useState, type ReactNode } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
-import { supabase } from '@/lib/supabase';
+import { sendForm } from '@/lib/send-form';
 import { contactFormOptions } from './contact-form-options';
+import { PrivacyNote } from './privacy-note';
 import s from './contact-message.module.css';
 
 const SECTION_ID = 'mesaj';
@@ -50,15 +51,7 @@ export function ContactMessage({ lang, inert, onFeedback, children }: {
     }
     setStatus('sending');
     try {
-      const { error } = await supabase.from('mesaj_formu').insert({
-        ad_soyad: values.name.trim(),
-        email: values.email.trim(),
-        telefon: values.phone.trim() || null,
-        konu: subject,
-        mesaj: values.message.trim(),
-        dil: lang,
-      });
-      if (error) throw error;
+      await sendForm('message', lang, { ...values, topic: subject });
       setStatus('sent');
     } catch (error) {
       console.error('Mesaj formu gönderim hatası:', error);
@@ -105,6 +98,7 @@ export function ContactMessage({ lang, inert, onFeedback, children }: {
             <p id={`${id}-error`} className={s.error} role="alert">
               {status === 'error' ? form.errorCta : checked && required.some(wrong) ? wizard.stepError : ''}
             </p>
+            <PrivacyNote lang={lang} />
             <div className={s.actions}>
               <button type="submit" className={s.send} disabled={status === 'sending'}>
                 {status === 'sending' ? form.sendingCta : form.submitCta} <ArrowUpRight aria-hidden="true" />

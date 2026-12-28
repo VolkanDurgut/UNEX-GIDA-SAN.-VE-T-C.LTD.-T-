@@ -125,6 +125,8 @@
   color: #bdc8d8;
 }
 .bottom p { margin: 0; }
+.bottom a { display: inline-block; margin-left: 14px; padding: 4px 0; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.bottom a:hover { color: var(--gold-light); }
 .top {
   position: relative;
   display: grid;

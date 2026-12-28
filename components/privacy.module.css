@@ -1,0 +1,31 @@
+.page { padding: clamp(130px, 18svh, 200px) 6vw clamp(70px, 11svh, 130px); color: var(--navy); background: linear-gradient(white, var(--ph-sand)); }
+.page > * { max-width: 1240px; margin-inline: auto; }
+.head h1 { font: 600 clamp(40px, 5vw, 86px)/1.02 var(--font-poppins), sans-serif; letter-spacing: -.055em; color: var(--navy); }
+.head p { max-width: 820px; margin: clamp(18px, 3svh, 30px) 0 14px; font-size: clamp(17px, 1.2vw, 21px); line-height: 1.65; }
+.head small { font-size: 16px; color: var(--gray); }
+.page section { margin-top: clamp(38px, 6svh, 64px); padding-top: clamp(24px, 3.4svh, 36px); border-top: 1px solid #10294c2e; }
+.page h2 { font: 600 clamp(24px, 1.95vw, 34px)/1.2 var(--font-poppins), sans-serif; letter-spacing: -.045em; color: var(--navy); }
+.page section > div { margin-top: 16px; font-size: 17px; line-height: 1.7; color: #33465c; }
+.page section > div > * + * { margin-top: 18px; }
+.page section p { max-width: 860px; text-wrap: pretty; }
+.page ul { display: grid; gap: 8px; max-width: 860px; margin-bottom: 0; padding: 0 0 0 20px; list-style: disc; }
+.page li::marker { color: var(--gold); }
+
+.page table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.55; text-align: left; }
+.page thead th { padding: 0 24px 12px 0; font-weight: 600; color: var(--gold-ink); }
+.page tbody :is(th, td) { padding: 18px 24px 18px 0; border-top: 1px solid #10294c24; vertical-align: top; }
+.page tbody th { width: 15%; font-weight: 600; color: var(--navy); }
+
+/* Formların altındaki tek satırlık bilgilendirme. */
+.note.note { margin: 14px 0 0; font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--gray); }
+.note a { font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .page thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .page :is(tbody, tr, th, td) { display: block; }
+  .page tbody tr { padding: 20px 0; border-top: 1px solid #10294c24; }
+  .page tbody :is(th, td) { width: auto; padding: 0; border: 0; }
+  .page tbody th { font-size: 19px; }
+  .page tbody td { margin-top: 10px; }
+  .page td::before { content: attr(data-label); display: block; font-weight: 600; font-size: 14px; color: var(--gold-ink); }
+}

@@ -36,7 +36,7 @@ function Container({ at: [x, y, z], tone = paper, logo = false }: { at: P3; tone
       <Box at={[x, y, z]} size={[l, w, h]} tone={tone} />
       <path opacity=".35" d={range(0.6, 11.4, 0.6).filter((i) => !logo || i < 4.3 || i > 7.6).map((i) => line([x + i, y + w, z + 0.25], [x + i, y + w, z + h - 0.25])).join('')} />
       <path opacity=".5" d={line([x + l, y + w / 2, z + 0.1], [x + l, y + w / 2, z + h - 0.1]) + [0.5, 0.9, 1.6, 2].map((i) => line([x + l, y + i, z + 0.2], [x + l, y + i, z + h - 0.2])).join('')} />
-      {logo && <image href="/logo.png" width="100" height="100" y="-10" transform={`matrix(${(0.866 * UNIT * 2.7) / 100} ${(0.5 * UNIT * 2.7) / 100} 0 ${(UNIT * 2.16) / 80} ${lx.toFixed(1)} ${ly.toFixed(1)})`} />}
+      {logo && <image href="/_next/image?url=%2Flogo.png&w=384&q=75" width="100" height="100" y="-10" transform={`matrix(${(0.866 * UNIT * 2.7) / 100} ${(0.5 * UNIT * 2.7) / 100} 0 ${(UNIT * 2.16) / 80} ${lx.toFixed(1)} ${ly.toFixed(1)})`} />}
     </>
   );
 }
@@ -67,7 +67,7 @@ function Mill() {
       <path strokeWidth="2.4" d={line([-40, -13, 17.4], [-4, -13, 17.4])} />
       <Box at={[-8, -19, 0]} size={[8, 12, 20]} />
       <path stroke="#1d467c" strokeWidth="4" d={line([-8, Y, 20], [0, Y, 20], [0, -19, 20])} />
-      <image href="/logo.png" width="100" height="100" y="-10" transform={`matrix(${(0.866 * UNIT * 4.6) / 100} ${(0.5 * UNIT * 4.6) / 100} 0 ${(UNIT * 3.7) / 80} ${lx.toFixed(1)} ${ly.toFixed(1)})`} />
+      <image href="/_next/image?url=%2Flogo.png&w=384&q=75" width="100" height="100" y="-10" transform={`matrix(${(0.866 * UNIT * 4.6) / 100} ${(0.5 * UNIT * 4.6) / 100} 0 ${(UNIT * 3.7) / 80} ${lx.toFixed(1)} ${ly.toFixed(1)})`} />
       <Box at={[0, -21, 0]} size={[36, 14, 14]} />
       <path fill="#dfe8f3" d={face([7, Y, 11.4], [19, Y, 11.4], [19, Y, 2.6], [7, Y, 2.6])} />
       <path opacity=".35" d={range(8.2, 18, 1.2).map((x) => line([x, Y, 2.6], [x, Y, 11.4])).join('') + range(3.7, 11, 1.1).map((z) => line([7, Y, z], [19, Y, z])).join('')} />

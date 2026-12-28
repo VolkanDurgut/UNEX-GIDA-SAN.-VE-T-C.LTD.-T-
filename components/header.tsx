@@ -100,6 +100,7 @@ export function Header() {
     '/ihracat': '/en/export',
     '/iletisim': '/en/contact',
     '/gorusme-planla': '/en/schedule-a-meeting',
+    '/kvkk': '/en/privacy',
   };
   const enToTrMap: Record<string, string> = {
     '/en': '/',
@@ -111,6 +112,7 @@ export function Header() {
     '/en/export': '/ihracat',
     '/en/contact': '/iletisim',
     '/en/schedule-a-meeting': '/gorusme-planla',
+    '/en/privacy': '/kvkk',
   };
   const productSlugTr = pathname.match(/^\/urunlerimiz\/(.+)$/);
   const productSlugEn = pathname.match(/^\/en\/products\/(.+)$/);

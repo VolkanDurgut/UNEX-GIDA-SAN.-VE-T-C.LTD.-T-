@@ -3,18 +3,26 @@ import { products } from '@/lib/data';
 
 const siteUrl = 'https://www.unex.com.tr';
 
+/** Her sayfanın Türkçe ve İngilizce adresi; arama motorları ikisini birbirinin karşılığı olarak görür. */
+const pages: [tr: string, en: string][] = [
+  ['', '/en'],
+  ['/hakkimizda', '/en/about'],
+  ['/uretim', '/en/production'],
+  ['/fabrika-turu', '/en/factory-tour'],
+  ['/ihracat', '/en/export'],
+  ['/urunlerimiz', '/en/products'],
+  ['/katalog', '/en/catalog'],
+  ['/iletisim', '/en/contact'],
+  ['/gorusme-planla', '/en/schedule-a-meeting'],
+  ['/kvkk', '/en/privacy'],
+  ...products.map(({ slug }): [string, string] => [`/urunlerimiz/${slug}`, `/en/products/${slug}`]),
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/hakkimizda', '/uretim', '/en/production', '/fabrika-turu', '/en/factory-tour', '/urunlerimiz', '/katalog', '/ihracat', '/iletisim', '/gorusme-planla'].map((path) => ({
+  return pages.flatMap(([tr, en]) => [tr, en].map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: 'monthly' as const,
-    priority: path === '' ? 1 : 0.7,
-  }));
-
-  const productRoutes = products.map((product) => ({
-    url: `${siteUrl}/urunlerimiz/${product.slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...productRoutes];
+    priority: path === tr && !tr ? 1 : 0.7,
+    alternates: { languages: { 'tr-TR': `${siteUrl}${tr}`, en: `${siteUrl}${en}` } },
+  })));
 }

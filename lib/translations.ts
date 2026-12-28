@@ -263,9 +263,9 @@ export const translations = {
       departmentsTitleEm: 'doğrudan ulaşın.',
       departmentsBarTitle: 'Departman E-posta Adresleri',
       departments: [
-        { label: 'Muhasebe', email: 'muhasebe@unex.com.tr', phone: '0 553 070 60 01', phoneHref: 'tel:+905530706001' },
-        { label: 'İhracat', email: 'export@unex.com.tr', phone: '0 546 468 79 60', phoneHref: 'tel:+905464687960' },
-        { label: 'Lojistik', email: 'lojistik@unex.com.tr', phone: '0 553 268 91 01', phoneHref: 'tel:+905532689101' },
+        { label: 'Muhasebe', email: 'muhasebe@unex.com.tr', phone: '+90 553 070 60 01', phoneHref: 'tel:+905530706001' },
+        { label: 'İhracat', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960' },
+        { label: 'Lojistik', email: 'lojistik@unex.com.tr', phone: '+90 553 268 91 01', phoneHref: 'tel:+905532689101' },
         { label: 'Genel Bilgi', email: 'info@unex.com.tr', phone: '+90 282 440 08 70', phoneHref: 'tel:+902824400870' },
       ],
       mapEyebrow: 'BİZİ ZİYARET EDİN',
@@ -317,7 +317,7 @@ export const translations = {
       submitCta: 'Mesajı Gönder',
       sendingCta: 'Gönderiliyor...',
       sentCta: 'Mesajınız alındı',
-      errorCta: 'Gönderilemedi, tekrar deneyin',
+      errorCta: 'Gönderilemedi. Lütfen tekrar deneyin ya da info@unex.com.tr adresine yazın.',
     },
     quoteWizard: {
       eyebrow: 'FİYAT TEKLİFİ',
@@ -412,7 +412,7 @@ export const translations = {
       submitCta: 'Geri Bildirimi Gönder',
       sendingCta: 'Gönderiliyor...',
       sentCta: 'Geri bildiriminiz alındı',
-      errorCta: 'Gönderilemedi, tekrar deneyin',
+      errorCta: 'Gönderilemedi. Lütfen tekrar deneyin ya da info@unex.com.tr adresine yazın.',
     },
     jobForm: {
       eyebrow: 'İŞ BAŞVURUSU',
@@ -431,9 +431,9 @@ export const translations = {
       cvChange: 'Değiştir',
       cvRemoveAria: 'Seçilen CV dosyasını kaldır',
       cvEmpty: 'Dosya seçilmedi',
-      cvHint: 'PDF, DOC veya DOCX · en fazla 5 MB',
+      cvHint: 'PDF, DOC veya DOCX · en fazla 4 MB',
       cvTypeError: 'CV yalnızca PDF, DOC veya DOCX olabilir',
-      cvSizeError: 'CV dosyası en fazla 5 MB olabilir',
+      cvSizeError: 'CV dosyası en fazla 4 MB olabilir',
       requiredError: 'Lütfen zorunlu alanları eksiksiz doldurun',
       emailError: 'Lütfen geçerli bir e-posta adresi girin',
       submitCta: 'Başvuruyu Gönder',
@@ -441,7 +441,7 @@ export const translations = {
       sentCta: 'Başvurunuz alındı',
       sentIntro:
         'Başvurunuz İnsan Kaynakları birimimize iletildi. Değerlendirme sonrasında uygun görülmesi halinde sizinle iletişime geçilecektir.',
-      errorCta: 'Gönderilemedi, tekrar deneyin',
+      errorCta: 'Gönderilemedi. Lütfen tekrar deneyin ya da info@unex.com.tr adresine yazın.',
     },
     feedbackWizard: {
       step1Label: 'Bildirim Bilgileri',
@@ -728,9 +728,9 @@ export const translations = {
       departmentsTitleEm: 'department directly.',
       departmentsBarTitle: 'Department Email Addresses',
       departments: [
-        { label: 'Accounting', email: 'muhasebe@unex.com.tr', phone: '0 553 070 60 01', phoneHref: 'tel:+905530706001' },
-        { label: 'Export', email: 'export@unex.com.tr', phone: '0 546 468 79 60', phoneHref: 'tel:+905464687960' },
-        { label: 'Logistics', email: 'lojistik@unex.com.tr', phone: '0 553 268 91 01', phoneHref: 'tel:+905532689101' },
+        { label: 'Accounting', email: 'muhasebe@unex.com.tr', phone: '+90 553 070 60 01', phoneHref: 'tel:+905530706001' },
+        { label: 'Export', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960' },
+        { label: 'Logistics', email: 'lojistik@unex.com.tr', phone: '+90 553 268 91 01', phoneHref: 'tel:+905532689101' },
         { label: 'General Info', email: 'info@unex.com.tr', phone: '+90 282 440 08 70', phoneHref: 'tel:+902824400870' },
       ],
       mapEyebrow: 'VISIT US',
@@ -781,7 +781,7 @@ export const translations = {
       submitCta: 'Send Message',
       sendingCta: 'Sending...',
       sentCta: 'Message received',
-      errorCta: 'Failed, please try again',
+      errorCta: 'This could not be sent. Please try again or write to info@unex.com.tr.',
     },
     quoteWizard: {
       eyebrow: 'PRICE QUOTE',
@@ -876,7 +876,7 @@ export const translations = {
       submitCta: 'Send Feedback',
       sendingCta: 'Sending...',
       sentCta: 'Feedback received',
-      errorCta: 'Failed, please try again',
+      errorCta: 'This could not be sent. Please try again or write to info@unex.com.tr.',
     },
     jobForm: {
       eyebrow: 'JOB APPLICATION',
@@ -895,9 +895,9 @@ export const translations = {
       cvChange: 'Change',
       cvRemoveAria: 'Remove the selected CV file',
       cvEmpty: 'No file selected',
-      cvHint: 'PDF, DOC or DOCX · up to 5 MB',
+      cvHint: 'PDF, DOC or DOCX · up to 4 MB',
       cvTypeError: 'The CV must be a PDF, DOC or DOCX file',
-      cvSizeError: 'The CV file can be up to 5 MB',
+      cvSizeError: 'The CV file can be up to 4 MB',
       requiredError: 'Please complete all required fields',
       emailError: 'Please enter a valid e-mail address',
       submitCta: 'Submit Application',
@@ -905,7 +905,7 @@ export const translations = {
       sentCta: 'Application received',
       sentIntro:
         'Your application has been forwarded to our Human Resources department. If it is found suitable after evaluation, you will be contacted.',
-      errorCta: 'Failed, please try again',
+      errorCta: 'This could not be sent. Please try again or write to info@unex.com.tr.',
     },
     feedbackWizard: {
       step1Label: 'Feedback Details',

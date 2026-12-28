@@ -3,28 +3,18 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, AlertTriangle, Check, FileText, X } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
-import { supabase } from '@/lib/supabase';
+import { sendForm } from '@/lib/send-form';
 import { WizardShowcase } from './wizard-showcase';
 import type { WizardFormKey } from './contact-form-options';
+import { PrivacyNote } from './privacy-note';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type FieldError = 'required' | 'email' | 'cvType' | 'cvSize' | null;
 
-/* İş Müracaat Formu (Faz 70 revizyonu 2 — sadeleştirme) — tek ekran: Adınız, Soyadınız,
-   Telefon, E-Mail + isteğe bağlı CV. Başvurular `is_basvuru_cv` tablosuna,
-   CV dosyaları özel `cv-dosyalari` deposuna yazılır (bkz. Supabase migration:
-   create_is_basvuru_cv). Ziyaretçi yalnızca ekleyebilir; okuyamaz/silemez. */
-
-const CV_BUCKET = 'cv-dosyalari';
-const MAX_CV_BYTES = 5 * 1024 * 1024;
-
-/* Uzantı → MIME. Tarayıcılar .doc/.docx için `file.type`'ı bazen boş verir;
-   depo yalnızca bu üç MIME'ı kabul ettiğinden türü uzantıdan türetiyoruz. */
-const CV_TYPES: Record<string, string> = {
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-};
+/* Unex'te Kariyer: tek ekran, dört alan ve isteğe bağlı CV. `is_basvuru_cv` tablosuna yazılır, CV özel depoda durur
+   ve e-postaya eklenir (bkz. app/api/form). 4 MB: Netlify'ın tek istekte kabul ettiği üst sınıra göre. */
+const MAX_CV_BYTES = 4 * 1024 * 1024;
+const CV_EXTENSIONS = ['pdf', 'doc', 'docx'];
 
 const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -32,17 +22,6 @@ const cvExtension = (name: string) => {
   const dot = name.lastIndexOf('.');
   return dot === -1 ? '' : name.slice(dot + 1).toLowerCase();
 };
-
-/** `crypto.randomUUID` yalnızca güvenli bağlamda (https/localhost) vardır; yerel
- *  ağdan (http://192.168…) açılan geliştirme sunucusunda yoktur. */
-function newFileId() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = (b[6] & 0x0f) | 0x40;
-  b[8] = (b[8] & 0x3f) | 0x80;
-  const h = Array.from(b, (n) => n.toString(16).padStart(2, '0')).join('');
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
-}
 
 type JobApplicationWizardProps = {
   lang?: Lang;
@@ -70,7 +49,7 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
     const file = event.target.files?.[0] ?? null;
     event.target.value = '';
     if (!file) return;
-    if (!(cvExtension(file.name) in CV_TYPES)) {
+    if (!CV_EXTENSIONS.includes(cvExtension(file.name))) {
       setCv(null);
       setError('cvType');
       return;
@@ -105,36 +84,7 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
     setError(null);
     setStatus('sending');
     try {
-      let cvPath: string | null = null;
-      if (cv) {
-        const ext = cvExtension(cv.name);
-        cvPath = `${newFileId()}.${ext}`;
-        const { error: uploadError } = await supabase.storage
-          .from(CV_BUCKET)
-          .upload(cvPath, cv, { contentType: CV_TYPES[ext], upsert: false });
-        if (uploadError) {
-          console.error('CV yükleme hatası:', uploadError);
-          setStatus('error');
-          return;
-        }
-      }
-
-      const { error: insertError } = await supabase.from('is_basvuru_cv').insert({
-        ad: firstName.trim(),
-        soyad: lastName.trim(),
-        telefon: phone.trim(),
-        email: email.trim(),
-        cv_yolu: cvPath,
-        cv_dosya_adi: cv ? cv.name.slice(0, 200) : null,
-        dil: lang,
-      });
-
-      if (insertError) {
-        console.error('İş başvuru formu gönderim hatası:', insertError);
-        setStatus('error');
-        return;
-      }
-
+      await sendForm('application', lang, { firstName, lastName, phone, email }, cv);
       setStatus('sent');
     } catch (err) {
       console.error('İş başvuru formu gönderim istisnası:', err);
@@ -222,6 +172,8 @@ export function JobApplicationWizard({ lang = 'tr', onClose, onNavigateToForm }:
                 <AlertTriangle size={16} /> {errorMessage}
               </p>
             )}
+
+            <PrivacyNote lang={lang} cv />
 
             <div className="wizard-nav-buttons">
               <span />

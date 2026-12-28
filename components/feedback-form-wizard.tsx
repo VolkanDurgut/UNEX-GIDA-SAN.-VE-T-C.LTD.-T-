@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { translations, type Lang } from '@/lib/translations';
-import { supabase } from '@/lib/supabase';
+import { sendForm } from '@/lib/send-form';
 import { WizardShowcase } from './wizard-showcase';
 import type { WizardFormKey } from './contact-form-options';
 import { ContactFormSteps } from './contact-form-steps';
+import { PrivacyNote } from './privacy-note';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -93,23 +94,8 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
   async function handleSubmit() {
     setStatus('sending');
     try {
-      const { error } = await supabase.from('geri_bildirim_formu').insert({
-        bildirim_sahibi_turu: form.type,
-        konu: form.topic,
-        bolum: form.department,
-        ad_soyad: form.name,
-        email: form.email,
-        telefon: form.phone || null,
-        mesaj: form.message,
-        dil: lang,
-      });
-
-      if (error) {
-        console.error('Geri bildirim formu gönderim hatası:', error);
-        setStatus('error');
-        return;
-      }
-
+      const { type, ...rest } = form;
+      await sendForm('feedback', lang, { ...rest, owner: type });
       setStatus('sent');
     } catch (err) {
       console.error('Geri bildirim formu gönderim istisnası:', err);
@@ -220,12 +206,13 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
                   <>
                     <label>
                       {t.nameLabel}
-                      <input required placeholder={t.namePlaceholder} value={form.name} onChange={update('name')} disabled={isSending} />
+                      <input required maxLength={120} placeholder={t.namePlaceholder} value={form.name} onChange={update('name')} disabled={isSending} />
                     </label>
                     <label>
                       {t.emailLabel}
                       <input
                         required
+                        maxLength={160}
                         type="email"
                         placeholder={t.emailPlaceholder}
                         value={form.email}
@@ -235,12 +222,13 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
                     </label>
                     <label>
                       {t.phoneLabel}
-                      <input placeholder={t.phonePlaceholder} value={form.phone} onChange={update('phone')} disabled={isSending} />
+                      <input maxLength={40} placeholder={t.phonePlaceholder} value={form.phone} onChange={update('phone')} disabled={isSending} />
                     </label>
                     <label>
                       {t.messageLabel}
                       <textarea
                         required
+                        maxLength={4000}
                         rows={5}
                         placeholder={t.messagePlaceholder}
                         value={form.message}
@@ -285,6 +273,8 @@ export function FeedbackFormWizard({ lang = 'tr', onClose, onNavigateToForm }: F
                     </div>
                   </div>
                 )}
+
+                {step === 2 && <PrivacyNote lang={lang} />}
 
                 {stepError && (
                   <p className="form-error">
