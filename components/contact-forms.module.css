@@ -1,8 +1,5 @@
-.forms { padding: clamp(60px, 10svh, 120px) 6vw clamp(90px, 15svh, 180px); background: linear-gradient(white, var(--ph-sand)); }
-.forms h2 { margin-bottom: clamp(40px, 5vw, 84px); }
-
 .dialog:global(.wizard-panel) {
-  max-width: 64rem;
+  max-width: 70rem;
   max-height: min(88vh, 88dvh);
   border-radius: var(--ph-radius);
   overflow: hidden;
@@ -18,7 +15,7 @@
 .showcase {
   position: relative;
   isolation: isolate;
-  flex: 0 0 34%;
+  flex: 0 0 38%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -27,20 +24,23 @@
   padding: clamp(1.4rem, 3vw, 2.75rem);
   background: var(--ph-navy-deep);
   color: white;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
-.facility { z-index: -2; object-fit: cover; object-position: 58% center; }
+.photo { z-index: -2; object-fit: cover; animation: approach 7s cubic-bezier(.16, .7, .1, 1) both; }
+.showcase[data-form='application'] .photo { object-position: 45% 100%; transform-origin: 50% 80%; }
+.showcase[data-form='feedback'] .photo { object-position: 61% 50%; }
 .showcase::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #0b1f3bde, #0b1f3b50 35%, #0b1f3bfa 77%);
+  background: linear-gradient(transparent 44%, #0b1f3bd9 66%, #0b1f3bf2);
 }
+@keyframes approach { from { scale: 1.12; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .photo { animation: none; } }
 
-.brand { display: flex; gap: .7rem; align-items: center; font-size: .85rem; font-weight: 650; letter-spacing: .1em; }
-.brand img { object-fit: contain; }
+.brand { width: 74px; height: auto; filter: drop-shadow(0 4px 14px #0b1f3b66); }
 .switches { display: grid; gap: .45rem; }
 .switches p { font-size: .8rem; color: var(--gold-light); }
 .switches button {
@@ -133,7 +133,8 @@
 @media (max-width: 760px) {
   .dialog:global(.wizard-panel) { max-height: 92dvh; border-radius: 1rem 1rem 0 0; }
   .showcase { flex: 0 0 auto; gap: .75rem; padding: .85rem 1rem; }
-  .facility { display: none; }
+  .photo { display: none; }
+  .brand { width: 44px; }
   .switches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .switches p { grid-column: 1 / -1; }
   .switches button { grid-template-columns: auto minmax(0, 1fr); }

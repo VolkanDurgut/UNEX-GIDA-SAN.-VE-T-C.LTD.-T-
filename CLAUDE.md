@@ -1203,7 +1203,7 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 `public/` kökünde yalnızca `logo.png` ve `unex-gida-katalog.pdf` durur (dışarıdan bağlantı alırlar). Diğer her dosya `public/media/` altında,
 kullanıldığı sayfaya göre durur; adlar küçük harf, Türkçe karaktersiz ve ne gösterdiğini anlatır:
 
-- `anasayfa`, `hakkimizda`, `uretim`, `fabrika-turu`, `ihracat`, `katalog`, `belgeler`, `formlar`: o sayfaya ait görseller
+- `anasayfa`, `hakkimizda`, `uretim`, `fabrika-turu`, `ihracat`, `katalog`, `belgeler`, `iletisim`, `formlar`: o sayfaya ait görseller
 - `urunler/cuval`, `urunler/un`, `urunler/yemek`: ürün görselleri (`cuval` ve `un` dosya adları ürünün adresiyle aynıdır)
 - `marka`: birden çok sayfada kullanılan un dokusu, un tepesi, başak
 - `paylasim`: bağlantı paylaşılınca çıkan 1200x630 görseller
@@ -1283,12 +1283,13 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `katalog-sayfalar` arşivdedir.
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
-- **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): kapak `contact-flour.tsx`: WebGL un yüzeyi, başlık una yazılır, fare iz bırakır
-  (WebGL yoksa düz metin; yavaş ekran kartında çözünürlük bir kez düşer). Hemen ardından tek cümlelik mesaj formu (`message-sentence.tsx`,
-  `#mesaj`, `mesaj_formu` tablosu), departman rehberi, konum, kurumsal bilgiler ve **Unex’te Kariyer** (`career-area.tsx`: fareyle salınan yaka kartları;
-  "İş Başvuru Formu" adı kullanılmaz, paketleme fotoğrafı kullanıcı isteğiyle kaldırıldı). Formlar `contact-forms.tsx`,
-  `?form=message|feedback|application`. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
-  `flour-cover.tsx` başka bir bileşendir (Ürünlerimiz kapağı).
+- **İletişim** (28.12.2026 öğle, kullanıcı onaylı): kapak `contact-cover.tsx`: gerçek tesis cephesi tam ekran (`media/iletisim/cephe.webp`, 1920 piksel;
+  4K aslı bekleniyor), yazı gökyüzünün üstünde. Sonra tek ekranda solda departmanlar, sağda etiketli mesaj formu (`contact-message.tsx`, `#mesaj`,
+  `mesaj_formu` tablosu), tam ekran harita ve üstünde adres kartı, kurumsal bilgiler, ekip fotoğraflı **Unex’te Kariyer** (`career-area.tsx`; "İş Başvuru
+  Formu" adı kullanılmaz). **Una yazılan başlık, cümle biçimindeki form ve sallanan yaka kartları kullanıcı beğenmediği için kaldırıldı, yeniden önerilmez.**
+  `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
+- **Form pencereleri** (28.12.2026): kullanıcı alanları ve adımları beğeniyor, yapıları değiştirilmez. Yalnızca soldaki görsel forma göredir: kariyerde ekip,
+  geri bildirimde laboratuvar (`wizard-showcase.tsx`), teklifte paketleme hattı, un seçilince o unun çuvalı (`quote-visual.tsx`).
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`media/ihracat/liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita

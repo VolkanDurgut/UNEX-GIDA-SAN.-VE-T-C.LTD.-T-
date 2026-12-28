@@ -1,0 +1,50 @@
+.section { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; align-content: center; gap: clamp(40px, 6vw, 120px); min-height: 100svh; padding: 104px max(6vw, 104px) clamp(48px, 5svh, 100px) 6vw; background: linear-gradient(white, var(--ph-sand)); }
+.panel { padding: clamp(28px, min(3vw, 4.6svh), 64px) clamp(28px, 3.1vw, 64px); border-radius: var(--ph-radius); color: var(--navy); background: white; box-shadow: 0 40px 90px -50px #0b1f3b66; }
+.directory { padding-top: clamp(28px, min(3vw, 4.6svh), 64px); }
+.section .panel h2 { font-size: clamp(38px, 3.4vw, 64px); }
+.section .panel h2 em { display: inline; }
+.panel form { display: grid; gap: clamp(16px, 2.1svh, 26px); margin-top: clamp(20px, 2.7svh, 38px); }
+.panel label, .panel legend { display: block; margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--navy); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
+
+.panel :is(input:not([type='radio']), textarea) { display: block; box-sizing: border-box; width: 100%; min-height: 56px; margin-top: 9px; padding: 14px 18px; border: 1px solid #b6a99a; border-radius: .75rem; font: 400 18px/1.45 var(--font-inter), sans-serif; color: var(--navy); background: #fdfaf5; transition: border-color .2s, background-color .2s; }
+.panel textarea { resize: vertical; }
+.panel :is(input:not([type='radio']), textarea):hover { border-color: var(--navy); }
+.panel :is(input:not([type='radio']), textarea):focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); background: white; }
+.panel [aria-invalid] { border-color: #a63a2b; }
+
+.panel fieldset { display: flex; flex-wrap: wrap; gap: 9px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.panel legend { float: left; width: 100%; margin-bottom: 11px; }
+.panel fieldset label { position: relative; cursor: pointer; }
+.panel fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.panel fieldset span { display: block; padding: 11px 19px; border: 1px solid #b6a99a; border-radius: 60px; font-size: 16px; transition: color .2s, background-color .2s, border-color .2s; }
+.panel fieldset label:hover span { border-color: var(--navy); }
+.panel fieldset input:checked + span { border-color: var(--navy); color: white; background: var(--navy); }
+.panel fieldset input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.error { margin: 0; font-weight: 600; font-size: 16px; color: #a63a2b; }
+.error:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: 6px; }
+.send { display: inline-flex; align-items: center; gap: 20px; padding: 7px 7px 7px 32px; border: 0; border-radius: 60px; font: 600 18px/1 var(--font-inter), sans-serif; color: white; background: var(--navy); cursor: pointer; transition: background-color .3s; }
+.send svg { box-sizing: border-box; width: 52px; height: 52px; padding: 14px; border-radius: 50%; color: var(--navy); background: white; transition: rotate .4s var(--ease-out); }
+.send:hover { background: var(--gold-ink); }
+.send:hover svg { rotate: 45deg; }
+.send:disabled { opacity: .7; cursor: progress; }
+.link { padding: 6px 0; border: 0; border-bottom: 2px solid var(--gold); font: 600 17px/1.3 var(--font-inter), sans-serif; color: var(--navy); background: none; cursor: pointer; }
+.panel button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.sent { display: grid; justify-items: start; padding: 5svh 0; }
+.sent svg { box-sizing: border-box; width: 68px; height: 68px; padding: 18px; border-radius: 50%; color: white; background: var(--gold); }
+.sent h3 { margin: 22px 0 0; font: 600 clamp(28px, 2.4vw, 44px)/1.1 var(--font-poppins), sans-serif; letter-spacing: -.045em; }
+.sent p { margin: 12px 0 24px; font-size: 18px; color: var(--gray); }
+
+@media (max-width: 1100px) {
+  .section { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-inline: 6vw; }
+  .panel { order: -1; }
+  .directory { padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 26px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .send svg { transition: none; } }

@@ -1,43 +1,18 @@
-/* Unex'te Kariyer: tavandan sarkan yaka kartları, altında başvuru. */
-.career { --badge: clamp(130px, min(14.6vw, 27svh), 330px); position: relative; display: grid; grid-template-columns: repeat(5, var(--badge)); justify-content: center; column-gap: clamp(18px, 2.7vw, 54px); padding: 0 4vw clamp(54px, 9svh, 120px); overflow: hidden; background: linear-gradient(#efe4cf, #fdfaf4 62%); }
-.hanger { --rope: clamp(130px, 18svh, 200px); grid-row: 1; margin-top: -30px; transform-origin: 50% 0; will-change: transform; }
-.hanger:nth-child(odd) { --rope: clamp(160px, 25svh, 280px); }
-.hanger[data-you] { --rope: clamp(135px, 19svh, 215px); z-index: 2; }
-/* Boyun ipi: lacivert bant, ortasında altın çizgi. */
-.hanger i { display: block; width: 26px; height: var(--rope); margin: 0 auto -12px; background: linear-gradient(90deg, #0b1f3b, var(--navy) 24%, var(--gold) 24% 30%, #17396a 30% 70%, var(--gold) 70% 76%, var(--navy) 76%, #0b1f3b); box-shadow: 4px 0 14px -4px #0b1f3b66; }
-.badge { position: relative; display: grid; justify-items: center; padding: 15% 10% 11%; border-radius: 20px; background: linear-gradient(160deg, white 40%, #f3ede2); box-shadow: 0 0 1px #0b1f3b66, inset 0 0 0 1px white, 0 40px 60px -22px #0b1f3b80, 0 12px 22px -10px #0b1f3b40; }
-.badge::before { content: ''; position: absolute; top: 14px; width: 62px; height: 13px; border-radius: 20px; background: #0b1f3b; box-shadow: inset 0 2px 3px #000a, 0 1px 0 white; }
-.badge::after { content: ''; position: absolute; top: -9px; width: 34px; height: 30px; border-radius: 7px; background: linear-gradient(90deg, #8d959f, #f4f6f8 38%, #aab1ba 70%, #7d858f); box-shadow: 0 3px 6px #0b1f3b55; }
-.badge img { width: 40%; height: auto; margin-top: 7%; }
-.badge svg { width: 62%; margin: 8% 0 9%; border-radius: 14px; background: linear-gradient(#e6ebf2, #d3dce8); fill: #10294c; fill-opacity: .82; }
-.badge b { font: 600 calc(var(--badge) * .095)/1.15 var(--font-poppins), sans-serif; letter-spacing: -.035em; white-space: nowrap; color: var(--navy); }
-
-/* Bölüm kartları: ad dikey ve iri. */
-.hanger:not([data-you]) .badge { grid-template-rows: auto 1fr; aspect-ratio: 1 / 1.42; padding-bottom: 9%; }
-.hanger:not([data-you]) .badge b { align-self: end; justify-self: start; writing-mode: vertical-rl; rotate: 180deg; font-size: calc(var(--badge) * .2); line-height: .95; letter-spacing: -.055em; }
-.hanger:nth-child(1) .badge { background: linear-gradient(160deg, #f8d798, #e9b352); }
-.hanger:nth-child(2) .badge { background: linear-gradient(160deg, #1d4273, var(--navy) 60%); box-shadow: 0 40px 60px -22px #0b1f3bb3; }
-.hanger:nth-child(4) .badge { background: linear-gradient(160deg, #cf8f33, #a96a12); box-shadow: 0 40px 60px -22px #5b3a0a99; }
-.hanger:nth-child(5) .badge { background: linear-gradient(160deg, #e9eef5, #cfd9e6); }
-.hanger:is(:nth-child(2), :nth-child(4)) .badge b { color: white; }
-.hanger:is(:nth-child(2), :nth-child(4)) .badge img { padding: 5px 7px; border-radius: 14px; background: white; }
-
-.text { grid-column: 1 / -1; display: grid; justify-items: center; justify-self: center; max-width: 88vw; margin-top: clamp(28px, 5svh, 70px); text-align: center; }
-.text h2 { margin: 0; font-kerning: none; font-size: clamp(44px, min(6.2vw, 11svh), 122px); font-weight: 600; line-height: 1; letter-spacing: -.055em; color: var(--navy); }
-.career .text h2 em { display: inline; font-kerning: auto; font-style: normal; color: var(--gold); }
-.text p { margin: clamp(14px, 1.5vw, 26px) 0 clamp(20px, 2vw, 34px); font-size: clamp(17px, 1.35vw, 23px); line-height: 1.5; color: var(--gray); text-wrap: balance; }
-.text button { display: inline-flex; align-items: center; gap: 20px; padding: 6px 6px 6px 28px; border: 0; border-radius: 60px; font: 600 18px/1 var(--font-inter), sans-serif; color: white; background: var(--navy); cursor: pointer; box-shadow: 0 14px 30px -10px #0b1f3b80; transition: background-color .3s; }
-.text button svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; color: var(--navy); background: white; transition: rotate .4s var(--ease-out); }
-.text button:hover { background: var(--gold-ink); }
+.career.career { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; color: white; background: var(--ph-navy-deep); }
+.photo { position: absolute; inset: 0; z-index: -1; transform-origin: 50% 62%; }
+.photo img { object-fit: cover; object-position: 50% 82%; }
+.career::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0b1f3bd9, #0b1f3b80 36%, transparent 56%); }
+.text { display: grid; justify-items: center; padding: max(98px, 11svh) 6vw 0; text-align: center; }
+.career .text h2 { margin: 0; font-kerning: none; font-size: clamp(40px, min(4.4vw, 8.2svh), 92px); font-weight: 600; line-height: 1; letter-spacing: -.055em; color: white; }
+.career .text h2 em { display: inline; font-kerning: auto; font-style: normal; color: var(--gold-light); }
+.text p { margin: clamp(10px, 1.6svh, 18px) 0 clamp(16px, 2.4svh, 26px); font-size: clamp(17px, 1.25vw, 22px); line-height: 1.5; color: white; text-wrap: balance; }
+.text button { display: inline-flex; align-items: center; gap: 20px; padding: 6px 6px 6px 28px; border: 0; border-radius: 60px; font: 600 18px/1 var(--font-inter), sans-serif; color: var(--navy); background: white; cursor: pointer; box-shadow: 0 14px 30px -10px #0b1f3b80; transition: background-color .3s; }
+.text button svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; color: white; background: var(--navy); transition: rotate .4s var(--ease-out); }
+.text button:hover { background: var(--gold-light); }
 .text button:hover svg { rotate: 45deg; }
-.text button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-
-@media (max-width: 760px) {
-  .career { --badge: 46vw; grid-template-columns: repeat(3, var(--badge)); column-gap: 5vw; }
-  .hanger:nth-child(1), .hanger:nth-child(5) { display: none; }
-  .hanger:nth-child(even) { --rope: 210px; }
-  .hanger[data-you] { --rope: 140px; }
-  .hanger:not([data-you]) .badge b { font-size: 11.5vw; }
-  .hanger:nth-child(2) .badge b { justify-self: end; }
-  .badge b { font-size: 4.3vw; }
+.text button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+@media (max-width: 900px) { .career.career { height: 88svh; } .photo img { object-position: 47% 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) { .photo { animation: approach linear both; animation-timeline: view(); } }
 }
+@keyframes approach { from { scale: 1; } to { scale: 1.1; } }

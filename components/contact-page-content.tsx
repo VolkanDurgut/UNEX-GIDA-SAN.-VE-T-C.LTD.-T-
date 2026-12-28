@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { contactDirectionsHref } from '@/lib/contact-location';
-import { ContactFlour } from './contact-flour';
+import { ContactCover } from './contact-cover';
 import { ContactForms } from './contact-forms';
 import { ContactMapLoader } from './contact-map-loader';
 import { Reveal } from './motion-primitives';
@@ -25,38 +25,41 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
 
   return (
     <main className={s.page}>
-      <ContactFlour>
+      <ContactCover>
         <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
         <p>{t.text}</p>
         <a href="#contact-directory" className="ph-btn">{t.tabInfo} <ArrowDown size={18} aria-hidden="true" /></a>
-      </ContactFlour>
+      </ContactCover>
 
-      <ContactForms lang={lang}>
-        <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
-          <Reveal><h2 id="contact-directory-title">{t.departmentsTitle} <em>{t.departmentsTitleEm}</em></h2></Reveal>
-          <ul>
-            {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }) => (
-              <li key={email}>
-                <h3><span>{label}</span></h3>
-                <p>
-                  <a href={phoneHref}>{phone}</a>
-                  <a href={`mailto:${email}`}>{email}</a>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
+      <ContactForms
+        lang={lang}
+        directory={(
+          <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
+            <Reveal><h2 id="contact-directory-title">{t.departmentsTitle} <em>{t.departmentsTitleEm}</em></h2></Reveal>
+            <ul>
+              {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }) => (
+                <li key={email}>
+                  <h3>{label}</h3>
+                  <p>
+                    <a href={phoneHref}>{phone}</a>
+                    <a href={`mailto:${email}`}>{email}</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      >
         <section className={s.location} id="contact-location" aria-labelledby="contact-location-title">
           <div className={s.address}>
-            <Reveal>
+            <div className={s.card}>
               <h2 id="contact-location-title">{t.visitTitle} <em>{t.visitTitleEm}</em></h2>
               <address>{t.address}</address>
               <p><b>{footer.hours}</b><span>{footer.weekdays}</span><span>{footer.weekdayHours}</span><span>{footer.sunday}</span></p>
               <a href={contactDirectionsHref} target="_blank" rel="noopener noreferrer" className={s.directions}>
                 {lang === 'tr' ? 'Yol tarifi alın' : 'Get directions'} <ArrowUpRight size={19} aria-hidden="true" />
               </a>
-            </Reveal>
+            </div>
           </div>
           <ContactMapLoader />
         </section>

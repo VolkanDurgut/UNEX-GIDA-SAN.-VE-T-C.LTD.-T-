@@ -8,7 +8,7 @@ import { FeedbackFormWizard } from './feedback-form-wizard';
 import { JobApplicationWizard } from './job-application-wizard';
 import { contactFormOptions, type WizardFormKey } from './contact-form-options';
 import { CareerArea } from './career-area';
-import { focusMessage, MessageSentence } from './message-sentence';
+import { ContactMessage, focusMessage } from './contact-message';
 import { WhatsappFloat } from './whatsapp-float';
 import styles from './contact-forms.module.css';
 
@@ -24,10 +24,10 @@ function FormFromLink({ onOpen }: { onOpen: (key: WizardFormKey) => void }) {
 }
 
 /**
- * İletişim sayfasının formları: cümle biçimindeki mesaj alanı, araya giren bölümler (`children`) ve sayfanın
- * sonunda Unex'te Kariyer alanı. Geri bildirim ve başvuru pencerede açılır.
+ * İletişim sayfasının formları: departmanların (`directory`) yanında mesaj formu, araya giren bölümler
+ * (`children`) ve sayfanın sonunda Unex'te Kariyer alanı. Geri bildirim ve başvuru pencerede açılır.
  */
-export function ContactForms({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function ContactForms({ lang, directory, children }: { lang: Lang; directory: ReactNode; children: ReactNode }) {
   const [openWizard, setOpenWizard] = useState<keyof typeof formWizards | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const t = translations[lang].contact;
@@ -49,7 +49,7 @@ export function ContactForms({ lang, children }: { lang: Lang; children: ReactNo
 
   return (
     <>
-      <MessageSentence lang={lang} inert={openWizard !== null} onFeedback={(button) => open('feedback', button)} />
+      <ContactMessage lang={lang} inert={openWizard !== null} onFeedback={(button) => open('feedback', button)}>{directory}</ContactMessage>
       {children}
       <CareerArea lang={lang} inert={openWizard !== null} onApply={(button) => open('application', button)} />
 

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { formatSpec, products } from '@/lib/data';
 
 import { translations, type Lang } from '@/lib/translations';
+import { QuoteVisual } from './quote-visual';
 
 const TOTAL_STEPS = 3;
 const STEP_TRANSITION_MS = 300;
@@ -124,6 +125,8 @@ export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: Quo
     stepError === 'product' ? t.errorProduct : stepError === 'quantity' ? t.errorQuantity : stepError === 'destination' ? t.errorDestination : '';
 
   return (
+    <>
+    <QuoteVisual product={products.find((p) => p.slug === product)} />
     <div className="wizard-form-pane quote-wizard">
       <div className="quote-brand">
         <Image src="/logo.png" alt="Unex Gıda" width={40} height={40} />
@@ -339,5 +342,6 @@ export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: Quo
         </>
       )}
     </div>
+    </>
   );
 }

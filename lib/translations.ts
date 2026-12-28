@@ -292,15 +292,11 @@ export const translations = {
       navFeedback: 'Geri Bildirim Formu',
       navApplication: 'Unex\u2019te Kariyer',
     },
-    // Köşeli parantezler cümlenin içindeki alanlardır.
-    messageSentence: {
-      template: 'Merhaba, ben [name]. Sizinle [subject] hakkında görüşmek istiyorum. Bana [email] veya [phone] üzerinden ulaşabilirsiniz.',
-      subjects: ['ürünleriniz', 'fiyat teklifi', 'ihracat', 'lojistik', 'iş ortaklığı'],
-      name: 'adınız soyadınız',
-      email: 'e-posta adresiniz',
-      phone: 'telefonunuz',
+    contactMessage: {
+      title: 'Bize',
+      titleEm: 'yazın.',
+      subjects: ['Ürün bilgisi', 'Fiyat teklifi', 'İhracat', 'Lojistik', 'İş ortaklığı'],
       phoneOptional: 'Telefon (isteğe bağlı)',
-      note: 'Eklemek istedikleriniz (isteğe bağlı)',
       again: 'Yeni mesaj yaz',
     },
     contactForm: {
@@ -423,8 +419,7 @@ export const translations = {
       title: 'Unex\u2019te',
       titleEm: 'Kariyer',
       applyCta: 'Başvuru yapın',
-      badgeName: 'Adınız Soyadınız',
-      badgeTeams: ['Üretim', 'Kalite', 'İhracat', 'Lojistik'],
+      teamAlt: 'Unex ekibi fabrika girişinde',
       firstNameLabel: 'Adınız',
       lastNameLabel: 'Soyadınız',
       phoneLabel: 'Telefon',
@@ -762,14 +757,11 @@ export const translations = {
       navFeedback: 'Feedback Form',
       navApplication: 'Careers at Unex',
     },
-    messageSentence: {
-      template: 'Hello, my name is [name]. I would like to talk to you about [subject]. You can reach me at [email] or [phone].',
-      subjects: ['your products', 'a price quote', 'export', 'logistics', 'a business partnership'],
-      name: 'your full name',
-      email: 'your email address',
-      phone: 'your phone number',
+    contactMessage: {
+      title: 'Write',
+      titleEm: 'to us.',
+      subjects: ['Product information', 'Price quote', 'Export', 'Logistics', 'Business partnership'],
       phoneOptional: 'Phone (optional)',
-      note: 'Anything you would like to add (optional)',
       again: 'Write another message',
     },
     contactForm: {
@@ -891,8 +883,7 @@ export const translations = {
       title: 'Careers',
       titleEm: 'at Unex',
       applyCta: 'Apply now',
-      badgeName: 'Your name here',
-      badgeTeams: ['Production', 'Quality', 'Export', 'Logistics'],
+      teamAlt: 'The Unex team at the factory entrance',
       firstNameLabel: 'First Name',
       lastNameLabel: 'Last Name',
       phoneLabel: 'Phone',

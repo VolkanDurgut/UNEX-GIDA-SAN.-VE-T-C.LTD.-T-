@@ -746,9 +746,11 @@ input:disabled, textarea:disabled, select:disabled { opacity: .55; cursor: not-a
 .wizard-success p { font-size: 13px; color: var(--soft); margin-bottom: 18px; }
 
 /* Fiyat Teklifi sihirbazı (Faz 71) — kompakt panel + 3 soruluk akış. */
-.wizard-panel.wizard-panel-compact { max-width: 680px; border-radius: var(--ph-radius); overflow: hidden; }
+.wizard-panel.wizard-panel-compact { max-width: 70rem; height: min(760px, 88vh); border-radius: var(--ph-radius); overflow: hidden; }
 .wizard-panel-compact .wizard-close { border-radius: 50%; }
 :is(.quote-option, .quote-wizard input:not([type='radio']), .quote-wizard textarea) { border-radius: .65rem; }
+@media (max-width: 900px) { .wizard-panel.wizard-panel-compact { max-width: 680px; height: auto; } }
+@media (min-width: 901px) { .quote-brand { display: none !important; } }
 @media (max-width: 760px) { .wizard-panel.wizard-panel-compact { border-radius: 1rem 1rem 0 0; } }
 /* Teklif kartı: üstte marka, başlık ve alt düğmeler sabit; yalnızca orta
    kısım (.quote-body) kayar — kart uzun olsa da "İleri" hep görünür. */

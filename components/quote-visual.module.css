@@ -1,0 +1,14 @@
+.visual { position: relative; isolation: isolate; flex: 0 0 38%; min-width: 0; overflow: hidden; background: var(--ph-sand); }
+.photo { z-index: -2; object-fit: cover; object-position: 53% 50%; }
+.brand { position: absolute; left: 36px; top: 34px; width: 74px; height: auto; filter: drop-shadow(0 4px 14px #0b1f3b33); }
+.product { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; background: radial-gradient(circle at 50% 55%, white, var(--ph-sand) 70%); }
+.product img { position: absolute; left: -11%; top: 15%; width: 122%; max-width: none; height: 82%; object-fit: contain; filter: drop-shadow(0 26px 26px #0b1f3b38); }
+@media (max-width: 900px) { .visual { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: approach 7s cubic-bezier(.16, .7, .1, 1) both; }
+  .product { animation: appear .45s ease-out both; }
+  .product img { animation: settle .9s cubic-bezier(.16, .7, .1, 1) both; }
+}
+@keyframes approach { from { scale: 1.12; } to { scale: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes settle { from { translate: 0 46px; scale: .94; } }
