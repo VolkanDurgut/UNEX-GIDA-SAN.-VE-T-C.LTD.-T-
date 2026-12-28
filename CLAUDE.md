@@ -1283,8 +1283,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `katalog-sayfalar` arşivdedir.
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
-- **İletişim** (28.12.2026 öğle, kullanıcı onaylı): kapak `contact-cover.tsx`: gerçek tesis cephesi tam ekran (`media/iletisim/cephe.webp`, 1920 piksel;
-  4K aslı bekleniyor), yazı gökyüzünün üstünde. Sonra tek ekranda solda departmanlar, sağda etiketli mesaj formu (`contact-message.tsx`, `#mesaj`,
+- **İletişim** (28.12.2026 akşam, kullanıcı onaylı): kapak `contact-cover.tsx`: **tam ekran değildir** (66svh), solda beyaz zeminde lacivert-altın başlık,
+  sağda yumuşak ışıkta hafifçe salınan başaklar (`media/iletisim/basak-zemin.webp` + `bugday-basaklari.webp`), altta beyaza karışır. Kapakta bina, un,
+  çuval, toplantı odası ve konuşma balonu denendi, kullanıcı beğenmedi. Sonra solda departmanlar, sağda etiketli mesaj formu (`contact-message.tsx`, `#mesaj`,
   `mesaj_formu` tablosu), tam ekran harita ve üstünde adres kartı, kurumsal bilgiler, ekip fotoğraflı **Unex’te Kariyer** (`career-area.tsx`; "İş Başvuru
   Formu" adı kullanılmaz). **Una yazılan başlık, cümle biçimindeki form ve sallanan yaka kartları kullanıcı beğenmediği için kaldırıldı, yeniden önerilmez.**
   `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.

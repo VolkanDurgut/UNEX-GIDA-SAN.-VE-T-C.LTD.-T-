@@ -1,25 +1,32 @@
-.cover.cover.cover { position: relative; display: block; max-height: none; padding: 0; margin-block-start: 0; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: white; background: #2f86c8; }
-.view { position: absolute; inset: 0; transform-origin: 30% 30%; }
-.view img { object-fit: cover; object-position: 0 9%; }
-/* Yazının arkasındaki gökyüzü koyulaşır, bina olduğu gibi kalır. */
-.shade { position: absolute; inset: 0; background: radial-gradient(60% 75% at 74% 36%, #0b3f7480, transparent), linear-gradient(#0b1f3b40, transparent 16%); }
-.copy { position: absolute; top: 0; right: 6vw; bottom: 24svh; width: 43vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 90px; }
-.cover.cover .copy h1 { max-width: none; margin: 0; font-size: clamp(60px, min(8.2vw, 17svh), 190px); line-height: .92; color: white; }
-.copy em { display: block; font-style: normal; color: var(--gold-light); }
-.copy p { margin: clamp(16px, 2.6svh, 30px) 0 clamp(20px, 3.2svh, 36px); font-size: clamp(18px, 1.5vw, 27px); line-height: 1.45; }
+.cover.cover.cover { position: relative; display: block; max-height: none; padding: 0; margin-block: 0; isolation: isolate; height: 66vh; height: 66svh; min-height: 460px; overflow: hidden; color: var(--navy); background: white; }
+.light { position: absolute; inset: 0; z-index: -2; }
+.light img { object-fit: cover; object-position: 100% 0; }
+.light::before { content: ''; position: absolute; inset: 62% 0 0; z-index: 1; background: linear-gradient(transparent, white 96%); }
+/* Başaklar sapından, ekranın sağ kenarından salınır. */
+.wheat { position: absolute; z-index: -1; right: -4.2vw; bottom: 2%; width: min(59vw, 116svh); transform-origin: 100% 78%; rotate: 4deg; }
+.cover.cover .wheat img { display: block; width: 100%; height: auto; scale: -1 1; }
+.copy { position: absolute; left: 6vw; top: 84px; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.cover.cover .copy h1 { max-width: 4.3em; margin: 0; font-size: clamp(58px, min(8.2vw, 15.4svh), 200px); line-height: .88; color: var(--navy); text-shadow: none; text-wrap: balance; }
+.cover.cover .copy h1 em { display: inline; font-style: normal; color: var(--gold); }
+.cover.cover .copy p { margin: clamp(12px, 2.2svh, 26px) 0 clamp(14px, 2.6svh, 30px); font-size: clamp(18px, 1.4vw, 26px); line-height: 1.45; color: var(--navy); }
+.cover.cover .copy a { color: white; background: var(--navy); }
+.cover.cover .copy a svg { color: var(--navy); background: white; }
 
 @media (max-width: 900px) {
-  .view img { object-position: 12% 50%; }
-  .shade { background: linear-gradient(#0b1f3b59, transparent 18%), linear-gradient(transparent 38%, #0b1f3bd9 74%); }
-  .copy { inset: auto 7vw clamp(34px, 7svh, 64px); width: auto; padding: 0; }
-  .cover.cover .copy h1 { font-size: clamp(54px, 16vw, 110px); }
+  .cover.cover.cover { height: 78svh; min-height: 540px; max-height: 720px; }
+  .light { top: 30%; }
+  .light img { object-position: 92% 0; }
+  .light::after { content: ''; position: absolute; inset: 0 0 62%; background: linear-gradient(white, transparent); }
+  .wheat { right: -12vw; bottom: 5%; width: min(112vw, 640px); }
+  .copy { inset: 100px 6vw auto; }
+  .cover.cover .copy h1 { font-size: clamp(60px, 19vw, 120px); }
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .view { animation: approach 4s cubic-bezier(.16, .7, .1, 1) both paused; }
-  .copy > * { animation: rise 1.1s cubic-bezier(.16, .7, .1, 1) .45s both paused; }
-  .copy > :nth-child(2) { animation-delay: .6s; }
-  .copy > :nth-child(3) { animation-delay: .75s; }
-  .cover[data-open] :is(.view, .copy > *) { animation-play-state: running; }
+@media (prefers-reduced-motion: no-preference) {
+  .wheat { animation: arrive 1.6s cubic-bezier(.16, .7, .1, 1) both, sway 7s ease-in-out 1.2s infinite alternate; }
+  .copy > * { animation: rise 1s cubic-bezier(.16, .7, .1, 1) .1s both; }
+  .copy > :nth-child(2) { animation-delay: .22s; }
+  .copy > :nth-child(3) { animation-delay: .34s; }
 }
-@keyframes approach { from { scale: 1.14; opacity: 0; } 25% { opacity: 1; } to { scale: 1; opacity: 1; } }
-@keyframes rise { from { opacity: 0; translate: 0 34px; } }
+@keyframes arrive { from { opacity: 0; translate: 60px 0; } }
+@keyframes sway { from { rotate: 4deg; } to { rotate: 2.7deg; } }
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }

@@ -1,27 +1,14 @@
-'use client';
-
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import s from './contact-cover.module.css';
 
-/** İletişim kapağı: gerçek tesis cephesi tam ekran, yazı gökyüzünün üstünde. Görsel hazır olunca kamera
- *  yavaşça geri çekilir (yavaş bağlantıda en çok 2,5 saniye beklenir). */
+/** İletişim kapağı: ekranın üçte ikisi; solda yazı, sağda yumuşak ışıkta başaklar. Altta beyaza karışır,
+ *  sayfanın devamı ilk bakışta görünür. */
 export function ContactCover({ children }: { children: ReactNode }) {
-  const cover = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const node = cover.current;
-    if (!node) return;
-    const open = () => { node.dataset.open = 'true'; };
-    node.querySelector('img')?.decode().then(open, open);
-    const timer = setTimeout(open, 2500);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <section ref={cover} className={`page-hero ph-hero ph-hero-g2 inner-hero ${s.cover}`}>
-      <div className={s.view} aria-hidden="true"><Image src="/media/iletisim/cephe.webp" alt="" fill quality={88} sizes="100vw" preload /></div>
-      <div className={s.shade} aria-hidden="true" />
+    <section className={`page-hero ph-hero ph-hero-g2 inner-hero ${s.cover}`}>
+      <div className={s.light} aria-hidden="true"><Image src="/media/iletisim/basak-zemin.webp" alt="" fill quality={88} sizes="(max-width: 900px) 200vw, 100vw" preload /></div>
+      <div className={s.wheat} aria-hidden="true"><Image src="/media/anasayfa/bugday-basaklari.webp" alt="" width={1200} height={474} quality={88} sizes="(max-width: 900px) 100vw, 1200px" preload /></div>
       <div className={s.copy}>{children}</div>
     </section>
   );
