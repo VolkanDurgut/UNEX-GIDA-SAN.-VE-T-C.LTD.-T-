@@ -22,7 +22,7 @@
   right: max(0px, (100vw - 1320px) / 2 - 300px);
   width: min(45vw, 860px);
   aspect-ratio: 700 / 1600;
-  background: url(/media/footer-basak-altin.svg) right top/contain no-repeat;
+  background: url(/media/marka/basak-altin.svg) right top/contain no-repeat;
   /* Yazıların arkasında kademeli solar; sağ kenardaki sap görünür kalır. */
   mask-image: linear-gradient(#000 7.6%, #0008 12%, #0004 16.8%), linear-gradient(90deg, transparent 87%, #000 93%);
   pointer-events: none;

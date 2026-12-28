@@ -50,7 +50,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 function Media({ shot, lang, ready, sizes, priority }: { shot: Shot & { src?: string }; lang: Lang; ready: boolean; sizes: string; priority?: boolean }) {
   if (!ready) return null;
-  const file = `/media/tur/${shot.file}`;
+  const file = `/media/fabrika-turu/${shot.file}`;
   if (shot.video) return <video src={`${file}.mp4`} poster={`${file}-ilk.webp`} muted loop playsInline preload="metadata" aria-label={shot.alt[lang]} />;
   return (
     <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} unoptimized={priority} loading={priority ? undefined : 'eager'} quality={88} sizes={sizes} />

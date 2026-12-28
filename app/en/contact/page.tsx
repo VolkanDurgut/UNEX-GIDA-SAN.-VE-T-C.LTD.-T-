@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     title: 'Contact | Unex Gıda',
     description: 'Get in touch with Unex Gıda — our Tekirdağ head office, phone and email details.',
     url: '/en/contact',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Unex Gıda' }],
+    images: [{ url: '/media/paylasim/genel.jpg', width: 1200, height: 630, alt: 'Unex Gıda' }],
   },
   twitter: {
     title: 'Contact | Unex Gıda',
     description: 'Get in touch with Unex Gıda — our Tekirdağ head office, phone and email details.',
-    images: ['/og-image.jpg'],
+    images: ['/media/paylasim/genel.jpg'],
   },
 };
 

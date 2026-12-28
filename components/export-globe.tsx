@@ -20,7 +20,7 @@ const ROUTE_SECONDS = 2.1;
 const SETTLE_SECONDS = .9;
 const ROUTE_POINTS = 72;
 const MAX_PIXELS = 1_800_000;
-const TEXTURES = ['/media/earth-day-4k.webp', '/media/earth-night.webp', '/media/earth-terrain.webp'];
+const TEXTURES = ['/media/ihracat/dunya-gunduz-4k.webp', '/media/ihracat/dunya-gece.webp', '/media/ihracat/dunya-arazi.webp'];
 const UNIFORMS = ['mid', 'rad', 'lon', 'lat', 'focus', 'reach', 'day', 'nite', 'terrain'] as const;
 
 const VERTEX = `#version 300 es

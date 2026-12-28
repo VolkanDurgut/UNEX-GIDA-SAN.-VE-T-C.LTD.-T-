@@ -1198,34 +1198,47 @@ tek bir aramaya güvenilerek yazılmaz — en az iki bağımsız arama sonucuyla
 - Üretim sayfası `production-journey.tsx` ile başlar (kaydırmalı yolculuk, ilk ekran karşılama salonu).
 - `/en` sayfalarının dili `app/en/layout.tsx` + `app/layout.tsx` içindeki kısa betikle verilir.
 
+## Görsel klasörleri (28.12.2026, kullanıcı onaylı)
+
+`public/` kökünde yalnızca `logo.png` ve `unex-gida-katalog.pdf` durur (dışarıdan bağlantı alırlar). Diğer her dosya `public/media/` altında,
+kullanıldığı sayfaya göre durur; adlar küçük harf, Türkçe karaktersiz ve ne gösterdiğini anlatır:
+
+- `anasayfa`, `hakkimizda`, `uretim`, `fabrika-turu`, `ihracat`, `katalog`, `belgeler`, `formlar`: o sayfaya ait görseller
+- `urunler/cuval`, `urunler/un`, `urunler/yemek`: ürün görselleri (`cuval` ve `un` dosya adları ürünün adresiyle aynıdır)
+- `marka`: birden çok sayfada kullanılan un dokusu, un tepesi, başak
+- `paylasim`: bağlantı paylaşılınca çıkan 1200x630 görseller
+
+Kullanılmayan görseller `arsiv/gorseller/` altındadır: yayınlanmaz, silinmez. Biri yeniden gerekirse `git mv` ile ilgili klasöre alınır.
+`docs/` altındaki eski görev notları ve yukarıdaki faz geçmişi eski yolları anlatır; güncel değildir.
+
 ## Sayfa planı: neyin nerede duracağı (25.12.2026, kullanıcı onaylı)
 
 Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle tekrar edilmez.
 
-- **Yemek görselleri** (`public/media/yemek`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi. Bir görselin içeriği değişince dosya
+- **Yemek görselleri** (`public/media/urunler/yemek`) şeffaftır, gölge ve zemin içermez; orijinal 4K fotoğraflardan kesildi. Bir görselin içeriği değişince dosya
   adı/klasörü de değişir; aynı adla değiştirilen görsel Next önbelleğinden eski hâliyle gelir (27.12'de yaşandı).
 - **Dönen logo** (`spinning-logo.tsx`): kaydırma yalnızca hedef açıyı ilerletir, logo onu yumuşak izler; arka yüzde de düz okunur,
   durunca düz konuma gelir. Akıllı/yumuşak kaydırma kütüphanesi eklenmedi: sorunun nedeni kaydırma değildi.
 - **Footer** (`footer.tsx`, `footer.module.css`; kullanıcının metni ve kararı, 27.12): bütün sayfalarda ortak. İmza: "Birlikte" Poppins, "Büyüyoruz." Hero’daki
   el yazısı (Caveat). Yanında Tekirdağ yerel saati (Europe/Istanbul, cihazda hesaplanır). Ana sayfada altın çizgi yoktur, küre footer’a karışır; diğer sayfalarda durur.
   Dört sütun, telif satırı, sayfa ilerlemesini gösteren altın halkalı yukarı dön düğmesi (WhatsApp düğmesine yer bırakır). Sosyal medya sırası LinkedIn, Instagram,
-  Facebook. Telefonda Kurumsal ve Ürünlerimiz açılır kapanır, iletişim hep açıktır. Sabit buğday başağı `footer-basak-altin.svg` metin arkasında solar. KVKK, gizlilik ve
+  Facebook. Telefonda Kurumsal ve Ürünlerimiz açılır kapanır, iletişim hep açıktır. Sabit buğday başağı `media/marka/basak-altin.svg` metin arkasında solar. KVKK, gizlilik ve
   çerez sayfaları yok; yayımlanmadan bağlantı eklenmez, metinleri uydurulmaz.
 - **Ana sayfa dünya bölümü** ("Tekirdağ’dan Dünyaya", `export-story.tsx`, `export-regions.tsx`, `export-globe.tsx`; kullanıcının metni ve onayı, 27.12):
   derin lacivert kapanış sahnesi; laboratuvardan kısa ve koyu geçişle iner, footer’ın lacivertine bağlanır. Türkiye boyanmaz; Tekirdağ altın nokta ve etiketle
   gösterilir. Türkiye’den seçili bölgeye tek ince rota çizilir, ışık üzerinden bir kez geçer. Otomatik geçiş beş bölgeyi bir kez gezer; bölge seçilince durur.
   Bölüm ekranda değilken ve küre dururken çizim yapılmaz. Ülke adı (Türkiye dışında), liman ve sevkiyat sayısı yazılmaz. WhatsApp bağlantısı ihracat hattıdır.
-  Küre açılamazsa `earth-still-night.webp` gösterilir. Kullanıcı bu bölüme başka özellik eklenmesini istemiyor.
+  Küre açılamazsa `media/ihracat/dunya-gece-sabit.webp` gösterilir. Kullanıcı bu bölüme başka özellik eklenmesini istemiyor.
 - **Altı çuvallı ürün vitrini** ana sayfadan çıkarıldı (kullanıcı isteği, 27.12); `product-showcase.tsx` ve görselleri silinmez, kullanılmadan durur.
   Hızlı bağlantılardan sonra doğrudan üretim bölümü gelir; zemin beyazdan kreme, sonra yeniden beyaza yumuşak geçer.
 - **Ana sayfa üretim bölümü** ("Üretim Gücümüz", `production-story.tsx`; kullanıcının metni, 27.12): vals salonu fotoğrafı ve üzerinde kontrol odası.
-  "Vals salonunun içinde" bloğu ana sayfadan çıkarıldı (ayrıntı üretim sayfasındadır); `hat.webp` silinmez.
+  "Vals salonunun içinde" bloğu ana sayfadan çıkarıldı (ayrıntı üretim sayfasındadır); `hat.webp` arşivdedir, silinmez.
 - **Ana sayfa laboratuvar bölümü** ("Kalite ve Gıda Güvenliği", `quality-story.tsx`; kullanıcının metni, 27.12): yalnızca laboratuvar
   fotoğrafı, önünde cihaz görseli yok. Beş belge kalır; sıra ana sayfa ve üretim sayfasında aynı: ISO 22000, 9001, Helal, 14001, 10002 (`lib/data.ts`).
 - **Ana sayfa kapanışı:** dünya bölümü altta beyaza karışır ve doğrudan footer gelir. Döner kapı girişi ve karşılama salonu bölümü
   kullanıcı isteğiyle 27.12'de kaldırıldı; yeniden önerilmez.
 - **Ana sayfa "Unex’i tanıyın" bölümü** (`home-story.tsx`, `home.story`; kullanıcı isteği, 27.12): kısa iki paragraf ("biz" diliyle, kullanıcının metni),
-  beyaza eriyen gerçek tesis fotoğrafı (`tesis-gunduz.webp`: gökyüzü beyazlatıldı, bina değiştirilmedi), sayan dört rakam ve Hakkımızda bağlantısı.
+  beyaza eriyen gerçek tesis fotoğrafı (`media/anasayfa/tesis-gunduz.webp`: gökyüzü beyazlatıldı, bina değiştirilmedi), sayan dört rakam ve Hakkımızda bağlantısı.
   Ortalı; kart ve kutu yok. Bu rakamlar ana sayfada tekrar edilmez; tek istisna, üretim bölümündeki 700 tondur (kullanıcının metni). Uzun metin yalnızca Hakkımızda'dadır (`about-story.tsx`);
   misyon, vizyon ve değerler iki sayfada ortaktır (`about-purpose.tsx`; metin kullanıcının, 27.12).
 - **Ürün sayısı metinlerde yazılmaz** (kullanıcı isteği, 27.12); kalite, istikrar ve sürdürülebilirlik öne çıkar.
@@ -1250,25 +1263,25 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Maddeler konuya göre gruplanır (sıra değişir), metin aynen kalır. Ayrı belge bölümü yok; belgeye tıklanınca büyük açılır.
 - **Fabrika Turu** (`/fabrika-turu`, `/en/factory-tour`): Kurumsal menüsünde ayrı sayfa; Üretim ve Kalite'ye geri konmaz. Tur / galeri sekmeleri (`#galeri`).
   Aydınlık tema (kullanıcı kararı 28.12): krem zemin, çelik borular, salon fotoğraflarında krem geçiş üzerinde lacivert yazı; yalnızca kapakta beyaz yazı kalır.
-  Kapak görseli ana sayfanınkiyle aynıdır (`fabrika.webp`, aynı kadraj). Ana sayfadaki "Üretimimizi keşfedin" buraya gider.
+  Kapak görseli ana sayfanınkiyle aynıdır (`media/anasayfa/fabrika-gun-batimi.webp`, aynı kadraj). Ana sayfadaki "Üretimimizi keşfedin" buraya gider.
   Fabrika turu (`factory-tour.tsx`, kullanıcı onayı 27.12): salonlar plan üzerinde borularla bağlıdır; kaydırdıkça altın ışığı izleyen kamera salonlara girip çıkar.
-  Duraklar, metinler, plan konumları ve galeri bölümleri `lib/factory-tour.ts` içindedir; yeni salon buraya eklenir. Dosyalar `public/media/tur/` (videolar sessiz,
+  Duraklar, metinler, plan konumları ve galeri bölümleri `lib/factory-tour.ts` içindedir; yeni salon buraya eklenir. Dosyalar `public/media/fabrika-turu/` (videolar sessiz,
   sarsıntısı giderilmiş, ilk kare `<ad>-ilk.webp`). Yalnızca kaydırırken çizilir, videolar yalnızca ekrandayken oynar. Galeri `#galeri` ile açılır (`factory-gallery.tsx`).
   Pnömatik taşıma, irmik temizleme ve taşıma hatları metinleri üretim ekibince henüz teyit edilmedi (yayın öncesi).
-  **Görsel kalitesi (kullanıcı kuralı, 27.12): fotoğraf ve videolar 4K olmalı.** Tesis fotoğrafları asıllarından 3840 piksel üretilir (`public/media/tur/`, `laboratuvar-4k.webp`),
+  **Görsel kalitesi (kullanıcı kuralı, 27.12): fotoğraf ve videolar 4K olmalı.** Tesis fotoğrafları asıllarından 3840 piksel üretilir (`public/media/fabrika-turu/`, `media/uretim/laboratuvar-4k.webp`),
   `quality={88}` ve gerçek gösterim genişliğine uygun `sizes` ile verilir (`object-fit: cover` kırpması hesaba katılır). 4K asılı bekleyenler: tur videoları (1024x576),
-  `iletisim-hero.mp4` (1280x720), `laboratuvar-analiz`, `depolama-silolar`, `tesis-gunduz`, `team-photo`. Yapay büyütme 4K sayılmaz.
+  `iletisim-hero.mp4` (1280x720, arşivde), `laboratuvar-analiz`, `silolar`, `tesis-gunduz`, `ekip.jpg`. Yapay büyütme 4K sayılmaz.
   Politika metni resmîdir (`lib/quality-policy.ts`), kısaltılmaz; "biz" dili yalnızca bu metinde kalır.
   Belge yenilenince `public/media/belgeler/` görseli ve `lib/data.ts` tarihi birlikte güncellenir.
   Ürün listesi, ihracat haritası, teklif düğmesi ve tesis ziyareti çağrısı yok.
 - **Ürünlerimiz:** 16 un. Kapak `flour-cover.tsx`: gün doğarken çuvallar undan yükselir; zemin, maske ve konumlar
-  (`public/media/un`, `lib/flour-scenes.ts`) aynı sahneden üretildi, elle değiştirilmez. Sonra un seçici (`product-stage.tsx`),
+  (`public/media/urunler/un`, `lib/flour-scenes.ts`) aynı sahneden üretildi, elle değiştirilmez. Sonra un seçici (`product-stage.tsx`),
   teknik değer tablosu, özel formülasyon. Her unun kendi sayfası var (`product-detail.tsx`): teknik profil, ürün bilgileri, teklif.
   Veri `lib/data.ts`, metin `lib/product-copy.ts`. Raf ömrü, saklama, elek ve renk bilgisi kullanıcı onaylıdır; elek ve renk
   tam buğday ununda gösterilmez. Hamur özellikleri, besin değeri ve işletme kayıt numarası bekleniyor. Çuvallarda ağırlık yazmaz.
 - **Katalog** (28.12.2026, kullanıcı onayı): `catalog-leporello.tsx`. Aydınlık zemin (koyu tema istenmedi). Açılışta PDF yaprakları havada durur,
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
-  Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `public/katalog-sayfalar/` kullanılmıyor.
+  Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `katalog-sayfalar` arşivdedir.
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
 - **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): kapak `contact-flour.tsx`: WebGL un yüzeyi, başlık una yazılır, fare iz bırakır
   (WebGL yoksa düz metin; yavaş ekran kartında çözünürlük bir kez düşer). Hemen ardından tek cümlelik mesaj formu (`message-sentence.tsx`,
@@ -1277,14 +1290,14 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   `?form=message|feedback|application`. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
   `flour-cover.tsx` başka bir bileşendir (Ürünlerimiz kapağı).
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
-  gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
+  gün doğumunda gemi görünür (`media/ihracat/liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita
   görseli (`ihracat-hatlari.webp`, kullanıcı üretti; tır fotoğrafı kaldırıldı), alttan yükselen çizgi yazı, kaydırdıkça
   ilerleyen izometrik sevkiyat sahnesi (`shipment-scene.tsx` çizim, `shipment-journey.tsx` hareket) — üzerinde yazı yoktur
   (bilgilendirme metinleri ve ihracat evrakı ifadeleri 26.12'de kullanıcı isteğiyle kaldırıldı), teknik değerli
   ürün kartları, teklif. Belge şeridi yok (kullanıcı kaldırttı; Üretim ve Kalite sayfasında var). 16 un `lib/data.ts` içindedir
   (teklif formu da bu listeyi kullanır). Yeni on unun teknik değerleri yayından önce laboratuvarca teyit edilmeli. Görseller
-  `public/media/yemek/` ve `public/media/cuvallar/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
+  `public/media/urunler/yemek/` ve `public/media/urunler/cuval/` (yeni çuvallarda ağırlık yazmaz). Çavdar ve organik un yok. Multi-Purpose görselinde (`cok-amacli.webp`)
   uygun olduğu ürünler toplu durur: chapati, kek, ekmek ve hamur işleri (kullanıcı isteği). Ambalaj "İsteğe göre" yazılır, sabit gramaj yazılmaz (kullanıcı isteği).
   İhracat bölgeleri kullanıcı onaylı (26.12.2026): Afrika, Orta Doğu, Avrupa, Asya, Amerika.
   Bilgi maddeleri kart olarak dizilmez; kullanıcı amatörce buldu. Konteyner hesaplayıcı istenmedi.

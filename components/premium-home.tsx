@@ -56,7 +56,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
         className={`ph-hero ph-hero-g2 ${hero.hero}`}
       >
         <div className={hero.scene}>
-          <Image src="/media/fabrika.webp" alt="" fill priority unoptimized />
+          <Image src="/media/anasayfa/fabrika-gun-batimi.webp" alt="" fill priority unoptimized />
         </div>
         <div className={`ph-hero-shade ${hero.shade}`} />
         <div className={`ph-hero-content ${hero.copy}`}>

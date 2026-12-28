@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     description:
       'Over 30 years of experience, more than 1 million metric tons of wheat flour produced, and exports to 50+ countries — the story of Unex Gıda.',
     url: '/en/about',
-    images: [{ url: '/hakkimizda-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda About Us' }],
+    images: [{ url: '/media/paylasim/hakkimizda.jpg', width: 1200, height: 630, alt: 'Unex Gıda About Us' }],
   },
   twitter: {
     title: 'About Us | Unex Gıda',
     description:
       'Over 30 years of experience, more than 1 million metric tons of wheat flour produced, and exports to 50+ countries — the story of Unex Gıda.',
-    images: ['/hakkimizda-og.jpg'],
+    images: ['/media/paylasim/hakkimizda.jpg'],
   },
 };
 

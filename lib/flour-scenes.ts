@@ -1,5 +1,5 @@
 /** Un manzarası sahneleri: her sıra için [yatay konum, taban, genişlik] (görselin yüzdesi).
- *  Değerler zemin görselleriyle birlikte hesaplandı (`public/media/un`); elle değiştirilmez. */
+ *  Değerler zemin görselleriyle birlikte hesaplandı (`public/media/urunler/un`); elle değiştirilmez. */
 export const flourScenes = {
   'liste': {
     base: 0.699,

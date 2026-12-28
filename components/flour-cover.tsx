@@ -34,7 +34,7 @@ export function FlourCover({ scene, items, children }: FlourCoverProps) {
   const stage = (layout: 'wide' | 'tall') => {
     const name = layout === 'wide' ? scene : `${scene}-dikey` as const;
     const { rows } = flourScenes[name];
-    const file = (part = '') => `url(/media/un/${name}${part}.webp)`;
+    const file = (part = '') => `url(/media/urunler/un/${name}${part}.webp)`;
     const starts = rows.map((_, r) => rows.slice(0, r).reduce((sum, row) => sum + row.length, 0));
     return (
       <div className={`${styles.stage} ${styles[layout]}`} style={{ backgroundImage: file(), '--base': flourScenes[name].base } as CSSProperties}>

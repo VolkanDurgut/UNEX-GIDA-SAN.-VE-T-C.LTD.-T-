@@ -11,15 +11,15 @@ const capacity = {
   tr: {
     title: 'Kapasite',
     cards: [
-      { period: 'Günlük', value: '700', unit: 'ton', label: 'Üretim kapasitesi', image: '/media/tur/vals.webp', alt: 'Unex Gıda değirmen salonunda sıralı vals makineleri' },
-      { value: '65.000', unit: 'ton', label: 'Buğday ve ürün depolama', image: '/media/depolama-silolar.webp', alt: 'Unex Gıda buğday siloları' },
+      { period: 'Günlük', value: '700', unit: 'ton', label: 'Üretim kapasitesi', image: '/media/fabrika-turu/vals.webp', alt: 'Unex Gıda değirmen salonunda sıralı vals makineleri' },
+      { value: '65.000', unit: 'ton', label: 'Buğday ve ürün depolama', image: '/media/uretim/silolar.webp', alt: 'Unex Gıda buğday siloları' },
     ],
   },
   en: {
     title: 'Capacity',
     cards: [
-      { period: 'Daily', value: '700', unit: 'metric tons', label: 'Production capacity', image: '/media/tur/vals.webp', alt: 'Rows of roller mills in the Unex Gıda milling hall' },
-      { value: '65,000', unit: 'metric tons', label: 'Wheat and product storage', image: '/media/depolama-silolar.webp', alt: 'Unex Gıda wheat silos' },
+      { period: 'Daily', value: '700', unit: 'metric tons', label: 'Production capacity', image: '/media/fabrika-turu/vals.webp', alt: 'Rows of roller mills in the Unex Gıda milling hall' },
+      { value: '65,000', unit: 'metric tons', label: 'Wheat and product storage', image: '/media/uretim/silolar.webp', alt: 'Unex Gıda wheat silos' },
     ],
   },
 };

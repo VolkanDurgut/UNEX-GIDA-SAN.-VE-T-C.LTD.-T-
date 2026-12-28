@@ -1,9 +1,9 @@
 export type Product = {
   name: string;
   slug: string;
-  /** Yanında gösterilen, bu unla yapılan ürün: `public/media/yemek/<food>.webp`. */
+  /** Yanında gösterilen, bu unla yapılan ürün: `public/media/urunler/yemek/<food>.webp`. */
   food: string;
-  /** Çuval görseli: `public/media/cuvallar/<slug>.webp`. Üzerinde ağırlık yazmaz (ambalaj isteğe göre). */
+  /** Çuval görseli: `public/media/urunler/cuval/<slug>.webp`. Üzerinde ağırlık yazmaz (ambalaj isteğe göre). */
   image: string;
   specs: [string, string][];
 };
@@ -28,7 +28,7 @@ function flour(name: string, food: string, protein: string, gluten: string | nul
     name,
     slug,
     food,
-    image: `/media/cuvallar/${slug}.webp`,
+    image: `/media/urunler/cuval/${slug}.webp`,
     specs: [
       ['Protein', `%${protein} min.`],
       ...(gluten ? [['Gluten', `%${gluten} min.`] as [string, string]] : []),

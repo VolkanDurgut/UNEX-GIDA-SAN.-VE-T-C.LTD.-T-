@@ -23,10 +23,10 @@ export function ProductStage({ lang }: { lang: Lang }) {
     <div className={styles.stage}>
       <div className={styles.show} aria-live="polite">
         <div className={styles.scene}>
-          <Image className={styles.mound} src="/premium/gv-03-un-tepesi.webp" alt="" width={1000} height={500} unoptimized />
+          <Image className={styles.mound} src="/media/marka/un-tepesi.webp" alt="" width={1000} height={500} unoptimized />
           <div className={styles.bag} key={slug}><Image src={image} alt={name} width={1200} height={1200} unoptimized /></div>
-          <Image className={styles.front} src="/premium/gv-03-un-tepesi.webp" alt="" width={1000} height={500} unoptimized />
-          <div className={styles.food} key={food}><Image src={`/media/yemek/${food}.webp`} alt="" fill unoptimized /></div>
+          <Image className={styles.front} src="/media/marka/un-tepesi.webp" alt="" width={1000} height={500} unoptimized />
+          <div className={styles.food} key={food}><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill unoptimized /></div>
         </div>
         <div className={styles.info}>
           <p className={styles.use}>{uses[slug]}</p>
@@ -45,7 +45,7 @@ export function ProductStage({ lang }: { lang: Lang }) {
       <div className={styles.picker} role="group" aria-label={t.products.title}>
         {products.map((product, i) => (
           <button key={product.slug} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
-            <span><Image src={`/media/yemek/${product.food}.webp`} alt="" fill sizes="(max-width: 900px) 22vw, 130px" /></span>
+            <span><Image src={`/media/urunler/yemek/${product.food}.webp`} alt="" fill sizes="(max-width: 900px) 22vw, 130px" /></span>
             {product.name}
           </button>
         ))}

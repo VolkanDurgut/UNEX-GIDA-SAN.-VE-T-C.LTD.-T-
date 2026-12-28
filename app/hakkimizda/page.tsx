@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     description:
       '30 yılı aşkın deneyim, 1 milyon tonun üzerinde buğday unu üretimi ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikâyesi.',
     url: '/hakkimizda',
-    images: [{ url: '/hakkimizda-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda Hakkımızda' }],
+    images: [{ url: '/media/paylasim/hakkimizda.jpg', width: 1200, height: 630, alt: 'Unex Gıda Hakkımızda' }],
   },
   twitter: {
     title: 'Hakkımızda | Unex Gıda',
     description:
       '30 yılı aşkın deneyim, 1 milyon tonun üzerinde buğday unu üretimi ve 50\'den fazla ülkeye ihracat — Unex Gıda\'nın hikâyesi.',
-    images: ['/hakkimizda-og.jpg'],
+    images: ['/media/paylasim/hakkimizda.jpg'],
   },
 };
 

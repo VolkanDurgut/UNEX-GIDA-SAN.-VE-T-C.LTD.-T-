@@ -92,7 +92,7 @@
   touch-action: pan-y;
 }
 .earth:active { cursor: grabbing; }
-.world[data-globe='image'] .earth { cursor: default; background: url(/media/earth-still-night.webp) center/107% no-repeat; box-shadow: 0 0 46px #5c8fdb80; }
+.world[data-globe='image'] .earth { cursor: default; background: url(/media/ihracat/dunya-gece-sabit.webp) center/107% no-repeat; box-shadow: 0 0 46px #5c8fdb80; }
 @media (prefers-reduced-motion: reduce) {
   .globe { transition: none; }
   .regions::before { transition: none; }

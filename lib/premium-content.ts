@@ -24,10 +24,10 @@ export const premiumContent = {
       videoLabel: 'Unex Gıda üretim tesisinin havadan görünümü',
     },
     strip: [
-      { key: 'products', title: 'Ürünlerimiz', text: 'Un çeşitleri ve teknik özellikler', icon: '/premium/gv-06-uretim.svg' },
-      { key: 'quality', title: 'Üretim ve Kalite', text: 'Üretim süreçleri ve sertifikalar', icon: '/premium/gv-07-kalite.svg' },
-      { key: 'export', title: 'İhracat', text: 'İhracat ve sevkiyat süreçleri', icon: '/premium/gv-08-lojistik.svg' },
-      { key: 'meeting', title: 'Görüşme Planla', text: 'Satış ekibimizle görüşün', icon: '/premium/gv-09-gorusme.svg' },
+      { key: 'products', title: 'Ürünlerimiz', text: 'Un çeşitleri ve teknik özellikler', icon: '/media/anasayfa/ikon-urunler.svg' },
+      { key: 'quality', title: 'Üretim ve Kalite', text: 'Üretim süreçleri ve sertifikalar', icon: '/media/anasayfa/ikon-kalite.svg' },
+      { key: 'export', title: 'İhracat', text: 'İhracat ve sevkiyat süreçleri', icon: '/media/anasayfa/ikon-ihracat.svg' },
+      { key: 'meeting', title: 'Görüşme Planla', text: 'Satış ekibimizle görüşün', icon: '/media/anasayfa/ikon-gorusme.svg' },
     ],
     products: { eyebrow: 'ÜRÜNLERİMİZ' },
     production: {
@@ -83,10 +83,10 @@ export const premiumContent = {
       videoLabel: 'Aerial view of the Unex Gıda production facility',
     },
     strip: [
-      { key: 'products', title: 'Our Products', text: 'Flour types and specifications', icon: '/premium/gv-06-uretim.svg' },
-      { key: 'quality', title: 'Production and Quality', text: 'Processes and certifications', icon: '/premium/gv-07-kalite.svg' },
-      { key: 'export', title: 'Export', text: 'Export and shipping process', icon: '/premium/gv-08-lojistik.svg' },
-      { key: 'meeting', title: 'Schedule a Meeting', text: 'Speak with our sales team', icon: '/premium/gv-09-gorusme.svg' },
+      { key: 'products', title: 'Our Products', text: 'Flour types and specifications', icon: '/media/anasayfa/ikon-urunler.svg' },
+      { key: 'quality', title: 'Production and Quality', text: 'Processes and certifications', icon: '/media/anasayfa/ikon-kalite.svg' },
+      { key: 'export', title: 'Export', text: 'Export and shipping process', icon: '/media/anasayfa/ikon-ihracat.svg' },
+      { key: 'meeting', title: 'Schedule a Meeting', text: 'Speak with our sales team', icon: '/media/anasayfa/ikon-gorusme.svg' },
     ],
     products: { eyebrow: 'OUR PRODUCTS' },
     production: {

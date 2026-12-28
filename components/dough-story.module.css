@@ -21,13 +21,13 @@
   top: -61%;
   left: 46%;
   rotate: -10deg;
-  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  background-image: url(/media/anasayfa/un-parcaciklari.webp);
   filter: drop-shadow(0 14px 18px #85674020);
   mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
 }
 .dough {
   inset: 0;
-  background-image: url(/premium/hamur.webp);
+  background-image: url(/media/anasayfa/hamur.webp);
   filter: drop-shadow(0 20px 17px #77543120);
 }
 .flour {
@@ -36,7 +36,7 @@
   width: 52%;
   height: 35%;
   opacity: .75;
-  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  background-image: url(/media/anasayfa/un-parcaciklari.webp);
   scale: -1 1;
   rotate: -12deg;
 }

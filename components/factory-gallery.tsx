@@ -11,7 +11,7 @@ const text = {
   tr: { eyebrow: 'FABRİKA TURU', title: 'Fabrikanın', accent: 'içinden', all: 'Tümü', filter: 'Bölümler', open: 'büyüt', close: 'Kapat', previous: 'Önceki', next: 'Sonraki' },
   en: { eyebrow: 'FACTORY TOUR', title: 'Inside', accent: 'the mill', all: 'All', filter: 'Areas', open: 'enlarge', close: 'Close', previous: 'Previous', next: 'Next' },
 };
-const fileOf = ({ file, video }: Shot) => `/media/tur/${file}${video ? '-ilk' : ''}.webp`;
+const fileOf = ({ file, video }: Shot) => `/media/fabrika-turu/${file}${video ? '-ilk' : ''}.webp`;
 const all = galleryGroups.flatMap(({ shots }) => shots);
 
 /** Fabrika galerisi: bölüme göre süzülür, tıklanınca büyür (Esc, ok tuşları ve dışarı tıklama çalışır). */
@@ -63,7 +63,7 @@ export function FactoryGallery({ lang, tabs }: { lang: Lang; tabs: ReactNode }) 
               onPointerEnter={(event) => play(event, true)} onPointerLeave={(event) => play(event, false)} onFocus={(event) => play(event, true)} onBlur={(event) => play(event, false)}>
               <span style={{ aspectRatio: shot.ratio }}>
                 <Image src={fileOf(shot)} alt="" fill sizes="(max-width: 700px) 46vw, (max-width: 1100px) 46vw, 420px" />
-                {shot.video && <video src={`/media/tur/${shot.file}.mp4`} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />}
+                {shot.video && <video src={`/media/fabrika-turu/${shot.file}.mp4`} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />}
                 {shot.video && <Play className={s.play} aria-hidden="true" />}
               </span>
             </button>
@@ -80,7 +80,7 @@ export function FactoryGallery({ lang, tabs }: { lang: Lang; tabs: ReactNode }) 
           <>
             <div className={s.view}>
               {active.video
-                ? <video key={active.file} src={`/media/tur/${active.file}.mp4`} poster={fileOf(active)} muted loop autoPlay playsInline controls aria-label={active.alt[lang]} />
+                ? <video key={active.file} src={`/media/fabrika-turu/${active.file}.mp4`} poster={fileOf(active)} muted loop autoPlay playsInline controls aria-label={active.alt[lang]} />
                 : <Image key={active.file} src={fileOf(active)} alt={active.alt[lang]} width={3840} height={Math.round(3840 / active.ratio)} quality={88} sizes="100vw" />}
             </div>
             <p className={s.caption}>{active.alt[lang]} <small>{(index ?? 0) + 1} / {shots.length}</small></p>

@@ -9,10 +9,10 @@ import s from './quality-principles.module.css';
 
 // Politika başlığındaki dört konu. `items`: resmî metindeki maddelerin sırası (0'dan başlar); metin aynen kullanılır.
 const principles = [
-  { title: { tr: 'Kalite', en: 'Quality' }, items: [0, 1, 2, 5, 8], files: ['iso-9001', 'iso-10002'], image: '/media/laboratuvar-analiz.webp', focus: '92% 50%', alt: { tr: 'Laboratuvarda hamur analizi yapan çalışan', en: 'Employee testing dough in the laboratory' } },
-  { title: { tr: 'Gıda Güvenliği', en: 'Food Safety' }, items: [4, 6, 7], files: ['iso-22000'], image: '/media/tur/paketleme.webp', focus: '78% 50%', alt: { tr: 'Bone ve maskeyle paketleme hattında çalışan ekip', en: 'Team in caps and masks on the packing line' } },
-  { title: { tr: 'Çevre', en: 'Environment' }, items: [9], files: ['iso-14001'], image: '/media/fabrika.webp', focus: '4% 100%', alt: { tr: 'Buğday tarlasının kenarında Unex Gıda siloları', en: 'Unex Gıda silos beside a wheat field' } },
-  { title: { tr: 'Helal', en: 'Halal' }, items: [3], files: ['helal'], image: '/media/tur/kontrol.webp', focus: '84% 50%', alt: { tr: 'Vals salonuna bakan kontrol odası', en: 'Control room overlooking the roller mills' } },
+  { title: { tr: 'Kalite', en: 'Quality' }, items: [0, 1, 2, 5, 8], files: ['iso-9001', 'iso-10002'], image: '/media/uretim/laboratuvar-analiz.webp', focus: '92% 50%', alt: { tr: 'Laboratuvarda hamur analizi yapan çalışan', en: 'Employee testing dough in the laboratory' } },
+  { title: { tr: 'Gıda Güvenliği', en: 'Food Safety' }, items: [4, 6, 7], files: ['iso-22000'], image: '/media/fabrika-turu/paketleme.webp', focus: '78% 50%', alt: { tr: 'Bone ve maskeyle paketleme hattında çalışan ekip', en: 'Team in caps and masks on the packing line' } },
+  { title: { tr: 'Çevre', en: 'Environment' }, items: [9], files: ['iso-14001'], image: '/media/anasayfa/fabrika-gun-batimi.webp', focus: '4% 100%', alt: { tr: 'Buğday tarlasının kenarında Unex Gıda siloları', en: 'Unex Gıda silos beside a wheat field' } },
+  { title: { tr: 'Helal', en: 'Halal' }, items: [3], files: ['helal'], image: '/media/fabrika-turu/kontrol.webp', focus: '84% 50%', alt: { tr: 'Vals salonuna bakan kontrol odası', en: 'Control room overlooking the roller mills' } },
 ];
 
 /** Dört ilke: solda fotoğraf sabit kalır ve ilkeyle birlikte ortadan açılarak değişir; sağda maddeler ve ilgili belge akar. */

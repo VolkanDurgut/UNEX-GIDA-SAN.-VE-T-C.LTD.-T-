@@ -119,7 +119,7 @@ export function AboutCover({ photoAlt, teamTitle, children }: { photoAlt: string
     <section ref={root} className={`ph-hero-g2 ${s.cover}`}>
       <div className={s.stage}>
         <div className={s.photo} data-photo>
-          <Image src="/team-photo.jpg" alt={photoAlt} fill preload quality={88} sizes="(max-aspect-ratio: 2/1) 203vh, 100vw" />
+          <Image src="/media/hakkimizda/ekip.jpg" alt={photoAlt} fill preload quality={88} sizes="(max-aspect-ratio: 2/1) 203vh, 100vw" />
           <h2 className={s.team}>{teamTitle}</h2>
         </div>
         {words.map(({ className, box, letters, path }) => (
@@ -139,7 +139,7 @@ export function AboutCover({ photoAlt, teamTitle, children }: { photoAlt: string
       </div>
       <div className={s.still}>
         <h2>{teamTitle}</h2>
-        <Image src="/team-photo.jpg" alt="" width={2400} height={1183} quality={88} sizes="88vw" />
+        <Image src="/media/hakkimizda/ekip.jpg" alt="" width={2400} height={1183} quality={88} sizes="88vw" />
       </div>
     </section>
   );

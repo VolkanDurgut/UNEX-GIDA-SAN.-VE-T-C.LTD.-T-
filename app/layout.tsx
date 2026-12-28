@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     siteName,
     title: 'Unex Gıda | Buğday Unu Üretimi ve İhracatı',
     description: defaultDescription,
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Unex Gıda' }],
+    images: [{ url: '/media/paylasim/genel.jpg', width: 1200, height: 630, alt: 'Unex Gıda' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Unex Gıda | Buğday Unu Üretimi ve İhracatı',
     description: defaultDescription,
-    images: ['/og-image.jpg'],
+    images: ['/media/paylasim/genel.jpg'],
   },
   robots: {
     index: true,

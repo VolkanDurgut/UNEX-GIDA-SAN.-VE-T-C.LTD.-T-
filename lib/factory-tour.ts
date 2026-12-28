@@ -1,6 +1,6 @@
 import type { Lang } from './translations';
 
-/** Tur dosyaları `public/media/tur/` altındadır; videolarda ses yoktur, ilk kare `<ad>-ilk.webp`. */
+/** Tur dosyaları `public/media/fabrika-turu/` altındadır; videolarda ses yoktur, ilk kare `<ad>-ilk.webp`. */
 type Text = Record<Lang, string>;
 export type Shot = {
   file: string;
@@ -64,13 +64,13 @@ export const stations: Station[] = [
     id: 'journey', at: [0, 0],
     label: { tr: 'FABRİKA TURU', en: 'FACTORY TOUR' }, title: { tr: 'Buğdayın', en: 'From wheat' }, accent: { tr: 'una yolculuğu', en: 'to flour' },
     // Ana sayfanın kapak görseli (kullanıcı kararı, 27.12.2026).
-    main: { ...shot('', 4608 / 3712, 'Gün batımında Unex Gıda fabrikası ve buğday siloları', 'The Unex Gıda mill and wheat silos at sunset'), src: '/media/fabrika.webp' },
+    main: { ...shot('', 4608 / 3712, 'Gün batımında Unex Gıda fabrikası ve buğday siloları', 'The Unex Gıda mill and wheat silos at sunset'), src: '/media/anasayfa/fabrika-gun-batimi.webp' },
   },
   {
     id: 'grain', at: [1.55, 0],
     label: { tr: 'Depolama', en: 'Storage' }, title: { tr: 'Her tanenin', en: 'Every grain' }, accent: { tr: 'bir karakteri var', en: 'has its character' },
     text: { tr: 'Buğdayın sertliği ve nemi, öğütmedeki davranışını belirler. Unex’te buğday, değirmene girmeden önce temizlenir ve tavlanır.', en: 'Hardness and moisture shape how wheat behaves during milling. At Unex, wheat is cleaned and tempered before it enters the mill.' },
-    main: { ...shot('', 1600 / 1061, 'Unex Gıda buğday siloları', 'Unex Gıda wheat silos'), src: '/media/depolama-silolar.webp' },
+    main: { ...shot('', 1600 / 1061, 'Unex Gıda buğday siloları', 'Unex Gıda wheat silos'), src: '/media/uretim/silolar.webp' },
   },
   {
     id: 'mill', at: [1.55, 1.12],

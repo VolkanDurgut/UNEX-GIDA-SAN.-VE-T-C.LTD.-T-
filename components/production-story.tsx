@@ -21,10 +21,10 @@ export function ProductionStory({ lang }: { lang: Lang }) {
       <div className={styles.layout}>
         <div ref={frame} className={styles.scene}>
           <div className={styles.panorama}>
-            <Image fill src="/media/tur/vals.webp" quality={88} sizes="(max-width: 900px) 120vw, 64vw" alt={production.photoAlt} />
+            <Image fill src="/media/fabrika-turu/vals.webp" quality={88} sizes="(max-width: 900px) 120vw, 64vw" alt={production.photoAlt} />
           </div>
           <motion.div className={styles.detail} style={{ y: reduced ? 0 : y }}>
-            <Image fill src="/media/tur/kontrol.webp" quality={88} sizes="(max-width: 900px) 70vw, 36vw"
+            <Image fill src="/media/fabrika-turu/kontrol.webp" quality={88} sizes="(max-width: 900px) 70vw, 36vw"
               alt={en ? 'Control room overlooking the roller mills' : 'Vals salonuna bakan kontrol odası'} />
           </motion.div>
         </div>

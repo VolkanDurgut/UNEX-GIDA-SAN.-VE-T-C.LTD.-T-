@@ -20,7 +20,7 @@ export function QualityCover({ children }: { children: ReactNode }) {
 
   return (
     <section ref={cover} id="kalite" className={`page-hero ph-hero ph-hero-g2 inner-hero ${s.cover}`}>
-      <div className={s.lab} aria-hidden="true"><Image src="/media/laboratuvar-4k.webp" alt="" fill unoptimized preload /></div>
+      <div className={s.lab} aria-hidden="true"><Image src="/media/uretim/laboratuvar-4k.webp" alt="" fill unoptimized preload /></div>
       <div className={s.shade} aria-hidden="true" />
       <div className={s.copy}>{children}</div>
     </section>

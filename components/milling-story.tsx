@@ -37,7 +37,7 @@ export function MillingStory({ lang }: { lang: Lang }) {
               </clipPath>
             </defs>
             <g transform="translate(55 -120) scale(.86)" clipPath={'url(#'+id+'mill)'}>
-              <image href="/media/tur/vals.webp" width="1600" height="900" />
+              <image href="/media/fabrika-turu/vals.webp" width="1600" height="900" />
             </g>
           </svg>
           <motion.div className={styles.front} style={{ y: still ? 0 : front }} />

@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     description:
       'Unex Gıda un gamı: ekmek, pizza, yassı ekmek, kek, bisküvi, baklava, kadayıf, makarna ve noodle üretimi için un çeşitleri.',
     url: '/urunlerimiz',
-    images: [{ url: '/kalitemiz-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda Ürünleri' }],
+    images: [{ url: '/media/paylasim/urunler.jpg', width: 1200, height: 630, alt: 'Unex Gıda Ürünleri' }],
   },
   twitter: {
     title: 'Ürünlerimiz | Unex Gıda',
     description:
       'Unex Gıda un gamı: ekmek, pizza, yassı ekmek, kek, bisküvi, baklava, kadayıf, makarna ve noodle üretimi için un çeşitleri.',
-    images: ['/kalitemiz-og.jpg'],
+    images: ['/media/paylasim/urunler.jpg'],
   },
 };
 

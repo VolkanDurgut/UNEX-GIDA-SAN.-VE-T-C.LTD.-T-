@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: 'İhracat | Unex Gıda',
     description,
     url: '/ihracat',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Unex Gıda İhracat' }],
+    images: [{ url: '/media/paylasim/genel.jpg', width: 1200, height: 630, alt: 'Unex Gıda İhracat' }],
   },
   twitter: {
     title: 'İhracat | Unex Gıda',
     description,
-    images: ['/og-image.jpg'],
+    images: ['/media/paylasim/genel.jpg'],
   },
 };
 

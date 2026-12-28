@@ -14,7 +14,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
   const path = lang === 'tr' ? '/urunlerimiz/' : '/en/products/';
   const items: SceneItem[] = order.map((key) => {
     const { slug } = products.find((product) => product.slug === `${key}-flour`)!;
-    return { slug, src: `/media/un/${slug}.webp`, href: path + slug };
+    return { slug, src: `/media/urunler/un/${slug}.webp`, href: path + slug };
   });
 
   return (

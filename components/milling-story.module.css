@@ -30,23 +30,23 @@
 }
 .scene .rear {
   width: 68%; height: 28%; top: -13%; left: 8%;
-  background-image: url(/premium/gv-01b-bugday-basaklari.webp);
+  background-image: url(/media/anasayfa/bugday-basaklari.webp);
   rotate: 54deg;
 }
 .scene .grain {
   width: 11%; height: 7%; left: 55%; top: 11%;
-  background-image: url(/premium/gv-02-bugday-taneleri.webp);
+  background-image: url(/media/anasayfa/bugday-taneleri.webp);
   rotate: 64deg;
 }
 .scene .front {
   width: 38%; height: 55%; left: -6%; bottom: -3%;
-  background-image: url(/premium/gv-01c-bugday-basagi.webp);
+  background-image: url(/media/anasayfa/bugday-basagi.webp);
   rotate: 9deg;
   filter: drop-shadow(6px 12px 10px #7b4e151f);
 }
 .scene .stream {
   left: 45%; top: 68%; width: 24%; height: 33%;
-  background: url(/premium/gv-04-un-parcaciklari.webp) center/100% 100% no-repeat;
+  background: url(/media/anasayfa/un-parcaciklari.webp) center/100% 100% no-repeat;
   rotate: -12deg;
   transform-origin: top;
   mask-image: radial-gradient(ellipse closest-side, black 40%, transparent);
@@ -54,7 +54,7 @@
 }
 .scene .dust {
   width: 90%; height: 43%; left: 10%; bottom: -12%;
-  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  background-image: url(/media/anasayfa/un-parcaciklari.webp);
   filter: drop-shadow(0 12px 14px #77614135);
 }
 @media (max-width: 760px) {

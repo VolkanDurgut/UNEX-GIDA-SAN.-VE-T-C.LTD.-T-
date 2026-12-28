@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     description:
       'The Unex Gıda flour range: flour for bread, pizza, flatbread, cakes, biscuits, baklava, kadayif, pasta and noodles.',
     url: '/en/products',
-    images: [{ url: '/kalitemiz-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda Products' }],
+    images: [{ url: '/media/paylasim/urunler.jpg', width: 1200, height: 630, alt: 'Unex Gıda Products' }],
   },
   twitter: {
     title: 'Our Products | Unex Gıda',
     description:
       'The Unex Gıda flour range: flour for bread, pizza, flatbread, cakes, biscuits, baklava, kadayif, pasta and noodles.',
-    images: ['/kalitemiz-og.jpg'],
+    images: ['/media/paylasim/urunler.jpg'],
   },
 };
 

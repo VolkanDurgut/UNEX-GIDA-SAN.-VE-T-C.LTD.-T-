@@ -22,13 +22,13 @@ export function ExportCover({ children }: { children: ReactNode }) {
   return (
     <section ref={cover} className={`page-hero ph-hero ph-hero-g2 inner-hero ${styles.cover}`}>
       <div className={styles.view} aria-hidden="true">
-        <Image src="/media/ihracat-liman.webp" alt="" width={2800} height={2800} unoptimized preload />
+        <Image src="/media/ihracat/liman.webp" alt="" width={2800} height={2800} unoptimized preload />
       </div>
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.copy}>{children}</div>
       <div className={styles.doors} aria-hidden="true">
-        <div className={`${styles.door} ${styles.left}`}><Image src="/media/konteyner-sol.webp" alt="" fill unoptimized preload /></div>
-        <div className={`${styles.door} ${styles.right}`}><Image src="/media/konteyner-sag.webp" alt="" fill unoptimized preload /></div>
+        <div className={`${styles.door} ${styles.left}`}><Image src="/media/ihracat/konteyner-sol.webp" alt="" fill unoptimized preload /></div>
+        <div className={`${styles.door} ${styles.right}`}><Image src="/media/ihracat/konteyner-sag.webp" alt="" fill unoptimized preload /></div>
       </div>
     </section>
   );

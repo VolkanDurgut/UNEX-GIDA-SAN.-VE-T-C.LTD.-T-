@@ -26,7 +26,7 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
   const base = lang === 'en' ? '/en/products' : '/urunlerimiz';
   const index = products.indexOf(product);
   const related = [1, 2, 3, 4].map((step) => products[(index + step) % products.length]);
-  const scene = [{ slug: product.slug, src: `/media/un/${product.slug}.webp` }, { slug: product.food, src: `/media/yemek/${product.food}.webp`, food: true }];
+  const scene = [{ slug: product.slug, src: `/media/urunler/un/${product.slug}.webp` }, { slug: product.food, src: `/media/urunler/yemek/${product.food}.webp`, food: true }];
 
   const whole = product.slug === 'whole-wheat-flour';
   const rows: [string, string][] = [
@@ -107,7 +107,7 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
                 <Link href={`${base}/${slug}`}>
                   <span className={styles.pair}>
                     <span><Image src={image} alt="" fill sizes="(max-width: 700px) 40vw, 260px" /></span>
-                    <span><Image src={`/media/yemek/${food}.webp`} alt="" fill sizes="(max-width: 700px) 32vw, 190px" /></span>
+                    <span><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill sizes="(max-width: 700px) 32vw, 190px" /></span>
                   </span>
                   <strong>{name}</strong>
                   <small>{uses[slug]}</small>

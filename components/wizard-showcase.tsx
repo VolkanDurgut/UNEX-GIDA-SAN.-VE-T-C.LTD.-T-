@@ -13,7 +13,7 @@ export function WizardShowcase({ lang, currentForm, onNavigateToForm }: {
 }) {
   return (
     <aside className={styles.showcase}>
-      <Image className={styles.facility} src="/media/dji0077-1920.webp" alt="" fill sizes="360px" />
+      <Image className={styles.facility} src="/media/formlar/tesis-1920.webp" alt="" fill sizes="360px" />
       <div className={styles.brand}>
         <Image src="/logo.png" width={36} height={36} alt="" />
         <span>UNEX GIDA</span>

@@ -48,12 +48,12 @@
   filter: drop-shadow(0 7px 6px #81592722);
 }
 .track::before {
-  background-image: url(/premium/gv-02-bugday-taneleri.webp);
+  background-image: url(/media/anasayfa/bugday-taneleri.webp);
   width: 17%; aspect-ratio: 2; left: -5%; bottom: 16%;
   rotate: 9deg;
 }
 .track::after {
-  background-image: url(/premium/gv-04-un-parcaciklari.webp);
+  background-image: url(/media/anasayfa/un-parcaciklari.webp);
   width: 37%; aspect-ratio: 2; right: -9%; bottom: 9%;
   opacity: .85;
 }

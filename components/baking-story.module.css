@@ -23,13 +23,13 @@
 .scene > div {
   position: absolute;
   aspect-ratio: 1;
-  background: url(/premium/hamurdan-lezzete.webp) no-repeat;
+  background: url(/media/anasayfa/hamurdan-lezzete.webp) no-repeat;
   background-size: 200% 200%;
   filter: drop-shadow(2px 12px 11px #50280135);
 }
 .scene .trail {
   top: -38%; left: -55%; width: 101%; aspect-ratio: 2;
-  background: url(/premium/gv-04-un-parcaciklari.webp) center/contain no-repeat;
+  background: url(/media/anasayfa/un-parcaciklari.webp) center/contain no-repeat;
   scale: -1 1;
   rotate: 10deg;
   opacity: .62;

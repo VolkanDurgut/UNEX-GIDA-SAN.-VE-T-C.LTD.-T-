@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     title: 'Catalog | Unex Gıda',
     description: 'Download the Unex Gıda product catalog — detailed information about our product portfolio and expertise.',
     url: '/en/catalog',
-    images: [{ url: '/katalog-og.jpg', width: 1200, height: 630, alt: 'Unex Gıda Team' }],
+    images: [{ url: '/media/paylasim/katalog.jpg', width: 1200, height: 630, alt: 'Unex Gıda Team' }],
   },
   twitter: {
     title: 'Catalog | Unex Gıda',
     description: 'Download the Unex Gıda product catalog — detailed information about our product portfolio and expertise.',
-    images: ['/katalog-og.jpg'],
+    images: ['/media/paylasim/katalog.jpg'],
   },
 };
 

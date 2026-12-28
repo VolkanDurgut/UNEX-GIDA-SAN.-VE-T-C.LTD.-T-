@@ -24,7 +24,7 @@ export function QualityStory({ lang, href }: { lang: Lang; href: string }) {
           <Link href={href}>{quality.cta}<ArrowRight aria-hidden size={19} /></Link>
         </div>
         <div className={styles.room}>
-          <Image src="/media/laboratuvar-4k.webp" quality={88} alt={quality.photoAlt} fill sizes="(max-width: 850px) 150vw, 72vw" />
+          <Image src="/media/uretim/laboratuvar-4k.webp" quality={88} alt={quality.photoAlt} fill sizes="(max-width: 850px) 150vw, 72vw" />
         </div>
       </div>
       <div className={styles.strip}><CertificateGallery lang={lang} /></div>

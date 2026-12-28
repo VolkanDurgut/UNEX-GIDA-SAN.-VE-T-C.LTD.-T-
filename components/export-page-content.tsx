@@ -19,7 +19,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
   const card = ({ slug, name, image, specs, food }: Product) => (
     <>
       <span className={styles.visual}>
-        <span className={styles.food}><Image src={`/media/yemek/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
+        <span className={styles.food}><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
         <span className={styles.bag}><Image src={image} alt="" fill sizes="(max-width: 1100px) 48vw, 340px" /></span>
       </span>
       <span className={styles.info}>
@@ -53,7 +53,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
           ))}
         </RevealGroup>
         <div className={styles.routes}>
-          <Image src="/media/ihracat-hatlari.webp" width={2200} height={1474} unoptimized alt={t.photoAlt} />
+          <Image src="/media/ihracat/ihracat-hatlari.webp" width={2200} height={1474} unoptimized alt={t.photoAlt} />
         </div>
         <span className={styles.word} aria-hidden="true">{nav.export}</span>
       </section>

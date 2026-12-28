@@ -8,7 +8,7 @@
 .controls .primary:hover { background:var(--navy-soft); }
 .planner { padding:clamp(115px,10vw,166px) 5% 32px; }
 .panel { display:grid; grid-template-columns:29% 71%; max-width:1160px; margin:auto; background:white; border-radius:32px; overflow:hidden; box-shadow:0 20px 70px #10294c10; }
-.panel aside { padding:48px 10%; background:linear-gradient(165deg,var(--navy-soft) 35%,#0b1f3bc9),url('/media/dji0077-960.webp') center bottom/cover; color:white; }
+.panel aside { padding:48px 10%; background:linear-gradient(165deg,var(--navy-soft) 35%,#0b1f3bc9),url('/media/formlar/tesis-960.webp') center bottom/cover; color:white; }
 .panel .kicker { color:var(--gold-light); }
 .panel h1 { color:white; font-size:clamp(30px,3vw,46px); letter-spacing:-.04em; line-height:1.1; margin:24px 0 35px; }
 .panel ol { padding:0; list-style:none; }

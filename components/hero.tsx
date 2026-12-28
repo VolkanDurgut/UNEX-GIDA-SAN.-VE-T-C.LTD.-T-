@@ -14,7 +14,7 @@ export function Hero({ lang = 'tr' }: { lang?: Lang }) {
   return (
     <section className="hero">
       <div className="hero-bg">
-        <Image src="/hero-photo.jpg" alt="" fill priority sizes="100vw" />
+        <Image src="/media/anasayfa/eski-kapak.jpg" alt="" fill priority sizes="100vw" />
       </div>
       <div className="hero-shade" />
             <FlourDust />
