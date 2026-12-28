@@ -1270,10 +1270,12 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `public/katalog-sayfalar/` kullanılmıyor.
   Katalog 6 un içerir, site 16 (yeni katalog bekleniyor).
-- **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): `contact-cover.tsx` mühürlü zarf açılır, mektup çıkar (tamamı CSS/SVG).
-  Sonra departman rehberi, form kâğıtları (`contact-forms.tsx`, `?form=message|feedback|application`), konum, kurumsal bilgiler;
-  sekme yok. İş başvurusu sayfanın sonunda **Unex’te Kariyer** alanıdır (`career-area.tsx`, 28.12.2026, kullanıcı isteği ve onayı;
-  "İş Başvuru Formu" adı kullanılmaz): paketleme ekibi fotoğrafı, fareye tepki veren yaka kartı, mevcut form penceresi. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
+- **İletişim** (28.12.2026, kullanıcı onaylı, aydınlık): kapak `contact-flour.tsx`: WebGL un yüzeyi, başlık una yazılır, fare iz bırakır
+  (WebGL yoksa düz metin; yavaş ekran kartında çözünürlük bir kez düşer). Hemen ardından tek cümlelik mesaj formu (`message-sentence.tsx`,
+  `#mesaj`, `mesaj_formu` tablosu), departman rehberi, konum, kurumsal bilgiler ve **Unex’te Kariyer** (`career-area.tsx`: fareyle salınan yaka kartları;
+  "İş Başvuru Formu" adı kullanılmaz, paketleme fotoğrafı kullanıcı isteğiyle kaldırıldı). Formlar `contact-forms.tsx`,
+  `?form=message|feedback|application`. `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var. KEP adresi teyit bekliyor.
+  `flour-cover.tsx` başka bir bileşendir (Ürünlerimiz kapağı).
 - **İhracat** (26.12.2026): kapak `export-cover.tsx`: lacivert konteyner kapıları açılır, arkasından
   gün doğumunda gemi görünür (`ihracat-liman.webp`, `konteyner-sol/sag.webp`; kullanıcı üretti ve onayladı). Yazı
   hareketsizdir, geminin altındaki boş suda durur. Sonra solda metin sağda kenara taşan harita

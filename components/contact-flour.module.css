@@ -1,0 +1,30 @@
+/* İletişim kapağı: un yüzeyi (tuval), üzerinde una yazılan başlık. */
+.cover { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #f8f1e4; }
+.cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.copy { position: relative; display: grid; align-content: center; justify-items: center; height: 100%; padding: 96px 5vw 40px; text-align: center; color: var(--navy); pointer-events: none; }
+.copy > * { pointer-events: auto; }
+.cover .copy h1 { max-width: none; margin: 0; padding: 0 .1em; font-size: clamp(84px, min(15.5vw, 31svh), 400px); font-weight: 600; line-height: .92; letter-spacing: 0; color: var(--navy); text-shadow: none; pointer-events: none; }
+.copy h1 em { display: block; font-style: normal; color: var(--gold); }
+.copy p { margin: clamp(14px, 2.6svh, 30px) 0 clamp(16px, 2.8svh, 32px); font-size: clamp(18px, 1.5vw, 25px); line-height: 1.45; font-weight: 500; }
+.cover.cover :global(.ph-btn) { background: var(--navy); color: white; }
+.cover.cover :global(.ph-btn) svg { background: white; color: var(--navy); }
+
+/* Tuval hazırsa başlığı un çizer; metin seçilebilir ve ekran okuyucuya açık kalır. */
+.cover[data-live] h1, .cover[data-live] h1 em { color: transparent; }
+@media (scripting: enabled) {
+  .cover:not([data-live], [data-plain]) h1 { animation: wait 0s 3s both; }
+}
+@keyframes wait { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .copy > :not(h1) { animation: rise .9s var(--ease-out) 1.9s both; animation-play-state: paused; }
+  .copy > :last-child { animation-delay: 2.1s; }
+  .cover:is([data-open], [data-plain]) .copy > * { animation-play-state: running; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@media (max-width: 700px) { .cover .copy h1 { padding: 0; font-size: clamp(56px, 17.4vw, 120px); line-height: 1; } }
+@media (max-height: 520px) {
+  .cover { min-height: 360px; }
+  .copy { padding: 62px 5vw 16px; }
+  .cover .copy h1 { font-size: 27svh; line-height: .85; }
+  .copy p { margin: 6px 0 10px; font-size: 16px; }
+}

@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { contactDirectionsHref } from '@/lib/contact-location';
-import { ContactCover } from './contact-cover';
+import { ContactFlour } from './contact-flour';
 import { ContactForms } from './contact-forms';
 import { ContactMapLoader } from './contact-map-loader';
 import { Reveal } from './motion-primitives';
@@ -25,46 +25,46 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
 
   return (
     <main className={s.page}>
-      <ContactCover>
+      <ContactFlour>
         <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
         <p>{t.text}</p>
         <a href="#contact-directory" className="ph-btn">{t.tabInfo} <ArrowDown size={18} aria-hidden="true" /></a>
-      </ContactCover>
-
-      <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
-        <Reveal><h2 id="contact-directory-title">{t.departmentsTitle} <em>{t.departmentsTitleEm}</em></h2></Reveal>
-        <ul>
-          {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }) => (
-            <li key={email}>
-              <h3><span>{label}</span></h3>
-              <p>
-                <a href={phoneHref}>{phone}</a>
-                <a href={`mailto:${email}`}>{email}</a>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      </ContactFlour>
 
       <ContactForms lang={lang}>
-      <section className={s.location} id="contact-location" aria-labelledby="contact-location-title">
-        <div className={s.address}>
-          <Reveal>
-            <h2 id="contact-location-title">{t.visitTitle} <em>{t.visitTitleEm}</em></h2>
-            <address>{t.address}</address>
-            <p><b>{footer.hours}</b><span>{footer.weekdays}</span><span>{footer.weekdayHours}</span><span>{footer.sunday}</span></p>
-            <a href={contactDirectionsHref} target="_blank" rel="noopener noreferrer" className={s.directions}>
-              {lang === 'tr' ? 'Yol tarifi alın' : 'Get directions'} <ArrowUpRight size={19} aria-hidden="true" />
-            </a>
-          </Reveal>
-        </div>
-        <ContactMapLoader />
-      </section>
+        <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
+          <Reveal><h2 id="contact-directory-title">{t.departmentsTitle} <em>{t.departmentsTitleEm}</em></h2></Reveal>
+          <ul>
+            {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }) => (
+              <li key={email}>
+                <h3><span>{label}</span></h3>
+                <p>
+                  <a href={phoneHref}>{phone}</a>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className={s.company} aria-labelledby="contact-company-title">
-        <Reveal><h2 id="contact-company-title">{t.legalTitle} <em>{t.legalTitleEm}</em></h2></Reveal>
-        <dl>{company.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-      </section>
+        <section className={s.location} id="contact-location" aria-labelledby="contact-location-title">
+          <div className={s.address}>
+            <Reveal>
+              <h2 id="contact-location-title">{t.visitTitle} <em>{t.visitTitleEm}</em></h2>
+              <address>{t.address}</address>
+              <p><b>{footer.hours}</b><span>{footer.weekdays}</span><span>{footer.weekdayHours}</span><span>{footer.sunday}</span></p>
+              <a href={contactDirectionsHref} target="_blank" rel="noopener noreferrer" className={s.directions}>
+                {lang === 'tr' ? 'Yol tarifi alın' : 'Get directions'} <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            </Reveal>
+          </div>
+          <ContactMapLoader />
+        </section>
+
+        <section className={s.company} aria-labelledby="contact-company-title">
+          <Reveal><h2 id="contact-company-title">{t.legalTitle} <em>{t.legalTitleEm}</em></h2></Reveal>
+          <dl>{company.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+        </section>
       </ContactForms>
     </main>
   );

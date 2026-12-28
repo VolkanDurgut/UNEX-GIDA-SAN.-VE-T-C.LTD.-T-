@@ -3,7 +3,7 @@
 .page h2 em { display: block; font-style: normal; color: var(--gold); }
 
 /* Departmanlar: iri adlar, yanında telefon ve e-posta. Üzerine gelinen satır öne çıkar, ötekiler geri çekilir. */
-.directory { padding: clamp(80px, 15svh, 180px) 6vw clamp(60px, 9svh, 110px); background: linear-gradient(#f3eadb, white 260px); }
+.directory { padding: clamp(80px, 15svh, 180px) 6vw clamp(60px, 9svh, 110px); background: white; }
 .directory ul { margin: clamp(40px, 6vw, 100px) 0 0; padding: 0; list-style: none; border-bottom: 1px solid #10294c2e; }
 .directory li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 40px; padding: clamp(18px, 1.9vw, 36px) 0; border-top: 1px solid #10294c2e; transition: opacity .35s; }
 .directory h3 { margin: 0; overflow: hidden; font: 600 clamp(40px, 6.6vw, 126px)/1.12 var(--font-poppins), sans-serif; padding-bottom: .14em; margin-bottom: -.14em; letter-spacing: -.06em; transition: color .35s, translate .6s var(--ease-out); }
@@ -27,7 +27,7 @@
 .directions:hover { background: var(--gold-ink); }
 .page a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 .location :global(.contact-map), .location :global(.contact-map-canvas) { height: 100%; min-height: 420px; border: 0; border-radius: 0; background: #eef0ee; box-shadow: none; }
-.location :global(.contact-map-canvas) :global(.leaflet-tile-pane) { filter: saturate(.45) sepia(.12) brightness(1.03); }
+.location :global(.contact-map-canvas) :global(.leaflet-tile-pane) { filter: grayscale(1) sepia(.22) contrast(.82) brightness(1.1); }
 
 .location :global(.leaflet-top) { top: auto; bottom: 18px; }
 .location :global(.leaflet-control-attribution), .location :global(.leaflet-control-attribution) a { color: var(--gray); }

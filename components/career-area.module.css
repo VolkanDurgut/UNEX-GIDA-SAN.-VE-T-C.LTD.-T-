@@ -1,35 +1,43 @@
-/* Unex'te Kariyer: kenardan kenara fotoğraf, tavandan sarkan isimlik, sağda başvuru. */
-.career { position: relative; display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); min-height: clamp(600px, 88vh, 980px); min-height: clamp(600px, 88svh, 980px); overflow: hidden; background: linear-gradient(120deg, #fdfaf4, #f6ead6); scroll-margin-top: 0; }
-.photo { position: relative; overflow: hidden; }
-.photo img { object-fit: cover; object-position: 8% 50%; }
-
-.hanger { --badge: clamp(210px, 17.5vw, 330px); position: absolute; z-index: 2; left: 54%; top: -30px; width: var(--badge); margin-left: calc(var(--badge) / -2); transform-origin: 50% 0; pointer-events: none; }
+/* Unex'te Kariyer: tavandan sarkan yaka kartları, altında başvuru. */
+.career { --badge: clamp(130px, min(14.6vw, 27svh), 330px); position: relative; display: grid; grid-template-columns: repeat(5, var(--badge)); justify-content: center; column-gap: clamp(18px, 2.7vw, 54px); padding: 0 4vw clamp(54px, 9svh, 120px); overflow: hidden; background: linear-gradient(#efe4cf, #fdfaf4 62%); }
+.hanger { --rope: clamp(130px, 18svh, 200px); grid-row: 1; margin-top: -30px; transform-origin: 50% 0; will-change: transform; }
+.hanger:nth-child(odd) { --rope: clamp(160px, 25svh, 280px); }
+.hanger[data-you] { --rope: clamp(135px, 19svh, 215px); z-index: 2; }
 /* Boyun ipi: lacivert bant, ortasında altın çizgi. */
-.hanger i { display: block; width: 26px; height: clamp(130px, 21svh, 230px); margin: 0 auto -12px; background: linear-gradient(90deg, #0b1f3b, var(--navy) 24%, var(--gold) 24% 30%, #17396a 30% 70%, var(--gold) 70% 76%, var(--navy) 76%, #0b1f3b); box-shadow: 4px 0 14px -4px #0b1f3b66; }
+.hanger i { display: block; width: 26px; height: var(--rope); margin: 0 auto -12px; background: linear-gradient(90deg, #0b1f3b, var(--navy) 24%, var(--gold) 24% 30%, #17396a 30% 70%, var(--gold) 70% 76%, var(--navy) 76%, #0b1f3b); box-shadow: 4px 0 14px -4px #0b1f3b66; }
 .badge { position: relative; display: grid; justify-items: center; padding: 15% 10% 11%; border-radius: 20px; background: linear-gradient(160deg, white 40%, #f3ede2); box-shadow: 0 0 1px #0b1f3b66, inset 0 0 0 1px white, 0 40px 60px -22px #0b1f3b80, 0 12px 22px -10px #0b1f3b40; }
 .badge::before { content: ''; position: absolute; top: 14px; width: 62px; height: 13px; border-radius: 20px; background: #0b1f3b; box-shadow: inset 0 2px 3px #000a, 0 1px 0 white; }
 .badge::after { content: ''; position: absolute; top: -9px; width: 34px; height: 30px; border-radius: 7px; background: linear-gradient(90deg, #8d959f, #f4f6f8 38%, #aab1ba 70%, #7d858f); box-shadow: 0 3px 6px #0b1f3b55; }
 .badge img { width: 40%; height: auto; margin-top: 7%; }
 .badge svg { width: 62%; margin: 8% 0 9%; border-radius: 14px; background: linear-gradient(#e6ebf2, #d3dce8); fill: #10294c; fill-opacity: .82; }
-.badge b { font: 600 clamp(17px, 1.42vw, 27px)/1.15 var(--font-poppins), sans-serif; letter-spacing: -.035em; white-space: nowrap; color: var(--navy); }
+.badge b { font: 600 calc(var(--badge) * .095)/1.15 var(--font-poppins), sans-serif; letter-spacing: -.035em; white-space: nowrap; color: var(--navy); }
 
-.text { display: grid; align-content: center; padding: 100px 5vw 100px calc(clamp(210px, 17.5vw, 330px) / 2 + 3.4vw); }
-.text h2 { font-kerning: none; font-size: clamp(40px, 5.2vw, 100px); }
-.text h2 em { font-kerning: auto; }
-.text p { max-width: 22em; margin: clamp(16px, 1.7vw, 30px) 0 clamp(24px, 2.4vw, 42px); font-size: clamp(17px, 1.3vw, 22px); line-height: 1.55; color: var(--gray); text-wrap: pretty; }
+/* Bölüm kartları: ad dikey ve iri. */
+.hanger:not([data-you]) .badge { grid-template-rows: auto 1fr; aspect-ratio: 1 / 1.42; padding-bottom: 9%; }
+.hanger:not([data-you]) .badge b { align-self: end; justify-self: start; writing-mode: vertical-rl; rotate: 180deg; font-size: calc(var(--badge) * .2); line-height: .95; letter-spacing: -.055em; }
+.hanger:nth-child(1) .badge { background: linear-gradient(160deg, #f8d798, #e9b352); }
+.hanger:nth-child(2) .badge { background: linear-gradient(160deg, #1d4273, var(--navy) 60%); box-shadow: 0 40px 60px -22px #0b1f3bb3; }
+.hanger:nth-child(4) .badge { background: linear-gradient(160deg, #cf8f33, #a96a12); box-shadow: 0 40px 60px -22px #5b3a0a99; }
+.hanger:nth-child(5) .badge { background: linear-gradient(160deg, #e9eef5, #cfd9e6); }
+.hanger:is(:nth-child(2), :nth-child(4)) .badge b { color: white; }
+.hanger:is(:nth-child(2), :nth-child(4)) .badge img { padding: 5px 7px; border-radius: 14px; background: white; }
+
+.text { grid-column: 1 / -1; display: grid; justify-items: center; justify-self: center; max-width: 88vw; margin-top: clamp(28px, 5svh, 70px); text-align: center; }
+.text h2 { margin: 0; font-kerning: none; font-size: clamp(44px, min(6.2vw, 11svh), 122px); font-weight: 600; line-height: 1; letter-spacing: -.055em; color: var(--navy); }
+.career .text h2 em { display: inline; font-kerning: auto; font-style: normal; color: var(--gold); }
+.text p { margin: clamp(14px, 1.5vw, 26px) 0 clamp(20px, 2vw, 34px); font-size: clamp(17px, 1.35vw, 23px); line-height: 1.5; color: var(--gray); text-wrap: balance; }
 .text button { display: inline-flex; align-items: center; gap: 20px; padding: 6px 6px 6px 28px; border: 0; border-radius: 60px; font: 600 18px/1 var(--font-inter), sans-serif; color: white; background: var(--navy); cursor: pointer; box-shadow: 0 14px 30px -10px #0b1f3b80; transition: background-color .3s; }
 .text button svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; color: var(--navy); background: white; transition: rotate .4s var(--ease-out); }
 .text button:hover { background: var(--gold-ink); }
 .text button:hover svg { rotate: 45deg; }
 .text button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
-@media (max-width: 900px) {
-  .career { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .photo { height: 108vw; max-height: 640px; }
-  .photo img { object-position: 27% 50%; }
-  .hanger { --badge: clamp(170px, 46vw, 260px); left: 50%; }
-  .hanger i { height: clamp(150px, 46vw, 260px); }
-  .text { justify-items: center; padding: clamp(100px, 29vw, 190px) 6vw 90px; text-align: center; }
-  .text h2 { font-size: clamp(44px, 12vw, 84px); }
-  .text p { margin-inline: auto; }
+@media (max-width: 760px) {
+  .career { --badge: 46vw; grid-template-columns: repeat(3, var(--badge)); column-gap: 5vw; }
+  .hanger:nth-child(1), .hanger:nth-child(5) { display: none; }
+  .hanger:nth-child(even) { --rope: 210px; }
+  .hanger[data-you] { --rope: 140px; }
+  .hanger:not([data-you]) .badge b { font-size: 11.5vw; }
+  .hanger:nth-child(2) .badge b { justify-self: end; }
+  .badge b { font-size: 4.3vw; }
 }
