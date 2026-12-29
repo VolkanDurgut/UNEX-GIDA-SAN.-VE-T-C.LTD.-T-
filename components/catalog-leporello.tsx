@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown, ChevronLeft, ChevronRight, Download, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowDown, ChevronLeft, ChevronRight, Download, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { CATALOG_PDF, catalogPages, leafSrc } from '@/lib/catalog-pages';
 import { translations, type Lang } from '@/lib/translations';
 import s from './catalog-leporello.module.css';
@@ -48,7 +48,7 @@ const Leaves = memo(function Leaves({ lang, onOpen }: { lang: Lang; onOpen: (pag
 });
 
 /** Alt çubuk: sayfa adı, sırası ve gezinme. Sayfa değişince yalnızca bu bölüm yenilenir. */
-function Bar({ lang, listen, onGo, onRead }: { lang: Lang; listen: (show: (page: number) => void) => void; onGo: (page: number) => void; onRead: (page: number) => void }) {
+function Bar({ lang, listen, onGo }: { lang: Lang; listen: (show: (page: number) => void) => void; onGo: (page: number) => void }) {
   const t = translations[lang].catalog;
   const en = lang === 'en';
   const [current, setCurrent] = useState(0);
@@ -64,7 +64,6 @@ function Bar({ lang, listen, onGo, onRead }: { lang: Lang; listen: (show: (page:
         ))}
       </nav>
       <div className={s.actions}>
-        <button type="button" onClick={() => onRead(current)}>{en ? 'Read' : 'Oku'} <Maximize2 size={16} aria-hidden="true" /></button>
         <a href={CATALOG_PDF} download aria-label={t.cta}><Download size={18} aria-hidden="true" /></a>
       </div>
     </div>
@@ -272,7 +271,7 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
             <a className={s.download} href={CATALOG_PDF} download>{t.cta} <Download size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        <Bar lang={lang} listen={listen} onGo={go} onRead={setReading} />
+        <Bar lang={lang} listen={listen} onGo={go} />
       </div>
       {reading !== null && <Reader lang={lang} page={reading} onPage={setReading} onClose={() => { setReading(null); }} />}
     </section>
