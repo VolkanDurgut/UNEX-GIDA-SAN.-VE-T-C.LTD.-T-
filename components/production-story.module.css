@@ -29,6 +29,16 @@
   border-radius: 2vw;
   box-shadow: 0 22px 38px -20px #10294c55;
 }
+/* Giriş: çerçeve soldan açılır, içindeki fotoğraf yerinde durur (iki kayma birbirini götürür);
+   kontrol odası karesi ardından sağdan süzülüp köşesine oturur. */
+.scene[data-arrive='wait'] :is(.panorama, .detail) { opacity: 0; }
+.scene[data-arrive='in'] .panorama { animation: open 1.5s cubic-bezier(.65, 0, .15, 1) backwards; }
+.scene[data-arrive='in'] .panorama img { animation: hold 1.5s cubic-bezier(.65, 0, .15, 1) backwards, near 2.6s var(--ease-out) backwards; }
+.scene[data-arrive='in'] .detail { animation: place 1.3s var(--ease-out) .85s backwards; }
+@keyframes open { from { transform: translateX(-101%); } }
+@keyframes hold { from { transform: translateX(101%); } }
+@keyframes near { from { scale: 1.16; } }
+@keyframes place { from { translate: 34% 22%; rotate: 7deg; scale: .8; opacity: 0; } 45% { opacity: 1; } }
 /* Kadraj, camlı kontrol odasına ve ekranlara yaklaşır. */
 .detail img { scale: 1.32; transform-origin: 84% 46%; }
 .copy { padding-right: 12%; }

@@ -1,4 +1,5 @@
 .section {
+  overflow-x: clip;
   background: linear-gradient(180deg, white, #faf7ee 65%, white);
   scroll-margin-top: 74px;
   padding: clamp(50px, 6vw, 108px) 5vw;
@@ -54,12 +55,19 @@
   overflow: hidden;
 }
 .room img { object-fit: cover; object-position: 58% center; }
+/* Giriş: yaprak biçimli çerçeve sağdan açılır, fotoğraf içinde yerinde durur. */
+.room[data-arrive='wait'] { opacity: 0; }
+.room[data-arrive='in'] { animation: open 1.5s cubic-bezier(.65, 0, .15, 1) backwards; }
+@keyframes open { from { transform: translateX(104%); } }
+@keyframes hold { from { transform: translateX(-104%); } }
+@keyframes near { from { scale: 1.24; } }
 /* Fotoğraf çerçevesinin içinde kaydırmayla hafifçe süzülür. */
 @keyframes drift { from { translate: 0 3%; } to { translate: 0 -3%; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .room { view-timeline-name: --lab; }
     .room img { scale: 1.07; animation: drift linear both; animation-timeline: --lab; }
+    .room[data-arrive='in'] img { animation: drift linear both, hold 1.5s cubic-bezier(.65, 0, .15, 1) backwards, near 2.6s var(--ease-out) backwards; animation-timeline: --lab, auto, auto; }
   }
 }
 @media (max-width: 850px) {

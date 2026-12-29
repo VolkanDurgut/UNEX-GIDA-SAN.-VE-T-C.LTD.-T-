@@ -7,11 +7,13 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight } from 'lucide-react';
 import type { Lang } from '@/lib/translations';
 import { premiumContent } from '@/lib/premium-content';
+import { useArrive } from '@/lib/use-arrive';
 import { Prose, TextReveal, Words } from './text-reveal';
 import styles from './production-story.module.css';
 
 export function ProductionStory({ lang }: { lang: Lang }) {
   const frame = useRef<HTMLDivElement>(null);
+  useArrive(frame, 28);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [22, -22]);
