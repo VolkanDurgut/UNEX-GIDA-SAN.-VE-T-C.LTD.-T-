@@ -26,9 +26,11 @@
 .picker button:is([aria-pressed="true"], :hover) img { opacity: 1; scale: 1.1; }
 @media (prefers-reduced-motion: no-preference) {
   .bag { animation: turn .85s cubic-bezier(.2, .7, .2, 1) both; }
+  .use, .text { animation: soften .7s ease-out .1s backwards; }
   .food { animation: land .7s cubic-bezier(.2, .7, .2, 1) .12s both; }
 }
 @keyframes turn { from { opacity: 0; transform: translateX(-14%) rotateY(58deg); } }
+@keyframes soften { from { opacity: 0; } }
 @keyframes land { from { opacity: 0; transform: translateY(-9%); } }
 @media (max-width: 900px) {
   .show { grid-template-columns: minmax(0, 1fr); }

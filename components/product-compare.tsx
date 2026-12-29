@@ -4,6 +4,8 @@ import { formatSpec, products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { ExportQuote } from './export-quote';
+import { SortedTitle } from './letters';
+import { Prose, TextReveal, Words } from './text-reveal';
 import listing from './product-listing.module.css';
 import styles from './product-compare.module.css';
 
@@ -35,8 +37,10 @@ export function ProductCompare({ lang }: { lang: Lang }) {
   return (
     <section className={styles.section} aria-labelledby="compare-title">
       <div className="container">
+        <TextReveal>
+          <h2 id="compare-title" className={listing.heading}><Words>{t.title}</Words> <em><Words gold from={2}>{t.accent}</Words></em></h2>
+        </TextReveal>
         <Reveal>
-          <h2 id="compare-title" className={listing.heading}>{t.title} <em>{t.accent}</em></h2>
           <div className={styles.scroll} tabIndex={0} role="region" aria-labelledby="compare-title">
             <table className={styles.table}>
               <thead>
@@ -61,14 +65,14 @@ export function ProductCompare({ lang }: { lang: Lang }) {
             </table>
           </div>
         </Reveal>
-        <Reveal className={styles.custom}>
-          <h2 className={listing.heading}>{t.customTitle} <em>{t.customAccent}</em></h2>
-          <p>{t.customText}</p>
+        <TextReveal className={styles.custom}>
+          <SortedTitle className={listing.heading} title={t.customTitle} accent={t.customAccent} />
+          <p><Prose>{t.customText}</Prose></p>
           <div className={styles.actions}>
             <ExportQuote lang={lang} />
             <Link className="ph-link" href={t.catalogHref}>{t.catalog}<ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-        </Reveal>
+        </TextReveal>
       </div>
     </section>
   );

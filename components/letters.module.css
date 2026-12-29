@@ -1,0 +1,14 @@
+/* Harf animasyonları. Harfler ayrı kutularda olduğu için harf arası her durumda aynıdır. */
+.word { display: inline-block; white-space: nowrap; }
+.word > span { display: inline-block; }
+.flip { position: relative; }
+.flip .word { overflow: clip; overflow-clip-margin: .08em; padding-bottom: .16em; margin-bottom: -.16em; }
+.leave { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.leave .word > span { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .enter .word > span { animation: enter .8s var(--ease-out) calc(.08s + var(--i) * 32ms) backwards; }
+  .leave .word > span { animation: leave .5s cubic-bezier(.6, 0, .8, .3) calc(var(--i) * 26ms) backwards; }
+}
+.sorted[data-arrive='wait'] { opacity: 0; }
+@keyframes enter { from { transform: translateY(125%) rotate(8deg); } }
+@keyframes leave { from { transform: none; visibility: visible; } to { transform: translateY(-130%); visibility: visible; } }

@@ -4,6 +4,7 @@ import { ProductCompare } from './product-compare';
 import { ProductStage } from './product-stage';
 import { products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
+import { TextReveal, Words } from './text-reveal';
 import styles from './product-listing.module.css';
 
 /** Kapaktaki diziliş: arkadan öne, soldan sağa (önde en çok kullanılan unlar). */
@@ -26,7 +27,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
       </FlourCover>
       <section id="product-range" className={styles.range} aria-labelledby="product-range-title">
         <div className="container">
-          <h2 id="product-range-title" className={styles.heading}>{lang === 'tr' ? 'Çok amaçlı' : 'Flour for'} <em>{lang === 'tr' ? 'un çeşitleri' : 'every purpose'}</em></h2>
+          <TextReveal><h2 id="product-range-title" className={styles.heading}><Words>{lang === 'tr' ? 'Çok amaçlı' : 'Flour for'}</Words> <em><Words gold from={2}>{lang === 'tr' ? 'un çeşitleri' : 'every purpose'}</Words></em></h2></TextReveal>
           <ProductStage lang={lang} />
         </div>
       </section>

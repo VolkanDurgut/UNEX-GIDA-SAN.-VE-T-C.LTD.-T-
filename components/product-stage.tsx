@@ -9,6 +9,8 @@ import { formatSpec, products } from '@/lib/data';
 import { productCopy } from '@/lib/product-copy';
 import { translations, type Lang } from '@/lib/translations';
 import { ExportQuote } from './export-quote';
+import { FlipName } from './letters';
+import { RollingText } from './rolling-text';
 import { useTransition } from './transition-context';
 import styles from './product-stage.module.css';
 
@@ -33,11 +35,11 @@ export function ProductStage({ lang }: { lang: Lang }) {
           <div className={styles.food} key={food}><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill unoptimized /></div>
         </div>
         <div className={styles.info}>
-          <p className={styles.use}>{uses[slug]}</p>
-          <h3>{name}</h3>
-          <p className={styles.text}>{text}</p>
+          <p className={styles.use} key={`${slug}-use`}>{uses[slug]}</p>
+          <FlipName value={name} />
+          <p className={styles.text} key={`${slug}-text`}>{text}</p>
           <dl>
-            {specs.map(([label, value]) => <div key={label}><dt>{specLabels[label] ?? label}</dt><dd>{formatSpec(value, lang)}</dd></div>)}
+            {specs.map(([label, value]) => <div key={label}><dt>{specLabels[label] ?? label}</dt><dd><RollingText value={formatSpec(value, lang)} arrive={false} /></dd></div>)}
             <div><dt>{t.exportPage.bag}</dt><dd>{t.exportPage.bagValue}</dd></div>
           </dl>
           <div className={styles.actions}>
