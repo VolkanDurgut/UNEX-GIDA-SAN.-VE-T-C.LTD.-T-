@@ -101,8 +101,6 @@ export function PageTransition() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, reduceMotion]);
 
-  if (reduceMotion) return null;
-
   return (
     <div ref={overlayScope} className="page-transition-overlay" style={{ opacity: 0 }} role="status" aria-label="Yükleniyor">
       <div ref={logoScope} className="page-transition-logo" style={{ opacity: 0 }}>

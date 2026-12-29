@@ -1254,8 +1254,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   portre ince çizgiye oturur, adı ve unvanı çizginin altındadır, arkada logonun silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Portrenin altındaki dev UNEX
   yazısı denendi, kullanıcı kaldırttı. Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
   Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
-- **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026): solda buğday tarlası ve tek cümle, yanında çizgi resimli üç karo
-  (başak, dünya, iç içe halkalar; `lib/purpose-art.ts`). Metinler kullanıcınındır, aynen kullanılır.
+- **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026): solda buğday tarlası, yanında dört eşit kare: tek cümle, misyon, vizyon, değerler
+  (kullanıcı isteği; çizgi resimler: başak, dünya, iç içe halkalar; `lib/purpose-art.ts`). Metinler kullanıcınındır, aynen kullanılır.
 - **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
   dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
   Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara

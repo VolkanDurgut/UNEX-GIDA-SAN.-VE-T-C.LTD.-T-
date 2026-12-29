@@ -7,9 +7,9 @@ import { translations, type Lang } from '@/lib/translations';
 import s from './about-purpose.module.css';
 
 /**
- * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır. Solda buğday tarlası ve
- * tek cümlelik özet, yanında üç karo. Karolar ekrana girince çizgi resimleri çizilir; fareyle üzerine
- * gelince karo laciverte döner. Betik yoksa ya da azaltılmış hareket seçiliyse her şey baştan görünür.
+ * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır. Solda buğday tarlası,
+ * yanında dört eşit kare: tek cümlelik özet, misyon, vizyon ve değerler. Kareler ekrana girince çizgi
+ * resimleri çizilir; fareyle üzerine gelince kare laciverte döner. Betik yoksa ya da azaltılmış hareket seçiliyse her şey baştan görünür.
  */
 export function AboutPurpose({ lang }: { lang: Lang }) {
   const grid = useRef<HTMLDivElement>(null);
@@ -19,7 +19,7 @@ export function AboutPurpose({ lang }: { lang: Lang }) {
     { key: 'vision', title: t.visionTitle, text: t.vision },
     { key: 'values', title: t.valuesTitle, text: t.values },
   ] as const;
-  const [first, second, third, rest] = t.purposeLine;
+  const [lead, years, middle, partners, end] = t.purposeLine;
 
   useEffect(() => {
     if (!grid.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -47,8 +47,10 @@ export function AboutPurpose({ lang }: { lang: Lang }) {
     <section className={s.purpose} aria-label={purpose.map(({ title }) => title).join(', ')}>
       <div ref={grid} className={s.grid}>
         <div className={`${s.tile} ${s.field}`}>
-          <Image src="/media/marka/bugday-tarlasi.webp" alt="" fill quality={86} sizes="(max-width: 960px) 100vw, 45vw" />
-          <p>{first} <strong>{second}</strong> <strong>{third}</strong> {rest}</p>
+          <Image src="/media/marka/bugday-tarlasi.webp" alt="" fill quality={88} sizes="(max-width: 960px) 100vw, 45vw" />
+        </div>
+        <div className={`${s.tile} ${s.line}`}>
+          <p>{lead} <strong>{years}</strong> {middle} <strong>{partners}</strong> {end}</p>
         </div>
         {purpose.map(({ key, title, text }) => {
           const art = purposeArt[key];

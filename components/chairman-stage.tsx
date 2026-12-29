@@ -13,14 +13,14 @@ import s from './chairman-stage.module.css';
 export function ChairmanStage({ name, role, label, children }: { name: string; role: string; label: string; children: ReactNode }) {
   const reduce = useReducedMotion();
   const enter = (from: Record<string, number | string>, to: Record<string, number | string>, delay: number, duration: number = DURATION.slow) => ({
-    variants: { wait: from, in: { ...to, transition: { duration, delay, ease: EASE } } },
+    variants: { wait: from, in: { ...to, transition: reduce ? { duration: 0 } : { duration, delay, ease: EASE } } },
   });
 
   return (
     <motion.section
       className={s.stage}
       aria-label={label}
-      initial={reduce ? false : 'wait'}
+      initial="wait"
       whileInView="in"
       viewport={{ once: true, amount: 0.25 }}
     >
@@ -31,7 +31,7 @@ export function ChairmanStage({ name, role, label, children }: { name: string; r
           </motion.div>
           <div className={s.window}>
             <motion.div {...enter({ y: '30%', opacity: 0 }, { y: '0%', opacity: 1 }, 0.15)}>
-              <Image src="/media/hakkimizda/baskan.webp" width={632} height={693} quality={92} sizes="(max-width: 860px) 84vw, 600px" alt={name} />
+              <Image src="/media/hakkimizda/baskan.webp" width={632} height={693} quality={88} sizes="(max-width: 860px) 84vw, 600px" alt={name} />
             </motion.div>
           </div>
         </div>

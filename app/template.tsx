@@ -29,14 +29,16 @@ export default function Template({ children }: { children: ReactNode }) {
   // Bu ref'in BURADA, render sırasında senkron okunması kasıtlı (bkz.
   // yukarıdaki açıklama ve transition-context.tsx) — state değil ref
   // kullanılmasının sebebi de zaten bu senkron okumayı mümkün kılmak.
+  // Azaltılmış harekette sarmalayıcı yine çizilir, yalnızca süre sıfırdır: sunucu ve tarayıcı
+  // çıktısı aynı kalır (React hidrasyon hatası 418).
   // eslint-disable-next-line react-hooks/refs
-  if (reduceMotion || skipNextTransitionRef.current) return <>{children}</>;
+  if (skipNextTransitionRef.current) return <>{children}</>;
 
   return (
     <motion.div
       initial={{ opacity: 0, filter: 'blur(6px)' }}
       animate={{ opacity: 1, filter: 'blur(0px)' }}
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={{ duration: reduceMotion ? 0 : 0.5, ease: EASE }}
     >
       {children}
     </motion.div>

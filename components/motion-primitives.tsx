@@ -28,14 +28,14 @@ export function Reveal({ children, delay = 0, direction = 'up', className }: Rev
   const [seen, setSeen] = useState(false);
   const variants: Variants = {
     hidden: { opacity: 0, ...offsets[direction] },
-    visible: { opacity: 1, x: 0, y: 0, transition: { duration: DURATION.slow, delay, ease: EASE } },
+    visible: { opacity: 1, x: 0, y: 0, transition: reduce ? { duration: 0 } : { duration: DURATION.slow, delay, ease: EASE } },
   };
 
   return (
     <motion.div
       className={`${className ? `${className} ` : ''}reveal${seen ? '' : ' reveal-pending'}`}
-      initial={reduce ? false : 'hidden'}
-      whileInView={reduce ? undefined : 'visible'}
+      initial="hidden"
+      whileInView="visible"
       onViewportEnter={() => setSeen(true)}
       viewport={{ once: true, amount: 0.2 }}
       variants={variants}
@@ -47,13 +47,13 @@ export function Reveal({ children, delay = 0, direction = 'up', className }: Rev
 
 export function RevealGroup({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion();
-  const container: Variants = { hidden: {}, visible: { transition: { staggerChildren: STAGGER } } };
+  const container: Variants = { hidden: {}, visible: { transition: { staggerChildren: reduce ? 0 : STAGGER } } };
 
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : 'hidden'}
-      whileInView={reduce ? undefined : 'visible'}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       variants={container}
     >
@@ -71,9 +71,10 @@ export function RevealItem({
   className?: string;
   direction?: RevealProps['direction'];
 }) {
+  const reduce = useReducedMotion();
   const item: Variants = {
     hidden: { opacity: 0, ...offsets[direction ?? 'up'] },
-    visible: { opacity: 1, x: 0, y: 0, transition: { duration: DURATION.base, ease: EASE } },
+    visible: { opacity: 1, x: 0, y: 0, transition: { duration: reduce ? 0 : DURATION.base, ease: EASE } },
   };
   return (
     <motion.div className={className} variants={item}>

@@ -1,25 +1,23 @@
-/* Karo düzeni: solda boydan boya fotoğraf, sağda üstte geniş misyon, altında vizyon ve değerler. */
+/* Solda boydan boya fotoğraf, sağda dört eşit kare: cümle, misyon, vizyon, değerler. */
 .purpose { padding-block: clamp(2.5rem, 5vw, 5rem); background: white; }
-.grid { display: grid; grid-template: repeat(2, minmax(clamp(300px, 23.5vw, 430px), auto)) / 5fr 3.6fr 3.6fr; gap: clamp(10px, .9vw, 16px); width: min(95%, 1760px); margin-inline: auto; }
+.grid { display: grid; grid-template: repeat(2, minmax(clamp(340px, 23.5vw, 430px), auto)) / 5fr 3.6fr 3.6fr; gap: clamp(10px, .9vw, 16px); width: min(95%, 1760px); margin-inline: auto; }
 .tile { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: clamp(26px, 2.3vw, 44px); border-radius: var(--ph-radius); }
 
 .field { grid-row: span 2; }
 .field img { z-index: -2; object-fit: cover; }
-.field::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0b1f3b1a 20%, #0b1f3be0 92%); }
-.field p { max-width: 15em; font: 500 clamp(1.7rem, 2.65vw, 3.1rem)/1.22 var(--font-poppins), sans-serif; letter-spacing: -.035em; color: white; text-wrap: balance; }
-.field strong { font-weight: 600; color: var(--gold-light); }
+.line { justify-content: center; background: var(--navy); }
+.line p { font: 500 clamp(1.45rem, 2.1vw, 2.5rem)/1.3 var(--font-poppins), sans-serif; letter-spacing: -.035em; color: white; text-wrap: pretty; }
+.line strong { font-weight: 600; color: var(--gold-light); }
 
-.mission { grid-column: span 2; }
 .mission, .values { background: var(--ph-sand); }
 .vision { background: #edf1f6; }
 .tile h2 { font-size: clamp(1.8rem, 2.5vw, 2.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; color: var(--navy); }
 .tile h2 + p { max-width: 34em; margin-top: 14px; font-size: clamp(16px, 1.15vw, 20px); line-height: 1.6; color: var(--gray); text-wrap: pretty; }
-.mission h2 + p { max-width: 25em; }
 
 .tile svg { position: absolute; z-index: -1; fill: none; stroke: var(--gold); stroke-width: 1.5; overflow: visible; }
 .tile svg path { vector-effect: non-scaling-stroke; }
 .faint { opacity: .5; }
-.mission svg { top: -5%; right: -4%; width: 61%; }
+.mission svg { top: -13%; right: -8%; width: 74%; }
 .vision svg { top: -38%; right: -13%; width: 69%; stroke: #5b7596; }
 .values svg { top: -19%; right: -17%; width: 82%; }
 
@@ -27,10 +25,10 @@
 .mission::before, .vision::before, .values::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--navy); clip-path: circle(0 at 88% 8%); transition: clip-path .7s var(--ease-out); }
 .tile :is(h2, p), .tile svg { transition: color .45s, stroke .45s; }
 @media (hover: hover) {
-  .tile:not(.field):hover::before { clip-path: circle(150% at 88% 8%); }
-  .tile:not(.field):hover h2 { color: white; }
-  .tile:not(.field):hover p { color: #d5deea; }
-  .tile:not(.field):hover svg { stroke: var(--gold-light); }
+  .tile:hover::before { clip-path: circle(150% at 88% 8%); }
+  .tile:hover h2 { color: white; }
+  .tile:hover p { color: #d5deea; }
+  .tile:hover svg { stroke: var(--gold-light); }
 }
 
 /* Kademeli giriş ve çizilen resimler; `data-state` yalnızca hareket açıkken yazılır (about-purpose.tsx). */
@@ -46,13 +44,14 @@
   .tile[data-state]:nth-child(2) { --wait: .12s; }
   .tile[data-state]:nth-child(3) { --wait: .24s; }
   .tile[data-state]:nth-child(4) { --wait: .36s; }
+  .tile[data-state]:nth-child(5) { --wait: .48s; }
 }
 
 @media (max-width: 960px) {
   .grid { grid-template: none / minmax(0, 1fr); }
-  .field { grid-row: auto; min-height: 380px; }
-  .mission { grid-column: auto; }
-  .tile:not(.field) { min-height: 350px; }
+  .field { grid-row: auto; min-height: 300px; }
+  .line { padding-block: 44px; }
+  .mission, .vision, .values { min-height: 350px; }
   .mission svg { top: -9%; width: min(88%, 620px); right: -9%; }
   .vision svg { top: -30%; right: -14%; width: min(72%, 380px); }
   .values svg { top: -14%; right: -14%; width: min(80%, 460px); }
