@@ -1,16 +1,16 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { ChairmanStage } from './chairman-stage';
-import { Reveal } from './motion-primitives';
 import s from './chairman-message.module.css';
 
 /** Ana sayfadaki kısa hâl: mesajın ilk paragrafı ve tamamına giden bağlantı. */
 export function HomeChairman({ lang }: { lang: Lang }) {
   const t = translations[lang].about.message;
   return (
-    <ChairmanStage name={t.name} labelledBy="chairman-title">
-      <h2 id="chairman-title">{t.title} <em>{t.titleEm}</em></h2>
+    <ChairmanStage name={t.name} role={t.role} label={`${t.title} ${t.titleEm}`}>
+      <h2>{t.title} <em>{t.titleEm}</em></h2>
       <h3>{t.lead}</h3>
       <p>{t.paragraphs[0]}</p>
       <Link href={lang === 'tr' ? '/baskanin-mesaji' : '/en/chairmans-message'} className="ph-link">{t.more}<ArrowRight size={17} aria-hidden /></Link>
@@ -18,23 +18,19 @@ export function HomeChairman({ lang }: { lang: Lang }) {
   );
 }
 
-/** Başkanın mesajı sayfası: kapak, mesajın tamamı ve imza bölümü. */
+/** Başkanın mesajı sayfası: yarım ekran fabrika görselli kapak, altında portre ve mesajın tamamı. */
 export function ChairmanPage({ lang }: { lang: Lang }) {
   const t = translations[lang].about.message;
   return (
     <main>
-      <ChairmanStage name={t.name} labelledBy="chairman-title" cover>
-        <h1 id="chairman-title" className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
-        <p>{t.lead}</p>
-        <a className="ph-btn" href="#mesaj">{t.read}<ArrowDown size={18} aria-hidden /></a>
-      </ChairmanStage>
-      <section id="mesaj" className={s.letter} aria-label={t.greeting}>
-        <Reveal>
-          <h2>{t.greeting}</h2>
-          {t.paragraphs.map((text) => <p key={text}>{text}</p>)}
-          <p className={s.sign}><strong>{t.name}</strong>{t.role}</p>
-        </Reveal>
+      <section className={`page-hero ph-hero ph-hero-g2 inner-hero ${s.cover}`}>
+        <Image src="/media/anasayfa/fabrika-gun-batimi.webp" alt="" fill preload quality={88} sizes="(max-width: 760px) 160vw, 100vw" />
+        <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
       </section>
+      <ChairmanStage name={t.name} role={t.role} label={t.greeting}>
+        <h2>{t.greeting}</h2>
+        {t.paragraphs.map((text) => <p key={text}>{text}</p>)}
+      </ChairmanStage>
     </main>
   );
 }

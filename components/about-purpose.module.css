@@ -1,38 +1,59 @@
-.purpose { position: relative; isolation: isolate; padding-block: clamp(3rem, 6vw, 6rem) clamp(9rem, 17vw, 17rem); background: linear-gradient(white, var(--ph-sand) 38% 62%, white); overflow: hidden; }
-/* Un dokusu: kartların altında, zemine karışan un tepeleri. */
-.purpose::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: clamp(190px, 27vw, 430px);
-  background: url(/media/marka/un-dokusu.webp) center top / cover no-repeat;
-  mask-image: linear-gradient(transparent 4%, #000 45%, transparent 94%);
-}
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px); }
-.grid > div {
-  padding: clamp(30px, 3.2vw, 48px) clamp(24px, 2.6vw, 38px);
-  border-radius: var(--ph-radius);
-  text-align: center;
-  background: white;
-  box-shadow: 0 40px 70px -50px #10294c80, 0 0 0 1px #10294c14;
-}
-.grid svg { display: block; width: 46px; height: 46px; margin: 0 auto 18px; color: var(--gold); }
-.grid h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); font-weight: 600; letter-spacing: -.04em; color: var(--navy); }
-.grid p { max-width: 44ch; margin: 14px auto 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.75; color: var(--gray); text-wrap: pretty; }
+/* Karo düzeni: solda boydan boya fotoğraf, sağda üstte geniş misyon, altında vizyon ve değerler. */
+.purpose { padding-block: clamp(2.5rem, 5vw, 5rem); background: white; }
+.grid { display: grid; grid-template: repeat(2, minmax(clamp(300px, 23.5vw, 430px), auto)) / 5fr 3.6fr 3.6fr; gap: clamp(10px, .9vw, 16px); width: min(95%, 1760px); margin-inline: auto; }
+.tile { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: clamp(26px, 2.3vw, 44px); border-radius: var(--ph-radius); }
 
+.field { grid-row: span 2; }
+.field img { z-index: -2; object-fit: cover; }
+.field::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0b1f3b1a 20%, #0b1f3be0 92%); }
+.field p { max-width: 15em; font: 500 clamp(1.7rem, 2.65vw, 3.1rem)/1.22 var(--font-poppins), sans-serif; letter-spacing: -.035em; color: white; text-wrap: balance; }
+.field strong { font-weight: 600; color: var(--gold-light); }
 
-/* Kademeli giriş ve çizilen ikon; `data-state` yalnızca hareket açıkken yazılır (about-purpose.tsx). */
-.grid > div[data-state] { --wait: 0s; }
-.grid > div[data-state='wait'] { opacity: 0; translate: 0 34px; }
-.grid > div[data-state='in'] { transition: opacity var(--duration-slow) var(--ease-out) var(--wait), translate 1.1s var(--ease-out) var(--wait); }
-.grid > div[data-state] svg > * { stroke-dasharray: 1.01 1; }
-.grid > div[data-state='wait'] svg > * { stroke-dashoffset: 1.01; opacity: 0; }
-.grid > div[data-state='in'] svg > * {
-  transition: stroke-dashoffset 1.5s cubic-bezier(.45, .05, .25, 1) calc(var(--wait) + .3s), opacity .1s linear calc(var(--wait) + .3s);
+.mission { grid-column: span 2; }
+.mission, .values { background: var(--ph-sand); }
+.vision { background: #edf1f6; }
+.tile h2 { font-size: clamp(1.8rem, 2.5vw, 2.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; color: var(--navy); }
+.tile h2 + p { max-width: 34em; margin-top: 14px; font-size: clamp(16px, 1.15vw, 20px); line-height: 1.6; color: var(--gray); text-wrap: pretty; }
+.mission h2 + p { max-width: 25em; }
+
+.tile svg { position: absolute; z-index: -1; fill: none; stroke: var(--gold); stroke-width: 1.5; overflow: visible; }
+.tile svg path { vector-effect: non-scaling-stroke; }
+.faint { opacity: .5; }
+.mission svg { top: -5%; right: -4%; width: 61%; }
+.vision svg { top: -38%; right: -13%; width: 69%; stroke: #5b7596; }
+.values svg { top: -19%; right: -17%; width: 82%; }
+
+/* Üzerine gelince lacivert, çizimin olduğu köşeden yayılır. */
+.mission::before, .vision::before, .values::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--navy); clip-path: circle(0 at 88% 8%); transition: clip-path .7s var(--ease-out); }
+.tile :is(h2, p), .tile svg { transition: color .45s, stroke .45s; }
+@media (hover: hover) {
+  .tile:not(.field):hover::before { clip-path: circle(150% at 88% 8%); }
+  .tile:not(.field):hover h2 { color: white; }
+  .tile:not(.field):hover p { color: #d5deea; }
+  .tile:not(.field):hover svg { stroke: var(--gold-light); }
 }
+
+/* Kademeli giriş ve çizilen resimler; `data-state` yalnızca hareket açıkken yazılır (about-purpose.tsx). */
+.tile[data-state] { --wait: 0s; }
+.tile[data-state='wait'] { opacity: 0; translate: 0 40px; }
+.tile[data-state='in'] { transition: opacity var(--duration-slow) var(--ease-out) var(--wait), translate 1.1s var(--ease-out) var(--wait); }
+.tile[data-state] path:not(.faint) { stroke-dasharray: 1; }
+.tile[data-state='wait'] path:not(.faint) { stroke-dashoffset: 1; }
+.tile[data-state='wait'] .faint { opacity: 0; }
+.tile[data-state='in'] path:not(.faint) { transition: stroke-dashoffset 2.2s cubic-bezier(.45, .05, .25, 1) calc(var(--wait) + .25s); }
+.tile[data-state='in'] .faint { transition: opacity 1.2s calc(var(--wait) + 1.6s); }
 @media (min-width: 961px) {
-  .grid > div[data-state]:nth-child(2) { --wait: .16s; }
-  .grid > div[data-state]:nth-child(3) { --wait: .32s; }
+  .tile[data-state]:nth-child(2) { --wait: .12s; }
+  .tile[data-state]:nth-child(3) { --wait: .24s; }
+  .tile[data-state]:nth-child(4) { --wait: .36s; }
 }
-@media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 960px) {
+  .grid { grid-template: none / minmax(0, 1fr); }
+  .field { grid-row: auto; min-height: 380px; }
+  .mission { grid-column: auto; }
+  .tile:not(.field) { min-height: 350px; }
+  .mission svg { top: -9%; width: min(88%, 620px); right: -9%; }
+  .vision svg { top: -30%; right: -14%; width: min(72%, 380px); }
+  .values svg { top: -14%; right: -14%; width: min(80%, 460px); }
+}

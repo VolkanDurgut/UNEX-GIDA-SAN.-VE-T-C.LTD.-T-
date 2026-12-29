@@ -107,7 +107,6 @@ export const translations = {
         titleEm: 'mesajı',
         lead: 'Otuz yılı aşan birikim',
         more: 'Devamını gör',
-        read: 'Mesajı okuyun',
         greeting: 'Değerli iş ortaklarımız,',
         paragraphs: [
           'Unex Gıda’nın yolculuğu tahıl ticaretiyle başladı. Buğdayı alan tarafta da satan tarafta da yer aldık. Piyasanın nasıl işlediğini ve alıcının neyi beklediğini orada öğrendik. Otuz yılı aşan bu birikimi bugün Tekirdağ’daki tesisimizde üretim gücüne dönüştürüyoruz.',
@@ -119,6 +118,7 @@ export const translations = {
         role: 'Yönetim Kurulu Başkanı',
       },
       // Misyon, vizyon ve değerler: kullanıcının metni (27.12.2026); aynen kullanılır.
+      purposeLine: ['Otuz yılı aşan deneyimle', 'buğdayı una, unu', 'uzun soluklu ortaklıklara', 'dönüştürüyoruz.'],
       missionTitle: 'Misyonumuz',
       mission: 'Buğdayı, farklı pazarların ve üretim hatlarının ihtiyaçlarına uygun una dönüştürmek. İş ortaklarımıza her sevkiyatta tutarlı kalite ve güvenilir tedarik sunmak.',
       visionTitle: 'Vizyonumuz',
@@ -586,7 +586,6 @@ export const translations = {
         titleEm: 'our chairman',
         lead: 'More than thirty years of experience',
         more: 'Read more',
-        read: 'Read the message',
         greeting: 'Dear business partners,',
         paragraphs: [
           'The Unex Gıda journey began in the grain trade. We stood on both the buying and the selling side of wheat, and that is where we learned how the market works and what a buyer expects. Today we turn more than thirty years of experience into production strength at our mill in Tekirdağ.',
@@ -597,6 +596,7 @@ export const translations = {
         name: 'Battal Burak Tunçay',
         role: 'Chairman of the Board',
       },
+      purposeLine: ['With more than thirty years of experience,', 'we turn wheat into flour, and flour into', 'lasting partnerships.', ''],
       missionTitle: 'Our Mission',
       mission: 'To turn wheat into flour that fits the needs of different markets and production lines. To give our partners consistent quality and reliable supply with every shipment.',
       visionTitle: 'Our Vision',

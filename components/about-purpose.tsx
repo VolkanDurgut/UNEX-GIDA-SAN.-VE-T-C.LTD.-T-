@@ -1,56 +1,68 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Eye, Handshake, Target } from 'lucide-react';
+import Image from 'next/image';
+import { purposeArt } from '@/lib/purpose-art';
 import { translations, type Lang } from '@/lib/translations';
 import s from './about-purpose.module.css';
 
 /**
- * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır.
- * Kartlar sırayla belirir, ikonlar çizilir. Betik yoksa ya da azaltılmış hareket seçiliyse kartlar baştan görünürdür.
+ * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır. Solda buğday tarlası ve
+ * tek cümlelik özet, yanında üç karo. Karolar ekrana girince çizgi resimleri çizilir; fareyle üzerine
+ * gelince karo laciverte döner. Betik yoksa ya da azaltılmış hareket seçiliyse her şey baştan görünür.
  */
 export function AboutPurpose({ lang }: { lang: Lang }) {
   const grid = useRef<HTMLDivElement>(null);
   const t = translations[lang].about;
   const purpose = [
-    { icon: Target, title: t.missionTitle, text: t.mission },
-    { icon: Eye, title: t.visionTitle, text: t.vision },
-    { icon: Handshake, title: t.valuesTitle, text: t.values },
-  ];
+    { key: 'mission', title: t.missionTitle, text: t.mission },
+    { key: 'vision', title: t.visionTitle, text: t.vision },
+    { key: 'values', title: t.valuesTitle, text: t.values },
+  ] as const;
+  const [first, second, third, rest] = t.purposeLine;
 
   useEffect(() => {
     if (!grid.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cards = [...grid.current.children] as HTMLElement[];
+    const tiles = [...grid.current.children] as HTMLElement[];
     const observer = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         (target as HTMLElement).dataset.state = 'in';
         observer.unobserve(target);
       }
-    }, { threshold: 0.15 });
-    for (const card of cards) {
-      // Ekranda zaten görünen kart yeniden gizlenmez.
-      if (card.getBoundingClientRect().top < innerHeight) continue;
-      card.querySelectorAll('svg > *').forEach((line) => line.setAttribute('pathLength', '1'));
-      card.dataset.state = 'wait';
-      observer.observe(card);
+    }, { threshold: 0.2 });
+    for (const tile of tiles) {
+      // Ekranda zaten görünen karo yeniden gizlenmez.
+      if (tile.getBoundingClientRect().top < innerHeight) continue;
+      tile.dataset.state = 'wait';
+      observer.observe(tile);
     }
     return () => {
       observer.disconnect();
-      for (const card of cards) delete card.dataset.state;
+      for (const tile of tiles) delete tile.dataset.state;
     };
   }, []);
 
   return (
     <section className={s.purpose} aria-label={purpose.map(({ title }) => title).join(', ')}>
-      <div ref={grid} className={`container ${s.grid}`}>
-        {purpose.map(({ icon: Icon, title, text }) => (
-          <div key={title}>
-            <Icon strokeWidth={1.4} aria-hidden />
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </div>
-        ))}
+      <div ref={grid} className={s.grid}>
+        <div className={`${s.tile} ${s.field}`}>
+          <Image src="/media/marka/bugday-tarlasi.webp" alt="" fill quality={86} sizes="(max-width: 960px) 100vw, 45vw" />
+          <p>{first} <strong>{second}</strong> <strong>{third}</strong> {rest}</p>
+        </div>
+        {purpose.map(({ key, title, text }) => {
+          const art = purposeArt[key];
+          return (
+            <div key={key} className={`${s.tile} ${s[key]}`}>
+              <svg viewBox={art.box} aria-hidden>
+                {art.lines.map((d) => <path key={d} d={d} pathLength={1} />)}
+                {'faint' in art && <path className={s.faint} d={art.faint} />}
+              </svg>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

@@ -1249,10 +1249,13 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   açıklama (`home.hero.intro`, Poppins; 27.12.2026) yumuşakça belirir; birinci çoğul şahıs
   ("üretiyoruz, ihraç ediyoruz") kullanıcı kararıdır, üçüncü tekile çevrilmez; bitince seçilebilir düz metindir. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakamlar yalnızca "Unex’i tanıyın" bölümündedir.
-- **Başkanın mesajı** (29.12.2026, kullanıcı istedi): ana sayfada `HomeStory` ile misyon, vizyon arasında kısa hâli (`HomeChairman`), tamamı `/baskanin-mesaji` ve
-  `/en/chairmans-message` sayfasında (`chairman-message.tsx`, sahne `chairman-stage.tsx`). Zemin beyaz; portre ince çizgiye oturur, altında UNEX yazar, arkada logonun
-  silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
+- **Başkanın mesajı** (29.12.2026, kullanıcı istedi): ana sayfada misyon, vizyon ve değerlerden sonra kısa hâli (`HomeChairman`), tamamı `/baskanin-mesaji` ve
+  `/en/chairmans-message` sayfasında (`chairman-message.tsx`, sahne `chairman-stage.tsx`). Sayfanın kapağı yarım ekran fabrika görselidir, tam ekran yapılmaz. Zemin beyaz;
+  portre ince çizgiye oturur, adı ve unvanı çizginin altındadır, arkada logonun silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Portrenin altındaki dev UNEX
+  yazısı denendi, kullanıcı kaldırttı. Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
   Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
+- **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026): solda buğday tarlası ve tek cümle, yanında çizgi resimli üç karo
+  (başak, dünya, iç içe halkalar; `lib/purpose-art.ts`). Metinler kullanıcınındır, aynen kullanılır.
 - **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
   dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
   Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara

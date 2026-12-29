@@ -73,8 +73,8 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <HeroPullback focus={[.485, .403]} />
 
       <HomeStory lang={lang} />
-      <HomeChairman lang={lang} />
       <AboutPurpose lang={lang} />
+      <HomeChairman lang={lang} />
       <MillingStory lang={lang} />
       <DoughStory lang={lang} />
       <BakingStory lang={lang} />
