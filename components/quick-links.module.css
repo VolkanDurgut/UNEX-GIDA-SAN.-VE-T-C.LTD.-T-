@@ -1,0 +1,32 @@
+.strip { overflow-x: clip; }
+/* Kartlar kendi zeminini taşır; şeridin köşeleri dıştaki kartlardadır. Böylece ayrı ayrı uçabilirler. */
+.strip .grid { position: relative; overflow: visible; background: none; box-shadow: none; }
+.grid::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 24px 50px rgba(16, 41, 76, .14); }
+.grid::after { content: ''; position: absolute; inset: auto 22px 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold) 18% 82%, transparent); opacity: 0; pointer-events: none; }
+.grid > a { --far: 62vw; position: relative; background: white; }
+/* Uçarken her kartın kendi gölgesi vardır; birleşince yerini şeridin ortak gölgesi alır. */
+.grid > a::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 20px 44px -8px #10294c4d, 0 0 0 1px #10294c14; opacity: 0; pointer-events: none; }
+.grid > a:hover { background: #fbf6ef; }
+.grid > a:nth-child(1) { --from: calc(-1 * var(--far)); --wait: .12s; border-radius: 22px 0 0 22px; }
+.grid > a:nth-child(2) { --from: calc(-1 * var(--far)); --wait: 0s; }
+.grid > a:nth-child(3) { --from: var(--far); --wait: 0s; }
+.grid > a:nth-child(4) { --from: var(--far); --wait: .12s; border-radius: 0 22px 22px 0; }
+.strip[data-arrive='wait'] .grid::before { opacity: 0; }
+.strip[data-arrive='wait'] .grid > a { transform: translateX(var(--from)); opacity: 0; }
+.strip[data-arrive='in'] .grid::before { animation: show .7s ease-out .9s backwards; }
+.strip[data-arrive='in'] .grid::after { animation: seam 1.9s ease-in-out .95s; }
+.strip[data-arrive='in'] .grid > a { animation: meet 1.25s cubic-bezier(.3, .6, .15, 1) var(--wait) backwards; }
+.strip[data-arrive='in'] .grid img { animation: land .7s cubic-bezier(.3, 1.5, .5, 1) calc(.7s + var(--wait)) backwards; }
+.strip[data-arrive='in'] .grid > a::before { animation: part .8s ease-out calc(.6s + var(--wait)) backwards; }
+@keyframes meet { from { transform: translateX(var(--from)); opacity: 0; } 14% { opacity: 1; } }
+@keyframes part { from { opacity: 1; } }
+@keyframes show { from { opacity: 0; } }
+@keyframes land { from { transform: scale(.55) rotate(-14deg); opacity: 0; } }
+@keyframes seam { from { transform: scaleX(0); opacity: 1; } 55% { transform: none; opacity: 1; } to { opacity: 0; } }
+/* 2 × 2 düzende soldaki sütun soldan, sağdaki sütun sağdan gelir. */
+@media (max-width: 900px) {
+  .grid > a:nth-child(1) { --wait: 0s; border-radius: 22px 0 0; }
+  .grid > a:nth-child(2) { --from: var(--far); border-radius: 0 22px 0 0; }
+  .grid > a:nth-child(3) { --from: calc(-1 * var(--far)); --wait: .14s; border-radius: 0 0 0 22px; }
+  .grid > a:nth-child(4) { --wait: .14s; border-radius: 0 0 22px; }
+}

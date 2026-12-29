@@ -14,14 +14,13 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
-import { DURATION, EASE } from '@/lib/motion';
 import { WhatsappFloat } from './whatsapp-float';
 import { ExportStory } from './export-story';
 import { QualityStory } from './quality-story';
+import { QuickLinks } from './quick-links';
 import { ProductionStory } from './production-story';
 import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
@@ -80,19 +79,10 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <BakingStory lang={lang} />
 
       {/* ===== 2. Dört ikonlu yönlendirme şeridi ===== */}
-      <section className="ph-strip" aria-label={lang === 'en' ? 'Quick links' : 'Hızlı bağlantılar'}>
-        <div className="container ph-strip-grid">
-          {p.strip.map((item) => (
-            <Link key={item.key} href={stripHref[item.key]} className="ph-strip-item">
-              <motion.img src={item.icon} alt="" aria-hidden="true" width={44} height={44} />
-              <span>
-                <strong>{item.title}</strong>
-                <small>{item.text}</small>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <QuickLinks
+        label={lang === 'en' ? 'Quick links' : 'Hızlı bağlantılar'}
+        items={p.strip.map((item) => ({ ...item, href: stripHref[item.key] }))}
+      />
 
       <ProductionStory lang={lang} />
 
