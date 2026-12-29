@@ -8,9 +8,25 @@
 .principle { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding: clamp(110px, 15svh, 160px) clamp(40px, 7vw, 130px); }
 .photo { display: none; }
 .principle h2 { margin: 0; font-size: clamp(44px, 5.4vw, 96px); font-weight: 600; line-height: 1; letter-spacing: -.05em; color: var(--gold); text-wrap: balance; }
-.principle ul { display: grid; gap: clamp(18px, 1.7vw, 28px); max-width: 34em; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; list-style: none; font-size: clamp(17px, 1.25vw, 21px); line-height: 1.65; color: var(--navy); text-wrap: pretty; }
+/* Dolan başlık: önce ince altın kontur görünür, içi alttan yukarı eğik bir yüzeyle dolar. */
+.title h2 { position: relative; }
+.title span { display: block; }
+.title h2::before { content: attr(data-title) / ''; position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.2px var(--gold); opacity: 0; }
+.title[data-arrive='wait'] h2 { opacity: 0; }
+.title[data-arrive='in'] h2 { animation: outline .5s ease-out backwards; }
+.title[data-arrive='in'] h2::before { animation: outlineOut .5s ease-out 1.9s both; }
+.title[data-arrive='in'] span { animation: fill 1.75s cubic-bezier(.45, 0, .25, 1) .3s both; }
+@keyframes outline { from { opacity: 0; } }
+@keyframes outlineOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fill {
+  from { clip-path: polygon(-4% 126%, 50% 126%, 104% 126%, 104% 130%, -4% 130%); }
+  35% { clip-path: polygon(-4% 74%, 50% 86%, 104% 66%, 104% 130%, -4% 130%); }
+  70% { clip-path: polygon(-4% 34%, 50% 22%, 104% 36%, 104% 130%, -4% 130%); }
+  to { clip-path: polygon(-4% -22%, 50% -22%, 104% -22%, 104% 130%, -4% 130%); }
+}
+.principle ul { --gap: clamp(18px, 1.7vw, 28px); max-width: 36em; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; list-style: none; font-size: clamp(17px, 1.25vw, 21px); line-height: 1.65; color: var(--navy); text-wrap: pretty; }
 /* Tek maddeli ilkeler daha büyük yazılır. */
-.principle li:only-child { max-width: 26em; font-size: clamp(20px, 1.75vw, 31px); line-height: 1.5; }
+.principle li:only-child { max-width: 28em; font-size: clamp(20px, 1.75vw, 31px); line-height: 1.5; }
 
 @media (max-width: 900px) {
   .principles { display: block; background: linear-gradient(white, var(--ph-sand)); }
@@ -19,11 +35,4 @@
   .photo { position: relative; display: block; aspect-ratio: 1; margin: 0 -7vw 36px; }
   .photo img { object-fit: cover; }
 }
-/* Maddeler okuma hizasına gelirken belirginleşir. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .principle li { animation: read linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
-  }
-}
-@keyframes read { from { opacity: .22; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .scene, .scene img { transition: none; } }

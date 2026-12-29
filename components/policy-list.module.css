@@ -1,0 +1,18 @@
+/* Çizgi, her maddenin işaretinden bir sonrakine uzanır; tek maddede çizgi yoktur. */
+.list { --tick: 28px; }
+.list li { position: relative; padding-left: calc(var(--tick) + clamp(16px, 1.5vw, 26px)); }
+.list li:not(:last-child) { padding-bottom: var(--gap); }
+.list li:not(:last-child)::before, .list li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--tick) / 2 - 1px); top: 14px; bottom: -14px; width: 2px; background: #10294c1f; }
+.list li:not(:last-child)::after { background: var(--gold); transform-origin: 50% 0; }
+.list svg { position: absolute; z-index: 1; left: 0; top: calc(.825em - var(--tick) / 2); width: var(--tick); height: var(--tick); padding: 6px; border-radius: 50%; background: var(--navy); fill: none; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.list path { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .list li > span { transition: opacity .7s ease-out; }
+  .list svg { transition: scale .5s cubic-bezier(.3, 1.5, .5, 1); }
+  .list path { transition: stroke-dashoffset .4s ease-out .22s; }
+  .list li::after { transition: transform .55s cubic-bezier(.4, 0, .4, 1) .12s; }
+  .list li[data-check='wait'] > span { opacity: .2; }
+  .list li[data-check='wait'] svg { scale: 0; }
+  .list li[data-check='wait'] path { stroke-dashoffset: 1; }
+  .list li[data-check='wait']::after { transform: scaleY(0); }
+}

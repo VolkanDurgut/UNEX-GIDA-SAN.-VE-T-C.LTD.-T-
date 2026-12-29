@@ -2,12 +2,13 @@
 .policy { padding: clamp(110px, 17svh, 190px) 7vw clamp(80px, 12svh, 140px); }
 .policy p, .pledge { max-width: 34em; margin: 0 auto; font: 500 clamp(19px, 2vw, 34px)/1.5 var(--font-poppins), sans-serif; letter-spacing: -.02em; text-align: center; text-wrap: pretty; }
 .pledge { box-sizing: content-box; padding: clamp(90px, 15svh, 180px) 7vw; }
+.pledge p { font: inherit; }
 .capacity { display: grid; grid-template-columns: 1fr 1fr; }
 .capacity figure { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 86vh; height: 86svh; min-height: 460px; margin: 0; overflow: hidden; color: white; }
 .capacity img { z-index: -2; object-fit: cover; }
 .capacity figure::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b1f3bf0, #0b1f3b99 38%, #0b1f3b1f 72%); }
 .capacity figcaption { display: grid; padding: clamp(28px, 5vw, 92px); font-size: clamp(17px, 1.4vw, 24px); font-weight: 600; }
-.capacity strong { font-family: var(--font-poppins), sans-serif; font-size: clamp(76px, 9.6vw, 184px); font-weight: 600; line-height: 1.02; letter-spacing: -.06em; }
+.capacity strong { --ink: white; font-family: var(--font-poppins), sans-serif; font-size: clamp(76px, 9.6vw, 184px); font-weight: 600; line-height: 1.02; letter-spacing: -.06em; }
 .capacity small { font-size: .3em; letter-spacing: -.02em; color: var(--gold-light); }
 @media (max-width: 900px) {
   .policy p, .pledge { font-size: 19px; }

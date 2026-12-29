@@ -5,6 +5,8 @@ import Image from 'next/image';
 import type { Lang } from '@/lib/translations';
 import { qualityPolicy } from '@/lib/quality-policy';
 import { CertificateGallery } from './certificate-gallery';
+import { Arrive } from './arrive';
+import { PolicyList } from './policy-list';
 import s from './quality-principles.module.css';
 
 // Politika başlığındaki dört konu. `items`: resmî metindeki maddelerin sırası (0'dan başlar); metin aynen kullanılır.
@@ -46,8 +48,8 @@ export function QualityPrinciples({ lang }: { lang: Lang }) {
         {principles.map(({ title, items: order, files, image, focus, alt }) => (
           <article key={image} className={s.principle}>
             <div className={s.photo}><Image src={image} alt={alt[lang]} fill quality={88} sizes="(max-width: 900px) 180vw, 1px" style={{ objectPosition: focus }} /></div>
-            <h2>{title[lang]}</h2>
-            <ul>{order.map((i) => <li key={i}>{items[i]}</li>)}</ul>
+            <Arrive className={s.title} line={26}><h2 data-title={title[lang]}><span>{title[lang]}</span></h2></Arrive>
+            <PolicyList items={order.map((i) => items[i])} />
             <CertificateGallery lang={lang} files={files} />
           </article>
         ))}

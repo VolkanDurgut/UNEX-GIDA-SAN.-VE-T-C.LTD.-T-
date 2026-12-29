@@ -4,6 +4,8 @@ import type { Lang } from '@/lib/translations';
 import { qualityPolicy } from '@/lib/quality-policy';
 import { QualityCover } from './quality-cover';
 import { QualityPrinciples } from './quality-principles';
+import { RollingText } from './rolling-text';
+import { Prose, TextReveal } from './text-reveal';
 import s from './plant-tour.module.css';
 
 // Kaynak: UNEX kataloğu, "Üretim Tesisimiz" (25.12.2026'da güncel olduğu doğrulandı).
@@ -38,17 +40,17 @@ export function PlantTour({ lang }: { lang: Lang }) {
         </a>
       </QualityCover>
       <section className={s.policy} id="politika" aria-label={`${policy.title} ${policy.accent}`}>
-        <p>{policy.intro}</p>
+        <TextReveal><p><Prose>{policy.intro}</Prose></p></TextReveal>
       </section>
       <QualityPrinciples lang={lang} />
-      <p className={s.pledge}>{policy.closing}</p>
+      <TextReveal className={s.pledge}><p><Prose>{policy.closing}</Prose></p></TextReveal>
       <section className={s.capacity} aria-label={title}>
         {cards.map(({ period, value, unit, label, image, alt }) => (
           <figure key={label}>
             <Image src={image} alt={alt} fill quality={88} sizes="(max-width: 900px) max(100vw, 114vh), max(50vw, 156vh)" />
             <figcaption>
               {period && <span>{period}</span>}
-              <strong>{value} <small>{unit}</small></strong>
+              <strong><RollingText value={value} /> <small>{unit}</small></strong>
               <span>{label}</span>
             </figcaption>
           </figure>
