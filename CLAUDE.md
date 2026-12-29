@@ -1259,6 +1259,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   Metinler kullanıcınındır, aynen kullanılır.
 - **Kapak fotoğrafları `unoptimized` kalır** (ana sayfa, Fabrika turu, Başkanın mesajı): 28.12'de hız için küçültülmüş sürüme geçirildi, görüntü yumuşadı, kullanıcı
   bozulduğunu söyledi; 29.12'de orijinal 4K dosyaya dönüldü. Hız için de olsa yeniden küçültülmez.
+- **Büyütülen görseller** (29.12.2026, kullanıcı istedi): Burak Bey'in portresini kullanıcı Upscayl ile 4 kat büyüttü; altın başak, başak demeti, gündüz tesis, silolar ve
+  laboratuvar aynı modelle (`upscayl-standard-4x`) büyütüldü, özgün dosyalar git geçmişindedir. Un tepesi (tüylü çıktı) ve ekip fotoğrafı (yüzler, kazanç az) bilerek büyütülmedi.
+  Büyütülen her görsel özgünüyle yan yana karşılaştırılmadan siteye konmaz.
 - **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
   dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
   Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara

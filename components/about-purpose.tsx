@@ -42,7 +42,7 @@ export function AboutPurpose({ lang }: { lang: Lang }) {
     <section ref={root} className={s.purpose} aria-label={purpose.map(({ title }) => title).join(', ')}>
       <div className={s.grid}>
         <div className={s.ear}>
-          <Image src="/media/anasayfa/bugday-basagi.webp" width={700} height={996} unoptimized alt="" />
+          <Image src="/media/anasayfa/bugday-basagi.webp" width={1820} height={2590} unoptimized alt="" />
         </div>
         <p className={s.line}>{lead} <strong>{years}</strong> {middle} <strong>{partners}</strong> {end}</p>
         {purpose.map(({ title, text }) => (

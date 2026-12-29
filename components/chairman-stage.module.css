@@ -1,9 +1,8 @@
-/* Beyaz zemin. Portre ince çizgiye oturur; adı ve unvanı çizginin altındadır.
-   Fotoğrafın kaynağı 632 × 693 pikseldir; net kalması için 510 pikselden geniş gösterilmez. */
+/* Beyaz zemin. Portre ince çizgiye oturur; adı ve unvanı çizginin altındadır. */
 .stage { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(64px, 7vw, 120px) clamp(56px, 6vw, 100px); background: white; }
 .scene { display: grid; grid-template: auto auto auto / minmax(0, 47fr) minmax(0, 53fr); column-gap: clamp(32px, 4.5vw, 80px); width: min(92%, 1380px); margin-inline: auto; }
 .figure { display: contents; }
-.person { position: relative; align-self: end; width: min(100%, 510px, 66svh); margin-inline: auto; }
+.person { position: relative; align-self: end; width: min(100%, 600px, 74svh); margin-inline: auto; }
 .window { overflow: hidden; }
 .window img { display: block; width: 100%; height: auto; }
 /* Halkaların ortası portrenin ortasıdır, tabanı çizgiye denk gelir; yazının arkasında soluklaşır. */
@@ -24,7 +23,7 @@
   .letter { padding-top: 36px; }
   .letter .scene { grid-template: auto / minmax(0, 42fr) minmax(0, 58fr); }
   .letter .figure { position: sticky; top: 112px; display: block; align-self: start; }
-  .letter .person { width: min(100%, 510px, max(300px, calc((64svh - 150px) * .912))); }
+  .letter .person { width: min(100%, 560px, max(300px, calc((64svh - 150px) * .912))); }
   /* Çizgi ekranın solundan gelir, mektubun başladığı yerde biter. */
   .letter .desk { width: calc(100% + 50vw); margin-left: -50vw; transform-origin: 0 50%; }
   .letter .name { margin-top: 14px; }
@@ -32,7 +31,7 @@
 }
 @media (max-width: 860px) {
   .scene { grid-template: none / minmax(0, 1fr); }
-  .person { width: min(92%, 420px); }
+  .person { width: min(92%, 460px); }
   .desk, .name { grid-area: auto; }
   .rings img { mask-image: linear-gradient(transparent 6%, #0004 34%, #0005 46%, #000 56%); }
   /* Telefonda önce portre ve adı, sonra metin gelir. */

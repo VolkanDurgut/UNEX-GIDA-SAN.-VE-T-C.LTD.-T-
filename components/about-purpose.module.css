@@ -8,9 +8,8 @@
 .grid > :nth-child(2), .grid > :nth-child(3) { grid-row: 1; }
 .grid > :nth-child(4), .grid > :nth-child(5) { grid-row: 2; }
 
-/* Kaynak 700 × 996 pikseldir; net kalması için 780 pikselden uzun gösterilmez. */
 .grid .ear { grid-area: 1 / 2 / 3 / 3; position: relative; padding: 0; }
-.ear img { display: block; width: auto; max-width: none; height: min(780px, 47vw); margin-inline: 50%; translate: -50% 0; }
+.ear img { display: block; width: auto; max-width: none; height: min(860px, 48vw); margin-inline: 50%; translate: -50% 0; }
 
 .line { font: 500 clamp(1.45rem, 2.05vw, 2.45rem)/1.32 var(--font-poppins), sans-serif; letter-spacing: -.035em; color: var(--navy); text-wrap: pretty; }
 .line strong { font-weight: 600; color: var(--gold); }
