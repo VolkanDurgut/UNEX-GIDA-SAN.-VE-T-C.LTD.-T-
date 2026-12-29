@@ -3,6 +3,7 @@
 .photo img { object-fit: cover; object-position: 50% 82%; }
 .career::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0b1f3bd9, #0b1f3b80 36%, transparent 56%); }
 .text { display: grid; justify-items: center; padding: max(98px, 11svh) 6vw 0; text-align: center; }
+.career .text { --tone: var(--gold-light); --flash: white; }
 .career .text h2 { margin: 0; font-kerning: none; font-size: clamp(40px, min(4.4vw, 8.2svh), 92px); font-weight: 600; line-height: 1; letter-spacing: -.055em; color: white; }
 .career .text h2 em { display: inline; font-kerning: auto; font-style: normal; color: var(--gold-light); }
 .text p { margin: clamp(10px, 1.6svh, 18px) 0 clamp(16px, 2.4svh, 26px); font-size: clamp(17px, 1.25vw, 22px); line-height: 1.5; color: white; text-wrap: balance; }

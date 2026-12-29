@@ -6,6 +6,7 @@ import { translations, type Lang } from '@/lib/translations';
 import { sendForm } from '@/lib/send-form';
 import { contactFormOptions } from './contact-form-options';
 import { PrivacyNote } from './privacy-note';
+import { TextReveal, Words } from './text-reveal';
 import s from './contact-message.module.css';
 
 const SECTION_ID = 'mesaj';
@@ -73,7 +74,7 @@ export function ContactMessage({ lang, inert, onFeedback, children }: {
     <section id={SECTION_ID} className={s.section} aria-labelledby={`${id}-title`} inert={inert || undefined}>
       <div className={s.directory}>{children}</div>
       <div className={s.panel}>
-        <h2 id={`${id}-title`}>{t.title} <em>{t.titleEm}</em></h2>
+        <TextReveal eager><h2 id={`${id}-title`}><Words>{t.title}</Words> <em><Words gold from={t.title.split(' ').length}>{t.titleEm}</Words></em></h2></TextReveal>
         {status === 'sent' ? (
           <div className={s.sent} role="status">
             <Check aria-hidden="true" />

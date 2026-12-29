@@ -1,10 +1,13 @@
+import type { CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { contactDirectionsHref } from '@/lib/contact-location';
 import { ContactCover } from './contact-cover';
 import { ContactForms } from './contact-forms';
 import { ContactMapLoader } from './contact-map-loader';
-import { Reveal } from './motion-primitives';
+import { Arrive } from './arrive';
+import { RollingText } from './rolling-text';
+import { TextReveal, Words } from './text-reveal';
 import s from './contact-page.module.css';
 
 // `translations.contact.departments` içindeki sıraları: önce alıcıların aradığı İhracat ve Genel Bilgi.
@@ -35,25 +38,25 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
         lang={lang}
         directory={(
           <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
-            <Reveal><h2 id="contact-directory-title">{t.departmentsTitle} <em>{t.departmentsTitleEm}</em></h2></Reveal>
-            <ul>
-              {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }) => (
-                <li key={email}>
+            <TextReveal eager><h2 id="contact-directory-title"><Words>{t.departmentsTitle}</Words> <em><Words gold from={t.departmentsTitle.split(' ').length}>{t.departmentsTitleEm}</Words></em></h2></TextReveal>
+            <Arrive className={s.departments} eager><ul>
+              {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }, i) => (
+                <li key={email} style={{ '--i': i } as CSSProperties}>
                   <h3>{label}</h3>
                   <p>
-                    <a href={phoneHref}>{phone}</a>
+                    <a href={phoneHref}><RollingText value={phone} delay={i * 160} eager /></a>
                     <a href={`mailto:${email}`}>{email}</a>
                   </p>
                 </li>
               ))}
-            </ul>
+            </ul></Arrive>
           </section>
         )}
       >
         <section className={s.location} id="contact-location" aria-labelledby="contact-location-title">
           <div className={s.address}>
             <div className={s.card}>
-              <h2 id="contact-location-title">{t.visitTitle} <em>{t.visitTitleEm}</em></h2>
+              <TextReveal><h2 id="contact-location-title"><Words>{t.visitTitle}</Words> <em><Words gold from={t.visitTitle.split(' ').length}>{t.visitTitleEm}</Words></em></h2></TextReveal>
               <address>{t.address}</address>
               <p><b>{footer.hours}</b><span>{footer.weekdays}</span><span>{footer.weekdayHours}</span><span>{footer.sunday}</span></p>
               <a href={contactDirectionsHref} target="_blank" rel="noopener noreferrer" className={s.directions}>
@@ -65,8 +68,8 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
         </section>
 
         <section className={s.company} aria-labelledby="contact-company-title">
-          <Reveal><h2 id="contact-company-title">{t.legalTitle} <em>{t.legalTitleEm}</em></h2></Reveal>
-          <dl>{company.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+          <TextReveal><h2 id="contact-company-title"><Words>{t.legalTitle}</Words> <em><Words gold from={t.legalTitle.split(' ').length}>{t.legalTitleEm}</Words></em></h2></TextReveal>
+          <Arrive className={s.legal}><dl>{company.map(([name, value], i) => <div key={name} style={{ '--i': i } as CSSProperties}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></Arrive>
         </section>
       </ContactForms>
     </main>
