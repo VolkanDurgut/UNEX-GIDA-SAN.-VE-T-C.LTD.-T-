@@ -7,6 +7,7 @@ const siteUrl = 'https://www.unex.com.tr';
 const pages: [tr: string, en: string][] = [
   ['', '/en'],
   ['/hakkimizda', '/en/about'],
+  ['/baskanin-mesaji', '/en/chairmans-message'],
   ['/uretim', '/en/production'],
   ['/fabrika-turu', '/en/factory-tour'],
   ['/ihracat', '/en/export'],

@@ -1249,6 +1249,10 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   açıklama (`home.hero.intro`, Poppins; 27.12.2026) yumuşakça belirir; birinci çoğul şahıs
   ("üretiyoruz, ihraç ediyoruz") kullanıcı kararıdır, üçüncü tekile çevrilmez; bitince seçilebilir düz metindir. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakamlar yalnızca "Unex’i tanıyın" bölümündedir.
+- **Başkanın mesajı** (29.12.2026, kullanıcı istedi): ana sayfada `HomeStory` ile misyon, vizyon arasında kısa hâli (`HomeChairman`), tamamı `/baskanin-mesaji` ve
+  `/en/chairmans-message` sayfasında (`chairman-message.tsx`, sahne `chairman-stage.tsx`). Zemin beyaz; portre ince çizgiye oturur, altında UNEX yazar, arkada logonun
+  silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
+  Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
 - **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
   dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
   Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara
@@ -1324,7 +1328,7 @@ Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üret
 
 ## Bekleyen notlar
 
-- **E-posta ayarları**: kullanıcı Netlify'a SMTP bilgilerini girecek; girilene kadar bildirim gitmez.
+- **E-posta ayarları**: Netlify'a girildi ve kontrol edildi (29.12.2026); yeni sürüm yayınlanınca canlıda bir kez denenecek.
 - **Aydınlatma metni**: hukuk danışmanı onayı, yurt dışı aktarım (Supabase Güney Kore, Netlify ABD) için standart sözleşme ve saklama süreleri.
 - **Yayın**: site `feat/008-premium-anasayfa` dalında; `main` ve unexgida.netlify.app hâlâ eski sürüm. Depo herkese açık, kullanıcı gizli yapacak.
 - Supabase ücretsiz planda kalıyor, yeni katalog şimdilik yok (kullanıcı kararı, 28.12.2026).

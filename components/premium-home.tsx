@@ -27,6 +27,7 @@ import hero from './home-hero.module.css';
 import { HeroPullback } from './hero-pullback';
 import { AboutPurpose } from './about-purpose';
 import { HomeStory } from './home-story';
+import { HomeChairman } from './chairman-message';
 import { MillingStory } from './milling-story';
 import { DoughStory } from './dough-story';
 import { BakingStory } from './baking-story';
@@ -72,6 +73,7 @@ export function PremiumHome({ lang = 'tr' }: { lang?: Lang }) {
       <HeroPullback focus={[.485, .403]} />
 
       <HomeStory lang={lang} />
+      <HomeChairman lang={lang} />
       <AboutPurpose lang={lang} />
       <MillingStory lang={lang} />
       <DoughStory lang={lang} />
