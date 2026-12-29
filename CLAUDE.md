@@ -1295,6 +1295,14 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
 - **Akıcılık kuralı** (29.12.2026, kullanıcı: "çok akıcı bir website olmalı"): kaydırırken yalnızca `transform` ve `opacity` değişir. Her karede CSS değişkeni, genişlik,
   yükseklik ya da tam ekran arka plan rengi yazılmaz; ölçüler yalnızca boyut değişince okunur; ekran dışı öğe gizlenir; büyük dokular karelere bölünerek yüklenir.
   Katalogda bu yüzden bölüme göre değişen zemin rengi kaldırıldı ve yaprak tek katmanda boyanır.
+- **Animasyon paketi** (29.12.2026, kullanıcı onayı; her biri ayrı commit, beğenilmeyen `git revert` ile geri alınır):
+  - Bölüm girişi `lib/use-arrive.ts`: öğeye `data-arrive="wait"|"in"` yazar, hareket CSS'tedir. Betik yoksa, azaltılmış harekette ya da öğe zaten ekrandaysa hiçbir şey gizlenmez.
+  - Yazı `text-reveal.tsx`: `TextReveal` + `Words` (başlık; `gold` satırından ışık geçer) + `Prose` (paragraf). Başlıkta altın satır `<em>` ile yazılır, `<span>` ile değil.
+  - Bağlantı şeridi `quick-links.tsx`; belgeler yelpazesi `certificate-gallery.tsx`; fotoğraf açılışı: çerçeve ve içindeki görsel ters yönde kayar (yalnızca `transform`).
+  - Un akışı `flour-pour.tsx`: değirmenden hamura (1), hamurdan ekmeğe (2). Kaydırmaya bağlı `opacity: 0` ile başlayan öğeye `prefers-reduced-motion` ve `scripting: none` kuralı yazılır;
+    `useReducedMotion` tek başına yetmez (sunucudan gelen satır içi stil kalır).
+  - Uçan çuval `lib/flying-bag.ts`: Ürünlerimiz'de tıklanan çuval, ürün sayfasındaki yerine iner; o geçişte logo animasyonu atlanır.
+  - Harita inişi `contact-map.tsx`; canlı rotalar `live-routes.tsx` (`ihracat-haritasi.webp` özgün görselin rotasız hâlidir, yalnızca çizgiler uzarken görünür).
 - **Katalog** (28.12.2026, kullanıcı onayı): `catalog-leporello.tsx`. Aydınlık zemin (koyu tema istenmedi). Açılışta PDF yaprakları havada durur,
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `katalog-sayfalar` arşivdedir.
