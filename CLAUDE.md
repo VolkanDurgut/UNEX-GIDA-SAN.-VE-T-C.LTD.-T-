@@ -1303,6 +1303,11 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
     `useReducedMotion` tek başına yetmez (sunucudan gelen satır içi stil kalır).
   - Uçan çuval `lib/flying-bag.ts`: Ürünlerimiz'de tıklanan çuval, ürün sayfasındaki yerine iner; o geçişte logo animasyonu atlanır.
   - Harita inişi `contact-map.tsx`; canlı rotalar `live-routes.tsx` (`ihracat-haritasi.webp` özgün görselin rotasız hâlidir, yalnızca çizgiler uzarken görünür).
+- **Sayfa metinlerinin animasyonları** (29.12.2026, kullanıcı onayı; her sayfa ayrı commit). Kalan başlıklar `text-reveal.tsx` kullanır; yeni bölüm de onu kullanır.
+  - Üretim ve Kalite: ilke başlıkları altınla dolar (`quality-principles.module.css`), maddelere onay işareti çizilir (`policy-list.tsx`), 700 ve 65.000 hane hane döner (`rolling-text.tsx`).
+  - Hakkımızda: hikâye metni satır satır ortadan açılır (`center-lines.tsx`; metin bölünmez, satır maskesi kullanılır). "Ekipten harfe" uygulanmadı: başlık ekip fotoğrafının üstünde durur.
+  - Ürünlerimiz: un adı harf harf değişir, değerler eskisinden yenisine döner; formülasyon başlığının harfleri dizilir (`letters.tsx`).
+  - İletişim: telefon numaraları döner, kurumsal bilgiler altın çizgilerin altından çıkar (`contact-page.module.css`).
 - **Katalog** (28.12.2026, kullanıcı onayı): `catalog-leporello.tsx`. Aydınlık zemin (koyu tema istenmedi). Açılışta PDF yaprakları havada durur,
   kaydırınca birleşip akordeon katlı broşüre döner; bölümler `lib/catalog-pages.ts`, okuma görünümü aynı dosyada (`Reader`). Eski flipbook ve `react-pageflip` kaldırıldı.
   Yapraklar `public/media/katalog/00..19.webp`: PDF yenilenince `pdftoppm -r 226` ile üretilir, iç sayfalar ortadan ikiye bölünür. Eski `katalog-sayfalar` arşivdedir.
