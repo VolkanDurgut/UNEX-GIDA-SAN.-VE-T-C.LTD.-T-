@@ -1,29 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { products } from '@/lib/data';
-
-const siteUrl = 'https://www.unex.com.tr';
+import { alternates, pages, productPath, siteUrl } from '@/lib/seo';
 
 /** Her sayfanın Türkçe ve İngilizce adresi; arama motorları ikisini birbirinin karşılığı olarak görür. */
-const pages: [tr: string, en: string][] = [
-  ['', '/en'],
-  ['/hakkimizda', '/en/about'],
-  ['/baskanin-mesaji', '/en/chairmans-message'],
-  ['/uretim', '/en/production'],
-  ['/fabrika-turu', '/en/factory-tour'],
-  ['/ihracat', '/en/export'],
-  ['/urunlerimiz', '/en/products'],
-  ['/katalog', '/en/catalog'],
-  ['/iletisim', '/en/contact'],
-  ['/gorusme-planla', '/en/schedule-a-meeting'],
-  ['/kvkk', '/en/privacy'],
-  ...products.map(({ slug }): [string, string] => [`/urunlerimiz/${slug}`, `/en/products/${slug}`]),
+const all: [tr: string, en: string][] = [
+  ...Object.values(pages).map(({ tr, en }): [string, string] => [tr.path, en.path]),
+  ...products.map(({ slug }): [string, string] => [productPath(slug, 'tr'), productPath(slug, 'en')]),
 ];
+const url = (path: string) => `${siteUrl}${path === '/' ? '' : path}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap(([tr, en]) => [tr, en].map((path) => ({
-    url: `${siteUrl}${path}`,
+  return all.flatMap(([tr, en]) => [tr, en].map((path) => ({
+    url: url(path),
     changeFrequency: 'monthly' as const,
-    priority: path === tr && !tr ? 1 : 0.7,
-    alternates: { languages: { 'tr-TR': `${siteUrl}${tr}`, en: `${siteUrl}${en}` } },
+    priority: path === '/' || path === '/en' ? 1 : 0.7,
+    alternates: { languages: alternates(url(tr), url(en)) },
   })));
 }

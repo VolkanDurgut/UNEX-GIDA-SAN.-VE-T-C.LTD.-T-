@@ -1,15 +1,7 @@
-import type { Metadata } from 'next';
 import { PremiumHome } from '@/components/premium-home';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/',
-    languages: {
-      'tr-TR': '/',
-      en: '/en',
-    },
-  },
-};
+export const metadata = pageMeta('home', 'tr');
 
 // GÖREV 008/F — Tasarım 2 premium ana sayfa. Önceki bölümlerin onaylı
 // metinleri PremiumHome içinde aynen kullanılır (bkz. lib/premium-content.ts).

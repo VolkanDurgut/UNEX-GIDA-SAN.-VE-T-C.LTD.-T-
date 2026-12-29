@@ -1,45 +1,29 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
 import { ProductDetail } from '@/components/product-detail';
-import { bagImage, flourName, products } from '@/lib/data';
-import { productCopy } from '@/lib/product-copy';
-import { translations } from '@/lib/translations';
+import { products } from '@/lib/data';
+import { productMeta, productParams, productTrail } from '@/lib/seo';
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export const generateStaticParams = productParams;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
-  if (!product) return {};
-  const copy = productCopy.tr[slug];
-
-  return {
-    title: flourName(product, 'tr'),
-    description: `${copy.text} ${translations.tr.productDetail.rows.uses}: ${copy.uses}.`,
-    alternates: {
-      canonical: `/urunlerimiz/${product.slug}`,
-      languages: {
-        'tr-TR': `/urunlerimiz/${product.slug}`,
-        en: `/en/products/${product.slug}`,
-      },
-    },
-    openGraph: {
-          url: `/urunlerimiz/${product.slug}`,
-          images: [{ url: bagImage(product.slug, 'tr'), width: 1920, height: 1920, alt: flourName(product, 'tr') }],
-    },
-  };
+  return product ? productMeta(product, 'tr') : {};
 }
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return notFound();
 
-  return <ProductDetail product={product} lang="tr" />;
+  return (
+    <>
+      <JsonLd data={productTrail(product, 'tr')} />
+      <ProductDetail product={product} lang="tr" />
+    </>
+  );
 }
