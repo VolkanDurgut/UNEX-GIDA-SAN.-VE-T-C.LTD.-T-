@@ -80,11 +80,13 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
     });
     const panels = [...stage.querySelectorAll<HTMLElement>('[data-panel]')];
     const bar = stage.querySelector<HTMLElement>('[data-progress]')!;
-    let width = 0, height = 0, R = 1, dpr = 1, frame = 0, place = -1;
+    let width = 0, height = 0, R = 1, dpr = 1, frame = 0, place = -1, top = 0, run = 1;
     let zooms: number[] = [];
 
     const measure = () => {
       ({ width, height } = stage.getBoundingClientRect());
+      top = section.getBoundingClientRect().top + scrollY;
+      run = section.offsetHeight - height;
       R = Math.max(width, height / HALL);
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
@@ -223,7 +225,7 @@ export function FactoryTour({ lang, tabs }: { lang: Lang; tabs: ReactNode }) {
       setReady((value) => Math.max(value, Math.min(stations.length, station + 2)));
     };
 
-    const target = () => clamp(-section.getBoundingClientRect().top / (section.offsetHeight - height)) * LENGTH;
+    const target = () => clamp((scrollY - top) / run) * LENGTH;
     const tick = () => {
       const goal = target();
       place = place < 0 || Math.abs(goal - place) < 0.0008 || Math.abs(goal - place) > 3 ? goal : place + (goal - place) * 0.14;

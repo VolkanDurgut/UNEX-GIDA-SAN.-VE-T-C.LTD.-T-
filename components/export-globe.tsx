@@ -103,7 +103,16 @@ void main() {
   color = result;
 }`;
 
-function loadImage(src: string) {
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+/** Görüntü arka planda çözülür; sayfa bu sırada akmaya devam eder. */
+async function loadImage(src: string): Promise<TexImageSource> {
+  if ('createImageBitmap' in window) {
+    try {
+      const answer = await fetch(src);
+      if (answer.ok) return await createImageBitmap(await answer.blob());
+    } catch { /* Aşağıdaki yol denenir. */ }
+  }
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -131,7 +140,8 @@ function routeTo({ lon, lat }: Light) {
   });
 }
 
-function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
+/** Hazırlık karelere bölünür: her karede en çok bir doku ekran kartına gönderilir. */
+async function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
   const program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
     const shader = gl.createShader(type)!;
@@ -141,6 +151,7 @@ function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
     gl.deleteShader(shader);
   }
   gl.linkProgram(program);
+  await nextFrame();
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Küre çizimi hazırlanamadı');
   gl.useProgram(program);
   const at = Object.fromEntries(UNIFORMS.map(name => [name, gl.getUniformLocation(program, name)]));
@@ -153,7 +164,9 @@ function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
   const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-  const textures = images.map((image, unit) => {
+  const textures: WebGLTexture[] = [];
+  for (const [unit, image] of images.entries()) {
+    await nextFrame();
     const texture = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -163,8 +176,9 @@ function createRenderer(gl: WebGL2RenderingContext, images: TexImageSource[]) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-    return texture;
-  });
+    textures.push(texture);
+    if (image instanceof ImageBitmap) image.close();
+  }
   ['day', 'nite', 'terrain'].forEach((name, unit) => gl.uniform1i(at[name], unit));
 
   return {
@@ -210,7 +224,7 @@ export function ExportGlobe({ label, focus }: { label: string; focus: Focus }) {
     const section = canvas?.closest('section');
     if (!canvas || !stage || !marker || !route || !section) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let renderer: ReturnType<typeof createRenderer> | null = null;
+    let renderer: Awaited<ReturnType<typeof createRenderer>> | null = null;
     let closed = false, loading = false, onScreen = false, started = false;
     let frame = 0, last = 0, intro = 0, quality = 1, slow = 0, counted = 0;
     let width = 0, height = 0, scale = 1, endX = 0, endY = 0, endRadius = 1, radius = 1;
@@ -363,7 +377,9 @@ export function ExportGlobe({ label, focus }: { label: string; focus: Focus }) {
         if (!gl) throw new Error('WebGL2 yok');
         const images = await Promise.all(TEXTURES.map(loadImage));
         if (closed) return;
-        renderer = createRenderer(gl, images);
+        const ready = await createRenderer(gl, images);
+        if (closed) { ready.dispose(); return; }
+        renderer = ready;
         resize();
         section!.dataset.globe = 'ready';
         sync();
@@ -375,7 +391,7 @@ export function ExportGlobe({ label, focus }: { label: string; focus: Focus }) {
     // Görüntüler ancak bölüme yaklaşınca yüklenir.
     const approach = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !loading) load();
-    }, { rootMargin: '700px 0px' });
+    }, { rootMargin: '1600px 0px' });
     // Bölüm ekranda değilken çizim yapılmaz; geri gelince kaldığı yerden sürer.
     const presence = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;

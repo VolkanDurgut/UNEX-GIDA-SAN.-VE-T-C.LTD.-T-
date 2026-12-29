@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ChevronLeft, ChevronRight, Download, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { CATALOG_PDF, catalogPages, leafSrc } from '@/lib/catalog-pages';
@@ -31,6 +31,45 @@ const tall: Float[] = [
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const pageOf = (leaf: number) => catalogPages.findIndex(({ leaves }) => leaves.includes(leaf));
+const PERSPECTIVE = 2100;
+
+/** Yapraklar yalnızca bir kez çizilir; kaydırırken React onlara dokunmaz. */
+const Leaves = memo(function Leaves({ lang, onOpen }: { lang: Lang; onOpen: (page: number) => void }) {
+  const t = translations[lang].catalog;
+  return LEAVES.map((leaf) => (
+    <button key={leaf} type="button" data-leaf className={s.leaf} tabIndex={-1} onClick={() => onOpen(pageOf(leaf))}
+      aria-label={`${t.pageAria} ${pageOf(leaf) + 1}, ${catalogPages[pageOf(leaf)].name[lang]}, ${lang === 'en' ? 'open to read' : 'okumak için aç'}`}>
+      <i data-air className={s.air} />
+      <span data-face className={s.face}><Image src={leafSrc(leaf)} alt="" fill quality={88} loading={leaf < 5 ? 'eager' : 'lazy'} sizes="(max-width: 900px) 140vw, max(42vw, 86vh)" /></span>
+      <i data-shade className={s.shade} />
+    </button>
+  ));
+});
+
+/** Alt çubuk: sayfa adı, sırası ve gezinme. Sayfa değişince yalnızca bu bölüm yenilenir. */
+function Bar({ lang, listen, onGo, onRead }: { lang: Lang; listen: (show: (page: number) => void) => void; onGo: (page: number) => void; onRead: (page: number) => void }) {
+  const t = translations[lang].catalog;
+  const en = lang === 'en';
+  const [current, setCurrent] = useState(0);
+  useEffect(() => { listen(setCurrent); }, [listen]);
+  return (
+    <div className={s.bar} data-bar>
+      <p key={current}><span>{catalogPages[current].name[lang]}</span></p>
+      <b className={s.count}>{String(current + 1).padStart(2, '0')}<small> / {LAST + 1}</small></b>
+      <nav aria-label={en ? 'Catalog pages' : 'Katalog sayfaları'}>
+        <i data-progress className={s.progress} />
+        {catalogPages.map(({ name }, i) => (
+          <button key={name.tr} type="button" aria-label={name[lang]} aria-current={i === current || undefined} onClick={() => onGo(i)}><span>{name[lang]}</span></button>
+        ))}
+      </nav>
+      <div className={s.actions}>
+        <button type="button" onClick={() => onRead(current)}>{en ? 'Read' : 'Oku'} <Maximize2 size={16} aria-hidden="true" /></button>
+        <a href={CATALOG_PDF} download aria-label={t.cta}><Download size={18} aria-hidden="true" /></a>
+      </div>
+    </div>
+  );
+}
 
 /** Katalog: açılışta yapraklar havada durur; kaydırdıkça birleşip akordeon katlı broşüre döner ve ekran boyunca akar.
  *  Bir sayfaya tıklanınca okuma görünümü açılır. Azaltılmış harekette sayfalar alt alta durur. */
@@ -38,7 +77,8 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
   const t = translations[lang].catalog;
   const en = lang === 'en';
   const root = useRef<HTMLElement>(null);
-  const [current, setCurrent] = useState(0);
+  const show = useRef<(page: number) => void>(() => {});
+  const listen = useCallback((next: (page: number) => void) => { show.current = next; }, []);
   const [reading, setReading] = useState<number | null>(null);
 
   useEffect(() => {
@@ -47,6 +87,10 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
     if (!section || !stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const leaves = [...stage.querySelectorAll<HTMLElement>('[data-leaf]')];
     const shades = leaves.map((leaf) => leaf.querySelector<HTMLElement>('[data-shade]')!);
+    const faces = leaves.map((leaf) => leaf.querySelector<HTMLElement>('[data-face]')!);
+    const airs = leaves.map((leaf) => leaf.querySelector<HTMLElement>('[data-air]')!);
+    const ground = stage.querySelector<HTMLElement>('[data-ground]')!;
+    const progress = stage.querySelector<HTMLElement>('[data-progress]')!;
     const intro = stage.querySelector<HTMLElement>('[data-intro]')!;
     const bar = stage.querySelector<HTMLElement>('[data-bar]')!;
     let position = -1;
@@ -55,13 +99,30 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
     let shown = -1;
     let entered = 0;
     const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
-
-    const draw = (at: number) => {
+    // Ölçüler yalnızca boyut değişince okunur; kare başına yerleşim ve stil hesabı yaptırılmaz.
+    const size = { W: 0, H: 0, w: 0, h: 0, top: 0, run: 1, small: false };
+    const measure = () => {
       const W = stage.clientWidth;
       const H = stage.clientHeight;
       const small = W <= 900;
       const h = small ? Math.min(H * .5, W * 1.16) : Math.min(H * .6, W * .295);
-      const w = h * RATIO;
+      Object.assign(size, { W, H, h, w: h * RATIO, small, top: section.getBoundingClientRect().top + scrollY, run: section.offsetHeight - H });
+      for (const leaf of leaves) {
+        leaf.style.width = `${size.w}px`;
+        leaf.style.height = `${h}px`;
+      }
+    };
+    // Değeri değişmeyen stil yeniden yazılmaz.
+    const written = new Map<HTMLElement, Record<string, string>>();
+    const write = (element: HTMLElement, name: 'opacity' | 'visibility' | 'transform', value: string) => {
+      let last = written.get(element);
+      if (!last) written.set(element, last = {});
+      if (last[name] !== value) element.style[name] = last[name] = value;
+    };
+    const fade = (element: HTMLElement, value: number) => write(element, 'opacity', value.toFixed(3));
+
+    const draw = (at: number) => {
+      const { W, H, w, h, small } = size;
       const index = Math.min(LAST - 1, Math.floor(at));
       const c = mix(centers[index], centers[index + 1], at - index);
       const angles = leaves.map((_, i) => (i % 2 ? 1 : -1) * 64 * smooth(clamp((Math.abs(i + .5 - c) - .55) / 1.5)));
@@ -80,9 +141,9 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
       leaves.forEach((leaf, i) => {
         // Yapraklar art arda yola çıkar: önce ilk görünecek olanlar.
         const join = smooth(clamp((at - .06 - Math.min(9, Math.abs(i - 1.5)) * .022) / .68));
-        const [fx, fy, size, rx, ry, rz] = (small ? tall : wide)[i];
-        const scale = size * mix(.55, 1, arrive);
-        const drift = (1 - join) * size;
+        const [fx, fy, scaled, rx, ry, rz] = (small ? tall : wide)[i];
+        const scale = scaled * mix(.55, 1, arrive);
+        const drift = (1 - join) * scaled;
         const fxs = fx * mix(.25, 1, arrive) * W - pointer.x * W * .05 * drift;
         const fys = fy * mix(.25, 1, arrive) * H - pointer.y * H * .05 * drift;
         const left = (fxs / scale) - w / 2;
@@ -90,40 +151,46 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
         const x = mix(left, xs[i] - cx, join);
         const y = mix(top, rise, join);
         const z = mix(2100 * (1 - 1 / scale), zs[i] - cz, join) + Math.sin(join * Math.PI) * (i % 2 ? -260 : 160);
-        const far = Math.abs(x) > W * 2.4 && join === 1;
-        leaf.style.visibility = far ? 'hidden' : 'visible';
+        // Ekranın dışında kalan yaprak çizilmez.
+        const near = PERSPECTIVE / (PERSPECTIVE - z);
+        const far = x * near > W * .56 || (x + w) * near < -W * .56 || (y - h * .7) * near > H * .56 || (y + h * .7) * near < -H * .56;
+        write(leaf, 'visibility', far ? 'hidden' : 'visible');
         if (far) return;
         const turn = mix(ry + pointer.x * 5 * drift, angles[i], join);
-        leaf.style.setProperty('--air', String(1 - join));
-        leaf.style.width = `${w}px`;
-        leaf.style.height = `${h}px`;
-        leaf.style.opacity = String(at > .05 ? 1 : arrive);
-        leaf.style.transform = `translate3d(${x}px, ${y - h / 2}px, ${z}px) rotateX(${mix(rx, 0, join)}deg) rotateY(${turn}deg) rotateZ(${mix(rz, 0, join)}deg)`;
+        fade(airs[i], 1 - join);
+        write(airs[i], 'visibility', join === 1 ? 'hidden' : 'inherit');
+        fade(leaf, at > .05 ? 1 : arrive);
+        write(leaf, 'transform', `translate3d(${x.toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${mix(rx, 0, join).toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg) rotateZ(${mix(rz, 0, join).toFixed(2)}deg)`);
         const slant = Math.sin((turn * Math.PI) / 180);
-        shades[i].style.opacity = String(clamp(Math.abs(slant) * (slant > 0 ? .3 : .12) * mix(.4, 1, join)));
+        const facing = Math.cos((turn * Math.PI) / 180);
+        // Yan duran yaprağın arkası bize dönükse yüzü değil, boş arka yüzü görünür.
+        const back = join === 1 && (PERSPECTIVE - z) * facing - x * slant < 0;
+        write(faces[i], 'visibility', back ? 'hidden' : 'inherit');
+        const shade = clamp(Math.abs(slant) * (slant > 0 ? .3 : .12) * join);
+        write(shades[i], 'visibility', shade < .008 ? 'hidden' : 'inherit');
+        fade(shades[i], shade);
       });
       const away = smooth(clamp(at / .34));
-      intro.style.opacity = String((1 - away) * arrive);
-      intro.style.transform = `scale(${1 - away * .12})`;
-      intro.style.visibility = away === 1 ? 'hidden' : 'visible';
-      bar.style.opacity = String(smooth(clamp((at - .62) / .3)));
-      bar.style.visibility = at < .62 ? 'hidden' : 'visible';
-      stage.style.setProperty('--progress', String(at / LAST));
-      stage.style.setProperty('--ground', String(smooth(clamp((at - .5) / .45))));
+      fade(intro, (1 - away) * arrive);
+      write(intro, 'transform', `scale(${(1 - away * .12).toFixed(3)})`);
+      write(intro, 'visibility', away === 1 ? 'hidden' : 'visible');
+      fade(bar, smooth(clamp((at - .62) / .3)));
+      write(bar, 'visibility', at < .62 ? 'hidden' : 'visible');
+      write(progress, 'transform', `scaleX(${(at / LAST).toFixed(4)})`);
+      fade(ground, smooth(clamp((at - .5) / .45)));
       const nearest = clamp(Math.round(at), 0, LAST);
       if (nearest !== shown) {
         shown = nearest;
-        setCurrent(nearest);
+        show.current(nearest);
       }
     };
 
     const target = () => {
-      const box = section.getBoundingClientRect();
-      const raw = clamp(-box.top / (box.height - stage.clientHeight)) * LAST;
-      if (stage.clientWidth <= 900) return raw;
-      // Her sayfada kısa bir duruş: okumaya vakit kalır.
+      const raw = clamp((scrollY - size.top) / size.run) * LAST;
+      if (size.small) return raw;
+      // Her sayfada hafif bir yavaşlama vardır; hareket hiçbir yerde durmaz.
       const index = Math.min(LAST - 1, Math.floor(raw));
-      return index + smooth(clamp((raw - index - .16) / .68));
+      return mix(raw, index + smooth(raw - index), .45);
     };
     const tick = (now: number) => {
       const to = target();
@@ -146,6 +213,7 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
       frame = requestAnimationFrame(tick);
     };
     section.dataset.live = 'true';
+    measure();
     wake();
     addEventListener('scroll', wake, { passive: true });
     // Fareyle yapraklar derinliklerine göre hafifçe kayar (yalnızca açılışta).
@@ -156,9 +224,24 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
       wake();
     };
     stage.addEventListener('pointermove', point);
-    const resize = new ResizeObserver(() => { draw(position < 0 ? target() : position); wake(); });
+    const resize = new ResizeObserver(() => { measure(); draw(position < 0 ? target() : position); wake(); });
     resize.observe(stage);
+    // Görseller sırayla önceden hazırlanır; yaprak ekrana girerken bekletmez.
+    let active = true;
+    const prepare = async () => {
+      for (const leaf of leaves) {
+        const image = leaf.querySelector('img');
+        if (!active) return;
+        if (image) {
+          image.loading = 'eager';
+          await image.decode().catch(() => {});
+        }
+      }
+    };
+    const start = setTimeout(prepare, 1200);
     return () => {
+      active = false;
+      clearTimeout(start);
       cancelAnimationFrame(frame);
       removeEventListener('scroll', wake);
       stage.removeEventListener('pointermove', point);
@@ -166,28 +249,20 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
     };
   }, []);
 
-  const go = (page: number) => {
+  const go = useCallback((page: number) => {
     const section = root.current;
     const stage = section?.querySelector<HTMLElement>('[data-stage]');
     if (!section || !stage) return;
     const top = section.getBoundingClientRect().top + scrollY;
     scrollTo({ top: top + (section.offsetHeight - stage.clientHeight) * (page / LAST), behavior: 'smooth' });
-  };
-  const pageOf = (leaf: number) => catalogPages.findIndex(({ leaves }) => leaves.includes(leaf));
+  }, []);
 
   return (
     <section ref={root} className={s.catalog} style={{ '--pages': LAST } as React.CSSProperties} aria-label={en ? 'Digital catalog' : 'Dijital katalog'}>
-      <div className={s.stage} data-stage data-page={current}>
-        <i className={s.ground} aria-hidden="true" />
+      <div className={s.stage} data-stage>
+        <i className={s.ground} data-ground aria-hidden="true" />
         <div className={s.world}>
-          {LEAVES.map((leaf) => (
-            <button key={leaf} type="button" data-leaf className={s.leaf} tabIndex={-1} onClick={() => setReading(pageOf(leaf))}
-              aria-label={`${t.pageAria} ${pageOf(leaf) + 1}, ${catalogPages[pageOf(leaf)].name[lang]}, ${en ? 'open to read' : 'okumak için aç'}`}>
-              <Image src={leafSrc(leaf)} alt="" fill quality={88} loading={leaf < 5 ? 'eager' : 'lazy'} sizes="(max-width: 900px) 140vw, max(42vw, 86vh)" />
-              <i data-shade className={s.shade} />
-              <i className={s.back} />
-            </button>
-          ))}
+          <Leaves lang={lang} onOpen={setReading} />
         </div>
         <div className={`ph-hero-g2 ${s.intro}`} data-intro>
           <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
@@ -197,19 +272,7 @@ export function CatalogLeporello({ lang }: { lang: Lang }) {
             <a className={s.download} href={CATALOG_PDF} download>{t.cta} <Download size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        <div className={s.bar} data-bar>
-          <p key={current}><span>{catalogPages[current].name[lang]}</span></p>
-          <b className={s.count}>{String(current + 1).padStart(2, '0')}<small> / {LAST + 1}</small></b>
-          <nav aria-label={en ? 'Catalog pages' : 'Katalog sayfaları'}>
-            {catalogPages.map(({ name }, i) => (
-              <button key={name.tr} type="button" aria-label={name[lang]} aria-current={i === current || undefined} onClick={() => go(i)}><span>{name[lang]}</span></button>
-            ))}
-          </nav>
-          <div className={s.actions}>
-            <button type="button" onClick={() => setReading(current)}>{en ? 'Read' : 'Oku'} <Maximize2 size={16} aria-hidden="true" /></button>
-            <a href={CATALOG_PDF} download aria-label={t.cta}><Download size={18} aria-hidden="true" /></a>
-          </div>
-        </div>
+        <Bar lang={lang} listen={listen} onGo={go} onRead={setReading} />
       </div>
       {reading !== null && <Reader lang={lang} page={reading} onPage={setReading} onClose={() => { setReading(null); }} />}
     </section>
