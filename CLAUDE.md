@@ -1292,6 +1292,13 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   teknik değer tablosu, özel formülasyon. Her unun kendi sayfası var (`product-detail.tsx`): teknik profil, ürün bilgileri, teklif.
   Veri `lib/data.ts`, metin `lib/product-copy.ts`. Raf ömrü, saklama, elek ve renk bilgisi kullanıcı onaylıdır; elek ve renk
   tam buğday ununda gösterilmez. Hamur özellikleri, besin değeri ve işletme kayıt numarası bekleniyor. Çuvallarda ağırlık yazmaz.
+- **Un adları ve çuvallar dile göredir** (29.12.2026, kullanıcı istedi): Türkçe sayfada Türkçe, İngilizce sayfada İngilizce. Ad `flourName(product, lang)`, görsel
+  `bagImage(slug, lang, 'cuval' | 'un')` ile alınır (`lib/data.ts`); dosyalar `urunler/cuval`, `urunler/un` ve bunların `tr` klasörleri. Çuvallar 1920 px.
+  Türkçe adlar Claude'un çevirisidir, Burak Bey'in onayı bekleniyor. Hakkımızda metnindeki İngilizce un adları kullanıcının metnidir, değiştirilmez.
+- **Arama motorları** (29.12.2026): bütün sayfa başlıkları ve açıklamaları `lib/seo.ts` içindeki tablodan gelir (`pageMeta`, `productMeta`); sayfa dosyasına elle yazılmaz.
+  İngilizce başlıklar alıcının aradığı sözlerle kurulur (wheat flour supplier / exporter, Turkey). Yeni sayfa önce bu tabloya, sonra `sitemap.ts`'e eklenir.
+- **4K denetimi** (29.12.2026): çuvallar, un zeminleri, pizza ve boru fotoğrafı büyütüldü. `hakkimizda/ekip.jpg` (yüzler) ve `kontrol-ekran.webp` (ekran yazıları ve logo)
+  yapay zekâyla büyütülmez, bozulur; ekip fotoğrafının özgün büyük hâli kullanıcıdan bekleniyor.
 - **Akıcılık kuralı** (29.12.2026, kullanıcı: "çok akıcı bir website olmalı"): kaydırırken yalnızca `transform` ve `opacity` değişir. Her karede CSS değişkeni, genişlik,
   yükseklik ya da tam ekran arka plan rengi yazılmaz; ölçüler yalnızca boyut değişince okunur; ekran dışı öğe gizlenir; büyük dokular karelere bölünerek yüklenir.
   Katalogda bu yüzden bölüme göre değişen zemin rengi kaldırıldı ve yaprak tek katmanda boyanır.
