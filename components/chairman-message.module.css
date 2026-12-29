@@ -1,11 +1,10 @@
-/* Yarım ekran kapak: üstte tesis, altta başlığın durduğu buğday tarlası. */
-.cover.cover.cover { position: relative; display: grid; place-items: end center; height: 60vh; height: 60svh; min-height: 420px; max-height: 720px; margin: 0; padding: 0 6vw clamp(22px, 4.4svh, 52px); overflow: hidden; isolation: isolate; }
-.cover.cover img { z-index: -2; object-fit: cover; object-position: 50% 53%; }
-.cover::after { content: ''; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, #0b1f3bb3 78%); }
-.cover.cover h1 { max-width: none; margin: 0; font-size: clamp(56px, 7.2vw, 128px); line-height: .95; text-align: center; color: white; }
+/* Alçak kapak: ekranın üçte birinden biraz fazlası. Fotoğraf sıkıştırılmadan kullanılır. */
+.cover.cover.cover { position: relative; display: grid; place-items: end center; height: 36vh; height: 36svh; min-height: 260px; max-height: 460px; margin: 0; padding: 0 6vw clamp(12px, 2.4svh, 30px); overflow: hidden; isolation: isolate; }
+.cover.cover img { z-index: -2; object-fit: cover; object-position: 50% 59%; }
+.cover::after { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, #0b1f3bb3 82%); }
+.cover.cover h1 { max-width: none; margin: 0; font-size: clamp(50px, min(6.4vw, 13svh), 116px); line-height: .95; text-align: center; color: white; }
 .cover.cover h1 em { font-style: normal; color: var(--gold-light); }
 @media (max-width: 760px) {
-  .cover.cover.cover { height: 54svh; }
   .cover.cover img { object-position: 56% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {

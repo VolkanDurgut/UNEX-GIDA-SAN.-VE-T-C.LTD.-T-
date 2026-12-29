@@ -1,26 +1,42 @@
-/* Beyaz zemin. Portre, ekran boyunca uzanan ince çizgiye oturur; adı ve unvanı çizginin altındadır. */
+/* Beyaz zemin. Portre ince çizgiye oturur; adı ve unvanı çizginin altındadır.
+   Fotoğrafın kaynağı 632 × 693 pikseldir; net kalması için 510 pikselden geniş gösterilmez. */
 .stage { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(64px, 7vw, 120px) clamp(56px, 6vw, 100px); background: white; }
-.scene { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); align-items: end; column-gap: clamp(32px, 4.5vw, 80px); width: min(92%, 1380px); margin-inline: auto; }
-.person { position: relative; width: min(100%, 600px, 74svh); margin-inline: auto; }
+.scene { display: grid; grid-template: auto auto auto / minmax(0, 47fr) minmax(0, 53fr); column-gap: clamp(32px, 4.5vw, 80px); width: min(92%, 1380px); margin-inline: auto; }
+.figure { display: contents; }
+.person { position: relative; align-self: end; width: min(100%, 510px, 66svh); margin-inline: auto; }
 .window { overflow: hidden; }
 .window img { display: block; width: 100%; height: auto; }
 /* Halkaların ortası portrenin ortasıdır, tabanı çizgiye denk gelir; yazının arkasında soluklaşır. */
 .rings { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 443%; translate: -50% 0; pointer-events: none; }
 .rings img { display: block; width: 100%; height: auto; mask-image: linear-gradient(90deg, #000 60%, #0004 65%, #0003 78%, transparent 96%); }
-.desk { grid-column: 1 / -1; justify-self: center; width: 100vw; height: 3px; background: var(--navy); transform-origin: 26% 50%; }
-.name { margin-top: clamp(16px, 1.8vw, 28px); text-align: center; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--gray); }
+.desk { grid-area: 2 / 1 / 3 / -1; display: block; justify-self: center; width: 100vw; height: 3px; background: var(--navy); transform-origin: 26% 50%; }
+.name { grid-area: 3 / 1; margin-top: clamp(16px, 1.8vw, 28px); text-align: center; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--gray); }
 .name strong { display: block; font: 600 clamp(1.4rem, 2.1vw, 2rem)/1.25 var(--font-poppins), sans-serif; letter-spacing: -.03em; color: var(--navy); }
 
-.copy { align-self: center; padding-bottom: clamp(36px, 4vw, 64px); }
+.copy { grid-area: 1 / 2; align-self: center; padding-bottom: clamp(36px, 4vw, 64px); }
 .copy h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; color: var(--navy); text-wrap: balance; }
 .copy h2 em { color: var(--gold); }
 .copy h3 { margin-top: clamp(24px, 2.6vw, 40px); font-size: clamp(1.3rem, 1.9vw, 1.8rem); font-weight: 600; line-height: 1.25; letter-spacing: -.03em; color: var(--navy); }
 .copy p { max-width: 680px; margin-top: 16px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.8; color: var(--gray); text-wrap: pretty; }
 
+@media (min-width: 861px) {
+  /* Mesaj sayfası: kapağın altında kalan alana portre, adı ve mektubun başı birlikte sığar. */
+  .letter { padding-top: 36px; }
+  .letter .scene { grid-template: auto / minmax(0, 42fr) minmax(0, 58fr); }
+  .letter .figure { position: sticky; top: 112px; display: block; align-self: start; }
+  .letter .person { width: min(100%, 510px, max(300px, calc((64svh - 150px) * .912))); }
+  /* Çizgi ekranın solundan gelir, mektubun başladığı yerde biter. */
+  .letter .desk { width: calc(100% + 50vw); margin-left: -50vw; transform-origin: 0 50%; }
+  .letter .name { margin-top: 14px; }
+  .letter .copy { grid-area: 1 / 2; align-self: start; padding-block: 12px 0; }
+}
 @media (max-width: 860px) {
-  .scene { grid-template-columns: minmax(0, 1fr); }
-  .person { width: min(92%, 460px); }
+  .scene { grid-template: none / minmax(0, 1fr); }
+  .person { width: min(92%, 420px); }
+  .desk, .name { grid-area: auto; }
   .rings img { mask-image: linear-gradient(transparent 6%, #0004 34%, #0005 46%, #000 56%); }
   /* Telefonda önce portre ve adı, sonra metin gelir. */
-  .copy { order: 1; padding-block: 40px 0; }
+  .copy { grid-area: auto; padding-block: 40px 0; }
+  .letter { padding-top: 32px; }
+  .letter .person { width: min(92%, 420px, 40svh); }
 }

@@ -18,16 +18,16 @@ export function HomeChairman({ lang }: { lang: Lang }) {
   );
 }
 
-/** Başkanın mesajı sayfası: yarım ekran fabrika görselli kapak, altında portre ve mesajın tamamı. */
+/** Başkanın mesajı sayfası: alçak fabrika kapağı; portrenin tamamı ve mesajın başı aynı ekranda görünür. */
 export function ChairmanPage({ lang }: { lang: Lang }) {
   const t = translations[lang].about.message;
   return (
     <main>
       <section className={`page-hero ph-hero ph-hero-g2 inner-hero ${s.cover}`}>
-        <Image src="/media/anasayfa/fabrika-gun-batimi.webp" alt="" fill preload quality={88} sizes="(max-width: 760px) 160vw, 100vw" />
+        <Image src="/media/anasayfa/fabrika-gun-batimi.webp" alt="" fill preload unoptimized />
         <h1 className="ph-hero-title">{t.title} <em>{t.titleEm}</em></h1>
       </section>
-      <ChairmanStage name={t.name} role={t.role} label={t.greeting}>
+      <ChairmanStage name={t.name} role={t.role} label={t.greeting} letter>
         <h2>{t.greeting}</h2>
         {t.paragraphs.map((text) => <p key={text}>{text}</p>)}
       </ChairmanStage>

@@ -1250,12 +1250,15 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   ("üretiyoruz, ihraç ediyoruz") kullanıcı kararıdır, üçüncü tekile çevrilmez; bitince seçilebilir düz metindir. Buğday tarlası ve canlı gün doğumu sahnesi denendi, kullanıcı 25.12.2026'da
   beğenmedi; yeniden önerilmez. Özet ve yönlendirme; rakamlar yalnızca "Unex’i tanıyın" bölümündedir.
 - **Başkanın mesajı** (29.12.2026, kullanıcı istedi): ana sayfada misyon, vizyon ve değerlerden sonra kısa hâli (`HomeChairman`), tamamı `/baskanin-mesaji` ve
-  `/en/chairmans-message` sayfasında (`chairman-message.tsx`, sahne `chairman-stage.tsx`). Sayfanın kapağı yarım ekran fabrika görselidir, tam ekran yapılmaz. Zemin beyaz;
+  `/en/chairmans-message` sayfasında (`chairman-message.tsx`, sahne `chairman-stage.tsx`). Sayfanın kapağı alçak fabrika görselidir; portrenin tamamı ve mektubun başı ilk ekranda görünür. Zemin beyaz;
   portre ince çizgiye oturur, adı ve unvanı çizginin altındadır, arkada logonun silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Portrenin altındaki dev UNEX
   yazısı denendi, kullanıcı kaldırttı. Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
   Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
-- **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026): solda buğday tarlası, yanında dört eşit kare: tek cümle, misyon, vizyon, değerler
-  (kullanıcı isteği; çizgi resimler: başak, dünya, iç içe halkalar; `lib/purpose-art.ts`). Metinler kullanıcınındır, aynen kullanılır.
+- **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026, kullanıcı onaylı): beyaz zeminde ortada altın başak
+  (`media/anasayfa/bugday-basagi.webp`), iki yanında cümle, misyon, vizyon ve değerler. **Lacivert ya da renkli zeminli kareler denendi, kullanıcı istemedi.**
+  Metinler kullanıcınındır, aynen kullanılır.
+- **Kapak fotoğrafları `unoptimized` kalır** (ana sayfa, Fabrika turu, Başkanın mesajı): 28.12'de hız için küçültülmüş sürüme geçirildi, görüntü yumuşadı, kullanıcı
+  bozulduğunu söyledi; 29.12'de orijinal 4K dosyaya dönüldü. Hız için de olsa yeniden küçültülmez.
 - **Hakkımızda:** kapak `about-cover.tsx` (28.12.2026, kullanıcı onaylı; ana sayfanın fabrika görseli burada kullanılmaz): ekip fotoğrafı
   dev UNEX harflerinin içinden görünür, kaydırdıkça E harfine girilir ve tam ekran olur, sığmazsa ekip boyunca kayar.
   Ekip fotoğrafı yalnızca kapaktadır. Sonra ortalı giriş ve üç ara

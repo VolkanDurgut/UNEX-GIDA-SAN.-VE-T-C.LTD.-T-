@@ -53,7 +53,7 @@ function Media({ shot, lang, ready, sizes, priority }: { shot: Shot & { src?: st
   const file = `/media/fabrika-turu/${shot.file}`;
   if (shot.video) return <video src={`${file}.mp4`} poster={`${file}-ilk.webp`} muted loop playsInline preload="metadata" aria-label={shot.alt[lang]} />;
   return (
-    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} loading={priority ? undefined : 'eager'} quality={88} sizes={sizes} />
+    <Image src={shot.src ?? `${file}.webp`} alt={shot.alt[lang]} fill priority={priority} unoptimized={priority} loading={priority ? undefined : 'eager'} quality={88} sizes={sizes} />
   );
 }
 

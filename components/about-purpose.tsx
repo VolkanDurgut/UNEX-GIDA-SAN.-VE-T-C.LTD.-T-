@@ -2,69 +2,55 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { purposeArt } from '@/lib/purpose-art';
 import { translations, type Lang } from '@/lib/translations';
 import s from './about-purpose.module.css';
 
 /**
- * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır. Solda buğday tarlası,
- * yanında dört eşit kare: tek cümlelik özet, misyon, vizyon ve değerler. Kareler ekrana girince çizgi
- * resimleri çizilir; fareyle üzerine gelince kare laciverte döner. Betik yoksa ya da azaltılmış hareket seçiliyse her şey baştan görünür.
+ * Misyon, vizyon ve değerler; ana sayfada ve Hakkımızda sayfasında ortaktır. Beyaz zeminde ortada altın
+ * başak, iki yanında dört metin. Ekrana girince başak yerine süzülür, metinler ondan dışa doğru belirir.
+ * Betik yoksa ya da azaltılmış hareket seçiliyse her şey baştan görünür.
  */
 export function AboutPurpose({ lang }: { lang: Lang }) {
-  const grid = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const t = translations[lang].about;
-  const purpose = [
-    { key: 'mission', title: t.missionTitle, text: t.mission },
-    { key: 'vision', title: t.visionTitle, text: t.vision },
-    { key: 'values', title: t.valuesTitle, text: t.values },
-  ] as const;
   const [lead, years, middle, partners, end] = t.purposeLine;
+  const purpose = [
+    { title: t.missionTitle, text: t.mission },
+    { title: t.visionTitle, text: t.vision },
+    { title: t.valuesTitle, text: t.values },
+  ];
 
   useEffect(() => {
-    if (!grid.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const tiles = [...grid.current.children] as HTMLElement[];
-    const observer = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        (target as HTMLElement).dataset.state = 'in';
-        observer.unobserve(target);
-      }
-    }, { threshold: 0.2 });
-    for (const tile of tiles) {
-      // Ekranda zaten görünen karo yeniden gizlenmez.
-      if (tile.getBoundingClientRect().top < innerHeight) continue;
-      tile.dataset.state = 'wait';
-      observer.observe(tile);
-    }
+    const section = root.current;
+    if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Ekranda zaten görünen bölüm yeniden gizlenmez.
+    if (section.getBoundingClientRect().top < innerHeight) return;
+    section.dataset.state = 'wait';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      section.dataset.state = 'in';
+      observer.disconnect();
+    }, { rootMargin: '0px 0px -30% 0px' });
+    observer.observe(section);
     return () => {
       observer.disconnect();
-      for (const tile of tiles) delete tile.dataset.state;
+      delete section.dataset.state;
     };
   }, []);
 
   return (
-    <section className={s.purpose} aria-label={purpose.map(({ title }) => title).join(', ')}>
-      <div ref={grid} className={s.grid}>
-        <div className={`${s.tile} ${s.field}`}>
-          <Image src="/media/marka/bugday-tarlasi.webp" alt="" fill quality={88} sizes="(max-width: 960px) 100vw, 45vw" />
+    <section ref={root} className={s.purpose} aria-label={purpose.map(({ title }) => title).join(', ')}>
+      <div className={s.grid}>
+        <div className={s.ear}>
+          <Image src="/media/anasayfa/bugday-basagi.webp" width={700} height={996} unoptimized alt="" />
         </div>
-        <div className={`${s.tile} ${s.line}`}>
-          <p>{lead} <strong>{years}</strong> {middle} <strong>{partners}</strong> {end}</p>
-        </div>
-        {purpose.map(({ key, title, text }) => {
-          const art = purposeArt[key];
-          return (
-            <div key={key} className={`${s.tile} ${s[key]}`}>
-              <svg viewBox={art.box} aria-hidden>
-                {art.lines.map((d) => <path key={d} d={d} pathLength={1} />)}
-                {'faint' in art && <path className={s.faint} d={art.faint} />}
-              </svg>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </div>
-          );
-        })}
+        <p className={s.line}>{lead} <strong>{years}</strong> {middle} <strong>{partners}</strong> {end}</p>
+        {purpose.map(({ title, text }) => (
+          <div key={title}>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
