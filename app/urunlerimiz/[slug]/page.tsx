@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ProductDetail } from '@/components/product-detail';
-import { products } from '@/lib/data';
+import { bagImage, flourName, products } from '@/lib/data';
 import { productCopy } from '@/lib/product-copy';
 import { translations } from '@/lib/translations';
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const copy = productCopy.tr[slug];
 
   return {
-    title: product.name,
+    title: flourName(product, 'tr'),
     description: `${copy.text} ${translations.tr.productDetail.rows.uses}: ${copy.uses}.`,
     alternates: {
       canonical: `/urunlerimiz/${product.slug}`,
@@ -29,12 +29,10 @@ export async function generateMetadata({
         en: `/en/products/${product.slug}`,
       },
     },
-    openGraph: product.image
-      ? {
+    openGraph: {
           url: `/urunlerimiz/${product.slug}`,
-          images: [{ url: product.image, width: 1200, height: 1200, alt: product.name }],
-        }
-      : undefined,
+          images: [{ url: bagImage(product.slug, 'tr'), width: 1920, height: 1920, alt: flourName(product, 'tr') }],
+    },
   };
 }
 

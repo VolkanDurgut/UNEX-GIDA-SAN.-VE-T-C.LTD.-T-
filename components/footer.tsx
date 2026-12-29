@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { contactMapHref } from '@/lib/contact-location';
-import { mainProducts } from '@/lib/data';
+import { flourName, mainProducts } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { premiumContent, meetingHref } from '@/lib/premium-content';
 import { privacy, privacyHref } from '@/lib/privacy';
@@ -118,7 +118,7 @@ export function Footer() {
             <li><a href={UNEX_LIDAS_URL} target="_blank" rel="noopener noreferrer">{nav.groupCompany}<ArrowUpRight size={15} aria-hidden="true" /></a></li>
           </LinkColumn>
           <LinkColumn id="footer-products" title={t.products}>
-            {mainProducts.map(({ slug, name }) => <li key={slug}><Link href={productHref(slug)}>{name}</Link></li>)}
+            {mainProducts.map((flour) => <li key={flour.slug}><Link href={productHref(flour.slug)}>{flourName(flour, lang)}</Link></li>)}
             <li className={s.all}><Link href={productsHref}>{t.allProducts}<ArrowRight size={16} aria-hidden="true" /></Link></li>
           </LinkColumn>
           <div className={s.contact}>

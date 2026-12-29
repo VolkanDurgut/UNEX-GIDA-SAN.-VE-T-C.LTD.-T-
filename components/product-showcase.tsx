@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { mainProducts } from '@/lib/data';
+import { bagImage, flourName, mainProducts } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import shelf from './product-showcase.module.css';
 
@@ -62,9 +62,9 @@ export function ProductShowcase({ lang }: { lang: Lang }) {
         {mainProducts.map(product => (
           <Link key={product.slug} href={r.product + product.slug} className={shelf.product}>
             <span className={shelf.pack}>
-              <Image src={product.image} fill unoptimized alt="" />
+              <Image src={bagImage(product.slug, lang)} fill unoptimized alt="" />
             </span>
-            <span>{product.name}</span>
+            <span>{flourName(product, lang)}</span>
           </Link>
         ))}
       </div>

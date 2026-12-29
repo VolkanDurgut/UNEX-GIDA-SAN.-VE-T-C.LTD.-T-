@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, ArrowLeft, Check, AlertTriangle, Loader2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { formatSpec, products } from '@/lib/data';
+import { flourName, formatSpec, products } from '@/lib/data';
 
 import { translations, type Lang } from '@/lib/translations';
 import { QuoteVisual } from './quote-visual';
@@ -64,10 +64,12 @@ export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: Quo
   const quantityNumber = quantity ? Number(quantity) : 0;
   const quantityValid = Number.isInteger(quantityNumber) && quantityNumber > 0;
 
+  const chosen = products.find((p) => p.slug === product);
+  // Türkçe mesajda İngilizce ad da yazar; İhracat ekibi ürünü iki adla da tanır.
   const productLabel =
     product === ADVICE_VALUE
       ? t.messageAdvice
-      : (products.find((p) => p.slug === product)?.name ?? '');
+      : chosen ? flourName(chosen, lang) + (lang === 'tr' ? ` (${chosen.name})` : '') : '';
   const quantityLabel = quantityValid ? `${quantityNumber} ${t.messageUnit}` : '';
 
   const message = [
@@ -126,7 +128,7 @@ export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: Quo
 
   return (
     <>
-    <QuoteVisual product={products.find((p) => p.slug === product)} />
+    <QuoteVisual product={chosen} lang={lang} />
     <div className="wizard-form-pane quote-wizard">
       <div className="quote-brand">
         <Image src="/logo.png" alt="Unex Gıda" width={40} height={40} />
@@ -204,7 +206,7 @@ export function QuoteWizard({ lang, onClose, product: initialProduct = '' }: Quo
                             />
                             <span className="quote-option-text">
                               <span className="quote-option-head">
-                                <strong>{p.name}</strong>
+                                <strong>{flourName(p, lang)}</strong>
                                 <small>{productUse[p.slug as keyof typeof productUse]}</small>
                               </span>
                               <span className="quote-specs">

@@ -2,7 +2,7 @@ import { ArrowDown } from 'lucide-react';
 import { FlourCover, type SceneItem } from './flour-cover';
 import { ProductCompare } from './product-compare';
 import { ProductStage } from './product-stage';
-import { products } from '@/lib/data';
+import { bagImage, products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { TextReveal, Words } from './text-reveal';
 import styles from './product-listing.module.css';
@@ -15,7 +15,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
   const path = lang === 'tr' ? '/urunlerimiz/' : '/en/products/';
   const items: SceneItem[] = order.map((key) => {
     const { slug } = products.find((product) => product.slug === `${key}-flour`)!;
-    return { slug, src: `/media/urunler/un/${slug}.webp`, href: path + slug };
+    return { slug, src: bagImage(slug, lang, 'un'), href: path + slug };
   });
 
   return (

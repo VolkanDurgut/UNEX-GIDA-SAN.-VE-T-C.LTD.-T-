@@ -6,7 +6,7 @@ import { ExportCover } from './export-cover';
 import { ExportQuote } from './export-quote';
 import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
-import { formatSpec, products, type Product } from '@/lib/data';
+import { bagImage, flourName, formatSpec, products, type Product } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { LiveRoutes } from './live-routes';
 import styles from './export-page.module.css';
@@ -17,14 +17,16 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
   const uses: Record<string, string> = translations[lang].productUse;
   const specLabels: Record<string, string> = tr ? {} : translations.en.specLabels;
 
-  const card = ({ slug, name, image, specs, food }: Product) => (
+  const card = (flour: Product) => {
+    const { slug, specs, food } = flour;
+    return (
     <>
       <span className={styles.visual}>
         <span className={styles.food}><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill sizes="(max-width: 1100px) 34vw, 240px" /></span>
-        <span className={styles.bag}><Image src={image} alt="" fill sizes="(max-width: 1100px) 48vw, 340px" /></span>
+        <span className={styles.bag}><Image src={bagImage(slug, lang)} alt="" fill sizes="(max-width: 1100px) 48vw, 340px" /></span>
       </span>
       <span className={styles.info}>
-        <strong>{name}</strong>
+        <strong>{flourName(flour, lang)}</strong>
         <small>{uses[slug]}</small>
       </span>
       <span className={styles.specs}>
@@ -34,7 +36,8 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
         <span className={styles.spec}><span>{t.bag}</span><b>{t.bagValue}</b></span>
       </span>
     </>
-  );
+    );
+  };
 
   return (
     <main className={`page-main ${styles.page}`}>

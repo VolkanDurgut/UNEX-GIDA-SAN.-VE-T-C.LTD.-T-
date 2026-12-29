@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { formatSpec, products, type Product } from '@/lib/data';
+import { bagImage, flourName, formatSpec, products, type Product } from '@/lib/data';
 import { productCopy } from '@/lib/product-copy';
 import { translations, type Lang } from '@/lib/translations';
 import { ExportQuote } from './export-quote';
@@ -26,10 +26,11 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
   const base = lang === 'en' ? '/en/products' : '/urunlerimiz';
   const index = products.indexOf(product);
   const related = [1, 2, 3, 4].map((step) => products[(index + step) % products.length]);
-  const scene = [{ slug: product.slug, src: `/media/urunler/un/${product.slug}.webp` }, { slug: product.food, src: `/media/urunler/yemek/${product.food}.webp`, food: true }];
+  const scene = [{ slug: product.slug, src: bagImage(product.slug, lang, 'un') }, { slug: product.food, src: `/media/urunler/yemek/${product.food}.webp`, food: true }];
 
   const whole = product.slug === 'whole-wheat-flour';
   const rows: [string, string][] = [
+    ...(lang === 'tr' ? [['İngilizce adı', product.name]] as [string, string][] : []),
     [d.rows.uses, copy.uses],
     [d.rows.type, whole ? d.typeWhole : d.type],
     [d.rows.storage, d.storage],
@@ -48,7 +49,7 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
     <main className="page-main">
       <FlourCover scene="urun" items={{ wide: scene, tall: scene }}>
         <Link className={styles.back} href={base}><ArrowLeft size={16} aria-hidden="true" />{t.nav.products}</Link>
-        <h1 className="ph-hero-title">{product.name}</h1>
+        <h1 className="ph-hero-title">{flourName(product, lang)}</h1>
         <p>{uses[product.slug]}</p>
         <ExportQuote lang={lang} product={product.slug} />
       </FlourCover>
@@ -102,18 +103,21 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
         <div className="container">
           <h2 id="related-products" className={listing.heading}>{d.relatedTitle} <em>{d.relatedTitleEm}</em></h2>
           <RevealGroup className={styles.relatedGrid}>
-            {related.map(({ slug, name, food, image }) => (
+            {related.map((flour) => {
+              const { slug, food } = flour;
+              return (
               <RevealItem key={slug}>
                 <Link href={`${base}/${slug}`}>
                   <span className={styles.pair}>
-                    <span><Image src={image} alt="" fill sizes="(max-width: 700px) 40vw, 260px" /></span>
+                    <span><Image src={bagImage(slug, lang)} alt="" fill sizes="(max-width: 700px) 40vw, 260px" /></span>
                     <span><Image src={`/media/urunler/yemek/${food}.webp`} alt="" fill sizes="(max-width: 700px) 32vw, 190px" /></span>
                   </span>
-                  <strong>{name}</strong>
+                  <strong>{flourName(flour, lang)}</strong>
                   <small>{uses[slug]}</small>
                 </Link>
               </RevealItem>
-            ))}
+              );
+            })}
           </RevealGroup>
           <Reveal className={styles.closing}>
             <h2 className={listing.heading}>{d.closingTitle} <em>{d.closingTitleEm}</em></h2>

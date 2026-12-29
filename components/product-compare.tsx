@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { formatSpec, products } from '@/lib/data';
+import { flourName, formatSpec, products } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
 import { Reveal } from './motion-primitives';
 import { ExportQuote } from './export-quote';
@@ -53,7 +53,7 @@ export function ProductCompare({ lang }: { lang: Lang }) {
               <tbody>
                 {products.map((product) => (
                   <tr key={product.slug}>
-                    <th scope="row"><Link href={path + product.slug}>{product.name}</Link></th>
+                    <th scope="row"><Link href={path + product.slug}>{flourName(product, lang)}</Link></th>
                     <td>{uses[product.slug]}</td>
                     {labels.map((label) => {
                       const value = product.specs.find(([name]) => name === label)?.[1];
