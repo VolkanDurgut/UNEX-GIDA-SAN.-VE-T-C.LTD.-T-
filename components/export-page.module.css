@@ -9,8 +9,8 @@
 .story strong { font-weight: 600; color: var(--navy); }
 .story, .routes { position: relative; z-index: 1; }
 .routes { overflow: hidden; border-radius: var(--ph-radius) 0 0 var(--ph-radius); }
-.routes img { display: block; width: 100%; height: auto; transition: scale .9s var(--ease-out); }
-.routes:hover img { scale: 1.06; }
+.routes > div { transition: scale .9s var(--ease-out); }
+.routes:hover > div { scale: 1.06; }
 /* Kaydırdıkça alttan yükselen çizgi yazı (süs; metin değildir). */
 .word { position: absolute; left: 50%; bottom: -.02em; translate: -50% 0; font: 700 clamp(5rem, 18.5vw, 22rem)/1 var(--font-poppins), sans-serif; letter-spacing: -.04em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px #10294c26; pointer-events: none; user-select: none; }
 .range { padding-block: clamp(3rem, 6vw, 6rem); background: linear-gradient(var(--ph-sand), white); }
@@ -54,4 +54,4 @@ a.product:hover { box-shadow: 0 40px 70px -40px #10294c99, 0 0 0 1px var(--gold)
   .product { padding: 12px; border-radius: 18px; }
   .info small, .spec { font-size: 12.5px; }
 }
-@media (prefers-reduced-motion: reduce) { .routes img, .visual img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .routes > div, .visual img { transition: none; } }

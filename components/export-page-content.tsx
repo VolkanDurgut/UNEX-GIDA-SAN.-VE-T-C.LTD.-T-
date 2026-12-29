@@ -8,6 +8,7 @@ import { ShipmentJourney } from './shipment-journey';
 import { ShipmentScene } from './shipment-scene';
 import { formatSpec, products, type Product } from '@/lib/data';
 import { translations, type Lang } from '@/lib/translations';
+import { LiveRoutes } from './live-routes';
 import styles from './export-page.module.css';
 
 export function ExportPageContent({ lang }: { lang: Lang }) {
@@ -53,7 +54,7 @@ export function ExportPageContent({ lang }: { lang: Lang }) {
           ))}
         </RevealGroup>
         <div className={styles.routes}>
-          <Image src="/media/ihracat/ihracat-hatlari.webp" width={2200} height={1474} unoptimized alt={t.photoAlt} />
+          <LiveRoutes alt={t.photoAlt} />
         </div>
         <span className={styles.word} aria-hidden="true">{nav.export}</span>
       </section>
