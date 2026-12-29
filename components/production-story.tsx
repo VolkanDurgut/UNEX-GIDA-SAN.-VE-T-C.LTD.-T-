@@ -7,6 +7,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight } from 'lucide-react';
 import type { Lang } from '@/lib/translations';
 import { premiumContent } from '@/lib/premium-content';
+import { Prose, TextReveal, Words } from './text-reveal';
 import styles from './production-story.module.css';
 
 export function ProductionStory({ lang }: { lang: Lang }) {
@@ -28,15 +29,15 @@ export function ProductionStory({ lang }: { lang: Lang }) {
               alt={en ? 'Control room overlooking the roller mills' : 'Vals salonuna bakan kontrol odası'} />
           </motion.div>
         </div>
-        <div className={styles.copy}>
+        <TextReveal className={styles.copy}>
           <p className={styles.label}>{production.eyebrow}</p>
-          <h2 id="mill-title">{production.title} <em>{production.titleEm}</em></h2>
-          <p>{production.text}</p>
+          <h2 id="mill-title"><Words>{production.title}</Words> <em><Words gold from={production.title.split(' ').length}>{production.titleEm}</Words></em></h2>
+          <p><Prose>{production.text}</Prose></p>
           <Link href={en ? '/en/factory-tour' : '/fabrika-turu'}>
             {production.cta}
             <ArrowRight size={18} aria-hidden />
           </Link>
-        </div>
+        </TextReveal>
       </div>
     </section>
   );

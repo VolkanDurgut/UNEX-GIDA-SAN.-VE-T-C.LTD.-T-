@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DURATION, EASE } from '@/lib/motion';
+import { TextReveal } from './text-reveal';
 import s from './chairman-stage.module.css';
 
 /**
@@ -40,7 +41,9 @@ export function ChairmanStage({ name, role, label, letter = false, children }: {
           <motion.span className={s.desk} aria-hidden {...enter({ scaleX: 0 }, { scaleX: 1 }, 0)} />
           <p className={s.name}><strong>{name}</strong>{role}</p>
         </div>
-        <motion.div className={s.copy} {...enter({ y: 28, opacity: 0 }, { y: 0, opacity: 1 }, 0.3)}>{children}</motion.div>
+        {letter
+          ? <motion.div className={s.copy} {...enter({ y: 28, opacity: 0 }, { y: 0, opacity: 1 }, 0.3)}>{children}</motion.div>
+          : <TextReveal className={s.copy}>{children}</TextReveal>}
       </div>
     </motion.section>
   );

@@ -17,7 +17,7 @@
   font: 600 clamp(42px, 4.7vw, 80px)/1.04 var(--font-poppins), sans-serif;
   letter-spacing: -.06em;
 }
-.copy span { display: block; color: var(--gold); }
+.copy h2 em { display: block; color: var(--gold); }
 .copy p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.55; max-width: 23em; margin-top: 28px; text-wrap: pretty; }
 .scene { position: relative; aspect-ratio: 1.16; pointer-events: none; }
 .scene > div {

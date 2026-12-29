@@ -3,6 +3,7 @@
 import { useId, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import type { Lang } from '@/lib/translations';
+import { Prose, TextReveal, Words } from './text-reveal';
 import styles from './milling-story.module.css';
 
 export function MillingStory({ lang }: { lang: Lang }) {
@@ -20,12 +21,12 @@ export function MillingStory({ lang }: { lang: Lang }) {
   return (
     <section ref={section} className={styles.story} aria-labelledby={id}>
       <div className={styles.inner}>
-        <div className={styles.copy}>
+        <TextReveal className={styles.copy}>
           {/* Kullanıcının metni (27.12.2026); aynen kullanılır. */}
-          <h2 id={id}>{en ? 'The Right Wheat,' : 'Doğru Buğday,'} <span>{en ? 'Consistent Quality' : 'Tutarlı Kalite'}</span></h2>
-          <p>{en ? 'Drawing on our experience in the grain trade, we select the right wheat for each type of flour. We then use modern milling technology to process wheat blends prepared for our customers’ production needs.'
-            : 'Tahıl ticaretindeki deneyimimizle, her un çeşidi için uygun buğdayı seçiyoruz. Müşterilerimizin üretim ihtiyaçlarına göre hazırladığımız buğday harmanlarını, modern değirmencilik teknolojisiyle işliyoruz.'}</p>
-        </div>
+          <h2 id={id}><Words>{en ? 'The Right Wheat,' : 'Doğru Buğday,'}</Words> <em><Words gold from={2}>{en ? 'Consistent Quality' : 'Tutarlı Kalite'}</Words></em></h2>
+          <p><Prose>{en ? 'Drawing on our experience in the grain trade, we select the right wheat for each type of flour. We then use modern milling technology to process wheat blends prepared for our customers’ production needs.'
+            : 'Tahıl ticaretindeki deneyimimizle, her un çeşidi için uygun buğdayı seçiyoruz. Müşterilerimizin üretim ihtiyaçlarına göre hazırladığımız buğday harmanlarını, modern değirmencilik teknolojisiyle işliyoruz.'}</Prose></p>
+        </TextReveal>
         <div className={styles.scene} aria-hidden="true">
           <motion.div className={styles.rear} style={{ x: still ? 0 : rear }} />
           <motion.div className={styles.grain} style={{ y: still ? 0 : grain }} />

@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
+import { Prose, TextReveal, Words } from './text-reveal';
 import s from './home-story.module.css';
 
 /** Sayı ekrana girince sayar. Görünmez son değer yeri sabit tutar; ekran okuyucu yalnızca son değeri duyar. */
@@ -41,10 +42,10 @@ export function HomeStory({ lang }: { lang: Lang }) {
   const { paragraphs, figures, photoAlt } = home.story;
   return (
     <section id="about-story" className={s.story} aria-labelledby="about-story-title">
-      <div className={s.copy}>
-        <h2 id="about-story-title">{about.sectionTitle} <em>{about.sectionTitleEm}</em></h2>
-        {paragraphs.map((text) => <p key={text}>{text}</p>)}
-      </div>
+      <TextReveal className={s.copy}>
+        <h2 id="about-story-title"><Words>{about.sectionTitle}</Words> <em><Words gold from={about.sectionTitle.split(' ').length}>{about.sectionTitleEm}</Words></em></h2>
+        {paragraphs.map((text) => <p key={text}><Prose>{text}</Prose></p>)}
+      </TextReveal>
       <div className={s.photo}>
         <Image src="/media/anasayfa/tesis-gunduz.webp" width={3840} height={2440} quality={88} sizes="(max-width: 700px) 150vw, 1440px" alt={photoAlt} />
       </div>

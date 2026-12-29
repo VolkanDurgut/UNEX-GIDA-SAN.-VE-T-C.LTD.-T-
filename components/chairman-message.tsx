@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { translations, type Lang } from '@/lib/translations';
 import { ChairmanStage } from './chairman-stage';
+import { Prose, Words } from './text-reveal';
 import s from './chairman-message.module.css';
 
 /** Ana sayfadaki kısa hâl: mesajın ilk paragrafı ve tamamına giden bağlantı. */
@@ -10,9 +11,9 @@ export function HomeChairman({ lang }: { lang: Lang }) {
   const t = translations[lang].about.message;
   return (
     <ChairmanStage name={t.name} role={t.role} label={`${t.title} ${t.titleEm}`}>
-      <h2>{t.title} <em>{t.titleEm}</em></h2>
+      <h2><Words>{t.title}</Words> <em><Words gold from={t.title.split(' ').length}>{t.titleEm}</Words></em></h2>
       <h3>{t.lead}</h3>
-      <p>{t.paragraphs[0]}</p>
+      <p><Prose>{t.paragraphs[0]}</Prose></p>
       <Link href={lang === 'tr' ? '/baskanin-mesaji' : '/en/chairmans-message'} className="ph-link">{t.more}<ArrowRight size={17} aria-hidden /></Link>
     </ChairmanStage>
   );

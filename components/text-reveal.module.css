@@ -1,0 +1,26 @@
+/* Yazı animasyonu. Bekleme/giriş durumunu lib/use-arrive.ts yazar; durum yoksa metin olduğu gibi görünür. */
+.word { display: inline-block; }
+.word > span { display: inline-block; }
+.block[data-arrive] .word { clip-path: inset(-.16em -.12em -.2em); }
+.block[data-arrive='wait'] .word > span { transform: translateY(135%) rotate(5deg); }
+.block[data-arrive='in'] .word > span { animation: rise 1.05s var(--ease-out) calc(var(--i) * 85ms) backwards; transform-origin: 0 100%; }
+/* Altın kelimelerden soldan sağa bir kez geçen ışık. */
+.block[data-arrive='in'] .word > .gold {
+  color: transparent;
+  background: linear-gradient(105deg, var(--gold) 42%, var(--gold-light) 50%, var(--gold) 58%) 100% 0 / 320% 100%;
+  background-clip: text;
+  animation: rise 1.05s var(--ease-out) calc(var(--i) * 85ms) backwards, shine 1.5s ease-in-out calc(.75s + var(--i) * 120ms) both;
+  /* Zemin kırpması harflerin üst ve alt uzantılarını kesmesin. */
+  padding-block: .16em .2em;
+  margin-block: -.16em -.2em;
+}
+.block[data-arrive='wait'] .ink { opacity: 0; }
+.block[data-arrive='in'] .ink { animation: ink .7s ease-out calc(.35s + var(--i) * 16ms) backwards; }
+.block[data-arrive='wait'] > :is(h3, a, p:first-child, span:first-child) { opacity: 0; }
+.block[data-arrive='in'] > :is(h3, a, p:first-child, span:first-child) { animation: lift .9s var(--ease-out) var(--at, .3s) backwards; }
+.block[data-arrive='in'] > a { --at: .7s; }
+.block[data-arrive='in'] > :is(p:first-child, span:first-child) { --at: 0s; }
+@keyframes rise { from { transform: translateY(135%) rotate(5deg); } }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes ink { from { opacity: 0; } }
+@keyframes lift { from { opacity: 0; transform: translateY(26px); } }
