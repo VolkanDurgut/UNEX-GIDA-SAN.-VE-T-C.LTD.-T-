@@ -22,8 +22,8 @@ export function Prose({ children }: { children: string }) {
 }
 
 /** Yazı bloğu: ekrana girince başlığın kelimeleri satırın altından yükselir, ardından paragraf ve bağlantı gelir. */
-export function TextReveal({ className, children }: { className?: string; children: ReactNode }) {
+export function TextReveal({ className, eager, children }: { className?: string; eager?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  useArrive(ref);
+  useArrive(ref, 20, undefined, eager);
   return <div ref={ref} className={`${s.block} ${className ?? ''}`}>{children}</div>;
 }

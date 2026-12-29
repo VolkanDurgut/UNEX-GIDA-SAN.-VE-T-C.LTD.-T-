@@ -1,0 +1,8 @@
+/* Dönen haneler: her hücre son rakamın genişliğindedir, bu yüzden bitince yazı kaymaz. */
+.root { position: relative; display: inline-block; white-space: nowrap; font-kerning: none; }
+.root[data-arrive='wait'] > span { opacity: 0; }
+.root:has(.reel) > span:first-child { opacity: 0; }
+.reel { position: absolute; left: 0; top: 0; clip-path: inset(0 -1em); pointer-events: none; user-select: none; }
+.reel > span { position: relative; display: inline-block; }
+.reel > .cell { color: transparent; }
+.cell > span { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: pre; text-align: center; color: var(--ink, var(--navy)); }

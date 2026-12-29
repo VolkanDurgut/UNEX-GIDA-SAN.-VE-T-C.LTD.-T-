@@ -7,7 +7,7 @@
 /* Altın kelimelerden soldan sağa bir kez geçen ışık. */
 .block[data-arrive='in'] .word > .gold {
   color: transparent;
-  background: linear-gradient(105deg, var(--gold) 42%, var(--gold-light) 50%, var(--gold) 58%) 100% 0 / 320% 100%;
+  background: linear-gradient(105deg, var(--tone, var(--gold)) 42%, var(--flash, var(--gold-light)) 50%, var(--tone, var(--gold)) 58%) 100% 0 / 320% 100%;
   background-clip: text;
   animation: rise 1.05s var(--ease-out) calc(var(--i) * 85ms) backwards, shine 1.5s ease-in-out calc(.75s + var(--i) * 120ms) both;
   /* Zemin kırpması harflerin üst ve alt uzantılarını kesmesin. */
@@ -16,9 +16,9 @@
 }
 .block[data-arrive='wait'] .ink { opacity: 0; }
 .block[data-arrive='in'] .ink { animation: ink .7s ease-out calc(.35s + var(--i) * 16ms) backwards; }
-.block[data-arrive='wait'] > :is(h3, a, p:first-child, span:first-child) { opacity: 0; }
-.block[data-arrive='in'] > :is(h3, a, p:first-child, span:first-child) { animation: lift .9s var(--ease-out) var(--at, .3s) backwards; }
-.block[data-arrive='in'] > a { --at: .7s; }
+.block[data-arrive='wait'] > :is(h3, a, div, button, p:first-child, span:first-child) { opacity: 0; }
+.block[data-arrive='in'] > :is(h3, a, div, button, p:first-child, span:first-child) { animation: lift .9s var(--ease-out) var(--at, .3s) backwards; }
+.block[data-arrive='in'] > :is(a, div, button) { --at: .7s; }
 .block[data-arrive='in'] > :is(p:first-child, span:first-child) { --at: 0s; }
 @keyframes rise { from { transform: translateY(135%) rotate(5deg); } }
 @keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
