@@ -32,10 +32,26 @@
   text-align: center;
   cursor: pointer;
   box-shadow: 0 26px 54px -38px #10294c73, 0 0 0 1px #10294c1c;
-  transition: box-shadow .3s;
 }
 .grid button:hover { box-shadow: 0 30px 50px -30px #10294c8c, 0 0 0 1px #b5761b80; }
 .grid button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+/* Yelpaze: belgeler ortada tek deste gibi durur, bölüm gelince bir el gibi açılıp yerlerine dizilir. */
+.grid[data-arrive='wait'] li { opacity: 0; }
+.grid[data-arrive='in'] li { transform-origin: 50% 118%; animation: fan 1.75s both calc(var(--n) * 40ms); }
+@keyframes fan {
+  from { transform: translate(var(--x), calc(var(--y) + 90px)) rotate(calc(var(--k) * 1.5deg)) scale(.92); opacity: 0; animation-timing-function: var(--ease-out); }
+  26% { transform: translate(var(--x), var(--y)) rotate(calc(var(--k) * 2deg)); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  58% { transform: translate(calc(var(--x) * .74), var(--y)) rotate(calc(var(--k) * 11deg)); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .15, 1); }
+  to { transform: none; opacity: 1; }
+}
+/* Üzerine gelinen belge öne çıkar, ötekiler hafifçe geri çekilir. */
+.grid li { position: relative; }
+.grid button { transition: translate .5s var(--ease-out), scale .5s var(--ease-out), box-shadow .3s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grid li:hover { z-index: 1; }
+  .grid:has(button:hover) button { scale: .97; }
+  .grid:has(button:hover) button:hover { translate: 0 -14px; scale: 1.05; }
+}
 .paper { position: relative; width: 100%; aspect-ratio: 1 / 1.414; margin-bottom: 14px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--sand-line); }
 .paper img { object-fit: cover; transition: scale .9s var(--ease-out); }
 .grid button:hover .paper img { scale: 1.1; }

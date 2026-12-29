@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 import { certificates } from '@/lib/data';
+import { useArrive } from '@/lib/use-arrive';
 import type { Lang } from '@/lib/translations';
 import s from './certificate-gallery.module.css';
 
@@ -14,10 +15,25 @@ const text = {
 
 const fileOf = (file: string) => `/media/belgeler/${file}.webp`;
 
+/** Yelpaze: her kartın, ilk satırın ortasındaki desteye uzaklığı bir kez ölçülür. */
+function stack(list: HTMLElement) {
+  const cards = [...list.children] as HTMLElement[];
+  const top = cards[0].offsetTop;
+  cards.forEach((card, i) => {
+    const k = i - (cards.length - 1) / 2;
+    card.style.setProperty('--x', `${(list.clientWidth - card.offsetWidth) / 2 - (card.offsetLeft - list.offsetLeft)}px`);
+    card.style.setProperty('--y', `${top - card.offsetTop}px`);
+    card.style.setProperty('--k', `${k}`);
+    card.style.setProperty('--n', `${Math.abs(k)}`);
+  });
+}
+
 /** Belge kartları; tıklanınca belge büyük açılır (Esc, ok tuşları ve dışarı tıklama çalışır).
  *  `files` verilirse yalnızca o belgeler, yatay satırlar hâlinde listelenir; büyük görünümde hepsi gezilir. */
 export function CertificateGallery({ lang, files }: { lang: Lang; files?: string[] }) {
   const t = text[lang];
+  const list = useRef<HTMLUListElement>(null);
+  useArrive(list, 30, files ? undefined : stack);
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const isOpen = index !== null;
@@ -45,7 +61,7 @@ export function CertificateGallery({ lang, files }: { lang: Lang; files?: string
 
   return (
     <>
-      <ul className={files ? s.rows : s.grid}>
+      <ul ref={list} className={files ? s.rows : s.grid}>
         {certificates.map((certificate, i) => (!files || files.includes(certificate.file)) && (
           <li key={certificate.file}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`${titleOf(certificate)}, ${t.open}`}>
