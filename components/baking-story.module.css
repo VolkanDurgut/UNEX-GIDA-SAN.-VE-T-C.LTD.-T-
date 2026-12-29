@@ -20,28 +20,23 @@
 .copy h2 em { display: block; color: var(--gold); }
 .copy p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.55; max-width: 23em; margin-top: 28px; text-wrap: pretty; }
 .scene { position: relative; aspect-ratio: 1.16; pointer-events: none; }
-.scene > div {
+.scene > div:where(:not(.pour)) {
   position: absolute;
   aspect-ratio: 1;
   background: url(/media/anasayfa/hamurdan-lezzete.webp) no-repeat;
   background-size: 200% 200%;
   filter: drop-shadow(2px 12px 11px #50280135);
 }
-.scene .trail {
-  top: -38%; left: -55%; width: 101%; aspect-ratio: 2;
-  background: url(/media/anasayfa/un-parcaciklari.webp) center/contain no-repeat;
-  scale: -1 1;
-  rotate: 10deg;
-  opacity: .62;
-  mask-image: radial-gradient(ellipse closest-side, black 42%, transparent);
-}
+.scene .pour { position: absolute; top: -56%; left: -42%; width: 92%; }
+.fill { width: 100%; }
 .scene .pizza { width: 58%; right: 0; top: 11%; background-position: right top; }
 .scene .loaf { width: 53%; left: 1%; top: 0; background-position: left top; rotate: -16deg; }
 .scene .pasta { width: 38%; right: 6%; bottom: 0; background-position: right bottom; }
 .scene .pastry { width: 46%; left: 17%; bottom: -1%; background-position: left bottom; rotate: 8deg; }
 @media (max-width: 760px) {
   .inner { display: flex; flex-direction: column-reverse; gap: 42px; align-items: stretch; }
-  .scene .trail { left: -9%; top: -37%; width: 85%; }
+  .scene .pour { left: 2%; top: -38%; width: 62%; }
   .copy h2 { font-size: clamp(36px, 10.4vw, 64px); }
   .copy p { margin-top: 18px; }
 }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .scene > :is(.pizza, .loaf, .pasta, .pastry) { transform: none !important; opacity: 1 !important; } }

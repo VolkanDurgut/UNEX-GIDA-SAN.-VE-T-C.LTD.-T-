@@ -13,18 +13,10 @@
   align-items: center;
   padding-top: clamp(120px, 13vw, 200px);
 }
-.art { position: relative; aspect-ratio: 1.5; pointer-events: none; }
-.art > div { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
-.trail {
-  width: 100%;
-  height: 75%;
-  top: -61%;
-  left: 46%;
-  rotate: -10deg;
-  background-image: url(/media/anasayfa/un-parcaciklari.webp);
-  filter: drop-shadow(0 14px 18px #85674020);
-  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
-}
+.art { position: relative; z-index: 1; aspect-ratio: 1.5; pointer-events: none; }
+.art > div:where(:not(.pour)) { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.pour { position: absolute; top: -116%; left: 22%; width: 138%; }
+.fill { width: 100%; }
 .dough {
   inset: 0;
   background-image: url(/media/anasayfa/hamur.webp);
@@ -35,12 +27,11 @@
   bottom: -4%;
   width: 52%;
   height: 35%;
-  opacity: .75;
   background-image: url(/media/anasayfa/un-parcaciklari.webp);
   scale: -1 1;
   rotate: -12deg;
 }
-.copy { position: relative; color: var(--navy); }
+.copy { position: relative; z-index: 1; color: var(--navy); }
 .copy h2 {
   font: 600 clamp(42px, 4.7vw, 80px)/1.04 var(--font-poppins), sans-serif;
   letter-spacing: -.06em;
@@ -51,8 +42,9 @@
 @media (min-width: 860px) { .copy h2 em { white-space: nowrap; } }
 @media (max-width: 760px) {
   .inner { display: block; padding-top: 23vw; }
-  .trail { width: 79%; left: 17%; top: -62%; rotate: -35deg; }
+  .pour { width: 134%; left: -8%; top: -124%; }
   .copy { margin-top: 32px; }
   .copy h2 { font-size: clamp(36px, 10.4vw, 64px); }
   .copy p { margin-top: 18px; max-width: 26em; }
 }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .art :is(.dough, .flour) { transform: none !important; opacity: 1 !important; } }

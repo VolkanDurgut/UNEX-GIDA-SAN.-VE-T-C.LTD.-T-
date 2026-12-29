@@ -55,7 +55,8 @@
 .scene .dust {
   width: 90%; height: 43%; left: 10%; bottom: -12%;
   background-image: url(/media/anasayfa/un-parcaciklari.webp);
-  filter: drop-shadow(0 12px 14px #77614135);
+  /* Alt kenar, bir sonraki bölümün zemininde kesilmeden dağılır. */
+  mask-image: linear-gradient(#000 48%, transparent 70%);
 }
 @media (max-width: 760px) {
   .inner { display: block; padding: 106px 0 40px; }

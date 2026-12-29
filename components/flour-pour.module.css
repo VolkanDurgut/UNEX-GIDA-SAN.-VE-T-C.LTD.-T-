@@ -1,0 +1,7 @@
+.frame { pointer-events: none; }
+/* Çerçevenin yumuşak alt kenarı unun ucudur; bittiğinde görselin altında kalması için görselden uzundur. */
+.wipe { height: 125%; overflow: hidden; mask-image: linear-gradient(#000 80%, transparent); will-change: transform; }
+.hold { height: 100%; will-change: transform; }
+.hold img { display: block; width: 100%; height: auto; }
+.grains { position: absolute; inset: 0; will-change: transform; }
+@media (prefers-reduced-motion: reduce), (scripting: none) { :is(.wipe, .hold, .grains) { transform: none !important; opacity: 1 !important; } }
