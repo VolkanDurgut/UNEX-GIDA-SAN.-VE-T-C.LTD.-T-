@@ -40,15 +40,28 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
           <section className={s.directory} id="contact-directory" aria-labelledby="contact-directory-title">
             <TextReveal eager><h2 id="contact-directory-title"><Words>{t.departmentsTitle}</Words> <em><Words gold from={t.departmentsTitle.split(' ').length}>{t.departmentsTitleEm}</Words></em></h2></TextReveal>
             <Arrive className={s.departments} eager><ul>
-              {departmentOrder.map((i) => t.departments[i]).map(({ label, email, phone, phoneHref }, i) => (
+              {departmentOrder.map((i) => t.departments[i]).map((department, i) => {
+                const { label, email, phone, phoneHref } = department;
+                const person = 'person' in department ? department.person : null;
+                return (
                 <li key={email} style={{ '--i': i } as CSSProperties}>
                   <h3>{label}</h3>
                   <p>
                     <a href={phoneHref}><RollingText value={phone} delay={i * 160} eager /></a>
                     <a href={`mailto:${email}`}>{email}</a>
                   </p>
+                  {person && (
+                    <>
+                      <h4>{person.name}</h4>
+                      <p>
+                        <a href={person.phoneHref}><RollingText value={person.phone} delay={i * 160 + 160} eager /></a>
+                        <a href={`mailto:${person.email}`}>{person.email}</a>
+                      </p>
+                    </>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ul></Arrive>
           </section>
         )}
