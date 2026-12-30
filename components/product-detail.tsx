@@ -47,7 +47,7 @@ export function ProductDetail({ product, lang }: { product: Product; lang: Lang 
 
   return (
     <main className="page-main">
-      <FlourCover scene="urun" items={{ wide: scene, tall: scene }}>
+      <FlourCover scene="urun" items={scene}>
         <Link className={styles.back} href={base}><ArrowLeft size={16} aria-hidden="true" />{t.nav.products}</Link>
         <h1 className="ph-hero-title">{flourName(product, lang)}</h1>
         <p>{uses[product.slug]}</p>

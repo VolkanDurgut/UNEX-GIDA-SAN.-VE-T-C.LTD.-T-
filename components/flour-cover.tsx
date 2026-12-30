@@ -13,17 +13,21 @@ export type SceneItem = { slug: string; src: string; href?: string; food?: boole
 type FlourCoverProps = {
   /** `liste`: 16 un bir arada; `urun`: tek çuval ve yanında o unla yapılan ürün. */
   scene: FlourSceneName;
-  /** Sahnedeki sırayla (arkadan öne, soldan sağa); yatay ve dikey düzen için ayrı ayrı. */
-  items: { wide: SceneItem[]; tall: SceneItem[] };
+  /** Sahnedeki sırayla (arkadan öne, soldan sağa); bütün düzenlerde aynıdır. */
+  items: SceneItem[];
   children: ReactNode;
 };
 
+type Layout = 'wide' | 'middle' | 'tall';
+const files: Record<Layout, string> = { wide: '', middle: '-orta', tall: '-dikey' };
+
 /** Un manzarası kapağı: gün doğarken çuvallar unun içinden yükselir. Yazı hareketsizdir.
+ *  Ekranın oranına göre üç dizilişten biri görünür; sahne, çuvalların hepsi menü ile yazı arasına sığacak kadar büyür.
  *  Zemin görseli ve maskeler aynı sahneden üretildi; maske, çuvalın una gömülen kısmını saklar. */
 export function FlourCover({ scene, items, children }: FlourCoverProps) {
   const cover = useRef<HTMLElement>(null);
   const { skipNextTransitionRef } = useTransition();
-  const bag = scene === 'urun' ? items.wide[0].slug : '';
+  const bag = scene === 'urun' ? items[0].slug : '';
 
   // Ürünlerimiz sayfasından uçarak gelen çuval, buradaki yerine iner (lib/flying-bag.ts).
   useLayoutEffect(() => {
@@ -45,19 +49,19 @@ export function FlourCover({ scene, items, children }: FlourCoverProps) {
     return () => clearTimeout(timer);
   }, []);
 
-  const stage = (layout: 'wide' | 'tall') => {
-    const name = layout === 'wide' ? scene : `${scene}-dikey` as const;
-    const { rows } = flourScenes[name];
+  const stage = (layout: Layout) => {
+    const name = `${scene}${files[layout]}` as keyof typeof flourScenes;
+    const { rows, ratio, base, wide, high } = flourScenes[name];
     const file = (part = '') => `url(/media/urunler/un/${name}${part}.webp)`;
     const starts = rows.map((_, r) => rows.slice(0, r).reduce((sum, row) => sum + row.length, 0));
     return (
-      <div className={`${styles.stage} ${styles[layout]}`} style={{ backgroundImage: file(), '--base': flourScenes[name].base } as CSSProperties}>
+      <div className={`${styles.stage} ${styles[layout]}`} style={{ backgroundImage: file(), '--ratio': ratio, '--base': base, '--wide': wide, '--high': high } as CSSProperties}>
         {rows.map((row, r) => (
           <div key={r} className={styles.row} style={{ maskImage: file(`-${r + 1}`) }}>
             {row.map(([x, bottom, width], i) => {
-              const item = items[layout][starts[r] + i];
+              const item = items[starts[r] + i];
               const style = { left: `${x}%`, bottom: `${100 - bottom}%`, width: `${width}%`, '--delay': `${.35 + r * .32 + Math.abs(i - (row.length - 1) / 2) * .09}s` } as CSSProperties;
-              const image = <Image src={item.src} alt="" width={item.food ? 1000 : 770} height={item.food ? 800 : 1160} sizes={layout === 'wide' ? `${Math.ceil(width)}vw` : `${Math.ceil(width * 1.1)}vw`} />;
+              const image = <Image src={item.src} alt="" width={item.food ? 1000 : 770} height={item.food ? 800 : 1160} sizes={scene === 'urun' && layout === 'wide' ? `(max-aspect-ratio: 5/4) ${Math.ceil(width * 4)}vw, ${Math.ceil(width * 2)}vw` : `${Math.ceil(width / wide)}vw`} />;
               const className = `${styles.item} ${item.food ? styles.food : ''}`;
               return item.href
                 ? (
@@ -82,9 +86,10 @@ export function FlourCover({ scene, items, children }: FlourCoverProps) {
   };
 
   return (
-    <section ref={cover} className={`page-hero ph-hero ph-hero-g2 inner-hero ${styles.cover}`}>
+    <section ref={cover} className={`page-hero ph-hero ph-hero-g2 inner-hero ${styles.cover} ${styles[scene]}`}>
       <div className={styles.scene} aria-hidden="true">
         {stage('wide')}
+        {scene === 'liste' && stage('middle')}
         {stage('tall')}
         <div className={styles.night} />
       </div>

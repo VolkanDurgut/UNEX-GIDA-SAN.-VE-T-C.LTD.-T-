@@ -20,7 +20,7 @@ export function ProductListing({ lang }: { lang: Lang }) {
 
   return (
     <main className="page-main">
-      <FlourCover scene="liste" items={{ wide: items, tall: items }}>
+      <FlourCover scene="liste" items={items}>
         <h1 className="ph-hero-title">{t.products.title}</h1>
         <p>{t.products.text}</p>
         <a className="ph-btn ph-btn-gold" href="#product-range">{t.home.hero.cta} <ArrowDown size={18} aria-hidden="true" /></a>
