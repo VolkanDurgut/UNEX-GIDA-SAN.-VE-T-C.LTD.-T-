@@ -1255,7 +1255,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   yazısı denendi, kullanıcı kaldırttı. Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
   Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
   30.12.2026'da kullanıcının gönderdiği fuar fotoğrafıyla değişti: görselin son %2,7'si çizginin altındadır, parmaklar masa çizgisinin üstüne oturur
-  (`chairman-stage.module.css`, `--w`). Görsel değişirse bu oran da değişir. Yüzler `remacri-4x` ile büyütülür; diğer modeller yüzü ve saçı bozdu.
+  (`chairman-stage.module.css`, `--w`). Görsel değişirse bu oran da değişir. Küçük ve yumuşak fotoğraf önce yarıya indirilir, sonra `upscayl-standard-4x` ile büyütülür: doğrudan büyütmek yüzü bulanık bıraktı. Kesim elle çizilir; kulak ve çene girintileri yuvarlatılmaz.
 - **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026, kullanıcı onaylı): beyaz zeminde ortada altın başak
   (`media/anasayfa/bugday-basagi.webp`), iki yanında cümle, misyon, vizyon ve değerler. **Lacivert ya da renkli zeminli kareler denendi, kullanıcı istemedi.**
   Metinler kullanıcınındır, aynen kullanılır.
@@ -1327,7 +1327,7 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   `mesaj_formu` tablosu), tam ekran harita ve üstünde adres kartı, kurumsal bilgiler, ekip fotoğraflı **Unex’te Kariyer** (`career-area.tsx`; "İş Başvuru
   Formu" adı kullanılmaz). **Una yazılan başlık, cümle biçimindeki form ve sallanan yaka kartları kullanıcı beğenmediği için kaldırıldı, yeniden önerilmez.**
   Konum (30.12.2026): `lib/contact-location.ts`, Google işletme kaydının kendi noktası. Google'ın iframe kodundaki 2d/3d sayıları haritanın ortasıdır, yer olarak
-  kullanılmaz (eski işaret bu yüzden yaklaşık 230 m kaymıştı). İhracat satırında genel hattın altında Şafak Erbap (`departments[].person`) vardır; unvanı verilmedi, yazılmaz.
+  kullanılmaz (eski işaret bu yüzden yaklaşık 230 m kaymıştı). İhracat satırında genel hattın altında ikinci hat (`departments[].second`, sales@) vardır; kişi adı kullanıcı isteğiyle yazılmaz.
   `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var.
 - **Form pencereleri** (28.12.2026): kullanıcı alanları ve adımları beğeniyor, yapıları değiştirilmez. Yalnızca soldaki görsel forma göredir: kariyerde ekip,
   geri bildirimde laboratuvar (`wizard-showcase.tsx`), teklifte paketleme hattı, un seçilince o unun çuvalı (`quote-visual.tsx`).
