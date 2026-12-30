@@ -2,11 +2,12 @@
 .stage { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(64px, 7vw, 120px) clamp(56px, 6vw, 100px); background: white; }
 .scene { display: grid; grid-template: auto auto auto / minmax(0, 47fr) minmax(0, 53fr); column-gap: clamp(32px, 4.5vw, 80px); width: min(92%, 1380px); margin-inline: auto; }
 .figure { display: contents; }
-.person { position: relative; align-self: end; width: min(100%, 600px, 74svh); margin-inline: auto; }
+/* Portrenin son %2,7'si çizginin altındadır: parmaklar masanın kenarına oturur. */
+.person { --w: min(100%, 480px, 52svh); position: relative; align-self: end; width: var(--w); margin: 0 auto calc(var(--w) * -.041); }
 .window { overflow: hidden; }
 .window img { display: block; width: 100%; height: auto; }
 /* Halkaların ortası portrenin ortasıdır, tabanı çizgiye denk gelir; yazının arkasında soluklaşır. */
-.rings { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 443%; translate: -50% 0; pointer-events: none; }
+.rings { position: absolute; z-index: -1; left: 50%; bottom: 2.7%; width: 554%; translate: -50% 0; pointer-events: none; }
 .rings img { display: block; width: 100%; height: auto; mask-image: linear-gradient(90deg, #000 60%, #0004 65%, #0003 78%, transparent 96%); }
 .desk { grid-area: 2 / 1 / 3 / -1; display: block; justify-self: center; width: 100vw; height: 3px; background: var(--navy); transform-origin: 26% 50%; }
 .name { grid-area: 3 / 1; margin-top: clamp(16px, 1.8vw, 28px); text-align: center; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--gray); }
@@ -23,7 +24,7 @@
   .letter { padding-top: 36px; }
   .letter .scene { grid-template: auto / minmax(0, 42fr) minmax(0, 58fr); }
   .letter .figure { position: sticky; top: 112px; display: block; align-self: start; }
-  .letter .person { width: min(100%, 560px, max(300px, calc((64svh - 150px) * .912))); }
+  .letter .person { --w: min(100%, 420px, max(230px, calc((64svh - 118px) * .66))); }
   /* Çizgi ekranın solundan gelir, mektubun başladığı yerde biter. */
   .letter .desk { width: calc(100% + 50vw); margin-left: -50vw; transform-origin: 0 50%; }
   .letter .name { margin-top: 14px; }
@@ -31,11 +32,11 @@
 }
 @media (max-width: 860px) {
   .scene { grid-template: none / minmax(0, 1fr); }
-  .person { width: min(92%, 460px); }
+  .person { --w: min(78%, 340px); }
   .desk, .name { grid-area: auto; }
   .rings img { mask-image: linear-gradient(transparent 6%, #0004 34%, #0005 46%, #000 56%); }
   /* Telefonda önce portre ve adı, sonra metin gelir. */
   .copy { grid-area: auto; padding-block: 40px 0; }
   .letter { padding-top: 32px; }
-  .letter .person { width: min(92%, 420px, 40svh); }
+  .letter .person { --w: min(78%, 320px, 34svh); }
 }

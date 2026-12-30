@@ -34,7 +34,7 @@ export function ChairmanStage({ name, role, label, letter = false, children }: {
             </motion.div>
             <div className={s.window}>
               <motion.div {...enter({ y: '30%', opacity: 0 }, { y: '0%', opacity: 1 }, 0.15)}>
-                <Image src="/media/hakkimizda/baskan.webp" width={1264} height={1380} unoptimized preload={letter} alt={name} />
+                <Image src="/media/hakkimizda/baskan.webp" width={2344} height={3544} unoptimized preload={letter} alt={name} />
               </motion.div>
             </div>
           </div>
