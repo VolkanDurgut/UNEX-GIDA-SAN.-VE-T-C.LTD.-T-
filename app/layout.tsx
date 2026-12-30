@@ -61,6 +61,7 @@ const organizationJsonLd = {
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20',
+    postalCode: '59200',
     addressLocality: 'Süleymanpaşa / Tekirdağ',
     addressCountry: 'TR',
   },

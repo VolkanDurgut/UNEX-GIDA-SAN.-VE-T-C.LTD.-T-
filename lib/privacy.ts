@@ -18,7 +18,7 @@ export const privacy: Record<Lang, Privacy> = {
     sections: [
       { title: 'Veri sorumlusu', body: [
         'Kişisel verilerinizden sorumlu olan şirket Unex Gıda San. ve Tic. Ltd. Şti.’dir.',
-        ['Adres: İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20 Süleymanpaşa / Tekirdağ', 'E-posta: info@unex.com.tr', 'KEP: unexgida@hs06.kep.tr', 'Telefon: +90 282 440 08 70'],
+        ['Adres: İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20, 59200 Süleymanpaşa / Tekirdağ', 'E-posta: info@unex.com.tr', 'KEP: unexgida@hs06.kep.tr', 'Telefon: +90 282 440 08 70'],
       ] },
       { title: 'Hangi bilgileri, neden işliyoruz', body: [
         { head: ['Nerede', 'Bilgiler', 'Amaç', 'Hukuki sebep (Kanun m. 5/2)'], rows: [
@@ -62,7 +62,7 @@ export const privacy: Record<Lang, Privacy> = {
     sections: [
       { title: 'Data controller', body: [
         'The company responsible for your personal data is Unex Gıda San. ve Tic. Ltd. Şti.',
-        ['Address: İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20 Süleymanpaşa / Tekirdağ, Türkiye', 'Email: info@unex.com.tr', 'Registered email (KEP): unexgida@hs06.kep.tr', 'Phone: +90 282 440 08 70'],
+        ['Address: İstiklal Mahallesi Cemal Ünlü Saraç Caddesi No:20, 59200 Süleymanpaşa / Tekirdağ, Türkiye', 'Email: info@unex.com.tr', 'Registered email (KEP): unexgida@hs06.kep.tr', 'Phone: +90 282 440 08 70'],
       ] },
       { title: 'What we process and why', body: [
         { head: ['Where', 'Information', 'Purpose', 'Legal basis (Law, Art. 5/2)'], rows: [
