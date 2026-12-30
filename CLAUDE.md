@@ -1254,6 +1254,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   portre ince çizgiye oturur, adı ve unvanı çizginin altındadır, arkada logonun silueti dışa doğru genişler (`media/marka/unex-halkalar.svg`). Portrenin altındaki dev UNEX
   yazısı denendi, kullanıcı kaldırttı. Metin `about.message` içindedir, Battal Burak Tunçay'ın adıyla yayınlanır; onaysız değiştirilmez.
   Portre gerçek fotoğraftır, yalnızca arka planı silindi (`media/hakkimizda/baskan.webp`); yüzü ve kıyafeti değiştirilmez.
+  30.12.2026'da kullanıcının gönderdiği fuar fotoğrafıyla değişti: görselin son %2,7'si çizginin altındadır, parmaklar masa çizgisinin üstüne oturur
+  (`chairman-stage.module.css`, `--w`). Görsel değişirse bu oran da değişir. Yüzler `remacri-4x` ile büyütülür; diğer modeller yüzü ve saçı bozdu.
 - **Misyon, vizyon, değerler** (`about-purpose.tsx`, ana sayfa ve Hakkımızda; 29.12.2026, kullanıcı onaylı): beyaz zeminde ortada altın başak
   (`media/anasayfa/bugday-basagi.webp`), iki yanında cümle, misyon, vizyon ve değerler. **Lacivert ya da renkli zeminli kareler denendi, kullanıcı istemedi.**
   Metinler kullanıcınındır, aynen kullanılır.
@@ -1324,6 +1326,8 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   çuval, toplantı odası ve konuşma balonu denendi, kullanıcı beğenmedi. Sonra solda departmanlar, sağda etiketli mesaj formu (`contact-message.tsx`, `#mesaj`,
   `mesaj_formu` tablosu), tam ekran harita ve üstünde adres kartı, kurumsal bilgiler, ekip fotoğraflı **Unex’te Kariyer** (`career-area.tsx`; "İş Başvuru
   Formu" adı kullanılmaz). **Una yazılan başlık, cümle biçimindeki form ve sallanan yaka kartları kullanıcı beğenmediği için kaldırıldı, yeniden önerilmez.**
+  Konum (30.12.2026): `lib/contact-location.ts`, Google işletme kaydının kendi noktası. Google'ın iframe kodundaki 2d/3d sayıları haritanın ortasıdır, yer olarak
+  kullanılmaz (eski işaret bu yüzden yaklaşık 230 m kaymıştı). İhracat satırında genel hattın altında Şafak Erbap (`departments[].person`) vardır; unvanı verilmedi, yazılmaz.
   `?form=message|feedback|application`; `#contact-directory` ve `#contact-location` kimliklerine dışarıdan bağlantı var.
 - **Form pencereleri** (28.12.2026): kullanıcı alanları ve adımları beğeniyor, yapıları değiştirilmez. Yalnızca soldaki görsel forma göredir: kariyerde ekip,
   geri bildirimde laboratuvar (`wizard-showcase.tsx`), teklifte paketleme hattı, un seçilince o unun çuvalı (`quote-visual.tsx`).
@@ -1362,7 +1366,7 @@ Doğrulanmış veriler (kullanıcı onayı): 1 milyon tonun üzerinde un **üret
 
 - **E-posta ayarları**: Netlify'a girildi ve kontrol edildi (29.12.2026); yeni sürüm yayınlanınca canlıda bir kez denenecek.
 - **Aydınlatma metni**: hukuk danışmanı onayı, yurt dışı aktarım (Supabase Güney Kore, Netlify ABD) için standart sözleşme ve saklama süreleri.
-- **Yayın**: site `feat/008-premium-anasayfa` dalında; `main` ve unexgida.netlify.app hâlâ eski sürüm. Depo herkese açık, kullanıcı gizli yapacak.
+- **Yayın**: yeni site 29.12.2026'da yayınlandı (`main`, unexgida.netlify.app). Çalışma dalı `feat/008-premium-anasayfa`; yayın için `main`'e gönderilir. unex.com.tr hâlâ eski site. Depo herkese açık, kullanıcı gizli yapacak.
 - Supabase ücretsiz planda kalıyor, yeni katalog şimdilik yok (kullanıcı kararı, 28.12.2026).
 
 ## Genel çalışma prensibi
