@@ -1294,6 +1294,9 @@ Her sayfa tek bir soruya yanıt verir; aynı içerik iki sayfada tam hâliyle te
   teknik değer tablosu, özel formülasyon. Her unun kendi sayfası var (`product-detail.tsx`): teknik profil, ürün bilgileri, teklif.
   Veri `lib/data.ts`, metin `lib/product-copy.ts`. Raf ömrü, saklama, elek ve renk bilgisi kullanıcı onaylıdır; elek ve renk
   tam buğday ununda gösterilmez. Hamur özellikleri, besin değeri ve işletme kayıt numarası bekleniyor. Çuvallarda ağırlık yazmaz.
+- **Un manzarası kapakları her ekrana sığar** (30.12.2026, kullanıcı istedi): Ürünlerimiz kapağında ekran oranına göre üç diziliş vardır: yatay (7+6+3), orta (5+6+5),
+  dikey (4+5+4+3). `flour-cover.module.css` sahneyi çuvalların kapladığı alana göre (`flour-scenes.ts` → `wide`, `high`) menü ile yazı arasına sığdırır; kenarda yalnızca un ve
+  gökyüzü kırpılır. Zemin, maske ve sayılar birlikte üretildi; biri değişirse hepsi yeniden üretilir. Düzen değişince geniş, yarım ekran, tablet ve telefon boyutlarında 16 çuval sayılır.
 - **Un adları ve çuvallar dile göredir** (29.12.2026, kullanıcı istedi): Türkçe sayfada Türkçe, İngilizce sayfada İngilizce. Ad `flourName(product, lang)`, görsel
   `bagImage(slug, lang, 'cuval' | 'un')` ile alınır (`lib/data.ts`); dosyalar `urunler/cuval`, `urunler/un` ve bunların `tr` klasörleri. Çuvallar 1920 px.
   Türkçe adlar Claude'un çevirisidir, Burak Bey'in onayı bekleniyor. Hakkımızda metnindeki İngilizce un adları kullanıcının metnidir, değiştirilmez.
