@@ -42,7 +42,7 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
             <Arrive className={s.departments} eager><ul>
               {departmentOrder.map((i) => t.departments[i]).map((department, i) => {
                 const { label, email, phone, phoneHref } = department;
-                const person = 'person' in department ? department.person : null;
+                const second = 'second' in department ? department.second : null;
                 return (
                 <li key={email} style={{ '--i': i } as CSSProperties}>
                   <h3>{label}</h3>
@@ -50,14 +50,11 @@ export function ContactPageContent({ lang }: { lang: Lang }) {
                     <a href={phoneHref}><RollingText value={phone} delay={i * 160} eager /></a>
                     <a href={`mailto:${email}`}>{email}</a>
                   </p>
-                  {person && (
-                    <>
-                      <h4>{person.name}</h4>
-                      <p>
-                        <a href={person.phoneHref}><RollingText value={person.phone} delay={i * 160 + 160} eager /></a>
-                        <a href={`mailto:${person.email}`}>{person.email}</a>
-                      </p>
-                    </>
+                  {second && (
+                    <p>
+                      <a href={second.phoneHref}><RollingText value={second.phone} delay={i * 160 + 160} eager /></a>
+                      <a href={`mailto:${second.email}`}>{second.email}</a>
+                    </p>
                   )}
                 </li>
                 );

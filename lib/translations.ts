@@ -281,7 +281,7 @@ export const translations = {
       departmentsBarTitle: 'Departman E-posta Adresleri',
       departments: [
         { label: 'Muhasebe', email: 'muhasebe@unex.com.tr', phone: '+90 553 070 60 01', phoneHref: 'tel:+905530706001' },
-        { label: 'İhracat', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960', person: { name: 'Şafak Erbap', email: 'sales@unex.com.tr', phone: '+90 532 440 08 70', phoneHref: 'tel:+905324400870' } },
+        { label: 'İhracat', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960', second: { email: 'sales@unex.com.tr', phone: '+90 532 440 08 70', phoneHref: 'tel:+905324400870' } },
         { label: 'Lojistik', email: 'lojistik@unex.com.tr', phone: '+90 553 268 91 01', phoneHref: 'tel:+905532689101' },
         { label: 'Genel Bilgi', email: 'info@unex.com.tr', phone: '+90 282 440 08 70', phoneHref: 'tel:+902824400870' },
       ],
@@ -762,7 +762,7 @@ export const translations = {
       departmentsBarTitle: 'Department Email Addresses',
       departments: [
         { label: 'Accounting', email: 'muhasebe@unex.com.tr', phone: '+90 553 070 60 01', phoneHref: 'tel:+905530706001' },
-        { label: 'Export', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960', person: { name: 'Şafak Erbap', email: 'sales@unex.com.tr', phone: '+90 532 440 08 70', phoneHref: 'tel:+905324400870' } },
+        { label: 'Export', email: 'export@unex.com.tr', phone: '+90 546 468 79 60', phoneHref: 'tel:+905464687960', second: { email: 'sales@unex.com.tr', phone: '+90 532 440 08 70', phoneHref: 'tel:+905324400870' } },
         { label: 'Logistics', email: 'lojistik@unex.com.tr', phone: '+90 553 268 91 01', phoneHref: 'tel:+905532689101' },
         { label: 'General Info', email: 'info@unex.com.tr', phone: '+90 282 440 08 70', phoneHref: 'tel:+902824400870' },
       ],

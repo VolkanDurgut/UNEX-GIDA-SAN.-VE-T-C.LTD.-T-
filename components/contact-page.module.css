@@ -8,8 +8,8 @@
 .directory li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 30px; padding: clamp(18px, 2.7svh, 30px) 0; }
 .directory li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: #10294c2e; transform-origin: 0 50%; }
 .directory h3 { margin: 0; font: 600 clamp(24px, 1.95vw, 36px)/1.15 var(--font-poppins), sans-serif; letter-spacing: -.045em; transition: color .3s; }
-.directory h4 { margin: 0; font: 600 clamp(18px, 1.2vw, 22px)/1.4 var(--font-poppins), sans-serif; letter-spacing: -.03em; }
-.directory h4, .directory h4 + p { margin-top: 10px; }
+.directory p + p { grid-column: 2; margin-top: 10px; }
+.directory h3:has(~ p + p) { grid-row: span 2; }
 .directory li:hover h3 { color: var(--gold); }
 .directory li p { display: grid; justify-items: end; gap: 3px; margin: 0; }
 .directory a { font-weight: 600; font-size: clamp(18px, 1.2vw, 22px); line-height: 1.4; color: var(--navy); }
@@ -45,7 +45,7 @@
 .company dd { margin: 6px 0 0; font: 600 clamp(19px, 1.6vw, 28px)/1.35 var(--font-poppins), sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
 
 /* Giriş: departman çizgileri açılır, adlar yükselir, numaralar döner; kurumsal bilgiler kendi altın çizgilerinin altından çıkar. */
-.departments[data-arrive='wait'] :is(h3, h4, a + a), .legal[data-arrive='wait'] :is(dt, dd) { opacity: 0; }
+.departments[data-arrive='wait'] :is(h3, a + a), .legal[data-arrive='wait'] :is(dt, dd) { opacity: 0; }
 :is(.departments, .legal)[data-arrive='wait'] :is(li, div)::before { transform: scaleX(0); }
 .departments[data-arrive='in'] li::before { animation: line 1s var(--ease-out) calc(var(--i) * .16s) backwards; }
 .departments[data-arrive='in'] :is(h3, h4) { animation: lift .9s var(--ease-out) calc(var(--i) * .16s) backwards; }
@@ -69,5 +69,7 @@
 @media (max-width: 560px) {
   .directory li { grid-template-columns: minmax(0, 1fr); }
   .directory li p { justify-items: start; }
+  .directory p + p { grid-column: 1; }
+  .directory h3:has(~ p + p) { grid-row: auto; }
   .company dl { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
